@@ -90,6 +90,9 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 <symbol id="i-pot" viewBox="0 0 24 24"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2.500 12H5M19 12h2.500M9 6.500c-1-1 1-2 0-3.500M13 6.500c-1-1 1-2 0-3.500"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3.500h5M12 3.500v3M18.500 6.500l1.300 1.300"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol>
+<symbol id="i-fridge" viewBox="0 0 24 24"><path d="M7.500 3h9A1.500 1.500 0 0 1 18 4.500v14.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19V4.500A1.500 1.500 0 0 1 7.500 3zM6 10h12M9 5.800v1.700M9 13v3.500"/></symbol>
+<symbol id="i-below" viewBox="0 0 24 24"><path d="M5.500 9.500L12 16l6.500-6.500"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7.500 5v13.500M4 15l3.500 3.500L11 15M14 6.500h6.500M14 12h4.500M14 17.500h2.500"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l5 5L19.500 7"/></symbol>
 </svg>
 
@@ -103,7 +106,7 @@ body{display:grid;grid-template:"mark tools" auto "main main" minmax(0,1fr) "tim
 #tabs{grid-area:tabs;justify-content:center;gap:6px;padding:10px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:3px solid #1d41b5;box-shadow:inset 0 4px var(--rim)}
 #tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;max-width:150px;min-height:50px;border-radius:10px;color:#fff;background:var(--cobalt);font-size:14px;font-weight:600;line-height:1.200;text-decoration:none}
 #tabs a[aria-current]{background:#fff;color:#1d41b5;font-weight:700}#tabs i{position:absolute;top:3px;left:calc(50% + 9px);min-width:21px;padding:0 5px;border-radius:11px;background:var(--tomato);color:#fff;font:700 13px/21px Atkinson,sans-serif;text-align:center}
-main,dialog{overflow-wrap:break-word}main{grid-area:main;overflow:auto;overscroll-behavior:contain;outline:0}#notice{padding:12px max(16px,4vw);background:var(--butter);color:#101b46;font-weight:600}
+main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;overflow:auto;overscroll-behavior:contain;outline:0}#notice{padding:12px max(16px,4vw);background:var(--butter);color:#101b46;font-weight:600}
 #timers{grid-area:timers;display:flex;gap:2px;margin:0;padding:0;list-style:none;overflow-x:auto;background:var(--butter);color:#101b46}#timers li{flex:1 0 auto;display:flex;align-items:center;padding:0 6px 0 max(12px,2vw)}#timers a{flex:1;display:flex;align-items:center;gap:9px;min-height:50px;color:inherit;text-decoration:none}#timers b{font-size:21px;font-variant-numeric:tabular-nums}
 body.cooking #timers{padding-bottom:env(safe-area-inset-bottom,0px)}body.cooking{grid-template:"main" minmax(0,1fr) "timers" auto/minmax(0,1fr)}body.cooking>.mark,body.cooking>.tools,body.cooking>#tabs{display:none}@media(display-mode:standalone){html,body{height:100vh;height:100dvh}}
 @media(max-width:359px){.mark a{font-size:21px}.tools .icon{width:38px}}
@@ -128,15 +131,16 @@ body.cooking #timers{padding-bottom:env(safe-area-inset-bottom,0px)}body.cooking
 
 <!-- ========== SCREEN 1: RECIPES ========== -->
 <style>
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px}.find{position:relative}.find .i{position:absolute;left:13px;top:12px;color:var(--dim);pointer-events:none}.find .field{padding-left:44px}#hint{margin-bottom:18px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.ideas{grid-column:1/-1;display:flex;gap:10px}.ideas .go{margin-left:auto}.sort{position:relative}.sort .i{display:none}@media(min-width:1180px){.bar{grid-template-columns:minmax(0,1fr) auto auto}.ideas{grid-column:auto}.ideas .go{margin:0}}.find{position:relative}.find .i{position:absolute;left:13px;top:12px;color:var(--dim);pointer-events:none}.find .field{padding-left:44px}#hint{margin-bottom:18px}
 .dividers{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none;border-bottom:5px solid var(--on)}.dividers button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--k) 34%,var(--bg));font-weight:600}
 .dividers button[aria-pressed=true]{background:var(--k);color:#101b46;font-weight:700}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags:empty{display:none}.tags button,.pill{max-width:100%;min-height:40px;padding:4px 14px;border:2px solid var(--rule);border-radius:20px;background:none;font-size:16px}.tags button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,44%),1fr));gap:26px 20px;margin-top:20px}.card{position:relative}.card a{display:block;color:inherit;text-decoration:none}.card .pic{aspect-ratio:1}.card h3{margin-top:11px;overflow-wrap:anywhere}
 .facts{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:5px;color:var(--dim);font-size:16px}.facts span{display:inline-flex;align-items:center;gap:5px}.facts .i{width:17px;height:17px}.heart{position:absolute;top:8px;right:8px;background:#fff;color:#101b46;border-radius:50%}.heart[aria-pressed=true]{color:var(--tomato)}[aria-pressed=true] [href="#i-heart"],[aria-pressed=true] [href="#i-pin"]{fill:currentColor}
 #v-recipes{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr)}.welcome{background:linear-gradient(90deg,var(--cobalt) 40%,#1d41b500 62%),var(--specks) var(--cobalt);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding:32px max(16px,7vw);overflow:hidden}.welcome p{font-size:19px;max-width:30em;margin:16px 0 24px}.welcome .plate{width:min(560px,118%)}
 #j-form{display:grid;gap:12px;justify-items:start;max-width:460px}#j-form label{display:block;width:100%}#j-form b{display:block;margin-bottom:5px}#j-form .field{color:var(--ink)}.welcome .bad{padding:10px 14px;border-radius:10px;background:var(--bg)}#fab{display:none}.quiet{padding:48px 0;text-align:center;font-size:19px}.quiet .btn{margin-top:16px}
-@media(max-width:979px){.bar{grid-template-columns:minmax(0,1fr) auto}.find{grid-column:1/-1}.bar .go{display:none}.bar .btn{padding-inline:13px}.bar select{padding-inline:10px 4px}#fab{grid-area:main;place-self:end;z-index:5;margin:0 16px 16px;display:inline-flex;min-height:54px;border-radius:27px;padding:0 22px;box-shadow:0 0 0 4px var(--bg)}.wrap{padding-bottom:110px}}
-@media(max-width:600px){.grid{gap:22px 14px;margin-top:16px}.card h3{font-size:18px}.welcome{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding-top:0;background-image:linear-gradient(0deg,var(--cobalt) 50%,#1d41b500 68%),var(--specks)}.welcome .plate{order:-1;width:92%;margin:-22% -14% 0 auto}.facts{font-size:15px;gap:2px 11px}}
+@media(max-width:979px){.ideas .go{display:none}.ideas .btn{flex:1;padding-inline:12px}#fab{grid-area:main;place-self:end;z-index:5;margin:0 16px 16px;display:inline-flex;min-height:54px;border-radius:27px;padding:0 22px;box-shadow:0 0 0 4px var(--bg)}.wrap{padding-bottom:110px}}
+@media(max-width:359px){.ideas .i{display:none}}
+@media(max-width:600px){.sort .i{display:block;position:absolute;left:12px;top:12px;pointer-events:none}.sort select{width:46px;padding:0;color:transparent;appearance:none}.sort option{color:var(--ink);background:var(--bg)}.grid{gap:22px 14px;margin-top:16px}.card h3{font-size:18px}.welcome{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding-top:0;background-image:linear-gradient(0deg,var(--cobalt) 50%,#1d41b500 68%),var(--specks)}.welcome .plate{order:-1;width:92%;margin:-22% -14% 0 auto}.facts{font-size:15px;gap:2px 11px}}
 </style>
 <section id="v-recipes" class="view" hidden>
   <div id="welcome" class="welcome" hidden>
@@ -148,9 +152,10 @@ body.cooking #timers{padding-bottom:env(safe-area-inset-bottom,0px)}body.cooking
     <div class="ask" id="hint" hidden></div>
     <div class="bar">
       <label class="find"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg><input id="q" class="field" type="search" data-ph="searchShort" data-al="searchPh" autocomplete="off"></label>
-      <select id="sort" class="field" data-al="sortBy"></select>
-      <button class="btn" data-a="surprise"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg><span data-t="surprise"></span></button>
-      <button class="btn go" data-a="add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="addDish"></span></button>
+      <label class="sort"><svg class="i" aria-hidden="true"><use href="#i-sort"/></svg><select id="sort" class="field" data-al="sortBy"></select></label>
+      <div class="ideas"><a class="btn" href="#fridge"><svg class="i" aria-hidden="true"><use href="#i-fridge"/></svg><span data-t="fridge"></span></a>
+        <button class="btn" data-a="surprise"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg><span data-t="surprise"></span></button>
+        <button class="btn go" data-a="add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="addDish"></span></button></div>
     </div>
     <div class="dividers" id="kinds" role="group" data-al="kindGroup"></div>
     <div class="tags" id="tags" role="group" data-al="tags"></div>
@@ -158,6 +163,21 @@ body.cooking #timers{padding-bottom:env(safe-area-inset-bottom,0px)}body.cooking
     <div class="quiet" id="nomatch" hidden><p id="nomatch-text"></p><button class="btn" data-a="clearfilters" data-t="showAll"></button></div>
   </div>
 </section>
+
+<!-- ========== WHAT CAN WE MAKE WITH THIS? ========== -->
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.fridge{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px clamp(20px,4vw,56px);align-items:start}.shelf{padding:24px 22px;border-radius:16px;background:var(--soft)}.shelf h1{font-size:clamp(30px,4vw,40px)}.shelf p{margin-top:10px;max-width:46ch}.shelf .field{border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:44px;padding:4px 16px 4px 11px;border:2px solid var(--rule);border-radius:22px;background:var(--bg);font-weight:600;line-height:1.200;text-align:left}.chip .i{width:19px;height:19px;color:var(--blue)}.chip.more{padding-left:16px;border-style:dashed;color:var(--blue)}.chip[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.chip[aria-pressed=true] .i{color:var(--butter);stroke-width:3}#have-clear{margin:10px 0 -8px -6px}#for-day p{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:-6px 0 14px;padding:4px 0 4px 12px;border-radius:10px;background:var(--butter);color:#101b46;font-weight:600;line-height:1.250}#for-day .icon{width:42px;height:42px}#for-day p>.i{width:20px;height:20px}
+#hits{scroll-margin-top:12px}#hits h2{padding:22px 0 12px;font-size:24px;color:var(--blue)}#hits h2:first-child{padding-top:6px}.hit{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 15px;align-items:center;padding:14px 0;border-top:2px solid var(--rule)}.hit>a{align-self:start}.hit .plate{width:76px;font-size:13px}.hit h3{line-height:1.120;overflow-wrap:anywhere}.hit h3 a{color:inherit;text-decoration:none}.hit p{display:flex;gap:8px;margin-top:5px;line-height:1.350}.hit h3+p{margin-top:8px}.hit p .i{width:22px;height:22px;padding:3px;border-radius:50%;stroke-width:3}.yes .i{background:var(--blue);color:var(--bg)}.maybe .yes .i{background:none;color:var(--blue);outline:2px dashed var(--blue);outline-offset:-2px}.no{color:var(--dim)}.when{font-weight:600;color:var(--blue)}#all-hits{width:100%;margin:14px 0 18px}.web{display:grid;gap:12px;justify-items:start;padding:22px 0;border-top:2px solid var(--rule)}.hungry svg{width:min(420px,100%);margin:0 auto;display:block}
+@media(max-width:859px){.fridge{grid-template-columns:minmax(0,1fr)}.hungry{display:none}}@media(max-width:600px){.shelf{padding:18px 16px}.hit{grid-template-columns:64px minmax(0,1fr);gap:4px 13px}.hit .plate{width:64px}.hit>.btn,.hit>.when{grid-column:2;justify-self:start;margin-top:7px}.hit>.btn{min-height:44px}}#to-hits{grid-area:main;place-self:end;z-index:5;margin:0 16px 16px;min-height:50px;border-radius:25px;padding:0 22px 0 18px;box-shadow:0 0 0 4px var(--bg)}
+</style>
+<section id="v-fridge" class="view" hidden><div class="wrap">
+  <a class="back" href="#recipes"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="recipes"></span></a>
+  <div class="fridge"><section class="shelf"><div id="for-day"></div><h1 data-t="fridgeH"></h1><p data-t="fridgeText"></p>
+      <form class="quick" id="have-form" autocomplete="off"><input id="have" class="field" data-ph="fridgePh" data-al="fridgeA" autocomplete="off" autocapitalize="off" enterkeyhint="done"><button class="btn go" data-t="addShort"></button></form>
+      <div class="chips" id="chips" role="group" data-al="fridgeA"></div><button class="btn text" id="have-clear" data-a="emptyfridge" data-t="startOver" hidden></button></section>
+    <div><p class="sr" role="status" id="hits-say"></p><div id="hits"></div></div></div>
+</div></section>
 
 <!-- ========== ONE DISH ========== -->
 <style>
@@ -170,7 +190,7 @@ body.cooking #timers{padding-bottom:env(safe-area-inset-bottom,0px)}body.cooking
 .note{white-space:pre-line;margin-top:10px;max-width:68ch;overflow-wrap:anywhere}.quick{display:flex;gap:8px;margin-top:14px}.byheart{padding:20px 20px 22px;border-radius:16px;background:var(--soft)}.byheart p{margin-top:8px;max-width:52ch}.byheart .field{border-color:transparent}.byheart .row .btn:not(.text){background:var(--bg)}.byheart .quick .btn{background:var(--blue);color:var(--bg)}
 .tag{display:inline-block;margin-bottom:10px;padding:2px 11px;border:2px dashed var(--blue);border-radius:8px;color:var(--blue);font-weight:700;font-size:16px}.guesses{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}.guesses li{display:flex;align-items:center;max-width:100%;border:2px solid var(--blue);border-radius:22px;background:var(--bg)}.guesses span{padding:5px 0 5px 14px;line-height:1.250}.guesses .icon{width:40px;height:40px;color:var(--dim)}.guesses .maybe{border-style:dashed;border-color:var(--dim)}.maybe input{border-style:dashed!important}.lines small{display:inline-block;margin-left:8px;padding:0 8px;border:1.500px dashed var(--dim);border-radius:6px;color:var(--dim);font-size:14px}
 .stage{position:relative}.paper{position:absolute;right:-8px;bottom:-20px;width:clamp(104px,30%,150px);padding:6px;border:0;background:#fff;transform:rotate(5deg);box-shadow:0 1px 0 #c3d2f3,0 8px 22px #0a144059;cursor:zoom-in}.paper+.paper{right:22%;transform:rotate(-4deg)}.paper img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}@media(max-width:700px){.paper{right:4px;bottom:-14px}}
-@media(max-width:700px){.top,.two{grid-template-columns:minmax(0,1fr)}.top{gap:18px}.two{margin-top:28px}}
+@media(max-width:600px){.love span{display:none}.love{padding-inline:13px}}@media(max-width:700px){.top,.two{grid-template-columns:minmax(0,1fr)}.top{gap:18px}.two{margin-top:28px}}
 </style>
 <section id="v-recipe" class="view" hidden><div class="wrap" id="one"></div></section>
 
@@ -234,12 +254,12 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
 <!-- ========== SCREEN 2: THIS WEEK ========== -->
 <style>
 .tonight{background:linear-gradient(90deg,var(--cobalt) 42%,#1d41b500 62%),var(--specks) var(--cobalt);color:#fff;overflow:hidden}.tonight>div{max-width:1240px;margin:0 auto;padding:26px max(16px,4vw);display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:24px;align-items:center;min-height:330px}.tonight h1{font-size:clamp(34px,5.600vw,60px);margin:6px 0 14px;overflow-wrap:anywhere}.tonight p{font-size:19px;font-weight:600}
-.tonight .facts{color:#fff;font-size:18px;margin:0 0 20px}.tonight .plate{width:min(470px,112%);margin:-70px -30px -90px auto;font-size:60px}.weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}.weekbar h2{margin-right:auto;display:flex;align-items:center;gap:2px}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 clamp(24px,4vw,56px)}
+.tonight .facts{color:#fff;font-size:18px;margin:0 0 20px}.tonight .plate{width:min(470px,112%);margin:-70px -30px -90px auto;font-size:60px}.weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}.rule{margin:-6px 0 18px;color:var(--dim);font-size:16px}.rule:empty{display:none}.rule .link{min-height:44px;margin:-10px 0;padding:0 6px}.weekbar h2{margin-right:auto;display:flex;align-items:center;gap:2px}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 clamp(24px,4vw,56px)}
 .day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0;border-top:2px solid var(--rule);min-height:104px}.day time{color:var(--dim);font-size:16px;line-height:1.200;padding-top:6px}.day time b{display:block;font:700 32px/1.050 var(--head);color:var(--blue)}.slot{display:flex;align-items:center;gap:4px}.slot+.slot{margin-top:8px}
 .slot>.dish{flex:1;display:grid;grid-template-columns:68px minmax(0,1fr);gap:13px;align-items:center;min-height:70px;padding:0;border:0;background:none;text-align:left}.slot .plate{width:68px;font-size:13px}.slot b{display:block;font:700 20px/1.120 var(--head);overflow-wrap:anywhere}.slot small{display:block;margin-top:3px;color:var(--dim);font-size:15.500px;line-height:1.300}.hole{width:62px;aspect-ratio:1;margin:3px;border:3px dashed var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--blue)}.slot .plain{font-weight:600;font-size:18px;line-height:1.200;color:var(--blue)}
 @media(max-width:600px){.tonight{background-image:linear-gradient(0deg,var(--cobalt) 48%,#1d41b500 66%),var(--specks)}.tonight>div{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:0;min-height:0}.tonight .plate{order:-1;width:74%;margin:-15% -13% 0 auto}.weekbar .btn{flex:1 1 auto;padding-inline:12px}.weekbar h2{flex-basis:100%}}
 </style>
-<section id="v-week" class="view" hidden><div id="tonight"></div><div class="wrap"><div class="weekbar" id="weekbar"></div><div class="days" id="days"></div></div></section>
+<section id="v-week" class="view" hidden><div id="tonight"></div><div class="wrap"><div class="weekbar" id="weekbar"></div><p class="rule" id="weekrule"></p><div class="days" id="days"></div></div></section>
 
 <!-- ========== SCREEN 3: GROCERIES AND NOTES ========== -->
 <style>
@@ -276,6 +296,7 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
   </ol>
 </div></section>
 </main>
+<button id="to-hits" class="btn go" data-a="tohits" hidden><svg class="i" aria-hidden="true"><use href="#i-below"/></svg><span></span></button>
 <ul id="timers" data-al="timers" hidden></ul>
 
 <button id="fab" class="btn go" data-a="add" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="addDish"></span></button>
@@ -284,7 +305,8 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
 <style>
 dialog{width:min(520px,calc(100% - 24px));max-height:88%;margin:auto;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#060d2bb8}.sheet{padding:20px 22px 24px;display:grid;gap:16px}.sheet header{display:flex;align-items:start;justify-content:space-between;gap:12px}.sheet header p{color:var(--dim);margin-top:4px}.sheet header .icon{margin:-6px -8px 0 0}
 .opts{display:grid;gap:0}.opts>*{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 2px;border:0;border-top:2px solid var(--rule);background:none;color:inherit;text-align:left;text-decoration:none}.opts .plate{width:46px;flex:none;font-size:10px}.opts span:not(.plate){flex:1;line-height:1.250}.opts small{display:block;color:var(--dim);font-size:15px}.opts .i{color:var(--blue)}.deal{background:linear-gradient(0deg,var(--cobalt) 30%,#1d41b500 46%),var(--specks) var(--cobalt);color:#fff;padding:26px 22px;text-align:center}.deal .plate{width:min(300px,76%);margin:0 auto 16px;font-size:40px}.deal h2{font-size:32px}.deal .facts{justify-content:center;color:#fff}.spin .plate{animation:spin .650s cubic-bezier(.2,.7,.2,1)}@keyframes spin{from{transform:rotate(-540deg) scale(.55)}}
-.sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.stick{position:sticky;bottom:0;margin:0 -22px -24px;padding:14px 22px 24px;background:var(--bg);border-top:2px solid var(--rule)}.ringing{justify-items:center;text-align:center}.ringing>.i{width:84px;height:84px;color:var(--red);animation:shake .5s infinite}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}.ringing h2{font-size:34px}
+.sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.need .pick span{border-style:solid;border-color:var(--rule);color:var(--ink);text-decoration:none;padding-left:14px}.need .pick .i{display:none}.need .pick input:checked+span{padding-left:10px}.need .pick input:checked+span .i{display:block}.week7{display:flex;gap:6px}.week7 button{flex:1;min-height:46px;padding:0;border:2px solid var(--rule);border-radius:10px;background:none;font-weight:600}.week7 button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}#rules fieldset>p{margin-top:8px;font-size:16px;line-height:1.400}#rules h3{margin:18px 0 9px;font-size:18px}.pill.maybe{border-style:dashed;border-color:var(--dim)}.pill small{margin-left:7px;color:var(--dim);font-size:14.500px}.btn.maybe{box-shadow:none;outline:2px dashed var(--dim);outline-offset:-2px}#tune legend{margin-bottom:8px}#tune header+.tick{margin:-8px 0 0}#tune .kinds span{padding:9px 15px}
+.stick{position:sticky;bottom:0;margin:0 -22px -24px;padding:14px 22px 24px;background:var(--bg);border-top:2px solid var(--rule)}.ringing{justify-items:center;text-align:center}.ringing>.i{width:84px;height:84px;color:var(--red);animation:shake .5s infinite}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}.ringing h2{font-size:34px}
 dialog.photo{width:auto;max-width:96%;max-height:96%;background:#0a1233}dialog.photo img{max-width:100%;margin:auto}dialog.photo .icon{position:fixed;right:18px;top:calc(18px + env(safe-area-inset-top,0px));background:#fff;color:#101b46;border-radius:50%}
 #toast{position:fixed;left:50%;bottom:92px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px 8px 6px 18px;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;line-height:1.300}#toast span:last-child{padding-right:10px}#toast button{min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(min-width:760px){#toast{bottom:28px}}body:has(#timers:not([hidden])) #toast{margin-bottom:52px}
 @media(max-width:600px){dialog:not(.photo){width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}.sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}.stick{margin-bottom:calc(-24px - env(safe-area-inset-bottom,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
@@ -795,6 +817,66 @@ const SAY = {
   pickedFrom: ['Picked from {n} dish|Picked from {n} dishes', 'Gezogen aus {n} Gericht|Gezogen aus {n} Gerichten', 'Wylosowano z {n} dania|Wylosowano z {n} dań|Wylosowano z {n} dań'],
   noDeal: ['No dishes to pick from with these filters.', 'Mit diesen Filtern gibt es nichts zu ziehen.', 'Przy tych filtrach nie ma z czego losować.'],
 
+  /* what can we make with this? */
+  fridge: ["What's in the fridge?", 'Was ist noch da?', 'Co mamy w lodówce?'],
+  fridgeH: ['What can we make with this?', 'Was können wir daraus machen?', 'Co z tego zrobimy?'],
+  fridgeText: ['Tap or type what you have.', 'Tippt an oder schreibt, was da ist.', 'Dotknijcie albo wpiszcie, co macie.'],
+  fridgePh: ['Leeks, half a cabbage', 'Lauch, halber Kohl', 'Por, pół kapusty'],
+  fridgeA: ['What you have', 'Was ihr dahabt', 'Co macie'],
+  moreChips: ['More', 'Mehr', 'Więcej'],
+  emptied: ['Cleared.', 'Geleert.', 'Wyczyszczono.'],
+  usesAll: ['Uses all {n}', 'Nutzt alle {n}', 'Pasuje wszystko ({n})'],
+  usesSome: ['Uses {n} of {m}', 'Nutzt {n} von {m}', 'Pasuje {n} z {m}'],
+  nDishes: ['{n} dish|{n} dishes', '{n} Gericht|{n} Gerichte', '{n} danie|{n} dania|{n} dań'],
+  usesIt: ['Uses', 'Verwendet', 'Wykorzystuje'],
+  alsoNeeds: ['Also needs', 'Braucht außerdem', 'Potrzeba jeszcze'],
+  onlyBasics: ['Otherwise only basics: {x}', 'Sonst nur Vorräte: {x}', 'Poza tym tylko podstawy: {x}'],
+  haveAll: ['You have everything for it', 'Dafür ist alles da', 'Macie wszystko, co trzeba'],
+  dashedHits: ['A dashed circle means the ingredients are only suggested so far.', 'Ein gestrichelter Kreis heißt: Die Zutaten sind bisher nur vorgeschlagen.', 'Przerywane kółko oznacza, że składniki są na razie tylko sugestią.'],
+  noneUse: ['None of your dishes use this yet: {x}', 'Das kommt noch in keinem eurer Gerichte vor: {x}', 'Tego nie ma jeszcze w żadnym z Waszych dań: {x}'],
+  moreHits: ['Show {n} more', '{n} weitere zeigen', 'Pokaż jeszcze {n}'],
+  webLook: ['Look for recipes on the web', 'Rezepte im Netz suchen', 'Szukaj przepisów w sieci'],
+  webThen: ['Found a good one? Copy its link and import it here.', 'Etwas Gutes gefunden? Link kopieren und hier importieren.', 'Znaleźliście coś dobrego? Skopiujcie link i zaimportujcie przepis.'],
+  webQuery: ['recipe with {x}', 'Rezept mit {x}', 'przepis {x}'],
+  missT: ["What's still missing?", 'Was fehlt noch?', 'Czego jeszcze brakuje?'],
+  missText: ['{t} is planned for {d}. Tap away what you have at home.', '{t} ist für {d} eingeplant. Tippt weg, was schon da ist.', '{t}, {d}. Odznaczcie to, co macie w domu.'],
+  likelyHome: ['Probably at home. Tap what has run out.', 'Wahrscheinlich da. Tippt an, was leer ist.', 'Pewnie macie w domu. Dotknijcie tego, co się skończyło.'],
+  plannedAll: ['Planned for {d}. You have everything for it.', 'Eingeplant für {d}. Dafür ist alles da.', 'Zaplanowano: {d}. Macie wszystko, co trzeba.'],
+  forDay: ['For {d}', 'Für {d}', 'Kiedy: {d}'],
+  insteadOf: ['For {d}, instead of {t}', 'Für {d}, statt {t}', 'Kiedy: {d}, zamiast: {t}'],
+  otherDay: ['Choose another day instead', 'Doch einen anderen Tag wählen', 'Wybierz jednak inny dzień'],
+  fromFridge: ['Something with what you have', 'Etwas mit dem, was da ist', 'Coś z tego, co macie'],
+
+  /* how the shuffle picks */
+  effort_quick: ['Quick', 'Schnell', 'Szybkie'],
+  effort_normal: ['Up to an hour', 'Bis eine Stunde', 'Do godziny'],
+  effort_slow: ['Takes a while', 'Dauert länger', 'Czasochłonne'],
+  spring: ['Spring', 'Frühling', 'Wiosna'],
+  summer: ['Summer', 'Sommer', 'Lato'],
+  fall: ['Fall', 'Herbst', 'Jesień'],
+  winter: ['Winter', 'Winter', 'Zima'],
+  christmas: ['Christmas', 'Weihnachten', 'Boże Narodzenie'],
+  easter: ['Easter', 'Ostern', 'Wielkanoc'],
+  anyTime: ['Any time', 'Immer', 'Zawsze'],
+  for_christmas: ['For Christmas', 'Zu Weihnachten', 'Na Boże Narodzenie'],
+  for_easter: ['For Easter', 'Zu Ostern', 'Na Wielkanoc'],
+  days7: ['Mon,Tue,Wed,Thu,Fri,Sat,Sun', 'Mo,Di,Mi,Do,Fr,Sa,So', 'pn,wt,śr,cz,pt,sb,nd'],
+  ruleDays: ['Dishes that take a while go on {d}.', 'Was länger dauert, kommt am {d} dran.', 'Czasochłonne dania wypadają w dni: {d}.'],
+  ruleNone: ["Only dishes that don't take long.", 'Nur Gerichte, die nicht lange dauern.', 'Tylko dania, które nie zajmują dużo czasu.'],
+  ruleAll: ['Any dish can come up on any day.', 'Jedes Gericht kann an jedem Tag drankommen.', 'Każde danie może wypaść każdego dnia.'],
+  rulesB: ['Change the rules', 'Regeln ändern', 'Zmień zasady'],
+  rulesT: ['How the shuffle picks', 'So mischt die App', 'Jak działa losowanie'],
+  rulesText: ["Nothing similar two days in a row. Favorites and dishes you haven't had lately come up more often.", 'Nie zwei Tage hintereinander etwas Ähnliches. Favoriten und Gerichte, die es lange nicht gab, kommen öfter.', 'Nic podobnego dwa dni z rzędu. Ulubione i dawno niejedzone dania wypadają częściej.'],
+  timeQ: ['When do you have time to cook?', 'Wann habt ihr Zeit zum Kochen?', 'Kiedy macie czas na gotowanie?'],
+  timeHint: ['Dishes that take a while only come up on these days and on holidays.', 'Was länger dauert, kommt nur an diesen Tagen und an Feiertagen.', 'Czasochłonne dania wypadają tylko w te dni i w święta.'],
+  yourDishes: ['Your dishes', 'Eure Gerichte', 'Wasze dania'],
+  dashedDishes: ['Dashed means the app is guessing. Tap a dish to set it right.', 'Gestrichelt heißt: nur geraten. Tippt ein Gericht an, um es zu ändern.', 'Przerywana linia to tylko domysł aplikacji. Dotknijcie dania, żeby je poprawić.'],
+  onlySeason: ['Only in season', 'Nur zu ihrer Zeit', 'Tylko w swoim czasie'],
+  notIn: ['Not in the shuffle', 'Beim Mischen nicht dabei', 'Poza losowaniem'],
+  longQ: ['How long does it take?', 'Wie lange dauert es?', 'Ile czasu zajmuje?'],
+  whenQ: ['When does it fit?', 'Wann passt es?', 'Kiedy pasuje?'],
+  tuneA: ['Change how long it takes and when it fits', 'Ändern, wie lange es dauert und wann es passt', 'Zmień, ile trwa i kiedy pasuje'],
+
   /* groceries and notes */
   toGet: ['{n} thing to get|{n} things to get', 'Noch {n} Sache|Noch {n} Sachen', 'Do kupienia: {n}'],
   allDone: ['All done', 'Alles erledigt', 'Wszystko kupione'],
@@ -967,6 +1049,14 @@ Spinach / Spinat / Szpinak,szpinaku
 Kale / Grünkohl / Jarmuż,jarmużu
 Arugula,rocket / Rucola,Rukola / Rukola,rukoli
 Cabbage / Weißkohl,Kohl,Weißkraut / Kapusta,kapusty,kapustę
+Savoy cabbage / Wirsing,Wirsingkohl / Kapusta włoska,kapusty włoskiej
+Napa cabbage,chinese cabbage / Chinakohl / Kapusta pekińska,kapusty pekińskiej
+Brussels sprouts,brussels sprout,brussel sprout / Rosenkohl / Brukselka,brukselki,brukselkę
+Kohlrabi / Kohlrabi / Kalarepa,kalarepy,kalarepę
+Parsnips,parsnip / Pastinaken,Pastinake / Pasternak,pasternaku
+Snow peas,snow pea,sugar snap pea / Zuckerschoten,Zuckererbsen / Groszek cukrowy,groszku cukrowego
+Artichokes,artichoke / Artischocken,Artischocke / Karczochy,karczoch,karczochów
+Chard,swiss chard / Mangold / Boćwina,boćwiny
 Red cabbage / Rotkohl,Blaukraut / Czerwona kapusta,czerwonej kapusty
 Broccoli / Brokkoli / Brokuły,brokuł,brokułów,brokuła
 Cauliflower / Blumenkohl / Kalafior,kalafiora
@@ -1003,6 +1093,12 @@ Pineapple / Ananas / Ananas,ananasa
 Peaches,peach / Pfirsiche,Pfirsich / Brzoskwinie,brzoskwinia,brzoskwiń
 Plums,plum / Pflaumen,Zwetschgen,Pflaume / Śliwki,śliwka,śliwek
 Cherries,cherry / Kirschen / Wiśnie,czereśnie,wiśni
+Mandarins,mandarin,clementine,tangerine / Mandarinen,Mandarine,Clementinen / Mandarynki,mandarynka,mandarynek
+Melon,honeydew,cantaloupe / Melone,Honigmelone / Melon,melona
+Watermelon / Wassermelone / Arbuz,arbuza
+Kiwis,kiwi / Kiwis,Kiwi / Kiwi
+Apricots,apricot / Aprikosen,Aprikose / Morele,morela,moreli
+Rhubarb / Rhabarber / Rabarbar,rabarbaru
 Fresh herbs,herbs / Kräuter / Zioła,ziół
 Basil / Basilikum / Bazylia,bazylii
 Parsley / Petersilie / Natka pietruszki,natki pietruszki
@@ -1035,6 +1131,11 @@ Ground meat,minced meat,mince / Hackfleisch,Gehacktes,gemischtes Hackfleisch,Hac
 Beef / Rindfleisch / Wołowina,wołowiny
 Steaks,steak / Steaks,Steak / Steki,stek
 Pork / Schweinefleisch / Wieprzowina,wieprzowiny
+Pork chops,pork chop / Schweinekoteletts,Schweinekotelett,Koteletts,Kotelett / Schab,schabu
+Pork tenderloin / Schweinefilet,Schweinelende / Polędwiczki wieprzowe,polędwiczka wieprzowa,polędwiczki
+Ground pork,minced pork / Schweinehackfleisch,Schweinehack / Mielona wieprzowina,mielonej wieprzowiny
+Ground turkey,ground chicken,minced turkey / Putenhackfleisch,Putenhack,Geflügelhack / Mielony indyk,mielonego indyka
+Lamb / Lammfleisch,Lamm / Jagnięcina,jagnięciny
 Turkey / Pute,Putenfleisch,Truthahn / Indyk,indyka
 Sausages,sausage / Würstchen,Wurst,Würste,Bratwurst,Bratwürste / Kiełbasa,kiełbasy,kiełbaski,kiełbasę
 White sausage / Weißwurst,Weißwürste / Biała kiełbasa,białej kiełbasy,białą kiełbasę
@@ -1042,8 +1143,12 @@ Bacon / Speck,Bacon / Boczek,boczku
 Ham / Schinken / Szynka,szynki,szynkę
 Salami / Salami / Salami
 Cold cuts / Aufschnitt / Wędlina,wędliny
+Prosciutto / Prosciutto,Parmaschinken,Serrano-Schinken / Prosciutto,szynka parmeńska
+Chorizo / Chorizo / Chorizo
 Fish / Fisch / Ryba,ryby
 Salmon / Lachs,Lachsfilet / Łosoś,łososia
+Smoked salmon / Räucherlachs / Wędzony łosoś,wędzonego łososia,łosoś wędzony
+Herring / Hering,Matjes / Śledzie,śledź,śledzi
 Tuna / Thunfisch / Tuńczyk,tuńczyka
 Shrimp,prawn / Garnelen,Shrimps / Krewetki,krewetek`,
   dairy: `
@@ -1055,6 +1160,7 @@ Cream,heavy cream,heavy whipping cream,whipping cream / Sahne,Schlagsahne,süße
 Sour cream / Saure Sahne,Sauerrahm,Schmand / Śmietana,śmietany,śmietanę,kwaśna śmietana
 Crème fraîche,creme fraiche / Crème fraîche,Creme fraiche / Crème fraîche
 Buttermilk / Buttermilch / Maślanka,maślanki
+Kefir / Kefir / Kefir,kefiru
 Yogurt,yoghurt,plain yogurt / Joghurt,Naturjoghurt / Jogurt,jogurtu,jogurt naturalny
 Greek yogurt,greek yoghurt / Griechischer Joghurt / Jogurt grecki,jogurtu greckiego
 Quark / Quark,Topfen / Twaróg,twarogu
@@ -1064,6 +1170,13 @@ Processed cheese,cheese spread / Schmelzkäse / Serek topiony,ser topiony,serka 
 Cheese / Käse / Ser,sera,ser żółty
 Shredded cheese,grated cheese / Reibekäse,geriebener Käse / Tarty ser,ser tarty,tartego sera
 Cheddar / Cheddar / Cheddar
+Gouda / Gouda / Gouda
+Swiss cheese,emmental,emmentaler,gruyere / Emmentaler,Bergkäse,Gruyère / Ementaler,emmentaler
+Goat cheese / Ziegenkäse / Ser kozi,sera koziego
+Blue cheese,gorgonzola / Blauschimmelkäse,Gorgonzola / Ser pleśniowy,sera pleśniowego
+Camembert,brie / Camembert,Brie / Camembert,brie
+Halloumi / Halloumi / Halloumi
+Mascarpone / Mascarpone / Mascarpone
 Parmesan,parmesan cheese,grated parmesan / Parmesan / Parmezan,parmezanu
 Mozzarella / Mozzarella / Mozzarella,mozzarelli
 Feta,feta cheese / Feta,Fetakäse,Schafskäse / Feta,fety,ser feta
@@ -1079,6 +1192,11 @@ Rice / Reis / Ryż,ryżu
 Sushi rice / Sushireis,Sushi-Reis / Ryż do sushi,ryżu do sushi
 Quinoa / Quinoa / Komosa ryżowa,quinoa,komosy ryżowej
 Couscous / Couscous / Kuskus,kuskusu
+Bulgur / Bulgur / Bulgur,kasza bulgur
+Buckwheat / Buchweizen / Kasza gryczana,kaszy gryczanej
+Barley,pearl barley / Graupen,Perlgraupen / Kasza jęczmienna,kaszy jęczmiennej,pęczak
+Polenta / Polenta,Maisgrieß / Polenta,kaszka kukurydziana
+Ravioli,tortellini / Ravioli,Tortellini,Maultaschen / Ravioli,tortellini
 Lentils,lentil / Linsen / Soczewica,soczewicy,soczewicę
 Red lentils,red lentil / Rote Linsen / Czerwona soczewica,czerwonej soczewicy
 Chickpeas,chickpea / Kichererbsen / Ciecierzyca,ciecierzycy
@@ -1087,6 +1205,8 @@ White beans,white bean / Weiße Bohnen / Biała fasola,białej fasoli
 Kidney beans,kidney bean / Kidneybohnen / Czerwona fasola,czerwonej fasoli
 Black beans,black bean / Schwarze Bohnen / Czarna fasola,czarnej fasoli
 Canned tomatoes,canned tomato,crushed tomato,diced tomato,whole tomato / Dosentomaten,gehackte Tomaten,stückige Tomaten / Pomidory w puszce,pomidory z puszki,pomidory krojone,krojone pomidory
+Canned peas,canned pea / Dosenerbsen,Erbsen aus der Dose / Groszek konserwowy,groszku konserwowego,groszek z puszki
+Sun-dried tomatoes,sun-dried tomato,sundried tomato / Getrocknete Tomaten / Suszone pomidory,suszonych pomidorów,pomidory suszone
 Tomato puree,passata,strained tomato / Passierte Tomaten,Passata / Passata,przecier pomidorowy
 Tomato paste / Tomatenmark / Koncentrat pomidorowy,koncentratu pomidorowego
 Tomato sauce / Tomatensoße,Tomatensauce / Sos pomidorowy,sosu pomidorowego
@@ -1117,6 +1237,7 @@ Hazelnuts,hazelnut,ground hazelnut / Haselnüsse,gemahlene Haselnüsse / Orzechy
 Walnuts,walnut / Walnüsse / Orzechy włoskie,orzechów włoskich
 Almonds,almond / Mandeln,gemahlene Mandeln / Migdały,migdałów
 Raisins,raisin / Rosinen / Rodzynki,rodzynek
+Applesauce,apple sauce / Apfelmus / Mus jabłkowy,musu jabłkowego
 Oats,rolled oat,oatmeal / Haferflocken / Płatki owsiane,płatków owsianych
 Cereal,muesli / Müsli,Cornflakes / Płatki śniadaniowe,musli
 Vinegar,white wine vinegar,apple cider vinegar / Essig,Weißweinessig,Apfelessig / Ocet,octu
@@ -1348,6 +1469,7 @@ function lookup(name, unitKey = '', amount = null) {
   for (let i = 0; i < 6 && k; i++) {
     if (k === 'paprika') return SPICY_UNITS.includes(unitKey) || (lang === 'en' && amount == null) ? 'paprika powder' : 'bell peppers';
     const hit = FORMS.get(k) || FORMS.get(singularLast(k));
+    if (hit && ['can', 'jar'].includes(unitKey) && WORD['canned ' + hit.key]) return 'canned ' + hit.key;
     if (hit) return hit.key === 'bell peppers' && SPICY_UNITS.includes(unitKey) ? 'paprika powder' : hit.key === 'chili peppers' && SPICY_UNITS.includes(unitKey) ? 'chili powder' : hit.key;
     const shorter = k.replace(FRONT, '');
     if (shorter === k) return null;
@@ -1564,7 +1686,21 @@ function guessAisle(key, unitKey) {
     if (aisle === 'free') aisle = 'other';
     if (aisle === 'veg' && /^(?:dried|getrocknet\w*|suszon\w*)\s/iu.test(key)) aisle = 'baking';
   }
-  return (unitKey === 'can' || unitKey === 'jar') && ['veg', 'meat', 'other'].includes(aisle) ? 'pantry' : aisle;
+  return (unitKey === 'can' || unitKey === 'jar') && ['veg', 'meat', 'frozen', 'other'].includes(aisle) ? 'pantry' : aisle;
+}
+
+/* The grocery inside a longer name: "Roma tomatoes" are tomatoes, "Bergkäse" is Käse, "ser gouda" is ser.
+   English and German say it at the end, Polish at the beginning. */
+function coreOf(key) {
+  if (WORD[key]) return key;
+  let best = 0, found = null;
+  const last = key.split(' ').pop();
+  for (const [form, hit] of FORMS) {
+    const score = key.endsWith(' ' + form) || (hit.langs.has('pl') && key.startsWith(form + ' ')) ? 100 + form.length
+      : hit.langs.has('de') && form.length > 3 && last.length > form.length && last.endsWith(form) && !/(?:leber|fleisch)k[aä]se$/.test(last) ? 50 + form.length : 0;
+    if (score > best) { best = score; found = hit.key; }
+  }
+  return found;
 }
 
 /* ============================================================
@@ -1695,14 +1831,14 @@ const SORTS = {
 const sortRecipes = (list, how, history) => [...list].sort((a, b) => (SORTS[how] || SORTS.new)(a, b, history) || a.title.localeCompare(b.title, lang));
 
 /* ---- The randomizer. Leans towards favorites and things you haven't had lately ---- */
-function pickOne(pool, {avoid = new Set(), history = new Map(), today = todayKey(), random = Math.random} = {}) {
+function pickOne(pool, {avoid = new Set(), history = new Map(), today = todayKey(), random = Math.random, chance = () => 1} = {}) {
   const fresh = pool.filter(r => !avoid.has(r.id));
   const from = fresh.length ? fresh : pool;
   if (!from.length) return null;
   const weights = from.map(r => {
     const last = history.get(r.id)?.last;
     const days = last ? daysBetween(last, today) : 45;
-    return (r.fav ? 1.6 : 1) * (.15 + Math.min(Math.max(days, 0), 60) / 30);
+    return chance(r) * (r.fav ? 1.6 : 1) * (.15 + Math.min(Math.max(days, 0), 60) / 30);
   });
   let roll = random() * weights.reduce((a, b) => a + b, 0);
   for (let i = 0; i < from.length; i++) if ((roll -= weights[i]) <= 0) return from[i];
@@ -1718,117 +1854,119 @@ function pickOne(pool, {avoid = new Set(), history = new Map(), today = todayKey
    as such until you say otherwise.
    To add a dish, copy a line. The names on the left are written
    without accents (käse = kase, żurek = zurek), the groceries on
-   the right are the English names from the dictionary.
+   the right are the English names from the dictionary. The word at
+   the end says if it is quick or slow to make. No word means normal.
    ============================================================ */
 const POULTRY = '(?:chicken|hahnchen|huhnchen|huhn|huhner|kurczak\\w*|poulet)';
 const TYPICAL = [
   /* salads */
-  [/quinoa/, 'Quinoa, Cucumbers, Cherry tomatoes, Bell peppers, Red onions, Feta, Parsley, Lemons, Olive oil'],
-  [/christmas sala|weihnachtssala|sala\w* (?:swiateczn|jarzynow|wigilijn|warzywn)/, 'Potatoes, Carrots, Celery root, Eggs, Pickles, Peas, Apples, Mayonnaise, Mustard'],
+  [/quinoa/, 'Quinoa, Cucumbers, Cherry tomatoes, Bell peppers, Red onions, Feta, Parsley, Lemons, Olive oil', 'quick'],
+  [/christmas sala|weihnachtssala|sala\w* (?:swiateczn|jarzynow|wigilijn|warzywn)/, 'Potatoes, Carrots, Celery root, Eggs, Pickles, Canned peas, Apples, Mayonnaise, Mustard', 'slow'],
   [new RegExp(`${POULTRY}.*(?:potato|kartoffel|ziemniacz)`), 'Chicken breast, Potatoes, Mayonnaise, Greek yogurt, Pickles, Onions, Mustard, Chives'],
   [/potato sala|kartoffelsala|salatka ziemniacz/, 'Potatoes, Eggs, Pickles, Onions, Mayonnaise, Mustard, Chives'],
-  [/pasta sala|nudelsala|makaronow\w* salat|salat\w* makaronow/, 'Pasta, Ham, Peas, Corn, Pickles, Mayonnaise, Yogurt'],
-  [/greek sala|griechischer sala|salatka greck|bauernsala/, 'Cucumbers, Tomatoes, Red onions, Bell peppers, Feta, Olives, Olive oil'],
-  [/caesar/, 'Romaine lettuce, Chicken breast, Parmesan, Toast bread, Garlic, Lemons'],
-  [/coleslaw|krautsala|surowk|\bslaw/, 'Cabbage, Carrots, Onions, Mayonnaise, Vinegar, Sugar'],
+  [/pasta sala|nudelsala|makaronow\w* salat|salat\w* makaronow/, 'Pasta, Ham, Peas, Corn, Pickles, Mayonnaise, Yogurt', 'quick'],
+  [/greek sala|griechischer sala|salatka greck|bauernsala/, 'Cucumbers, Tomatoes, Red onions, Bell peppers, Feta, Olives, Olive oil', 'quick'],
+  [/caesar/, 'Romaine lettuce, Chicken breast, Parmesan, Toast bread, Garlic, Lemons', 'quick'],
+  [/coleslaw|krautsala|surowk|\bslaw/, 'Cabbage, Carrots, Onions, Mayonnaise, Vinegar, Sugar', 'quick'],
   /* pizza, wraps, bread */
   [/(?:greek|griechisch|greck).*pizza|pizza.*(?:greek|griechisch|greck)/, 'Pizza dough, Tomato sauce, Mozzarella, Feta, Olives, Red onions, Bell peppers, Oregano'],
-  [/flammkuchen|tarte flambee/, 'Pizza dough, Crème fraîche, Bacon, Onions'],
+  [/flammkuchen|tarte flambee/, 'Pizza dough, Crème fraîche, Bacon, Onions', 'quick'],
   [/pizza|calzone/, 'Pizza dough, Tomato sauce, Mozzarella, Salami, Mushrooms, Bell peppers, Oregano'],
   [/gyros|doner|kebab|kebap|souvlaki/, 'Pork, Pita bread, Greek yogurt, Cucumbers, Garlic, Tomatoes, Red onions, Lettuce'],
   [/falafel/, 'Chickpeas, Onions, Garlic, Parsley, Cumin, Pita bread, Yogurt, Cucumbers'],
-  [/taco|burrito|fajita|enchilada|quesadilla|wrap/, 'Tortillas, Ground beef, Black beans, Corn, Bell peppers, Lettuce, Avocados, Shredded cheese, Sour cream, Salsa'],
-  [/burger/, 'Ground beef, Rolls, Lettuce, Tomatoes, Onions, Cheddar, Pickles, Ketchup'],
-  [/brotzeit|vesper|abendbrot|kanapki|deska/, 'Bread, Butter, Cheese, Ham, Cold cuts, Eggs, Pickles, Radishes, Tomatoes, Mustard'],
-  [/sandwich|toast|\bblt\b|grilled cheese|panini/, 'Toast bread, Butter, Cheese, Ham, Tomatoes, Lettuce'],
-  [/hot ?dog|currywurst|bratwurst|wurstchen|kielbas/, 'Sausages, Rolls, Mustard, Ketchup, Onions'],
+  [/taco|burrito|fajita|enchilada|quesadilla|wrap/, 'Tortillas, Ground beef, Black beans, Corn, Bell peppers, Lettuce, Avocados, Shredded cheese, Sour cream, Salsa', 'quick'],
+  [/burger/, 'Ground beef, Rolls, Lettuce, Tomatoes, Onions, Cheddar, Pickles, Ketchup', 'quick'],
+  [/brotzeit|vesper|abendbrot|kanapki|deska/, 'Bread, Butter, Cheese, Ham, Cold cuts, Eggs, Pickles, Radishes, Tomatoes, Mustard', 'quick'],
+  [/sandwich|toast|\bblt\b|grilled cheese|panini/, 'Toast bread, Butter, Cheese, Ham, Tomatoes, Lettuce', 'quick'],
+  [/hot ?dog|currywurst|bratwurst|wurstchen|kielbas/, 'Sausages, Rolls, Mustard, Ketchup, Onions', 'quick'],
   /* soups and stews */
   [/easter soup|ostersuppe|wielkanocn|zurek|bialy barszcz/, 'Sour rye starter, White sausage, Eggs, Potatoes, Garlic, Horseradish, Cream, Marjoram'],
   [/(?:cheese|kase|ser\w*).*(?:leek|lauch|por)|(?:leek|lauch|porow\w*).*(?:cheese|kase|ser)/, 'Leeks, Ground beef, Processed cheese, Vegetable stock, Onions, Crème fraîche'],
-  [new RegExp(`${POULTRY}.*(?:soup|suppe|noodle)|huhnersuppe|nudelsuppe|noodle soup|rosol|zupa z kurczaka`), 'Chicken, Soup greens, Carrots, Onions, Egg noodles, Parsley'],
+  [new RegExp(`${POULTRY}.*(?:soup|suppe|noodle)|huhnersuppe|nudelsuppe|noodle soup|rosol|zupa z kurczaka`), 'Chicken, Soup greens, Carrots, Onions, Egg noodles, Parsley', 'slow'],
   [/potato soup|kartoffelsuppe|zupa ziemniaczan|kartoflank/, 'Potatoes, Soup greens, Onions, Sausages, Cream, Vegetable stock, Marjoram'],
   [/lentil soup|linsensuppe|linseneintopf|zupa z soczewic/, 'Lentils, Soup greens, Potatoes, Onions, Sausages, Vegetable stock, Vinegar'],
   [/(?:pumpkin|squash) soup|kurbissuppe|zupa (?:dyniow|z dyni)|dyniow/, 'Pumpkin, Carrots, Onions, Ginger, Coconut milk, Vegetable stock'],
-  [/tomato soup|tomatensuppe|pomidorow/, 'Canned tomatoes, Onions, Garlic, Cream, Vegetable stock, Basil'],
+  [/tomato soup|tomatensuppe|pomidorow/, 'Canned tomatoes, Onions, Garlic, Cream, Vegetable stock, Basil', 'quick'],
   [/mushroom soup|pilzsuppe|champignon\w*suppe|grzybow|pieczarkow/, 'Mushrooms, Potatoes, Onions, Cream, Vegetable stock, Parsley'],
   [/ogorkow|pickle soup|gurkensuppe/, 'Pickles, Potatoes, Carrots, Cream, Stock, Dill'],
-  [/barszcz|borsch|borscht|beet soup|rote[- ]bete/, 'Beets, Soup greens, Garlic, Sour cream, Stock, Marjoram'],
+  [/barszcz|borsch|borscht|beet soup|rote[- ]bete/, 'Beets, Soup greens, Garlic, Sour cream, Stock, Marjoram', 'slow'],
   [/minestrone|vegetable soup|gemusesuppe|eintopf|krupnik|jarzynow/, 'Soup greens, Potatoes, Carrots, Green beans, Onions, Vegetable stock'],
   [/(?:leczo|letscho|lecso).*(?:lentil|linsen|soczewic)/, 'Bell peppers, Zucchini, Onions, Garlic, Lentils, Canned tomatoes, Tomato paste, Paprika powder'],
   [/leczo|letscho|lecso/, 'Bell peppers, Zucchini, Onions, Garlic, Sausages, Canned tomatoes, Tomato paste, Paprika powder'],
   [/ratatouille/, 'Eggplant, Zucchini, Bell peppers, Tomatoes, Onions, Garlic, Thyme'],
   [/chill?i/, 'Ground beef, Kidney beans, Corn, Canned tomatoes, Onions, Garlic, Bell peppers, Chili powder, Cumin'],
-  [/goulash|gulasch|gulasz/, 'Beef, Onions, Bell peppers, Garlic, Tomato paste, Stock, Paprika powder'],
-  [/bigos/, 'Sauerkraut, Cabbage, Pork, Sausages, Bacon, Onions, Mushrooms, Bay leaves'],
-  [/shakshuka|szakszuka/, 'Eggs, Canned tomatoes, Bell peppers, Onions, Garlic, Cumin, Bread'],
+  [/goulash|gulasch|gulasz/, 'Beef, Onions, Bell peppers, Garlic, Tomato paste, Stock, Paprika powder', 'slow'],
+  [/bigos/, 'Sauerkraut, Cabbage, Pork, Sausages, Bacon, Onions, Mushrooms, Bay leaves', 'slow'],
+  [/shakshuka|szakszuka/, 'Eggs, Canned tomatoes, Bell peppers, Onions, Garlic, Cumin, Bread', 'quick'],
   /* pasta, rice, Asian */
   [/(?:pasta|nudel|makaron\w*).*(?:auflauf|bake|casserole|zapiekan)|zapiekan\w* makaron|nudelauflauf/, 'Pasta, Ham, Eggs, Cream, Shredded cheese, Onions'],
-  [/^zapiekank[ai]$/, 'Baguette, Mushrooms, Shredded cheese, Onions, Ketchup'],
+  [/^zapiekank[ai]$/, 'Baguette, Mushrooms, Shredded cheese, Onions, Ketchup', 'quick'],
   [/(?:squash|pumpkin|kurbis|dyni).*(?:pasta|nudel|spaghetti|makaron)|(?:pasta|nudel|makaron|spaghetti).*(?:squash|pumpkin|kurbis|dyni)/, 'Butternut squash, Pasta, Onions, Garlic, Cream, Parmesan, Sage'],
-  [/lasagn/, 'Lasagna noodles, Ground beef, Onions, Garlic, Tomato puree, Tomato paste, Mozzarella, Parmesan, Milk, Butter, Flour'],
-  [/moussaka|musaka/, 'Eggplant, Potatoes, Ground beef, Onions, Canned tomatoes, Milk, Butter, Flour, Cheese'],
-  [/carbonara/, 'Spaghetti, Bacon, Eggs, Parmesan, Black pepper'],
-  [/mac (?:and|n|&) ?cheese/, 'Pasta, Cheddar, Milk, Butter, Flour'],
+  [/lasagn/, 'Lasagna noodles, Ground beef, Onions, Garlic, Tomato puree, Tomato paste, Mozzarella, Parmesan, Milk, Butter, Flour', 'slow'],
+  [/moussaka|musaka/, 'Eggplant, Potatoes, Ground beef, Onions, Canned tomatoes, Milk, Butter, Flour, Cheese', 'slow'],
+  [/carbonara/, 'Spaghetti, Bacon, Eggs, Parmesan, Black pepper', 'quick'],
+  [/mac (?:and|n|&) ?cheese/, 'Pasta, Cheddar, Milk, Butter, Flour', 'quick'],
   [/kasespatzle|kasknopfle/, 'Flour, Eggs, Cheese, Onions, Butter'],
-  [/pesto/, 'Pasta, Pesto, Cherry tomatoes, Parmesan'],
+  [/pesto/, 'Pasta, Pesto, Cherry tomatoes, Parmesan', 'quick'],
   [/spaghetti|bolognese/, 'Spaghetti, Ground beef, Onions, Garlic, Carrots, Tomato puree, Tomato paste, Parmesan'],
-  [/shrimp|prawn|garnele|krewetk/, 'Shrimp, Garlic, Lemons, Butter, Parsley, Pasta'],
-  [/fried rice.*(?:cauliflower|blumenkohl)|cauliflower.*rice|blumenkohlreis|ryz\w* z kalafior/, 'Rice, Cauliflower, Eggs, Peas, Carrots, Scallions, Garlic, Soy sauce, Sesame oil'],
-  [/fried rice|gebratener reis|smazony ryz|nasi goreng/, 'Rice, Eggs, Peas, Carrots, Scallions, Garlic, Soy sauce, Sesame oil'],
+  [/shrimp|prawn|garnele|krewetk/, 'Shrimp, Garlic, Lemons, Butter, Parsley, Pasta', 'quick'],
+  [/fried rice.*(?:cauliflower|blumenkohl)|cauliflower.*rice|blumenkohlreis|ryz\w* z kalafior/, 'Rice, Cauliflower, Eggs, Peas, Carrots, Scallions, Garlic, Soy sauce, Sesame oil', 'quick'],
+  [/fried rice|gebratener reis|smazony ryz|nasi goreng/, 'Rice, Eggs, Peas, Carrots, Scallions, Garlic, Soy sauce, Sesame oil', 'quick'],
   [/risotto/, 'Rice, Mushrooms, Onions, Parmesan, White wine, Butter, Vegetable stock'],
-  [/sushi|\bmaki\b|nigiri/, 'Sushi rice, Nori, Salmon, Cucumbers, Avocados, Cream cheese, Rice vinegar, Soy sauce, Wasabi, Pickled ginger'],
-  [/tofu/, 'Tofu, Rice, Scallions, Garlic, Ginger, Soy sauce, Sriracha, Cornstarch, Sesame oil'],
+  [/sushi|\bmaki\b|nigiri/, 'Sushi rice, Nori, Salmon, Cucumbers, Avocados, Cream cheese, Rice vinegar, Soy sauce, Wasabi, Pickled ginger', 'slow'],
+  [/tofu/, 'Tofu, Rice, Scallions, Garlic, Ginger, Soy sauce, Sriracha, Cornstarch, Sesame oil', 'quick'],
   [/\bdal\b|dahl|dhal/, 'Red lentils, Coconut milk, Onions, Garlic, Ginger, Canned tomatoes, Curry powder, Rice'],
   [/curry|tikka|korma|masala/, 'Chicken breast, Coconut milk, Onions, Bell peppers, Garlic, Ginger, Curry powder, Rice'],
-  [/ramen|\bpho\b/, 'Egg noodles, Eggs, Pork, Scallions, Bok choy, Mushrooms, Soy sauce, Chicken stock'],
-  [/stir[- ]?fry|\bwok|asiapfanne|teriyaki|pad thai/, 'Chicken breast, Broccoli, Bell peppers, Carrots, Scallions, Garlic, Ginger, Soy sauce, Rice'],
-  [/pasta|penne|linguine|tagliatelle|makaron|nudel/, 'Pasta, Tomato sauce, Onions, Garlic, Parmesan, Basil'],
+  [/ramen|\bpho\b/, 'Egg noodles, Eggs, Pork, Scallions, Bok choy, Mushrooms, Soy sauce, Chicken stock', 'slow'],
+  [/stir[- ]?fry|\bwok|asiapfanne|teriyaki|pad thai/, 'Chicken breast, Broccoli, Bell peppers, Carrots, Scallions, Garlic, Ginger, Soy sauce, Rice', 'quick'],
+  [/pasta|penne|linguine|tagliatelle|makaron|nudel/, 'Pasta, Tomato sauce, Onions, Garlic, Parmesan, Basil', 'quick'],
   /* meat and fish */
   [new RegExp(`${POULTRY}.*fet[ay]|fet[ay].*${POULTRY}`), 'Chicken breast, Feta, Cherry tomatoes, Garlic, Olives, Oregano, Olive oil'],
-  [/meatloaf|hackbraten|falscher hase|pieczen rzymsk/, 'Ground meat, Onions, Eggs, Breadcrumbs, Mustard, Ketchup'],
+  [/meatloaf|hackbraten|falscher hase|pieczen rzymsk/, 'Ground meat, Onions, Eggs, Breadcrumbs, Mustard, Ketchup', 'slow'],
   [/meatball|frikadelle|bulette|fleischpflanz|klopse|kotlet\w* mielon|mielone|pulpet/, 'Ground meat, Onions, Eggs, Breadcrumbs, Mustard, Potatoes'],
   [/schnitzel|schabow|cutlet|kotlet|cordon/, 'Pork, Eggs, Breadcrumbs, Flour, Lemons, Potatoes'],
-  [/roulade|rolad|zraz/, 'Beef, Bacon, Pickles, Onions, Mustard, Stock'],
-  [/golabk|kohlroulade|krautwickel|cabbage roll/, 'Cabbage, Ground meat, Rice, Onions, Tomato puree'],
+  [/roulade|rolad|zraz/, 'Beef, Bacon, Pickles, Onions, Mustard, Stock', 'slow'],
+  [/golabk|kohlroulade|krautwickel|cabbage roll/, 'Cabbage, Ground meat, Rice, Onions, Tomato puree', 'slow'],
   [/steak/, 'Steaks, Potatoes, Butter, Garlic, Rosemary, Salad greens'],
-  [/pulled pork|schweinebraten|krustenbraten|roast pork|pieczen/, 'Pork, Potatoes, Carrots, Onions, Garlic, Caraway seeds'],
+  [/pulled pork|schweinebraten|krustenbraten|roast pork|pieczen/, 'Pork, Potatoes, Carrots, Onions, Garlic, Caraway seeds', 'slow'],
   [new RegExp(POULTRY), 'Chicken, Potatoes, Carrots, Onions, Garlic, Lemons, Paprika powder'],
-  [/salmon|lachs|losos/, 'Salmon, Potatoes, Spinach, Lemons, Cream, Dill'],
-  [/fish|fisch|\bryb|dorsz|\bcod\b/, 'Fish, Potatoes, Lemons, Butter, Flour, Parsley'],
+  [/salmon|lachs|losos/, 'Salmon, Potatoes, Spinach, Lemons, Cream, Dill', 'quick'],
+  [/fish|fisch|\bryb|dorsz|\bcod\b/, 'Fish, Potatoes, Lemons, Butter, Flour, Parsley', 'quick'],
   /* vegetables, potatoes, eggs */
   [/(?:roast|oven|baked|pieczon\w*).*(?:veg|warzyw)|ofengemuse|warzywa z pieca/, 'Potatoes, Carrots, Zucchini, Bell peppers, Red onions, Broccoli, Rosemary, Olive oil'],
   [/potato pancake|latke|kartoffelpuffer|reibekuchen|plack\w* ziemniacz/, 'Potatoes, Onions, Eggs, Flour, Sour cream, Oil'],
-  [/pierog\w* rusk/, 'Flour, Potatoes, Quark, Onions, Butter'],
-  [/pierog|piroge|dumpling/, 'Flour, Sauerkraut, Mushrooms, Onions, Butter'],
-  [/gratin|auflauf|casserole|zapiekank/, 'Potatoes, Cream, Milk, Shredded cheese, Garlic, Nutmeg'],
+  [/pierog\w* rusk/, 'Flour, Potatoes, Quark, Onions, Butter', 'slow'],
+  [/pierog|piroge|dumpling/, 'Flour, Sauerkraut, Mushrooms, Onions, Butter', 'slow'],
+  [/gratin|auflauf|casserole|zapiekank/, 'Potatoes, Cream, Milk, Shredded cheese, Garlic, Nutmeg', 'slow'],
   [/quiche|zwiebelkuchen/, 'Puff pastry, Eggs, Cream, Bacon, Leeks, Cheese'],
-  [/omelet|omlet|scrambl|ruhrei|jajecznic|frittata/, 'Eggs, Milk, Butter, Cheese, Chives, Bread'],
-  [/guacamole/, 'Avocados, Limes, Red onions, Tomatoes, Cilantro'],
-  [/hummus/, 'Chickpeas, Lemons, Garlic, Olive oil'],
+  [/omelet|omlet|scrambl|ruhrei|jajecznic|frittata/, 'Eggs, Milk, Butter, Cheese, Chives, Bread', 'quick'],
+  [/guacamole/, 'Avocados, Limes, Red onions, Tomatoes, Cilantro', 'quick'],
+  [/hummus/, 'Chickpeas, Lemons, Garlic, Olive oil', 'quick'],
   /* sweet things and breakfast */
-  [/kaiserschmarrn/, 'Flour, Milk, Eggs, Butter, Raisins, Powdered sugar'],
-  [/waffle|waffel|gofr/, 'Flour, Milk, Eggs, Butter, Sugar, Baking powder'],
-  [/pancake|pfannkuchen|palatschinken|crepe|nalesnik/, 'Flour, Milk, Eggs, Butter, Jam'],
-  [/apple (?:cake|pie|crumble)|apfel(?:kuchen|strudel|streusel)|szarlotk|jablecznik/, 'Apples, Flour, Butter, Sugar, Eggs, Cinnamon'],
-  [/cheesecake|kasekuchen|sernik/, 'Quark, Eggs, Sugar, Butter, Flour, Vanilla sugar, Lemons'],
-  [/banana bread|bananenbrot|chlebek bananow/, 'Bananas, Flour, Eggs, Butter, Sugar, Baking soda, Walnuts'],
+  [/kaiserschmarrn/, 'Flour, Milk, Eggs, Butter, Raisins, Powdered sugar', 'quick'],
+  [/waffle|waffel|gofr/, 'Flour, Milk, Eggs, Butter, Sugar, Baking powder', 'quick'],
+  [/pancake|pfannkuchen|palatschinken|crepe|nalesnik/, 'Flour, Milk, Eggs, Butter, Jam', 'quick'],
+  [/apple (?:cake|pie|crumble)|apfel(?:kuchen|strudel|streusel)|szarlotk|jablecznik/, 'Apples, Flour, Butter, Sugar, Eggs, Cinnamon', 'slow'],
+  [/cheesecake|kasekuchen|sernik/, 'Quark, Eggs, Sugar, Butter, Flour, Vanilla sugar, Lemons', 'slow'],
+  [/banana bread|bananenbrot|chlebek bananow/, 'Bananas, Flour, Eggs, Butter, Sugar, Baking soda, Walnuts', 'slow'],
   [/brownie|chocolate cake|schoko\w*kuchen|murzynek/, 'Chocolate, Butter, Sugar, Eggs, Flour, Cocoa powder'],
   [/cookie|platzchen|ciastk|ciasteczk|piernik/, 'Flour, Butter, Sugar, Eggs, Vanilla sugar, Baking powder'],
   [/muffin/, 'Flour, Milk, Eggs, Butter, Sugar, Baking powder, Blueberries'],
-  [/porridge|haferbrei|overnight oats|owsiank/, 'Oats, Milk, Bananas, Berries, Honey'],
-  [/granola|musli/, 'Oats, Nuts, Honey, Raisins, Yogurt'],
-  [/smoothie/, 'Bananas, Berries, Yogurt, Oat milk'],
+  [/porridge|haferbrei|overnight oats|owsiank/, 'Oats, Milk, Bananas, Berries, Honey', 'quick'],
+  [/granola|musli/, 'Oats, Nuts, Honey, Raisins, Yogurt', 'quick'],
+  [/smoothie/, 'Bananas, Berries, Yogurt, Oat milk', 'quick'],
   /* anything else called a salad or a chili */
-  [/sala[dt]|salatk/, 'Lettuce, Tomatoes, Cucumbers, Bell peppers, Red onions, Olive oil, Vinegar']
-].map(([words, list]) => [words, list.split(', ').map(x => x.toLowerCase())]);
+  [/sala[dt]|salatk/, 'Lettuce, Tomatoes, Cucumbers, Bell peppers, Red onions, Olive oil, Vinegar', 'quick']
+].map(([words, list, effort = 'normal']) => [words, list.split(', ').map(x => x.toLowerCase()), effort]);
 
 /* Typical groceries for a dish, or nothing if the app has no idea */
-const typicalFound = new Map();
-function typicalFor(r) {
-  const names = [r.title, ...Object.values(r.tr || {}).map(x => x?.title)].filter(Boolean).map(plain), key = names.join('|');
-  if (!typicalFound.has(key)) typicalFound.set(key, names.map(n => TYPICAL.find(([words]) => words.test(n))).find(Boolean)?.[1] || []);
+const typicalFound = new Map(), namesOf = r => [r.title, ...Object.values(r.tr || {}).map(x => x?.title)].filter(Boolean).map(plain);
+function typicalRow(r) {
+  const names = namesOf(r), key = names.join('|');
+  if (!typicalFound.has(key)) typicalFound.set(key, names.map(n => TYPICAL.find(([words]) => words.test(n))).find(Boolean) || [null, [], '']);
   return typicalFound.get(key);
 }
+const typicalFor = r => typicalRow(r)[1];
 /* A dish nobody has written ingredients for gets the typical ones.
    "guess" lists the lines that are only suggested. Nothing of this is saved
    until you change or confirm something. */
@@ -1918,12 +2056,413 @@ const plateArt = food => `<svg viewBox="0 0 104 104" aria-hidden="true"><circle 
 </script>
 <script>
 /* ============================================================
+   WHAT CAN WE MAKE WITH THIS?
+   You say what is in the fridge. The app goes through your own
+   dishes and puts the ones that use the most of it on top.
+   ============================================================ */
+
+/* Some groceries can stand in for others: whoever has "cheese" may well have the feta a dish needs,
+   and gouda will do where a recipe says "shredded cheese". To add one, copy a line. The names are
+   the English ones from the grocery dictionary. */
+const COVERS = new Map(Object.entries({
+  'cheese': 'shredded cheese, cheddar, gouda, swiss cheese, mozzarella, parmesan, feta, goat cheese, camembert',
+  'shredded cheese': 'cheddar, gouda, swiss cheese, mozzarella, parmesan',
+  'sour cream': 'crème fraîche', 'yogurt': 'greek yogurt',
+  'onions': 'red onions, shallots', 'tomatoes': 'cherry tomatoes, canned tomatoes', 'tomato puree': 'tomato sauce',
+  'bell peppers': 'red bell peppers', 'chili peppers': 'jalapeños', 'peas': 'canned peas',
+  'cabbage': 'red cabbage, savoy cabbage, napa cabbage', 'pumpkin': 'butternut squash',
+  'lettuce': 'romaine lettuce, salad greens, arugula', 'salad greens': 'romaine lettuce, arugula, spinach',
+  'fresh herbs': 'basil, parsley, cilantro, mint, dill, chives, rosemary, thyme, sage',
+  'berries': 'strawberries, blueberries, raspberries', 'lemons': 'lemon juice',
+  'chicken': 'chicken breast, chicken thighs', 'beef': 'ground beef, steaks', 'pork': 'pork chops, pork tenderloin, ground pork', 'turkey': 'ground turkey',
+  'ground meat': 'ground beef, ground pork, ground turkey', 'sausages': 'white sausage, chorizo', 'ham': 'prosciutto', 'cold cuts': 'ham, salami, prosciutto',
+  'fish': 'salmon, smoked salmon, tuna, herring', 'salmon': 'smoked salmon',
+  'pasta': 'spaghetti, egg noodles', 'beans': 'white beans, kidney beans, black beans', 'lentils': 'red lentils',
+  'bread': 'toast bread, rolls, baguette', 'stock': 'vegetable stock, chicken stock', 'nuts': 'hazelnuts, walnuts, almonds',
+  'wine': 'white wine, red wine', 'yeast': 'dry yeast',
+  'any meat': 'chicken, chicken breast, chicken thighs, beef, ground beef, ground meat, steaks, pork, pork chops, pork tenderloin, ground pork, turkey, ground turkey, lamb',
+  'any fruit': 'apples, bananas, pears, berries, strawberries, blueberries, raspberries, grapes, mangoes, pineapple, peaches, plums, cherries, oranges, mandarins, apricots, kiwis, melon',
+  'any vegetable': 'carrots, zucchini, bell peppers, red bell peppers, broccoli, cauliflower, leeks, tomatoes, cherry tomatoes, cucumbers, mushrooms, green beans, spinach, kale, cabbage, red cabbage, celery, celery root, eggplant, butternut squash, pumpkin, beets, corn, fennel, asparagus, soup greens, kohlrabi'
+}).map(([word, list]) => [word, new Set(list.split(', '))]));
+const ANY = [['any meat', /^(?:meat|fleisch|miesa|mieso)$/], ['any fruit', /^(?:fruits?|obst|owoce|owocow)$/], ['any vegetable', /^(?:veg|veggies?|vegetables?|gemuse|warzyw[ao]?)$/]];
+const covers = (a, b) => !!COVERS.get(a)?.has(b);
+
+/* Two words the dictionary doesn't know: the same if only the ending differs ("skyr", "skyru") */
+function sameWord(a, b) {
+  a = plain(a); b = plain(b);
+  let n = 0; while (n < a.length && a[n] === b[n]) n++;
+  return a === b || (n >= 4 && n >= Math.min(a.length, b.length) - 2 && Math.abs(a.length - b.length) <= 3);
+}
+const sameThing = (a, b) => a.key === b.key || covers(a.key, b.key) || covers(b.key, a.key)
+  || (!WORD[a.key] && !WORD[b.key] && a.key.split(' ').some(x => x.length > 3 && b.key.split(' ').some(y => y.length > 3 && sameWord(x, y))));
+
+/* "leeks, half a cabbage and leftover rice" -> leeks, cabbage, rice */
+const LEFT_OVER = /^(?:left[- ]?over|the rest of(?: the)?|rest of(?: the)?|reste? vom|reste? von(?: der| dem)?|reste?|übrige[rsn]?|angebrochene[rsn]?|ein bisschen|bisschen|a (?:little|bit of)|an open|open(?:ed)?|resztk[ai]|resztę|reszta|otwart[aeyą])\s+/i;
+function haveFrom(text) {
+  const out = [];
+  for (const bit of text.split('\n').flatMap(l => splitList(l, true)).flatMap(l => l.split(/\s+(?:and|und|i|oraz|&|\+)\s+/i))) {
+    let s = bit.trim().replace(LEFT_OVER, '');
+    const p = s && readLine(s); if (!p || p.head || !p.name) continue;
+    const any = ANY.find(([, words]) => words.test(plain(p.name))), key = any ? any[0] : coreOf(p.key) || p.key;
+    if (WORD[key]?.aisle !== 'free' && !out.some(x => x.key === key)) out.push({key, name: p.name.replace(LEFT_OVER, '')});
+  }
+  return out;
+}
+
+/* Everything a dish uses, each thing once. For a dish known only by name, the name has to do.
+   Both remember what they found, so a big recipe box stays fast. */
+const linesRead = new Map(), usesRead = new WeakMap();
+function readUses(line) {
+  const k = lang + line;
+  if (!linesRead.has(k)) linesRead.set(k, toBuy(line).map(x => ({...x, core: coreOf(x.key) || x.key})));
+  return linesRead.get(k);
+}
+function usesOf(r) {
+  if (usesRead.has(r)) return usesRead.get(r);
+  const out = new Map();
+  for (const line of r.ingredients || []) for (const x of readUses(line)) { if (!out.has(x.core)) out.set(x.core, {key: x.core, own: new Set(), name: x.name, unit: x.unit}); out.get(x.core).own.add(x.key); }
+  usesRead.set(r, [...out.values()]);
+  return usesRead.get(r);
+}
+function namedIn(r) {
+  const found = new Set();
+  for (const title of [r.title, ...Object.values(r.tr || {}).map(x => x?.title)].filter(Boolean)) {
+    const words = tidy(title).split(' ');
+    for (let i = 0; i < words.length; i++) {
+      for (let n = 3; n; n--) { const w = words.slice(i, i + n).join(' '), hit = FORMS.get(w) || FORMS.get(singularLast(w)); if (hit) { found.add(hit.key); break; } }
+      if (!FORMS.has(words[i])) for (const [form, hit] of FORMS) if (form.length > 3 && hit.langs.has('de') && words[i].startsWith(form)) found.add(hit.key);      /* Lauchsuppe */
+    }
+  }
+  return [...found];
+}
+
+/* Things most kitchens have anyway don't count as missing: oil, flour, spices and the ones below.
+   What you say in the app counts more than this list. */
+const STAPLES = new Set('onions, garlic, butter, mustard, ketchup, mayonnaise, vinegar, soy sauce, tomato paste, vegetable stock, stock, honey'.split(', '));
+const isStaple = u => STAPLES.has(u.key) || ['home', 'baking'].includes(guessAisle(u.key, u.unit));
+/* Things that keep for a long time. Only for these the app remembers that you always have them */
+const keepsLong = u => isStaple(u) || guessAisle(u.key, u.unit) === 'pantry';
+
+/* How well does a dish fit what you have? */
+function fit(r, have, isBasic) {
+  const uses = usesOf(r), named = r.ingredients?.length && !r.guess?.length ? [] : namedIn(r).map(key => ({key, name: key})), hits = new Set(), used = [];
+  for (const h of have) {
+    const found = uses.filter(u => sameThing(h, u));
+    if (found.length) { found.forEach(u => hits.add(u)); used.push(h); }
+    else if (named.some(u => h.key === u.key || covers(h.key, u.key)) || namesOf(r).some(n => !WORD[h.key] && n.split(/[^\p{L}]+/u).some(w => w.length > 3 && sameWord(w, h.key)))) used.push(h);
+  }
+  const rest = uses.filter(u => !hits.has(u));
+  return {r, used, shown: [...hits, ...used.filter(h => !uses.some(u => sameThing(h, u)))], missing: rest.filter(u => !isBasic(u)), basics: rest.filter(isBasic), have: [...hits].flatMap(u => [...u.own])};
+}
+/* Most used first. If that is a tie: dinners before baking, no holiday dish out of season, the shortest
+   shopping list, and then what you like and haven't had for a while */
+function bestFits(all, have, {isBasic = isStaple, history = new Map(), today = todayKey()}) {
+  const ago = r => { const last = history.get(r.id)?.last; return last ? Math.min(daysBetween(last, today), 60) : 45; };
+  const late = ({r}) => (r.kind === 'Main' ? 0 : 1) + (nearSeason(r, today) ? 0 : 2);
+  return all.map(r => fit(r, have, isBasic)).filter(x => x.used.length)
+    .sort((a, b) => b.used.length - a.used.length || late(a) - late(b) || a.missing.length - b.missing.length || (b.r.fav ? 1 : 0) - (a.r.fav ? 1 : 0) || ago(b.r) - ago(a.r) || a.r.title.localeCompare(b.r.title, lang));
+}
+
+/* ============================================================
+   THE SCREEN
+   One cloud of chips: what you have is blue, the rest can be
+   tapped. Below (or next to it) the dishes, best match first.
+   ============================================================ */
+const alwaysHere = () => data.settings.get('stock')?.map || {};              /* what you said you always have, or never */
+const isBasicHere = u => alwaysHere()[u.key] ?? isStaple(u);
+const chipName = x => x.name ? shownName(x) : WORD[x.key][lang];
+const thingsIn = list => list.map(u => esc(shownName(u))).join(', ');
+function keepFridge(list) { ui.fridge = list; remember('fridge', list); }
+
+/* Worth offering: fresh things you bought lately, then what your dishes use most */
+const FRESH = ['veg', 'dairy', 'meat', 'bread', 'frozen'];
+function offerChips() {
+  const count = new Map(), good = k => WORD[k] && FRESH.includes(WORD[k].aisle) && ![...STAPLES].some(s => s === k || covers(s, k));
+  for (const r of recipes()) for (const u of usesOf(r)) if (good(u.key)) count.set(u.key, (count.get(u.key) || 0) + 1);
+  const often = [...count].sort((a, b) => b[1] - a[1] || WORD[a[0]][lang].localeCompare(WORD[b[0]][lang], lang)).map(([k]) => k);
+  const bought = items().filter(g => g.done && good(g.key) && Date.now() - g.doneAt < 12 * 864e5).sort((a, b) => b.doneAt - a.doneAt).map(g => g.key);
+  return [...new Set([...bought.slice(0, 8), ...often])].slice(0, 16);
+}
+/* While you type: groceries that begin like that, the ones from your dishes first */
+function guessWord(text) {
+  const p = plain(text.split(/[,;]/).pop()).trim(); if (p.length < 2) return null;
+  const mine = new Set(recipes().flatMap(r => usesOf(r).map(u => u.key))), found = new Map();
+  for (const [form, hit] of FORMS) if (['house', 'free', 'home'].includes(WORD[hit.key].aisle)) continue; else if (plain(form).startsWith(p)) found.set(hit.key, Math.min(found.get(hit.key) ?? 99, form.length + (mine.has(hit.key) ? 0 : 20) + (hit.langs.has(lang) ? 0 : 40)));
+  return [...found].sort((a, b) => a[1] - b[1]).slice(0, 8).map(([k]) => k);
+}
+
+function paintFridge() {
+  if (here !== 'fridge') { const on = ui.fridge.map(x => x.key); ui.offer = [...on, ...offerChips().filter(k => !on.includes(k))]; ui.short = matchMedia('(max-width:859px)').matches ? Math.max(9, on.length + 5) : 99; ui.allHits = false; }
+  const at = ui.target, old = at?.swap && dishes(at.date).find(x => x.id === at.swap);
+  fill($('#for-day'), !at ? '' : `<p>${icon('week')}<span>${esc(old ? t('insteadOf', {d: nearDay(at.date), t: nameOf(old)}) : t('forDay', {d: nearDay(at.date)}))}</span><button class="icon" data-a="anyday" aria-label="${t('otherDay')}" title="${t('otherDay')}">${icon('x')}</button></p>`);
+  const have = ui.fridge, on = new Map(have.map(x => [x.key, x])), typing = guessWord($('#have').value);
+  const cloud = typing || [...have.map(x => x.key).filter(k => !ui.offer.includes(k)).reverse(), ...ui.offer.filter((k, i) => on.has(k) || (WORD[k] && i < ui.short))];
+  rows($('#chips'), cloud.map(k => { const x = on.get(k); return [k, `<button type="button" class="chip" data-a="haveit" data-key="${esc(k)}" id="ch-${hash(k)}" aria-pressed="${!!x}">${icon(x ? 'check' : 'plus')}${esc(chipName(x || {key: k}))}</button>`]; }).concat(!typing && ui.offer.length > ui.short ? [['more', `<button type="button" class="chip more" data-a="morechips" id="ch-more">${t('moreChips')}</button>`]] : []));
+  $('#have-clear').hidden = !have.length;
+  const fits = have.length ? bestFits(recipes(), have, {isBasic: isBasicHere, history: pastMeals()}) : [], soon = upcoming(), list = [];
+  const shown = ui.allHits || fits.length <= 9 ? fits : fits.slice(0, 7), groups = new Map();
+  shown.forEach(x => groups.set(x.used.length, [...(groups.get(x.used.length) || []), x]));
+  for (const [n, group] of groups) {
+    const title = have.length === 1 ? t('nDishes', {n: fits.length}) : n === have.length ? t('usesAll', {n}) : t('usesSome', {n, m: have.length});
+    list.push(['h' + n, `<h2>${title}</h2>`]);
+    for (const x of group) {
+      const id = x.r.id, maybe = x.r.guess?.length > 0, day = soon.get(id), feast = FEASTS.find(f => onlyFeast(x.r) && seasonOf(x.r).includes(f));
+      list.push([id, `<article class="hit ${maybe ? 'maybe' : ''}"><a href="#r-${id}" tabindex="-1" aria-hidden="true">${picture(view(x.r), 'plate')}</a>
+        <div><h3><a href="#r-${id}">${esc(view(x.r).title)}</a></h3><p class="yes">${icon('check')}<span><span class="sr">${t('usesIt')}: </span>${thingsIn(x.shown)}</span></p>
+          <p class="no">${x.missing.length ? `${icon('plus')}<span><span class="sr">${t('alsoNeeds')}: </span>${thingsIn(x.missing)}</span>` : `<span>${x.basics.length ? t('onlyBasics', {x: thingsIn(x.basics)}) : t('haveAll')}</span>`}</p>
+          ${feast ? `<p class="when">${t('for_' + feast)}</p>` : ''}</div>
+        ${day ? `<p class="when">${t('plannedFor', {d: nearDay(day)})}</p>` : `<button class="btn" data-a="make" data-id="${id}" id="mk-${id}">${icon('week')}${t('planIt')}</button>`}</article>`]);
+    }
+  }
+  const alone = have.filter(h => !fits.some(x => x.used.includes(h)));
+  if (shown.length < fits.length) list.push(['more', `<button class="btn" data-a="allhits" id="all-hits">${t('moreHits', {n: fits.length - shown.length})}</button>`]);
+  if (have.length) list.push(['web', `<div class="web">${alone.length ? `<p>${t('noneUse', {x: thingsIn(alone)})}</p>` : ''}${shown.some(x => x.r.guess?.length) ? `<p class="dim">${t('dashedHits')}</p>` : ''}
+    <a class="btn" href="${esc('https://www.google.com/search?q=' + encodeURIComponent(t('webQuery', {x: have.map(shownName).join(lang === 'pl' ? ' ' : ', ')})))}" target="_blank" rel="noopener">${icon('find')}${t('webLook')}</a><p class="dim">${t('webThen')} <a href="#import">${t('import')}</a></p></div>`]);
+  else list.push(['none', `<div class="hungry">${plateArt('empty')}</div>`]);
+  rows($('#hits'), list);
+  $('#to-hits span').textContent = t('nDishes', {n: fits.length}); $('#to-hits').dataset.n = fits.length; $('#hits-say').textContent = have.length ? t('nDishes', {n: fits.length}) : ''; hitsBelow();
+}
+/* A little button shows how many dishes fit as long as they are out of sight */
+function hitsBelow() { const b = $('#to-hits'); b.hidden = route !== 'fridge' || !+b.dataset.n || $('#hits').getBoundingClientRect().top < $('#main').getBoundingClientRect().bottom - 70; }
+
+/* ---- "Plan it" from here: the app already knows what you have, so it only asks about the rest ---- */
+const fromFridge = id => ui.back === 'fridge' && ui.fridge.length > 0 && recipe(id) ? fit(recipe(id), ui.fridge, isBasicHere) : null;
+function planWithFridge(date, dish, swap) {
+  const x = fit(recipe(dish.recipe), ui.fridge, isBasicHere);
+  dish.have = x.have;
+  if (!x.missing.length) { dish.listed = true; return change(putOn(date, dish, swap), t('plannedAll', {d: nearDay(date)})); }
+  change(putOn(date, dish, swap)); popMissing(date, dish.id, x);
+}
+function popMissing(date, id, x) {
+  const chip = (u, on) => `<label class="pick"><input type="checkbox" ${on ? 'checked' : ''} data-need="${esc(u.key)}"><span>${icon('check')}${esc(shownName(u))}</span></label>`;
+  pop(`<form class="sheet" id="missform" data-date="${date}" data-id="${id}">${sheetHead(t('missT'), t('missText', {t: view(x.r).title, d: nearDay(date)}))}${x.r.guess?.length ? `<div><span class="tag" style="margin:0">${t('guessTag')}</span></div>` : ''}
+    <div class="picks need">${x.missing.map(u => chip(u, true)).join('')}</div>
+    ${x.basics.length ? `<div><p class="dim" style="margin-bottom:10px">${t('likelyHome')}</p><div class="picks need">${x.basics.map(u => chip(u, false)).join('')}</div></div>` : ''}
+    <div class="row stick"><button class="btn go">${t('addToList')}</button><button type="button" class="btn" data-a="shut">${t('later')}</button></div></form>`);
+}
+/* What you tick goes on the list. For things that keep, the app remembers your answer for next time */
+function saveMissing(f) {
+  const {date, id} = f.dataset, d = dishes(date).find(x => x.id === id), map = {...alwaysHere()}, want = new Set(); if (!d) return shut();
+  const uses = new Map(usesOf(recipe(d.recipe)).map(u => [u.key, u])); let learned = false;
+  for (const box of f.querySelectorAll('input')) {
+    const u = uses.get(box.dataset.need); if (!u) continue;
+    if (box.checked) u.own.forEach(k => want.add(k));
+    if (keepsLong(u) && box.checked === !!isBasicHere(u)) { map[u.key] = !box.checked; learned = true; }
+  }
+  shut(); listDishes([{...d, date}], [], x => want.has(x.key), learned ? [['settings/stock', {map}]] : []);
+}
+/* Bought something that had run out? Then the app assumes again that it is at home */
+function restocked(key) { const map = {...alwaysHere()}, k = coreOf(key) || key; if (map[k] !== false) return []; delete map[k]; return [['settings/stock', {map}]]; }
+const fridgeActs = {
+  haveit({key}) {
+    const on = ui.fridge.some(x => x.key === key), el = $('#have'), before = el.value.split(/[,;]/).slice(0, -1).join(',');
+    keepFridge(on ? ui.fridge.filter(x => x.key !== key) : [...ui.fridge, ...haveFrom(before).filter(x => x.key !== key && !ui.fridge.some(y => y.key === x.key)), {key, name: WORD[key]?.[lang] || key}]);
+    if (el.value) { el.value = ''; el.focus(); }
+    draw();
+  },
+  emptyfridge() { const old = ui.fridge; keepFridge([]); draw(); toast(t('emptied'), () => { keepFridge(old); draw(); }); },
+  morechips() { ui.short = 99; draw(); },
+  tohits() { const m = $('#main'); m.scrollBy({top: $('#hits').getBoundingClientRect().top - m.getBoundingClientRect().top - 10, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); },
+  allhits() { ui.allHits = true; draw(); },
+  make({id}) { act.planit({id}); },
+  fridgefor({date, swap}) { shut(); ui.target = {date, swap}; go('fridge'); },
+  anyday() { ui.target = null; draw(); }
+};
+function typedHave() {
+  const el = $('#have'), more = haveFrom(el.value).filter(x => !ui.fridge.some(y => y.key === x.key));
+  el.value = ''; keepFridge([...ui.fridge, ...more]); draw(); el.focus();
+}
+</script>
+<script>
+/* ============================================================
+   THE SHUFFLE
+   Picks dinners that suit the day:
+   - dishes that take a while only when you have time to cook
+   - nothing similar two days in a row
+   - Christmas and Easter dishes at Christmas and Easter
+   - favorites and dishes you haven't had lately more often
+   ============================================================ */
+const EFFORTS = ['quick', 'normal', 'slow'], SEASONS = ['spring', 'summer', 'fall', 'winter'], FEASTS = ['christmas', 'easter'];
+
+/* ---- How long does a dish take? What you say counts most, then the minutes in the recipe, then the times
+   in its steps ("let it rise for an hour, bake 30 minutes"), and otherwise a guess from its name ---- */
+const TAKES_AGES = /zopf|braid|babka|challah|chalka|sourdough|sauerteig|drozdz/;
+const effortKnown = r => !!(r.effort || r.minutes);
+const effortSeen = new WeakMap();
+function effortOf(r) {
+  if (r.effort) return r.effort;
+  if (r.minutes) return r.minutes <= 30 ? 'quick' : r.minutes <= 60 ? 'normal' : 'slow';
+  if (!effortSeen.has(r)) {
+    const waits = (r.steps || []).flatMap(s => timesIn(s)).reduce((sum, x) => sum + x.seconds, 0) / 60;
+    effortSeen.set(r, waits > 60 ? 'slow' : typicalRow(r)[2] || (namesOf(r).some(n => TAKES_AGES.test(n)) ? 'slow' : 'normal'));
+  }
+  return effortSeen.get(r);
+}
+
+/* ---- When does it fit? "Christmas" or "Easter" in the name is enough, until you say otherwise ---- */
+const FEAST_NAMES = {christmas: /christmas|xmas|weihnacht|heiligabend|wigili|swiateczn|boze\w* narodzen|bozonarodzen/, easter: /\beaster\b|\boster(?!ia)|wielkanoc/};
+const seasonKnown = r => !!r.season;
+const seasonOf = r => r.season || FEASTS.filter(f => namesOf(r).some(n => FEAST_NAMES[f].test(n)));
+/* Holiday dishes the app recognized by name take part, but only in their season */
+const inShuffle = r => !r.season && seasonOf(r).length ? true : r.shuffle ?? r.kind === 'Main';
+
+/* ---- The calendar. Easter is the first Sunday after the first full moon of spring; this is the classic way to work it out ---- */
+function easterOf(year) {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  return `${year}-0${Math.floor(n / 31)}-${String(n % 31 + 1).padStart(2, '0')}`;
+}
+/* The days of a holiday, the most important one first */
+const feastDays = (feast, year) => feast === 'christmas' ? [24, 25, 26].map(d => `${year}-12-${d}`) : [0, 1, -1].map(n => addDays(easterOf(year), n));
+const feastOn = date => FEASTS.find(f => feastDays(f, +date.slice(0, 4)).includes(date)) || '';
+const seasonAt = date => ['winter', 'spring', 'summer', 'fall'][Math.floor(date.slice(5, 7) % 12 / 3)];
+const fitsDate = (r, date) => { const s = seasonOf(r); return !s.length || s.includes(seasonAt(date)) || s.includes(feastOn(date)); };
+/* A week before or after a holiday its dishes are still a good idea, just not a must */
+const nearSeason = (r, date) => { const s = seasonOf(r), y = +date.slice(0, 4); return !s.length || s.includes(seasonAt(date)) || s.some(f => FEASTS.includes(f) && [y - 1, y].some(year => feastDays(f, year).some(d => Math.abs(daysBetween(d, date)) <= 7))); };
+/* Do you have time to cook that day? Your days of the week (0 is Sunday), and holidays */
+const hasTime = (date, free) => free.includes(toDate(date).getDay()) || !!feastOn(date) || date.endsWith('-01-01');
+
+/* ---- What makes two dishes similar? The kind of dish, and to a lesser degree the meat ---- */
+const FORM_OF = Object.fromEntries(Object.entries({
+  soup: 'soup noodlesoup creamsoup eastersoup', stew: 'leczo chili curry', pasta: 'pasta squashpasta lasagna', pizza: 'pizza', bread: 'tacos burger brotzeit bread',
+  rice: 'rice friedrice sushi', salad: 'salad partysalad', fish: 'fish sushi', eggs: 'eggs pancakes', veg: 'veg'
+}).flatMap(([form, plates]) => plates.split(' ').map(p => [p, form])));
+const MEAT_OF = Object.fromEntries(Object.entries({
+  chicken: 'chicken, chicken breast, chicken thighs, turkey, ground turkey', beef: 'beef, ground beef, ground meat, steaks', pork: 'pork, pork chops, pork tenderloin, ground pork, sausages, white sausage, bacon', fish: 'fish, salmon, tuna, shrimp, herring', tofu: 'tofu', beans: 'lentils, red lentils, chickpeas, beans, white beans, kidney beans, black beans'
+}).flatMap(([meat, list]) => list.split(', ').map(x => [x, meat])));
+const traitsRead = new WeakMap();
+function traits(r) {
+  if (!traitsRead.has(r)) traitsRead.set(r, findTraits(r));
+  return traitsRead.get(r);
+}
+function findTraits(r) {
+  const plate = foodFor(r), keys = usesOf(r).map(u => u.key);
+  return {form: FORM_OF[plate] || (keys.some(k => ['pasta', 'spaghetti', 'lasagna noodles', 'gnocchi'].includes(k)) ? 'pasta' : ''), meats: new Set(keys.map(k => MEAT_OF[k]).filter(Boolean))};
+}
+const alike = (a, b) => a.id === b.id || (!!traits(a).form && traits(a).form === traits(b).form);
+const sameMeat = (a, b) => { const m = traits(b).meats; return [...traits(a).meats].some(x => m.has(x)); };
+
+/* ---- One dinner for one day.  near: what is planned around it, as [days away, dish] ---- */
+function suited(pool, date, {near, used, not, free}) {
+  const time = hasTime(date, free), rules = [                      /* the most important one first. If nothing is left, the last one is dropped first */
+    r => !used.has(r.id),
+    r => r.id !== not,
+    r => time || effortOf(r) !== 'slow',
+    r => !near.some(([far, x]) => far <= 1 && alike(r, x))
+  ], now = pool.filter(r => fitsDate(r, date));
+  for (let n = rules.length; n >= 0; n--) { const left = now.filter(r => rules.slice(0, n).every(ok => ok(r))); if (left.length) return {left, broken: rules.length - n}; }
+  return {left: [], broken: rules.length};
+}
+function smartPick(pool, date, around) {
+  const {left, broken} = suited(pool, date, around), time = hasTime(date, around.free);
+  const chance = r => (time ? {quick: .4, normal: 1, slow: 3} : {quick: 1.4, normal: 1, slow: 1})[effortOf(r)]
+    * around.near.reduce((c, [far, x]) => c * (far > 1 && alike(r, x) ? (far === 2 ? .3 : .6) : 1) * (far <= 2 && sameMeat(r, x) ? (far <= 1 ? .3 : .7) : 1), 1)
+    * (seasonOf(r).some(s => SEASONS.includes(s)) ? 1.5 : 1);
+  return {dish: pickOne(left, {...around, avoid: new Set(), chance}), broken};
+}
+/* Dishes made only for a holiday. They are planned by the calendar and not left to luck */
+const onlyFeast = r => { const s = seasonOf(r); return s.length > 0 && !s.some(x => SEASONS.includes(x)); };
+/* Holiday dishes go on their holiday, unless you already have them on one of its days */
+function feastPicks(open, pool, planned, history) {
+  const picks = new Map();
+  for (const feast of FEASTS) for (const year of new Set(open.map(d => +d.slice(0, 4)))) {
+    const days = feastDays(feast, year), free = days.filter(d => open.includes(d) && !picks.has(d)); if (!free.length) continue;
+    const there = new Set(days.filter(d => !open.includes(d)).flatMap(planned).map(r => r.id)), last = r => history.get(r.id)?.last || '';
+    pool.filter(r => seasonOf(r).includes(feast) && !there.has(r.id) && ![...picks.values()].includes(r)).sort((a, b) => last(a).localeCompare(last(b))).slice(0, free.length).forEach((r, i) => picks.set(free[i], r));
+  }
+  return picks;
+}
+/* ---- A whole week. Deals a few times and keeps the first hand that breaks no rule ---- */
+function dealWeek(open, {pool, planned, used, before = new Map(), free, history, today, random = Math.random}) {
+  const feasts = feastPicks(open, pool, planned, history), every = pool.filter(r => !onlyFeast(r)); let best = null;
+  for (let hand = 0; hand < 40 && best?.broken !== 0; hand++) {
+    const picks = new Map(feasts), taken = new Set([...used, ...[...feasts.values()].map(r => r.id)]); let broken = 0;
+    const near = date => [-3, -2, -1, 1, 2, 3].flatMap(n => { const d = addDays(date, n); return (picks.has(d) ? [picks.get(d)] : open.includes(d) ? [] : planned(d)).map(r => [Math.abs(n), r]); });
+    const days = open.filter(d => !picks.has(d));
+    for (const date of [...days.filter(d => hasTime(d, free)), ...days.filter(d => !hasTime(d, free))]) {
+      const got = smartPick(every, date, {near: near(date), used: taken, not: before.get(date), free, history, today, random});
+      if (got.dish) { picks.set(date, got.dish); taken.add(got.dish.id); broken += got.broken; }
+    }
+    if (!best || broken < best.broken) best = {picks, broken};
+  }
+  return best;
+}
+
+/* "Quickest first" also works for dishes without minutes */
+const roughly = r => r.minutes || {quick: 25, normal: 45, slow: 120}[effortOf(r)];
+SORTS.quick = (a, b) => roughly(a) - roughly(b);
+
+/* ============================================================
+   THE BUTTONS
+   ============================================================ */
+const freeDays = () => data.settings.get('app')?.free || [6, 0];               /* Saturday and Sunday, until you change it */
+const plannedOn = d => dishes(d).filter(x => data.recipes.has(x.recipe)).map(x => recipe(x.recipe));
+
+/* Fills empty days and deals new dishes for everything that isn't pinned */
+function shuffleWeek() {
+  const today = todayKey(), days = weekDays().filter(d => d >= today), pool = recipes().filter(inShuffle);
+  if (!pool.length) return toast(t('noShuffle'));
+  const open = days.filter(d => { const x = dishes(d); return !x.length || (x.length === 1 && x[0].recipe && !x[0].keep); });
+  if (!open.length) return toast(t('allPinned'));
+  const used = new Set(), gone = new Set();
+  for (let i = -6; i < 13; i++) { const d = addDays(days[0], i); if (!open.includes(d)) dishes(d).forEach(x => x.recipe && used.add(x.recipe)); }
+  const {picks} = dealWeek(open, {pool, planned: plannedOn, used, before: new Map(open.map(d => [d, dishes(d)[0]?.recipe])), free: freeDays(), history: pastMeals(), today});
+  const edits = open.filter(d => picks.has(d)).map(d => { dishes(d).forEach(x => gone.add(x.id)); return planDoc(d, [newDish(picks.get(d), false)]); });
+  if (!edits.length) return toast(t('noShuffle'));
+  change([...edits, ...unlist(gone)], t('shuffled', {n: edits.length}));
+}
+/* One dish for one day, by the same rules */
+function dealFor(date, pool, not) {
+  const others = d => dishes(d).filter(x => x.recipe !== not && data.recipes.has(x.recipe)).map(x => recipe(x.recipe)), used = new Set(Array.from({length: 13}, (_, i) => dishes(addDays(date, i - 6)).map(x => x.recipe)).flat());
+  const feast = not ? null : feastPicks([date], pool, d => d === date ? [] : others(d), pastMeals()).get(date); if (feast) return feast;
+  const near = [-3, -2, -1, 0, 1, 2, 3].flatMap(n => others(addDays(date, n)).map(r => [Math.abs(n), r])), every = pool.filter(r => !onlyFeast(r));
+  return smartPick(every, date, {near, used, not, free: freeDays(), history: pastMeals(), today: todayKey()}).dish;
+}
+
+/* "Quick", or "Takes a while, winter" */
+const tuneText = r => [t('effort_' + effortOf(r)), ...seasonOf(r).map(s => SEASONS.includes(s) && lang !== 'de' ? t(s).toLowerCase() : t(s))].join(', ');
+/* Why is this dish on this day? Shown in the plan */
+const whyOn = (r, date) => { const f = feastOn(date); return f && seasonOf(r).includes(f) ? t('for_' + f) : !r.minutes && effortOf(r) !== 'normal' ? t('effort_' + effortOf(r)) : ''; };
+const ruleText = () => { const free = freeDays(), names = [1, 2, 3, 4, 5, 6, 0].filter(d => free.includes(d)).map(d => dayName(addDays('2026-12-20', d), {weekday: 'long'})); return !names.length ? t('ruleNone') : names.length === 7 ? t('ruleAll') : t('ruleDays', {d: new Intl.ListFormat(LOCALE[lang]).format(names)}); };
+
+function popRules() {
+  const free = freeDays(), all = recipes().sort((a, b) => view(a).title.localeCompare(view(b).title, lang)), on = all.filter(inShuffle), year = on.filter(r => !seasonOf(r).length);
+  const group = (title, list, known = effortKnown, more = () => '') => list.length ? `<div><h3>${title}</h3><div class="picks">${list.map(r => `<button type="button" class="pill ${known(r) ? '' : 'maybe'}" data-a="tune" data-id="${r.id}" data-back="1">${esc(view(r).title)}${more(r)}</button>`).join('')}</div></div>` : '';
+  pop(`<div class="sheet" id="rules">${sheetHead(t('rulesT'), t('rulesText'))}
+    <fieldset><legend>${t('timeQ')}</legend><div class="week7">${t('days7').split(',').map((d, i) => { const n = (i + 1) % 7; return `<button type="button" data-a="freeday" data-d="${n}" id="fd-${n}" aria-pressed="${free.includes(n)}" aria-label="${dayName(addDays('2026-12-20', n), {weekday: 'long'})}">${d}</button>`; }).join('')}</div><p class="dim">${t('timeHint')}</p></fieldset>
+    <fieldset><legend>${t('yourDishes')}</legend><p class="dim">${t('dashedDishes')}</p>${EFFORTS.map(e => group(t('effort_' + e), year.filter(r => effortOf(r) === e))).join('')}${group(t('onlySeason'), on.filter(r => seasonOf(r).length), seasonKnown, r => `<small>${seasonOf(r).map(s => t(s)).join(', ')}</small>`)}${group(t('notIn'), all.filter(r => !inShuffle(r) && r.kind === 'Main'), () => true)}</fieldset></div>`);
+}
+function popTune(id, back = '') {
+  const r = recipe(id), s = seasonOf(r), guess = `<span class="tag">${t('guessTag')}</span>`;
+  const pill = (type, what, v, on, text) => `<label><input type="${type}" name="tune-${what}" data-tune="${what}" value="${v}" id="tu-${v || 'any'}" ${on ? 'checked' : ''}><span>${text}</span></label>`;
+  pop(`<div class="sheet" id="tune" data-id="${id}" data-back="${back}">${sheetHead(view(r).title)}
+    <label class="tick"><input type="checkbox" data-tune="in" id="tu-in" ${inShuffle(r) ? 'checked' : ''}><span>${t('inShuffle')}</span></label>
+    <fieldset><legend>${t('longQ')}</legend>${effortKnown(r) ? '' : guess}<div class="kinds">${EFFORTS.map(e => pill('radio', 'effort', e, effortOf(r) === e, t('effort_' + e))).join('')}</div></fieldset>
+    <fieldset><legend>${t('whenQ')}</legend>${!seasonKnown(r) && s.length ? guess : ''}<div class="kinds">${pill('checkbox', 'season', '', !s.length, t('anyTime'))}${[...SEASONS, ...FEASTS].map(x => pill('checkbox', 'season', x, s.includes(x), t(x))).join('')}</div></fieldset>
+    <button class="btn go" data-a="${back ? 'rules' : 'shut'}">${t('done')}</button></div>`);
+}
+/* Every tap in that sheet is saved right away */
+function saveTune(el) {
+  const {id, back} = $('#tune').dataset, r = data.recipes.get(id), now = recipe(id); if (!r) return shut();
+  const what = el.dataset.tune, s = seasonOf(now), next = {...r};
+  if (what === 'effort') next.effort = el.value;
+  if (what === 'season') Object.assign(next, {season: !el.value ? [] : el.checked ? [...s, el.value] : s.filter(x => x !== el.value), shuffle: inShuffle(now)});
+  if (what === 'in') Object.assign(next, {season: s, shuffle: el.checked});
+  change([['recipes/' + id, next]]); const y = sheet.scrollTop; popTune(id, back); sheet.scrollTop = y; document.getElementById(el.id)?.focus({preventScroll: true});
+}
+const shuffleActs = {
+  shuffle: shuffleWeek, rules: popRules,
+  tune({id, back}) { popTune(id, back); },
+  freeday({d}, b) { const old = data.settings.get('app'), free = freeDays(); change([['settings/app', {...old, free: free.includes(+d) ? free.filter(x => x !== +d) : [...free, +d]}]]); const y = sheet.scrollTop; popRules(); sheet.scrollTop = y; document.getElementById(b.id)?.focus({preventScroll: true}); }
+};
+</script>
+<script>
+/* ============================================================
    STORAGE
    Everything is saved in this browser first, so the app is quick
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-23.4';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-23.5';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
 
@@ -2287,8 +2826,10 @@ function hintNow() {
   if (!hosted || installed || !onPhone || recall('homeoff', false)) return '';
   return `<p class="long"><b>${t('homeTitle')}</b>${t('homeText')}${home.prompt ? '' : ` ${t(isApple ? 'homeIos' : 'homeOther')}`}</p><div class="row">${home.prompt ? `<button class="btn go" data-a="install">${t('install')}</button>` : ''}${later('homeoff')}</div>`;
 }
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); home.prompt = e; draw(); });
-addEventListener('appinstalled', () => { home.prompt = null; remember('homeoff', true); draw(); });
+/* The pieces of the app load one after the other. A tap or a turned phone in the split second before the last piece is there is ignored */
+const running = () => typeof paint === 'function';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); home.prompt = e; if (running()) draw(); });
+addEventListener('appinstalled', () => { home.prompt = null; if (running()) { remember('homeoff', true); draw(); } });
 
 /* ---- Giving the app its own address ---- */
 async function useAddress() {
@@ -2395,7 +2936,7 @@ async function stayAwake() {
   showLamp();
 }
 const showLamp = () => { const e = $('#awake'); if (e) e.hidden = !lamp?.release; };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { stayAwake(); if (allTimers().length) { sound?.resume?.(); tickTimers(); } } });
+document.addEventListener('visibilitychange', () => { if (running() && !document.hidden) { stayAwake(); if (allTimers().length) { sound?.resume?.(); tickTimers(); } } });
 
 /* ---- The view itself ---- */
 function cookSteps(r) {                                      /* a line like "For the glaze:" belongs to the steps below it */
@@ -2431,7 +2972,7 @@ function paintCook(id) {
 /* A step too long for the screen scrolls, and its last line fades while there is more */
 function fadeStep() { const s = $('#v-cook .step'); if (s) s.classList.toggle('more', s.scrollHeight - s.scrollTop - s.clientHeight > 8); }
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('step')) fadeStep(); }, {capture: true, passive: true});
-addEventListener('resize', fadeStep);
+addEventListener('resize', () => { if (running()) fadeStep(); });
 addEventListener('load', () => document.fonts?.ready.then(fadeStep));
 const cookActs = {
   cookstep({id, by}) {
@@ -2447,7 +2988,7 @@ const cookActs = {
 };
 /* Swipe or use the arrow keys to move between steps */
 let touch = null;
-document.addEventListener('touchstart', e => { touch = route.startsWith('cook-') && !sheet.open && e.touches.length === 1 && !e.target.closest('input,aside') ? {x: e.touches[0].clientX, y: e.touches[0].clientY} : null; }, {passive: true});
+document.addEventListener('touchstart', e => { touch = running() && route.startsWith('cook-') && !sheet.open && e.touches.length === 1 && !e.target.closest('input,aside') ? {x: e.touches[0].clientX, y: e.touches[0].clientY} : null; }, {passive: true});
 document.addEventListener('touchend', e => {
   if (!touch) return;
   const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y; touch = null;
@@ -2455,7 +2996,7 @@ document.addEventListener('touchend', e => {
 }, {passive: true});
 function cookKey(by) { const b = $(by > 0 ? '#cook-next' : '#cook-back'); if (b && !b.disabled && b.dataset.a === 'cookstep') b.click(); }
 document.addEventListener('keydown', e => {
-  if (!route.startsWith('cook-') || sheet.open || e.target.matches('input,textarea,select')) return;
+  if (!running() || !route.startsWith('cook-') || sheet.open || e.target.matches('input,textarea,select')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') cookKey(1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') cookKey(-1); else if (e.key === 'Escape') go('r-' + route.slice(5), true);
 });
 </script>
@@ -2484,7 +3025,7 @@ const recall = (k, other) => { try { return JSON.parse(localStorage.getItem('wl.
 
 const KINDS = ['Main', 'Side', 'Breakfast', 'Dessert', 'Snack', 'Drink'];
 const KIND_COLORS = {'': '#98c6f5', fav: '#f6b0c0', Main: '#f58b73', Side: '#a7cf6c', Breakfast: '#ffd25c', Dessert: '#f6b0c0', Snack: '#c7b6f3', Drink: '#98c6f5'};
-const ui = {q: '', kind: '', tags: [], sort: recall('sort', 'new'), week: 0, serves: {}, ticks: {}, shot: {}, scroll: {}, original: {}, ticked: new Set(), cook: recall('cook', {}), deal: null, importAs: null};
+const ui = {q: '', kind: '', tags: [], sort: recall('sort', 'new'), week: 0, serves: {}, ticks: {}, shot: {}, scroll: {}, original: {}, ticked: new Set(), cook: recall('cook', {}), deal: null, importAs: null, fridge: recall('fridge', []), offer: [], allHits: false, back: 'recipes', target: null};
 
 /* ---- Dishes, in the language of whoever is looking ---- */
 const recipe = id => data.recipes.has(id) ? withGuess({...data.recipes.get(id), id}) : null;
@@ -2500,7 +3041,6 @@ const nameOf = d => d.say ? t(d.say) : data.recipes.has(d.recipe) ? view(recipe(
 const isHeart = r => !r.steps?.length && !(r.ingredients || []).some(l => !r.guess?.includes(l));      /* nothing written down, at most suggestions */
 const isDraft = r => !r.steps?.length && r.guess?.length > 0;                                            /* suggestions nobody has confirmed */
 const buys = r => (r.ingredients || []).some(l => toBuy(l).length);
-const inShuffle = r => r.shuffle ?? r.kind === 'Main';
 
 const pastMeals = () => mealHistory(data.plan, todayKey());
 const dishes = date => structuredClone(data.plan.get(date)?.dishes || []);
@@ -2574,9 +3114,9 @@ const seen = new IntersectionObserver(list => list.forEach(async e => {
 new MutationObserver(() => document.querySelectorAll('img[data-photo]:not([data-on])').forEach(i => { i.dataset.on = 1; seen.observe(i); })).observe(document.body, {childList: true, subtree: true});
 
 const minutesText = m => m < 100 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
-const facts = (r, serves = r.serves) => {
-  const bits = [r.minutes && `<span>${icon('clock')}${minutesText(r.minutes)}</span>`, serves && `<span>${icon('fork')}${t('serves', {n: serves})}</span>`].filter(Boolean);
-  if (!bits.length) bits.push(`<span>${isHeart(r) ? t('byHeart') : t('nIngredients', {n: (r.ingredients || []).filter(l => !readLine(l)?.head).length})}</span>`);
+const facts = (r, serves = r.serves, why = '') => {
+  const bits = [why && `<span>${icon('clock')}${why}</span>`, r.minutes && `<span>${icon('clock')}${minutesText(r.minutes)}</span>`, serves && `<span>${icon('fork')}${t('serves', {n: serves})}</span>`].filter(Boolean);
+  if (!bits.length || (why && bits.length < 2)) bits.push(`<span>${isHeart(r) ? t('byHeart') : t('nIngredients', {n: (r.ingredients || []).filter(l => !readLine(l)?.head).length})}</span>`);
   return `<span class="facts">${bits.join('')}</span>`;
 };
 
@@ -2623,6 +3163,7 @@ function paintRecipes() {
     const h = past.get(r.id);
     let extra = soon.has(r.id) ? t('plannedFor', {d: nearDay(soon.get(r.id))}) : '';
     if (ui.sort === 'ago') extra = h ? t('lastHad', {d: agoText(h.last)}) : t('notHad');
+    if (ui.sort === 'quick' && !r.minutes) extra = t('effort_' + effortOf(r));
     if (ui.sort === 'often') extra = h ? t('hadTimes', {n: h.times}) : t('notHad');
     return [r.id, `<article class="card"><a href="#r-${r.id}">${picture(r)}<h3>${esc(r.title)}</h3>${facts(r)}${extra ? `<span class="facts">${extra}</span>` : ''}</a>
       <button class="icon heart" data-a="fav" data-id="${r.id}" id="h-${r.id}" aria-pressed="${!!r.fav}" aria-label="${esc(t('favA', {t: r.title}))}">${icon('heart')}</button></article>`];
@@ -2649,12 +3190,12 @@ function paintRecipe(id) {
   const list = lines.length ? `<ul class="lines" lang="${as}">${lines.map((p, i) => { if (p.head) return `<li class="sub">${esc(p.head)}</li>`; const s = scaledLine(p, factor, as); return `<li class="${maybe(i) ? 'maybe' : ''}"><label><input type="checkbox" id="tick-${i}" data-tick="${i}" data-id="${id}" ${ui.ticks[id]?.has(i) ? 'checked' : ''}><span>${s.amount ? `<b>${esc(s.amount)}</b> ` : ''}${esc(s.rest)}${maybe(i) ? `<small>${t('guessTag')}</small>` : ''}</span></label></li>`; }).join('')}</ul>` : '';
   const confirm = raw.guess?.length ? `<button class="btn" data-a="keepguess" data-id="${id}">${icon('check')}${t('guessOk')}</button>` : '';
   const notes = `${r.notes ? `<p class="note" lang="${as}">${esc(r.notes)}</p>` : ''}${r.source ? `<p class="note dim">${t('from', {s: link})}</p>` : ''}${r.tags?.length ? `<p class="note dim">${r.tags.map(esc).join(', ')}</p>` : ''}`;
-  fill(box, `<a class="back" href="#recipes">${icon('back')}${t('recipes')}</a>
+  fill(box, `<a class="back" href="#${ui.back}">${icon('back')}${ui.back === 'fridge' ? t('fridgeH') : t('recipes')}</a>
     <div class="top"><div class="stage">${pics.length ? `<button class="zoom" data-a="zoom" data-photo-id="${esc(pics[shot].id)}" aria-label="${t('enlarge')}">${picture(r, 'large', pics[shot])}</button>` : picture(r, 'large')}${pics.length > 1 ? `<div class="thumbs">${pics.map((p, i) => `<button data-a="shot" data-id="${id}" data-n="${i}" id="s-${i}" aria-pressed="${i === shot}" aria-label="${t('photos')} ${i + 1}">${imgTag(p.small || p.id)}</button>`).join('')}</div>` : ''}${cards.map(p => `<button class="paper" data-a="zoom" data-photo-id="${esc(p.id)}" aria-label="${t('card')}, ${t('enlarge')}">${imgTag(p.small || p.id)}</button>`).join('')}</div>
       <div><h1 lang="${as}">${esc(r.title)}</h1>${facts({...r, serves: null})}
         ${h || next ? `<p style="margin:-8px 0 16px">${[next && t('plannedFor', {d: nearDay(next)}), h && t('lastHad', {d: agoText(h.last)})].filter(Boolean).join('. ')}</p>` : ''}
         <div class="row"><button class="btn go" data-a="planit" data-id="${id}">${icon('week')}${t('planIt')}</button>${r.steps?.length ? `<a class="btn" href="#cook-${id}">${icon('pot')}${t('cook')}</a>` : ''}${buys(r) ? `<button class="btn" data-a="buy" data-id="${id}">${icon('list')}${t('toList')}</button>` : ''}</div>
-        <div class="row" style="margin-top:10px"><button class="btn love" data-a="fav" data-id="${id}" id="fav-one" aria-pressed="${!!r.fav}">${icon('heart')}${t('favorite')}</button><a class="btn" href="#edit-${id}">${icon('edit')}${t('edit')}</a>${words}</div>
+        <div class="row" style="margin-top:10px"><button class="btn love" data-a="fav" data-id="${id}" id="fav-one" aria-pressed="${!!r.fav}" aria-label="${t('favorite')}">${icon('heart')}<span>${t('favorite')}</span></button><a class="btn" href="#edit-${id}">${icon('edit')}${t('edit')}</a><button class="btn ${effortKnown(raw) ? '' : 'maybe'}" data-a="tune" data-id="${id}" id="tune-one" title="${t('tuneA')}">${icon('clock')}${tuneText(raw)}</button>${words}</div>
       </div></div>
     ${draft ? `<div class="two"><section class="byheart"><span class="tag">${t('guessTag')}</span><h2>${t('guessTitle')}</h2><p>${t('guessText')}</p><ul class="guesses">${raw.ingredients.map((l, i) => `<li class="${maybe(i) ? 'maybe' : ''}"><span>${esc(r.ingredients[i] ?? l)}</span><button class="icon" data-a="takeout" data-id="${id}" data-n="${i}" aria-label="${esc(t('takeOut', {t: r.ingredients[i] ?? l}))}">${icon('x')}</button></li>`).join('')}</ul>${quick('ingredients', 'quickLabel', 'quickPh')}<div class="row" style="margin-top:16px">${confirm}<a class="btn text" href="#edit-${id}">${icon('edit')}${t('writeOurs')}</a></div></section>
       <section><div class="head"><h2>${t('notes')}</h2></div>${notes}${quick('notes', 'noteLabel', 'notePh')}</section></div>`
@@ -2787,6 +3328,7 @@ async function saveForm() {
     next.tr = tr;
     if (old?.guess?.length && !same(mine.ingredients, f.base?.ingredients)) next.guess = [];
   }
+  if (old && f.base && mine.shuffle !== f.base.shuffle) next.season = seasonOf({...old, id: f.id});
   next.changed = now;
   const id = f.id, unused = [...f.removed, ...f.added.filter(p => !next.photos.some(q => q.id === p.id))];
   closeForm();
@@ -2864,37 +3406,21 @@ function paintWeek() {
   const days = weekDays(), today = todayKey(), first = !ui.week, list = first ? days.slice(1) : days, empty = !recipes().length;
   const ds = dishes(today), main = ds[0], known = main && data.recipes.has(main.recipe), r = main && (known ? view(recipe(main.recipe)) : {id: main.id, title: nameOf(main), photos: []});
   fill($('#tonight'), !first ? '' : `<div class="tonight"><div><div><p>${t('tonightLong', {d: dayName(today, {weekday: 'long', month: 'long', day: 'numeric'})})}</p>${main
-    ? `<h1>${esc(r.title)}</h1>${ds.length > 1 ? `<p style="margin-bottom:12px">${esc(t('with', {x: ds.slice(1).map(nameOf).join(', ')}))}</p>` : ''}${known ? facts(r, main.serves) : ''}<div class="row">${known && r.steps?.length ? `<a class="btn white" href="#cook-${main.recipe}">${icon('pot')}${t('cookNow')}</a>` : ''}${known ? `<a class="btn ${r.steps?.length ? 'clear' : 'white'}" href="#r-${main.recipe}">${t('seeRecipe')}</a>` : ''}<button class="btn clear" data-a="dish" data-date="${today}" data-id="${main.id}">${t('change')}</button></div>`
-    : `<h1>${t('dinnerQ')}</h1><div class="row">${empty ? `<button class="btn white" data-a="add">${t('addFirst')}</button>` : `<button class="btn white" data-a="dealday" data-date="${today}">${icon('dice')}${t('surprise')}</button><button class="btn clear" data-a="choose" data-date="${today}">${t('pickDinner')}</button>`}</div>`}</div>
+    ? `<h1>${esc(r.title)}</h1>${ds.length > 1 ? `<p style="margin-bottom:12px">${esc(t('with', {x: ds.slice(1).map(nameOf).join(', ')}))}</p>` : ''}${known ? facts(r, main.serves, whyOn(recipe(main.recipe), today)) : ''}<div class="row">${known && r.steps?.length ? `<a class="btn white" href="#cook-${main.recipe}">${icon('pot')}${t('cookNow')}</a>` : ''}${known ? `<a class="btn ${r.steps?.length ? 'clear' : 'white'}" href="#r-${main.recipe}">${t('seeRecipe')}</a>` : ''}<button class="btn clear" data-a="dish" data-date="${today}" data-id="${main.id}">${t('change')}</button></div>`
+    : `<h1>${t('dinnerQ')}</h1><div class="row">${empty ? `<button class="btn white" data-a="add">${t('addFirst')}</button>` : `<button class="btn white" data-a="dealday" data-date="${today}">${icon('dice')}${t('surprise')}</button><button class="btn clear" data-a="choose" data-date="${today}">${t('pickDinner')}</button><button class="btn clear" data-a="fridgefor" data-date="${today}">${icon('fridge')}${t('fridge')}</button>`}</div>`}</div>
     ${known ? picture(r, 'bigplate') : `<span class="plate drawn">${plateArt('empty')}</span>`}</div></div>`);
   const short = k => dayName(k, {month: 'short', day: 'numeric'}), more = unlisted(days).length, wait = bare(days).length;
   fill($('#weekbar'), `<h2><button class="icon" data-a="turn" data-by="-1" id="wk-back" aria-label="${t('earlier')}" style="margin-left:-12px">${icon('back')}</button><span>${t('range', {a: short(list[0]), b: short(list.at(-1))})}</span><button class="icon" data-a="turn" data-by="1" id="wk-next" aria-label="${t('laterWeek')}">${icon('next')}</button></h2>
     ${ui.week < 0 || empty ? '' : `<button class="btn go" data-a="shuffle" id="wk-shuffle">${icon('dice')}${t('shuffle')}</button>${more ? `<button class="btn" data-a="listweek" id="wk-list">${icon('list')}${t('addNToList', {n: more})}</button>` : wait ? '' : `<button class="btn" id="wk-list" disabled>${icon('check')}${t('upToDate')}</button>`}`}`);
+  fill($('#weekrule'), ui.week < 0 || empty ? '' : `${ruleText()} <button class="link" data-a="rules">${t('rulesB')}</button>`);
   rows($('#days'), list.map(date => {
     const day = dishes(date);
     return [date, `<div class="day"><time datetime="${date}">${dayName(date, {weekday: 'short'})}<b>${toDate(date).getDate()}</b></time><div>${day.map(d => {
       const has = data.recipes.has(d.recipe), r = has ? view(recipe(d.recipe)) : {id: d.id, title: nameOf(d), photos: []};
-      const note = [r.minutes && minutesText(r.minutes), has && d.serves && t('serves', {n: d.serves}), has && isHeart(r) && t('byHeart'), d.listed && has && buys(r) && t('onList')].filter(Boolean).map((s, i) => i ? s.charAt(0).toLowerCase() + s.slice(1) : s).join(', ');
+      const note = [has && whyOn(recipe(d.recipe), date), r.minutes && minutesText(r.minutes), has && d.serves && t('serves', {n: d.serves}), has && isHeart(r) && t('byHeart'), d.listed && has && buys(r) && t('onList')].filter(Boolean).map((s, i) => i ? s.charAt(0).toLowerCase() + s.slice(1) : s).join(', ');
       return `<div class="slot"><button class="dish" data-a="dish" data-date="${date}" data-id="${d.id}" id="d-${d.id}">${has ? picture(r, 'plate') : `<span class="plate drawn">${plateArt('empty')}</span>`}<span><b>${esc(r.title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</span></button>${has ? `<button class="icon" data-a="keep" data-date="${date}" data-id="${d.id}" id="p-${d.id}" aria-pressed="${!!d.keep}" aria-label="${esc(t('keepA', {t: r.title}))}" title="${esc(t('keepA', {t: r.title}))}">${icon('pin')}</button>` : ''}</div>`;
     }).join('') || `<div class="slot"><button class="dish" data-a="choose" data-date="${date}" id="e-${date}"><span class="hole">${icon('plus')}</span><span class="plain">${t('pickDinner')}</span></button></div>`}</div></div>`];
   }));
-}
-
-/* The shuffle: fills empty days and re-deals anything that isn't pinned */
-function shuffleWeek() {
-  const today = todayKey(), days = weekDays().filter(d => d >= today), pool = recipes().filter(inShuffle), history = pastMeals();
-  if (!pool.length) return toast(t('noShuffle'));
-  const open = days.filter(d => { const x = dishes(d); return !x.length || (x.length === 1 && x[0].recipe && !x[0].keep); });
-  if (!open.length) return toast(t('allPinned'));
-  const avoid = new Set(), before = new Map(open.map(d => [d, dishes(d)[0]?.recipe]));
-  for (let i = -6; i < 7; i++) { const d = addDays(days[0], i); if (!open.includes(d)) dishes(d).forEach(x => x.recipe && avoid.add(x.recipe)); }
-  const gone = new Set(), edits = open.map(date => {
-    const other = pool.filter(r => r.id !== before.get(date)), from = other.length ? other : pool;
-    const r = pickOne(from, {avoid, history, today});
-    avoid.add(r.id); dishes(date).forEach(x => gone.add(x.id));
-    return planDoc(date, [newDish(r, false)]);
-  });
-  change([...edits, ...unlist(gone)], t('shuffled', {n: open.length}));
 }
 
 /* ============================================================
@@ -2919,12 +3445,12 @@ const needsOf = (r, serves, dish) => (r.ingredients || []).flatMap(l => toBuy(l)
 function unlist(gone) {                                   /* edits that take these dishes' share off the list, unless already bought */
   return items().filter(g => !g.done && g.parts.some(p => gone.has(p.dish))).map(({id, ...g}) => { const parts = g.parts.filter(p => !gone.has(p.dish)); return ['groceries/' + id, parts.length ? {...g, parts} : null]; });
 }
-function listDishes(list, also = []) {
+function listDishes(list, also = [], only = () => true, more = []) {
   const after = new Map(also.map(([path, r]) => [path.split('/')[1], {...r, id: path.split('/')[1]}]));
-  const needs = list.flatMap(d => needsOf(after.get(d.recipe) || recipe(d.recipe), d.serves, d.id)), days = new Map();
+  const needs = list.flatMap(d => needsOf(after.get(d.recipe) || recipe(d.recipe), d.serves, d.id).filter(x => !d.have?.includes(x.key) && only(x))), days = new Map();
   for (const d of list) { const day = days.get(d.date) || dishes(d.date); Object.assign(day.find(x => x.id === d.id), {listed: true, keep: true}); days.set(d.date, day); }
   const edits = addNeeds(needs);
-  change([...also, ...edits, ...[...days].map(([date, day]) => planDoc(date, day))], t('addedItems', {n: edits.length}));
+  change([...also, ...more, ...edits, ...[...days].map(([date, day]) => planDoc(date, day))], edits.length ? t('addedItems', {n: edits.length}) : t('haveAll'));
 }
 /* Suggestions nobody has looked at yet get a quick check on their way to the list */
 function toList(list) {
@@ -3020,7 +3546,7 @@ function popAdd() {
   $('#an-title').focus();
 }
 function popSurprise() {                                  /* deals one dish from whatever is showing on the recipes screen */
-  const pool = matching(), past = pastMeals();
+  const all = matching(), now = all.filter(r => nearSeason(recipe(r.id), todayKey())), pool = now.length ? now : all, past = pastMeals();
   if (!pool.length) return toast(t('noDeal'));
   const r = pickOne(pool, {avoid: new Set([ui.deal]), history: past});
   pop(`<div class="deal spin">${picture(r, 'bigplate')}<h2>${esc(r.title)}</h2>${facts(r)}</div><div class="sheet"><div class="row"><button class="btn go" data-a="planit" data-id="${r.id}" style="flex:1">${icon('week')}${t('planIt')}</button><a class="btn" href="#r-${r.id}" data-a="shut" style="flex:1">${t('seeRecipe')}</a></div><button class="btn" data-a="surprise" id="again">${icon('dice')}${t('another')}</button><p class="dim" style="text-align:center">${t('pickedFrom', {n: pool.length})}</p></div>`);
@@ -3031,7 +3557,7 @@ function popPlan(id) {                                    /* which day should th
 }
 function popChoose(date, swap = '') {                     /* pick a dish for one day */
   pop(`<div class="sheet">${sheetHead(t('pickDish'), dayLabel(date))}<input id="pick-q" class="field" type="search" placeholder="${t('searchDishes')}" aria-label="${t('searchDishes')}" autocomplete="off" data-date="${date}" data-swap="${swap}">
-    <div class="row">${['leftovers', 'eatingOut'].map(k => `<button class="pill" data-a="putnote" data-date="${date}" data-swap="${swap}" data-say="${k}">${t(k)}</button>`).join('')}</div><div class="opts" id="pick-list"></div></div>`);
+    <div class="row">${['leftovers', 'eatingOut'].map(k => `<button class="pill" data-a="putnote" data-date="${date}" data-swap="${swap}" data-say="${k}">${t(k)}</button>`).join('')}<button class="pill" data-a="fridgefor" data-date="${date}" data-swap="${swap}">${t('fridge')}</button></div><div class="opts" id="pick-list"></div></div>`);
   paintPicks();
 }
 function paintPicks() {
@@ -3043,7 +3569,7 @@ function popDish(date, id) {                              /* everything you can 
   const d = dishes(date).find(x => x.id === id); if (!d) return shut();
   const has = data.recipes.has(d.recipe), at = `data-date="${date}" data-id="${id}"`;
   pop(`<div class="sheet">${sheetHead(nameOf(d), dayLabel(date))}${has ? `<div class="row" style="justify-content:space-between"><a class="btn go" href="#r-${d.recipe}" data-a="shut">${t('seeRecipe')}</a>${d.serves ? `<span class="stepper"><button class="icon" data-a="dishserve" ${at} data-by="-1" id="ds-less" aria-label="${t('fewer')}">${icon('minus')}</button><b>${t('servings', {n: d.serves})}</b><button class="icon" data-a="dishserve" ${at} data-by="1" id="ds-more" aria-label="${t('more')}">${icon('plus')}</button></span>` : ''}</div>` : ''}
-    <div class="opts"><button data-a="redeal" ${at}>${icon('dice')}<span>${t('else1')}</span></button><button data-a="choose" data-date="${date}" data-swap="${id}">${icon('find')}<span>${t('else2')}</span></button><button data-a="choose" data-date="${date}">${icon('plus')}<span>${t('second')}</span></button>
+    <div class="opts"><button data-a="redeal" ${at}>${icon('dice')}<span>${t('else1')}</span></button><button data-a="choose" data-date="${date}" data-swap="${id}">${icon('find')}<span>${t('else2')}</span></button><button data-a="fridgefor" data-date="${date}" data-swap="${id}">${icon('fridge')}<span>${t('fromFridge')}</span></button><button data-a="choose" data-date="${date}">${icon('plus')}<span>${t('second')}</span></button>
     ${has ? `<button data-a="keep" ${at} data-again="1" aria-pressed="${!!d.keep}">${icon('pin')}<span>${d.keep ? t('pinned') : t('pin')}</span></button>` : ''}<button data-a="undish" ${at}>${icon('bin')}<span>${t('takeOff')}</span></button></div></div>`);
 }
 function popNeed(date, id) {                              /* a planned dish nobody has written ingredients for */
@@ -3132,9 +3658,8 @@ const putOn = (date, dish, swap) => {                      /* puts a dish on a d
   if (i >= 0) l[i] = dish; else l.push(dish);
   return [planDoc(date, l), ...(i >= 0 ? unlist(new Set([swap])) : [])];
 };
-const nearby = date => new Set(Array.from({length: 13}, (_, i) => dishes(addDays(date, i - 6)).map(d => d.recipe)).flat());
 const act = {
-  shut, add: popAdd, more: popMore, langs: popLangs, surprise: popSurprise, shuffle: shuffleWeek, backup() { shut(); backup(); },
+  shut, add: popAdd, more: popMore, langs: popLangs, surprise: popSurprise, backup() { shut(); backup(); },
   setlang({l}) { shut(); speak(l); draw(); },
   kind({kind}) { ui.kind = ui.kind === kind ? '' : kind; draw(); },
   tag({tag}) { ui.tags = ui.tags.includes(tag) ? ui.tags.filter(x => x !== tag) : [...ui.tags, tag]; draw(); },
@@ -3145,14 +3670,14 @@ const act = {
   original({id}) { ui.original[id] = !ui.original[id]; draw(); },
   translate({id}) { translateRecipe(id); },
   serve({id, by}) { const r = recipe(id); ui.serves[id] = Math.min(99, Math.max(1, (ui.serves[id] || r.serves) + +by)); draw(); },
-  buy({id}) { const r = recipe(id), edits = addNeeds(needsOf(r, ui.serves[id] || r.serves, 'r' + newId())); edits.length ? change(edits, t('addedItems', {n: edits.length})) : toast(t('noIngr')); },
-  planit({id}) { popPlan(id); },
-  puton({id, date}) { shut(); const d = newDish(recipe(id), true); if (ui.serves[id]) d.serves = ui.serves[id]; change(putOn(date, d), t('plannedToast', {d: nearDay(date)})); },
+  buy({id}) { const r = recipe(id), have = fromFridge(id)?.have, edits = addNeeds(needsOf(r, ui.serves[id] || r.serves, 'r' + newId()).filter(x => !have?.includes(x.key))); edits.length ? change(edits, t('addedItems', {n: edits.length})) : toast(have ? t('haveAll') : t('noIngr')); },
+  planit({id}) { const x = ui.back === 'fridge' && ui.target; x ? act.puton({id, ...x}) : popPlan(id); },
+  puton({id, date, swap}) { shut(); ui.target = null; const d = newDish(recipe(id), true); if (ui.serves[id]) d.serves = ui.serves[id]; if (fromFridge(id)?.used.length) return planWithFridge(date, d, swap); change(putOn(date, d, swap), t('plannedToast', {d: nearDay(date)})); },
   choose({date, swap}) { popChoose(date, swap); },
   pick({id, date, swap}) { shut(); change(putOn(date, newDish(recipe(id), true), swap)); },
   putnote({say, date, swap}) { shut(); change(putOn(date, {id: newId(), recipe: null, title: SAY[say][0], say, serves: null, keep: true, listed: null}, swap)); },
-  dealday({date}) { const pool = recipes().filter(inShuffle), r = pickOne(pool.length ? pool : recipes(), {avoid: nearby(date), history: pastMeals()}); if (r) change(putOn(date, newDish(r, false))); },
-  redeal({date, id}) { const old = dishes(date).find(d => d.id === id), kind = recipe(old?.recipe)?.kind || 'Main', pool = recipes().filter(r => r.kind === kind && r.id !== old?.recipe && (kind !== 'Main' || inShuffle(r))), r = pickOne(pool, {avoid: nearby(date), history: pastMeals()}); if (!r) return toast(t('noOther')); const d = newDish(r, false); change(putOn(date, d, id)); popDish(date, d.id); },
+  dealday({date}) { const pool = recipes().filter(inShuffle), r = dealFor(date, pool.length ? pool : recipes()); r ? change(putOn(date, newDish(r, false))) : toast(t('noShuffle')); },
+  redeal({date, id}) { const old = dishes(date).find(d => d.id === id), kind = recipe(old?.recipe)?.kind || 'Main', r = dealFor(date, recipes().filter(r => r.kind === kind && r.id !== old?.recipe && (kind !== 'Main' || inShuffle(r))), old?.recipe || '-'); if (!r) return toast(t('noOther')); const d = newDish(r, false); change(putOn(date, d, id)); popDish(date, d.id); },
   dish({date, id}) { popDish(date, id); },
   keep({date, id, again}) { change([editDish(date, id, d => d.keep = !d.keep)]); if (again) popDish(date, id); },
   undish({date, id}) { shut(); change([planDoc(date, dishes(date).filter(d => d.id !== id)), ...unlist(new Set([id]))], t('takenOff')); },
@@ -3171,7 +3696,7 @@ const act = {
     change([trimmed(r, i => !(shown.guess?.includes(shown.ingredients[i]) && toBuy(shown.ingredients[i]).some(x => x.key === g.key))), ['groceries/' + id, parts.length ? {...g, parts} : null]], t('tookOff', {t: shownName(g)}));
   },
   clearguess() { $('#f-ingredients').value = ''; paintPreview(); paintFormGuess(); saveDraft(); $('#f-ingredients').focus(); },
-  ...cookActs, ...homeActs,
+  ...cookActs, ...homeActs, ...fridgeActs, ...shuffleActs,
   need({date, id}) { popNeed(date, id); },
   neednone({date, id}) { shut(); change([editDish(date, id, d => { d.listed = true; d.keep = true; })]); },
   item({id}) { popItem(id); },
@@ -3213,7 +3738,7 @@ document.addEventListener('change', e => {
     const id = el.dataset.got, g = data.groceries.get(id); if (!g) return;
     ui.ticked.delete(id);
     if (el.checked) { ui.ticked.add(id); setTimeout(() => { if (ui.ticked.delete(id)) draw(); }, 1100); }      /* it stays put for a second, so a quick thumb doesn't hit the next one */
-    change([['groceries/' + id, {...g, done: el.checked, doneAt: el.checked ? Date.now() : null}]]);
+    change([['groceries/' + id, {...g, done: el.checked, doneAt: el.checked ? Date.now() : null}], ...(el.checked ? restocked(g.key) : [])]);
   }
   else if (el.dataset.tick) { const s = ui.ticks[el.dataset.id] ||= new Set(); el.checked ? s.add(+el.dataset.tick) : s.delete(+el.dataset.tick); }
   else if (el.dataset.card) { const p = form.photos[+el.dataset.card]; if (el.checked) p.card = true; else delete p.card; paintShots(); saveDraft(); }
@@ -3222,10 +3747,12 @@ document.addEventListener('change', e => {
   else if (el.id === 'restore' && el.files[0]) restore(el.files[0]);
   else if (el.name === 'kind') { if (form.isNew) $('#f-shuffle').checked = el.value === 'Main'; saveDraft(); }
   else if (el.id === 'f-shuffle') saveDraft();
+  else if (el.dataset.tune) saveTune(el);
 });
 document.addEventListener('input', e => {
   const el = e.target;
   if (el.id === 'q') { ui.q = el.value; draw(); }
+  else if (el.id === 'have') draw();
   else if (el.id === 'pick-q') paintPicks();
   else if (el.id === 'im-text') { ui.importAs = null; paintImport(); }
   else if (el.closest('#form')) { if (el.id === 'f-ingredients') { paintPreview(); paintFormGuess(); } if (el.id === 'f-tags') paintTagPicks(); if (el.id === 'f-title') $('#f-title-bad').hidden = true; saveDraft(); }
@@ -3234,6 +3761,8 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
   if (f.id === 'form') saveForm();
+  if (f.id === 'have-form') typedHave();
+  if (f.id === 'missform') saveMissing(f);
   if (f.id === 'g-form') connectGoogle();
   if (f.id === 'j-form') connectGoogle('j');
   if (f.id === 'a-form') useAddress();
@@ -3297,7 +3826,7 @@ if (trail) trail.setChangeHandler(e => { route = e?.state?.to || 'recipes'; pain
 else if (!fromLink) addEventListener('hashchange', () => { const h = routeOf(location.hash); if (h !== route) { route = h; paint(); } });
 function where() {
   const m = route.match(/^(r|edit|cook)-(\w+)$/);
-  return m ? {screen: {r: 'recipe', edit: 'form', cook: 'cook'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: ['week', 'groceries', 'import', 'google'].includes(route) ? route : 'recipes'};
+  return m ? {screen: {r: 'recipe', edit: 'form', cook: 'cook'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: ['week', 'groceries', 'import', 'google', 'fridge'].includes(route) ? route : 'recipes'};
 }
 /* Puts every fixed word on the page into the chosen language */
 function speak(l) {
@@ -3317,6 +3846,7 @@ function paint() {
   const at = where(), key = at.screen + (at.id || ''), main = $('#main');
   if (key !== here) {
     if (here !== null) ui.scroll[here] = main.scrollTop;
+    if (at.screen === 'fridge') ui.back = 'fridge'; else if (!at.id) { ui.back = 'recipes'; ui.target = null; }
     if (form && at.screen !== 'form') { saveDraft(); form = null; }
     shut();
   }
@@ -3327,10 +3857,10 @@ function paint() {
   const left = toGet();
   $('#count').textContent = left; $('#count').hidden = !left;
   $('#cloud').dataset.s = store.google ? store.state : 'local'; $('#cloud').title = stateText();
-  $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size;
+  $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; if (at.screen !== 'fridge') $('#to-hits').hidden = true;
   $('#notice').hidden = !store.broken && !inPreview; $('#notice').textContent = t(inPreview ? 'gPreview' : 'notSaved');
   document.body.classList.toggle('cooking', at.screen === 'cook'); paintTimers();
-  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), cook: () => paintCook(at.id), week: paintWeek, groceries: paintGroceries, import: paintImport, google: paintGoogle, form() {}})[at.screen]();
+  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), cook: () => paintCook(at.id), week: paintWeek, groceries: paintGroceries, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
   if (key !== here) stayAwake();
   if (key !== here) { here = key; main.scrollTop = ui.scroll[key] && at.screen !== 'form' ? ui.scroll[key] : 0; if (['recipes', 'week', 'groceries'].includes(at.screen)) remember('tab', at.screen); }
 }
@@ -3343,6 +3873,7 @@ paint();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });      /* back again: a new day may have started */
 store.open(draw).then(draw).then(joinFamily);
 if (allTimers().length) keepTimers();
+$('#main').addEventListener('scroll', () => { if (route === 'fridge') hitsBelow(); }, {passive: true});
 </script>
 </body>
 </html>
