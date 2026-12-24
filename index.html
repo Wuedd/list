@@ -89,6 +89,7 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 <symbol id="i-bell" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3.500h5M12 3.500v3M18.500 6.500l1.300 1.300"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol>
 <symbol id="i-fridge" viewBox="0 0 24 24"><path d="M7.500 3h9A1.500 1.500 0 0 1 18 4.500v14.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19V4.500A1.500 1.500 0 0 1 7.500 3zM6 10h12M9 5.800v1.700M9 13v3.500"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M3 8.500h18M5 8.500l1.200 9.700A1.500 1.500 0 0 0 7.700 19.500h8.600a1.500 1.500 0 0 0 1.500-1.300L19 8.500M7.300 13.500c1.600-1.200 3.100 1.200 4.700 0s3.100 1.200 4.700 0M8.500 5.500c-.6-.8.6-1.500 0-2.500M12 5.500c-.6-.8.6-1.500 0-2.500M15.500 5.500c-.6-.8.6-1.500 0-2.500"/></symbol>
 <symbol id="i-below" viewBox="0 0 24 24"><path d="M5.500 9.500L12 16l6.500-6.500"/></symbol>
 <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7.500 5v13.500M4 15l3.500 3.500L11 15M14 6.500h6.500M14 12h4.500M14 17.500h2.500"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l5 5L19.500 7"/></symbol>
@@ -141,7 +142,7 @@ body.cooking #timers{padding-bottom:calc(env(safe-area-inset-bottom,0px)*var(--l
 
 <!-- ========== SCREEN 1: RECIPES ========== -->
 <style>
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.ideas{grid-column:1/-1;display:flex;gap:10px}.ideas .go{margin-left:auto}.sort{position:relative}.sort .i{display:none}@media(min-width:1180px){.bar{grid-template-columns:minmax(0,1fr) auto auto}.ideas{grid-column:auto}.ideas .go{margin:0}}.find{position:relative}.find .i{position:absolute;left:13px;top:12px;color:var(--dim);pointer-events:none}.find .field{padding-left:44px}#hint{margin-bottom:18px}.appicon{float:right;width:68px;height:68px;border-radius:16px;margin:2px 0 8px 14px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.ideas{grid-column:1/-1;display:flex;gap:10px}.ideas .go{margin-left:auto}.sort{position:relative}.sort .i{display:none}@media(min-width:1180px){.bar{grid-template-columns:minmax(0,1fr) auto auto}.ideas{grid-column:auto}.ideas .go{margin:0}}.find{position:relative}.find .i{position:absolute;left:13px;top:12px;color:var(--dim);pointer-events:none}.find .field{padding-left:44px}#hint{margin-bottom:18px}.way{margin:16px 0 4px;color:var(--dim);font-size:16px}.way .link{min-height:44px;margin:-10px 0;padding:0 4px}.appicon{float:right;width:68px;height:68px;border-radius:16px;margin:2px 0 8px 14px}
 .dividers{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none;border-bottom:5px solid var(--on)}.dividers button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--k) 34%,var(--bg));font-weight:600}
 .dividers button[aria-pressed=true]{background:var(--k);color:#101b46;font-weight:700}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags:empty{display:none}.tags button,.pill{max-width:100%;min-height:40px;padding:4px 14px;border:2px solid var(--rule);border-radius:20px;background:none;font-size:16px}.tags button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,44%),1fr));gap:26px 20px;margin-top:20px}.card{position:relative}.card a{display:block;color:inherit;text-decoration:none}.card .pic{aspect-ratio:1}.card h3{margin-top:11px;overflow-wrap:anywhere}
@@ -220,7 +221,7 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
 <style>
 #form{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px clamp(20px,4vw,56px);margin-top:18px}#form>div{display:grid;gap:20px;align-content:start}#form label>b,#form legend,.sheet label>b{display:block;margin-bottom:5px;font-weight:700}#form small{display:block;margin-top:5px;color:var(--dim);font-size:15.500px;line-height:1.400}#form .bad{color:var(--red)}fieldset{border:0;margin:0;padding:0}legend{padding:0}
 .guessnote{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 10px 10px 14px;border:2px dashed var(--blue);border-radius:12px}.guessnote span{flex:1;line-height:1.350}textarea.field{min-height:120px;resize:vertical;line-height:1.550}#f-ingredients,#f-steps{min-height:236px}.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds input{position:absolute;opacity:0}.kinds span{display:block;padding:8px 15px;border:2px solid var(--rule);border-radius:22px}.kinds input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}.kinds input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
-.tick{display:flex!important;align-items:center;gap:11px;min-height:44px;margin-top:8px}.tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blue)}#form summary{padding:6px 0;color:var(--blue);font-weight:600}
+.tick{display:flex!important;align-items:center;gap:11px;min-height:44px;margin-top:8px}.tick small{display:block;margin-top:2px;color:var(--dim);font-size:16px}.tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blue)}#form summary{padding:6px 0;color:var(--blue);font-weight:600}
 .drop{display:grid;place-items:center;gap:4px;min-height:150px;padding:18px;border:3px dashed var(--rule);border-radius:14px;text-align:center;color:var(--blue);font-weight:700}.drop.over{border-color:var(--tomato)}.drop small{font-weight:400}.drop:focus-within{border-color:var(--blue)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.shots:not(:empty){margin-bottom:10px}.shots figure{margin:0}.shots .shot{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)}.shots img{width:100%;height:100%;object-fit:cover}.shots .busy img{opacity:.35}.shots figcaption,.shots .cover{position:absolute;inset:auto 0 0;border:0;padding:6px 8px;background:#101b46cc;color:#fff;font-size:14px;min-height:34px;text-align:center;width:100%}.shots .x{position:absolute;top:4px;right:4px;background:#fff;color:#101b46;border-radius:50%;width:38px;height:38px}.shots .tick{font-size:15px;line-height:1.250;margin-top:4px}
 .bad{color:var(--red);font-weight:700}#preview{margin-top:8px}#preview table{width:100%;border-collapse:collapse;font-size:16px}#preview td{padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}.save{position:sticky;bottom:0;z-index:3;grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:10px!important;align-items:center;padding:12px 0;background:var(--bg);border-top:3px solid var(--blue)}.save .last{margin-left:auto;color:var(--red);background:none}
@@ -266,7 +267,7 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
 .tonight{background:linear-gradient(90deg,var(--cobalt) 42%,#1d41b500 62%),var(--stamps) var(--cobalt);color:#fff;overflow:hidden}.tonight>div{max-width:1240px;margin:0 auto;padding:26px max(16px,4vw);display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:24px;align-items:center;min-height:330px}.tonight h1{font-size:clamp(34px,5.600vw,60px);margin:6px 0 14px;overflow-wrap:anywhere}.tonight p{font-size:19px;font-weight:600}
 .tonight .facts{color:#fff;font-size:18px;margin:0 0 20px}.tonight .plate{width:min(470px,112%);margin:-70px -30px -90px auto;font-size:60px}.weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}.rule{margin:-6px 0 18px;color:var(--dim);font-size:16px}.rule:empty{display:none}.rule .link{min-height:44px;margin:-10px 0;padding:0}.weekbar h2{margin-right:auto;display:flex;align-items:center;gap:2px}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 clamp(24px,4vw,56px)}
 .day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0;border-top:2px solid var(--rule);min-height:104px}.day time{color:var(--dim);font-size:16px;line-height:1.200;padding-top:6px}.day time b{display:block;font:700 32px/1.050 var(--head);color:var(--blue)}.slot{display:flex;align-items:center;gap:4px}.slot+.slot{margin-top:8px}
-.slot>.dish{flex:1;display:grid;grid-template-columns:68px minmax(0,1fr);gap:13px;align-items:center;min-height:70px;padding:0;border:0;background:none;text-align:left}.slot .plate{width:68px;font-size:13px}.slot b{display:block;font:700 20px/1.120 var(--head);overflow-wrap:anywhere}.slot small{display:block;margin-top:3px;color:var(--dim);font-size:15.500px;line-height:1.300}.hole{width:62px;aspect-ratio:1;margin:3px;border:3px dashed var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--blue)}.slot .plain{font-weight:600;font-size:18px;line-height:1.200;color:var(--blue)}
+.slot>.dish{flex:1;display:grid;grid-template-columns:68px minmax(0,1fr);gap:13px;align-items:center;min-height:70px;padding:0;border:0;background:none;text-align:left}.slot .plate{width:68px;font-size:13px}.slot b{display:block;font:700 20px/1.120 var(--head);overflow-wrap:anywhere}.slot small{display:block;margin-top:3px;color:var(--dim);font-size:15.500px;line-height:1.300}.hole{width:62px;aspect-ratio:1;margin:3px;border:3px dashed var(--rule);border-radius:50%;display:grid;place-items:center;color:var(--blue)}.dish.left{position:relative}.dish.left .plate{transform:scale(.84)}.boxed{position:absolute;z-index:1;left:42px;top:50%;margin-top:6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--butter);color:#101b46}.boxed .i{width:18px;height:18px}.slot .plain{font-weight:600;font-size:18px;line-height:1.200;color:var(--blue)}
 @media(max-width:600px){.tonight{background-image:linear-gradient(0deg,var(--cobalt) 48%,#1d41b500 66%),var(--stamps)}.tonight>div{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:0;min-height:0}.tonight .plate{order:-1;width:74%;margin:-15% -13% 0 auto}.weekbar .btn{flex:1 1 auto;padding-inline:12px}.weekbar h2{flex-basis:100%}}
 </style>
 <section id="v-week" class="view" hidden><div id="tonight"></div><div class="wrap"><div class="weekbar" id="weekbar"></div><p class="rule" id="weekrule"></p><div class="days" id="days"></div></div></section>
@@ -283,7 +284,7 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
   <div id="listhead"></div>
   <form class="add" id="add" autocomplete="off"><input id="add-text" class="field" data-ph="addPh" data-al="addA" enterkeyhint="done"><button class="btn go" id="add-go"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="addToList"></span></button><button type="button" class="btn" data-a="addnote"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg><span data-t="asNote"></span></button></form>
   <ul class="memos" id="memos" data-al="notes"></ul>
-  <div id="ask"></div><div class="pad" id="pad"></div><div id="cart"></div><div class="quiet" id="nolist" hidden></div>
+  <div id="ask"></div><div id="way"></div><div class="pad" id="pad"></div><div id="cart"></div><div class="quiet" id="nolist" hidden></div>
 </div></section>
 
 <!-- ========== GOOGLE DRIVE ========== -->
@@ -318,7 +319,7 @@ dialog{width:min(520px,calc(100% - 24px));max-height:88%;margin:auto;padding:0;b
 .sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.need .pick span{border-style:solid;border-color:var(--rule);color:var(--ink);text-decoration:none;padding-left:14px}.need .pick .i{display:none}.need .pick input:checked+span{padding-left:10px}.need .pick input:checked+span .i{display:block}.week7{display:flex;gap:6px}.week7 button{flex:1;min-height:46px;padding:0;border:2px solid var(--rule);border-radius:10px;background:none;font-weight:600}.week7 button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}#rules fieldset>p{margin-top:8px;font-size:16px;line-height:1.400}#rules h3{margin:18px 0 9px;font-size:18px}.pill.maybe{border-style:dashed;border-color:var(--dim)}.pill small{margin-left:7px;color:var(--dim);font-size:14.500px}.btn.maybe{box-shadow:none;outline:2px dashed var(--dim);outline-offset:-2px}#tune legend{margin-bottom:8px}#tune header+.tick{margin:-8px 0 0}#cheers header+div{margin-top:-14px}#tune .kinds span{padding:9px 15px}
 .stick{position:sticky;bottom:0;margin:0 -22px -24px;padding:14px 22px 24px;background:var(--bg);border-top:2px solid var(--rule)}.ringing{justify-items:center;text-align:center}.ringing>.i{width:84px;height:84px;color:var(--red);animation:shake .5s infinite}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}.ringing h2{font-size:34px}
 dialog.photo{width:auto;max-width:96%;max-height:96%;background:#0a1233}dialog.photo img{max-width:100%;margin:auto}dialog.photo .icon{position:fixed;right:18px;top:calc(18px + env(safe-area-inset-top,0px) + var(--lift));background:#fff;color:#101b46;border-radius:50%}
-#toast{position:fixed;left:50%;bottom:92px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px 8px 6px 18px;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;line-height:1.300}#toast span:last-child{padding-right:10px}#toast button{min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(min-width:760px){#toast{bottom:28px}}body:has(#timers:not([hidden])) #toast{margin-bottom:52px}
+#toast{position:fixed;left:50%;bottom:92px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px 8px 6px 18px;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;line-height:1.300}#toast span:last-child{padding-right:10px}#toast span{flex:1 1 auto}#toast button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(min-width:760px){#toast{bottom:28px}}body:has(#timers:not([hidden])) #toast{margin-bottom:52px}
 @media(max-width:600px){dialog:not(.photo){width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}.short dialog:not(.photo){width:calc(100% - 20px);margin:auto auto 10px;border-radius:20px}.sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)*var(--low))}.stick{margin-bottom:calc(-24px - env(safe-area-inset-bottom,0px)*var(--low));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)*var(--low))}}
 </style>
 <dialog id="sheet"></dialog>
@@ -598,6 +599,22 @@ const SAY = {
   settings: ['Settings', 'Einstellungen', 'Ustawienia'],
   language: ['Language', 'Sprache', 'Język'],
   close: ['Close', 'Schließen', 'Zamknij'],
+  storeOur: ['Our store', 'Unser Laden', 'Nasz sklep'],
+  storeLine: ['In the order of:', 'In der Reihenfolge von:', 'W kolejności jak tu:'],
+  storeHint: ['Tick things off as you find them, and the list learns the way through your store.', 'Hakt beim Einkaufen gleich ab, dann lernt die Liste den Weg durch euren Laden.', 'Odhaczajcie od razu podczas zakupów, a lista nauczy się drogi przez Wasz sklep.'],
+  storeMore: ['How it works', 'So geht das', 'Jak to działa'],
+  storeT: ['The way through your store', 'Der Weg durch euren Laden', 'Droga przez Wasz sklep'],
+  storeText: ['The app remembers in which order you tick things off and sorts the next list the same way. Every store has its own order.', 'Die App merkt sich, in welcher Reihenfolge ihr abhakt, und sortiert die nächste Liste genauso. Jeder Laden hat seine eigene Reihenfolge.', 'Aplikacja zapamiętuje, w jakiej kolejności odhaczacie zakupy, i tak samo układa następną listę. Każdy sklep ma własną kolejność.'],
+  storeTrips: ['Shopping trips learned from: {n}', 'Gelernt aus so vielen Einkäufen: {n}', 'Zapamiętane zakupy: {n}'],
+  storeNew: ['Nothing learned yet', 'Noch nichts gelernt', 'Jeszcze nic nie zapamiętano'],
+  storeLearned: ['Got it. The next list follows your way through the store.', 'Gemerkt. Die nächste Liste folgt eurem Weg durch den Laden.', 'Zapamiętane. Następna lista pójdzie Waszą drogą przez sklep.'],
+  storeAdd: ['Add another store', 'Noch einen Laden anlegen', 'Dodaj inny sklep'],
+  storeRename: ['Rename this store', 'Diesen Laden umbenennen', 'Zmień nazwę sklepu'],
+  storeForget: ['Forget this order', 'Reihenfolge vergessen', 'Zapomnij tę kolejność'],
+  storeForgot: ['Forgotten. The list is in the usual order again.', 'Vergessen. Die Liste ist wieder in der üblichen Reihenfolge.', 'Zapomniane. Lista ma znów zwykłą kolejność.'],
+  storeDrop: ['Remove this store', 'Diesen Laden entfernen', 'Usuń ten sklep'],
+  stuckT: ['Another window is in the way', 'Ein anderes Fenster ist im Weg', 'Inne okno blokuje aplikację'],
+  stuckText: ['The app is also open in a browser tab that has gone to sleep and is holding on to your list. Close that tab, and it goes on here by itself.', 'Die App ist auch in einem Browser-Tab offen, der eingeschlafen ist und eure Liste festhält. Schließt diesen Tab, dann geht es hier von selbst weiter.', 'Aplikacja jest też otwarta w karcie przeglądarki, która zasnęła i trzyma Waszą listę. Zamknijcie tę kartę, a tutaj wszystko ruszy samo.'],
   opening: ['Opening your recipe box', 'Rezeptkiste wird geöffnet', 'Otwieram pudełko z przepisami'],
 
   /* recipes */
@@ -822,6 +839,18 @@ const SAY = {
   pickDish: ['Pick a dish', 'Gericht aussuchen', 'Wybierz danie'],
   searchDishes: ['Search your dishes', 'Gerichte suchen', 'Szukaj dań'],
   leftovers: ['Leftovers', 'Reste', 'Resztki'],
+  leftOn: ['Leftovers for {d}', 'Reste für {d}', 'Resztki na {d}'],
+  leftFrom: ['Leftovers: {t}', 'Reste: {t}', 'Resztki: {t}'],
+  leftOff: ['Tap to take them off again', 'Antippen, um sie wieder rauszunehmen', 'Stuknij, żeby je usunąć'],
+  leftFree: ['Nothing to cook, nothing to buy', 'Nichts zu kochen, nichts zu kaufen', 'Nic do gotowania, nic do kupienia'],
+  leftNothing: ['Nothing to cook, nothing to buy.', 'Nichts zu kochen, nichts zu kaufen.', 'Nic do gotowania, nic do kupienia.'],
+  leftYesterday: ['Leftovers from yesterday', 'Reste von gestern', 'Resztki z wczoraj'],
+  leftMove: ['{t} moves to {d}.', '{t} rutscht auf {d}.', '{t} przechodzi na {d}.'],
+  leftMoves: ['{n} dinners move back.', '{n} Gerichte rutschen nach hinten.', 'Przesunięte na później: {n}.'],
+  leftDone: ['Leftovers planned for {d}.', 'Reste für {d} eingeplant.', 'Zaplanowane resztki na {d}.'],
+  leftAlways: ['Always plan this dish for two days', 'Dieses Gericht immer für zwei Tage planen', 'Zawsze planuj to danie na dwa dni'],
+  bigTick: ['Enough for two days', 'Reicht für zwei Tage', 'Starcza na dwa dni'],
+  bigHint: ['The next day is then planned as leftovers.', 'Am nächsten Tag stehen dann Reste im Plan.', 'Następnego dnia w planie będą wtedy resztki.'],
   eatingOut: ['Eating out', 'Auswärts essen', 'Jemy na mieście'],
   noDish: ['No dish matches that.', 'Kein Gericht passt dazu.', 'Żadne danie nie pasuje.'],
   noOther: ['There is no other dish of that kind yet.', 'Es gibt noch kein anderes Gericht dieser Art.', 'Nie ma jeszcze innego dania tego rodzaju.'],
@@ -1832,7 +1861,7 @@ function mealHistory(plan, today) {
   const seen = new Map();
   for (const [date, d] of plan) {
     if (date > today) continue;
-    for (const x of d.dishes || []) if (x.recipe) {
+    for (const x of d.dishes || []) if (x.recipe && !x.left) {                /* leftovers don't count as cooking it again */
       const h = seen.get(x.recipe) || {last: '', times: 0};
       h.times++;
       if (date > h.last) h.last = date;
@@ -2394,17 +2423,21 @@ function feastPicks(open, pool, planned, history) {
   return picks;
 }
 /* ---- A whole week. Deals a few times and keeps the first hand that breaks no rule ---- */
+/* A dish that is enough for two days gets the next day too, if that one is to be filled as well: "rest" says which day it was cooked */
 function dealWeek(open, {pool, planned, used, before = new Map(), free, history, today, random = Math.random}) {
   const feasts = feastPicks(open, pool, planned, history), every = pool.filter(r => !onlyFeast(r)); let best = null;
   for (let hand = 0; hand < 40 && best?.broken !== 0; hand++) {
-    const picks = new Map(feasts), taken = new Set([...used, ...[...feasts.values()].map(r => r.id)]); let broken = 0;
+    const picks = new Map(feasts), rest = new Map(), taken = new Set([...used, ...[...feasts.values()].map(r => r.id)]); let broken = 0;
     const near = date => [-3, -2, -1, 1, 2, 3].flatMap(n => { const d = addDays(date, n); return (picks.has(d) ? [picks.get(d)] : open.includes(d) ? [] : planned(d)).map(r => [Math.abs(n), r]); });
     const days = open.filter(d => !picks.has(d));
     for (const date of [...days.filter(d => hasTime(d, free)), ...days.filter(d => !hasTime(d, free))]) {
+      if (picks.has(date)) continue;
       const got = smartPick(every, date, {near: near(date), used: taken, not: before.get(date), free, history, today, random});
-      if (got.dish) { picks.set(date, got.dish); taken.add(got.dish.id); broken += got.broken; }
+      if (!got.dish) continue;
+      picks.set(date, got.dish); taken.add(got.dish.id); broken += got.broken;
+      const next = addDays(date, 1); if (got.dish.big && open.includes(next) && !picks.has(next)) { picks.set(next, got.dish); rest.set(next, date); }
     }
-    if (!best || broken < best.broken) best = {picks, broken};
+    if (!best || broken < best.broken) best = {picks, rest, broken};
   }
   return best;
 }
@@ -2423,14 +2456,15 @@ const plannedOn = d => dishes(d).filter(x => data.recipes.has(x.recipe)).map(x =
 function shuffleWeek() {
   const today = todayKey(), days = weekDays().filter(d => d >= today), pool = recipes().filter(inShuffle);
   if (!pool.length) return toast(t('noShuffle'));
-  const open = days.filter(d => { const x = dishes(d); return !x.length || (x.length === 1 && x[0].recipe && !x[0].keep); });
+  const loose = d => { const x = dishes(d); return !x.length || (x.length === 1 && !!x[0].recipe && !x[0].keep && (!x[0].left || (days.includes(x[0].left) && loose(x[0].left)))); }, open = days.filter(loose);
   if (!open.length) return toast(t('allPinned'));
   const used = new Set(), gone = new Set();
   for (let i = -6; i < 13; i++) { const d = addDays(days[0], i); if (!open.includes(d)) dishes(d).forEach(x => x.recipe && used.add(x.recipe)); }
-  const {picks} = dealWeek(open, {pool, planned: plannedOn, used, before: new Map(open.map(d => [d, dishes(d)[0]?.recipe])), free: freeDays(), history: pastMeals(), today});
-  const edits = open.filter(d => picks.has(d)).map(d => { dishes(d).forEach(x => gone.add(x.id)); return planDoc(d, [newDish(picks.get(d), false)]); });
+  const {picks, rest} = dealWeek(open, {pool, planned: plannedOn, used, before: new Map(open.map(d => [d, dishes(d)[0]?.recipe])), free: freeDays(), history: pastMeals(), today});
+  const edits = open.filter(d => picks.has(d)).map(d => { dishes(d).forEach(x => gone.add(x.id)); const r = picks.get(d); if (rest.has(d)) return planDoc(d, [leftDish(newDish(r, false), rest.get(d), false)]); const x = newDish(r, false); if ([...rest.values()].includes(d) && twoDays(x)) Object.assign(x, {serves: x.serves * 2, twice: true}); return planDoc(d, [x]); });
   if (!edits.length) return toast(t('noShuffle'));
-  change([...edits, ...unlist(gone)], t('shuffled', {n: edits.length}));
+  for (const d of open) for (const x of dishes(d)) { const has = leftOf(d, x); if (has && !open.includes(has[0])) edits.push(planDoc(has[0], dishes(has[0]).filter(y => y.id !== has[1].id))); }      /* leftovers of a dish that is no longer cooked */
+  change([...edits, ...unlist(gone)], t('shuffled', {n: picks.size - rest.size}));
 }
 /* One dish for one day, by the same rules */
 function dealFor(date, pool, not) {
@@ -2451,13 +2485,14 @@ function popRules() {
   const group = (title, list, known = effortKnown, more = () => '') => list.length ? `<div><h3>${title}</h3><div class="picks">${list.map(r => `<button type="button" class="pill ${known(r) ? '' : 'maybe'}" data-a="tune" data-id="${r.id}" data-back="1">${esc(view(r).title)}${more(r)}</button>`).join('')}</div></div>` : '';
   pop(`<div class="sheet" id="rules">${sheetHead(t('rulesT'), t('rulesText'))}
     <fieldset><legend>${t('timeQ')}</legend><div class="week7">${t('days7').split(',').map((d, i) => { const n = (i + 1) % 7; return `<button type="button" data-a="freeday" data-d="${n}" id="fd-${n}" aria-pressed="${free.includes(n)}" aria-label="${dayName(addDays('2026-12-20', n), {weekday: 'long'})}">${d}</button>`; }).join('')}</div><p class="dim">${t('timeHint')}</p></fieldset>
-    <fieldset><legend>${t('yourDishes')}</legend><p class="dim">${t('dashedDishes')}</p>${EFFORTS.map(e => group(t('effort_' + e), year.filter(r => effortOf(r) === e))).join('')}${group(t('onlySeason'), on.filter(r => seasonOf(r).length), seasonKnown, r => `<small>${seasonOf(r).map(s => t(s)).join(', ')}</small>`)}${group(t('notIn'), all.filter(r => !inShuffle(r) && r.kind === 'Main'), () => true)}</fieldset></div>`);
+    <fieldset><legend>${t('yourDishes')}</legend><p class="dim">${t('dashedDishes')}</p>${EFFORTS.map(e => group(t('effort_' + e), year.filter(r => effortOf(r) === e))).join('')}${group(t('onlySeason'), on.filter(r => seasonOf(r).length), seasonKnown, r => `<small>${seasonOf(r).map(s => t(s)).join(', ')}</small>`)}${group(t('bigTick'), all.filter(r => r.big), () => true)}${group(t('notIn'), all.filter(r => !inShuffle(r) && r.kind === 'Main'), () => true)}</fieldset></div>`);
 }
 function popTune(id, back = '') {
   const r = recipe(id), s = seasonOf(r), guess = `<span class="tag">${t('guessTag')}</span>`;
   const pill = (type, what, v, on, text) => `<label><input type="${type}" name="tune-${what}" data-tune="${what}" value="${v}" id="tu-${v || 'any'}" ${on ? 'checked' : ''}><span>${text}</span></label>`;
   pop(`<div class="sheet" id="tune" data-id="${id}" data-back="${back}">${sheetHead(view(r).title)}
     <label class="tick"><input type="checkbox" data-tune="in" id="tu-in" ${inShuffle(r) ? 'checked' : ''}><span>${t('inShuffle')}</span></label>
+    <label class="tick"><input type="checkbox" data-tune="big" id="tu-big" ${r.big ? 'checked' : ''}><span>${t('bigTick')}<small>${t('bigHint')}</small></span></label>
     <fieldset><legend>${t('longQ')}</legend>${effortKnown(r) ? '' : guess}<div class="kinds">${EFFORTS.map(e => pill('radio', 'effort', e, effortOf(r) === e, t('effort_' + e))).join('')}</div></fieldset>
     <fieldset><legend>${t('whenQ')}</legend>${!seasonKnown(r) && s.length ? guess : ''}<div class="kinds">${pill('checkbox', 'season', '', !s.length, t('anyTime'))}${[...SEASONS, ...FEASTS].map(x => pill('checkbox', 'season', x, s.includes(x), t(x))).join('')}</div></fieldset>
     <button class="btn go" data-a="${back ? 'rules' : 'shut'}">${t('done')}</button></div>`);
@@ -2469,6 +2504,7 @@ function saveTune(el) {
   if (what === 'effort') next.effort = el.value;
   if (what === 'season') Object.assign(next, {season: !el.value ? [] : el.checked ? [...s, el.value] : s.filter(x => x !== el.value), shuffle: inShuffle(now)});
   if (what === 'in') Object.assign(next, {season: s, shuffle: el.checked});
+  if (what === 'big') { if (el.checked) next.big = true; else delete next.big; }
   change([['recipes/' + id, next]]); const y = sheet.scrollTop; popTune(id, back); sheet.scrollTop = y; document.getElementById(el.id)?.focus({preventScroll: true});
 }
 const shuffleActs = {
@@ -2479,29 +2515,236 @@ const shuffleActs = {
 </script>
 <script>
 /* ============================================================
+   LEFTOVERS
+   You cook big, and the next day there is still some. That day
+   needs no new dish then, and nothing from the store.
+   In the plan, leftovers are a dish with "left": the day it was
+   cooked. A recipe with "big" is always planned for two days.
+   ============================================================ */
+const leftDish = (d, date, keep) => ({id: newId(), recipe: d.recipe, title: d.title, serves: null, keep, listed: true, left: date});
+/* The leftovers of a planned dish: [day, dish], or nothing */
+function leftOf(date, d) {
+  if (!d?.recipe || d.left) return null;
+  for (let n = 1; n < 5; n++) { const day = addDays(date, n), x = dishes(day).find(x => x.left === date && x.recipe === d.recipe); if (x) return [day, x]; }
+  return null;
+}
+/* Cooking for two days: if you plan for a number of people, the amounts are doubled, on the grocery list too */
+function serveEdits(date, id, serves, more = {}) {
+  const d = dishes(date).find(x => x.id === id), k = d.serves && serves ? serves / d.serves : 1;
+  return [editDish(date, id, x => Object.assign(x, {serves}, more)), ...(k === 1 ? [] : items().filter(g => !g.done && g.parts.some(p => p.dish === id)).map(({id: gid, ...g}) => ['groceries/' + gid, {...g, parts: g.parts.map(p => p.dish === id && p.amount != null ? {...p, amount: p.amount * k} : p)}]))];
+}
+const twoDays = d => !!(d.serves && people());
+
+/* "for Thursday", and further away "for Monday, Jan 25". In Polish some days change their ending: na środę */
+const forDay = k => (daysBetween(todayKey(), k) > 6 ? dayName(k, {weekday: 'long', month: 'short', day: 'numeric'}) : nearDay(k)).replace(/^(środ|sobot|niedziel)a/, '$1ę');
+const labelOf = d => d.left ? t('leftFrom', {t: nameOf(d)}) : nameOf(d);
+/* Usually the next day. If you eat out then, or it is a holiday with its own dish, one of the two days after. Later than that they are no longer good */
+const leftDay = date => [1, 2, 3].map(n => addDays(date, n)).find(k => k >= todayKey() && !dishes(k).some(x => (!x.recipe && x.say !== 'leftovers') || (!x.left && feastOn(k))));
+
+/* ---- Making room on the next day ----
+   What is planned there moves on to the next day, what is there moves on as well, and so on until a day is free.
+   Holidays, eating out and dishes you pinned stay where they are. Tells what would happen, without doing it. */
+function leftPlan(date, id) {
+  const d = dishes(date).find(x => x.id === id), day = leftDay(date), next = new Map([[day, [leftDish(d, date, true)]]]), moved = new Map(), queue = [];
+  const stays = (k, list) => !!feastOn(k) || list.some(x => !x.recipe || (x.left ? !moved.has(x.left + x.recipe) : x.keep && !x.listed));
+  const load = (k, list) => { if (list.length) { list.forEach(x => x.recipe && !x.left && moved.set(k + x.recipe, null)); queue.push([k, list]); } };
+  load(day, dishes(day).filter(x => x.say !== 'leftovers'));
+  for (let k = addDays(day, 1), n = 0; queue.length && n < 28; k = addDays(k, 1), n++) {
+    const there = dishes(k); if (there.length && stays(k, there)) continue;
+    const [from, list] = queue.shift(); load(k, there);
+    list.forEach(x => { if (x.recipe && !x.left) moved.set(from + x.recipe, k); });
+    next.set(k, list.map(x => x.left && moved.get(x.left + x.recipe) ? {...x, left: moved.get(x.left + x.recipe)} : x));
+  }
+  return {day, edits: [...next].map(([k, list]) => planDoc(k, list)), moves: [...next].slice(1).flatMap(([k, list]) => list.filter(x => !x.left).map(x => [nameOf(x), k]))};
+}
+const movesText = moves => !moves.length ? '' : moves.length === 1 ? t('leftMove', {t: moves[0][0], d: forDay(moves[0][1])}) : t('leftMoves', {n: moves.length});
+
+/* The button: leftovers on the next day, yes or no */
+function toggleLeft(date, id) {
+  const d = dishes(date).find(x => x.id === id); if (!d) return;
+  const has = leftOf(date, d); if (has) return change(noLeft(date, d), t('takenOff'));
+  if (!leftDay(date)) return;
+  const {day, edits, moves} = leftPlan(date, id), more = twoDays(d) && date > todayKey();
+  change([...serveEdits(date, id, more ? d.serves * 2 : d.serves, {keep: true, ...(more && {twice: true})}), ...edits], [t('leftDone', {d: forDay(day)}), movesText(moves)].filter(Boolean).join(' '));
+}
+/* Takes the leftovers off again */
+function noLeft(date, d) {
+  const has = leftOf(date, d); if (!has) return [];
+  return [planDoc(has[0], dishes(has[0]).filter(x => x.id !== has[1].id)), ...(d.twice ? serveEdits(date, d.id, Math.max(1, Math.round(d.serves / 2)), {twice: false}) : [])];
+}
+/* A dish leaves its day. Its leftovers go with it, and if it was leftovers itself, the dish they came from is cooked for one day again */
+function without(date, id) {
+  const d = dishes(date).find(x => x.id === id); if (!d) return [];
+  if (!d.left) { const has = leftOf(date, d); return has ? [planDoc(has[0], dishes(has[0]).filter(x => x.id !== has[1].id))] : []; }
+  const from = dishes(d.left).find(x => x.recipe === d.recipe && !x.left);
+  return from?.twice && d.left > todayKey() ? serveEdits(d.left, from.id, Math.max(1, Math.round(from.serves / 2)), {twice: false}) : [];
+}
+/* A dish that is always enough for two days brings its leftovers along, if the next day is free */
+function bringLeft(date, dish, gone = []) {
+  if (!dish.recipe || dish.left || !data.recipes.get(dish.recipe)?.big) return [];
+  const day = addDays(date, 1), free = new Map(gone).get('plan/' + day); if (free === undefined ? dishes(day).length : free) return [];
+  if (twoDays(dish)) Object.assign(dish, {serves: dish.serves * 2, twice: true});
+  return [planDoc(day, [leftDish(dish, date, dish.keep)])];
+}
+/* What was cooked in the days before and may still be there */
+const maybeLeft = date => [1, 2, 3].flatMap(n => { const day = addDays(date, -n); return dishes(day).filter(x => x.recipe && !x.left && data.recipes.has(x.recipe) && !leftOf(day, x)).map(x => ({...x, date: day})); }).slice(0, 3);
+const leftText = (d, date) => daysBetween(d.left, date) === 1 && date === todayKey() ? t('leftYesterday') : t('leftovers');
+
+/* The two rows in a planned dish's pop-up */
+function leftRows(date, d) {
+  const has = leftOf(date, d); if (!has && !leftDay(date)) return '';
+  const at = `data-date="${date}" data-id="${d.id}"`, big = !!data.recipes.get(d.recipe)?.big;
+  return `<button data-a="leftover" ${at} aria-pressed="${!!has}" id="lo-${d.id}">${icon(has ? 'check' : 'left')}<span>${t('leftOn', {d: forDay(has ? has[0] : leftDay(date))})}<small>${esc(has ? t('leftOff') : movesText(leftPlan(date, d.id).moves) || t('leftFree'))}</small></span></button>
+    ${has || big ? `<button data-a="always" ${at} aria-pressed="${big}" id="al-${d.id}">${icon(big ? 'check' : 'plus')}<span>${t('leftAlways')}</span></button>` : ''}`;
+}
+const leftActs = {
+  leftover({date, id}) { shut(); toggleLeft(date, id); },
+  always({date, id}) { const d = dishes(date).find(x => x.id === id), {big, ...r} = data.recipes.get(d.recipe); change([['recipes/' + d.recipe, big ? r : {...r, big: true}]]); popDish(date, id); },
+  putleft({date, swap, from, id}) { shut(); const d = dishes(from).find(x => x.id === id); if (d) change(putOn(date, leftDish(d, from, true), swap)); }
+};
+</script>
+<script>
+/* ============================================================
+   THE WAY THROUGH YOUR STORE
+   The app remembers in which order you tick things off while you
+   shop, and sorts the next list the same way: first the aisles,
+   then the things in each aisle. Both phones learn together.
+   More than one store? Each one has its own order.
+   ============================================================ */
+const storeIds = () => ['main', ...[...data.settings.keys()].filter(k => /^store-(?!main$)/.test(k)).map(k => k.slice(6))];
+const storeNow = () => { const id = recall('store', 'main'); return storeIds().includes(id) ? id : 'main'; };
+const storeOf = (id = storeNow()) => data.settings.get('store-' + id) || {};
+const storeName = id => storeOf(id).name || t('storeOur');
+
+/* ---- A trip to the store: what was ticked off on this phone, and when.  Each entry: [item, what, aisle, time] ----
+   After a break of twelve minutes a new one begins, so ticking things off at home doesn't mix with the store. */
+const BREAK = 12 * 60000;
+function noteTick(id, g, on, now = Date.now()) {
+  let trip = recall('trip', []);
+  if (trip.length && now - trip.at(-1)[3] > BREAK) { learnFrom(trip); trip = []; }
+  trip = trip.filter(x => x[0] !== id);
+  if (on && g.aisle !== 'home') trip.push([id, g.key, AISLES.includes(g.aisle) ? g.aisle : 'other', now]);
+  remember('trip', trip.length ? trip : null);
+  if (on && !toGet()) endTrip();
+}
+function endTrip() { const trip = recall('trip', []); remember('trip', null); if (trip.length) learnFrom(trip); }
+const oldTrip = () => { const trip = recall('trip', []); if (trip.length && Date.now() - trip.at(-1)[3] > BREAK) endTrip(); };
+function learnFrom(trip) {
+  const id = storeNow(), old = storeOf(id), next = learn(trip, old); if (!next) return;
+  change([['settings/store-' + id, next]], old.trips ? '' : t('storeLearned'), false);
+}
+
+/* ---- Learning ----
+   pairs: how often one aisle came before another ("veg>bread": 2.4). The newest trip counts most, so a rebuilt store is learned again.
+   spots: where in its aisle a thing usually comes, from 0 (first) to 1 (last), and how often that was seen. */
+function learn(trip, old = {}) {
+  let n = -1, before = -1e9;
+  const seen = trip.map(([, key, aisle, at]) => { if (at - before > 3000) n++; before = at; return {key, aisle, n}; });      /* ticked off right after each other: that was one moment */
+  if (n < 3 || trip.at(-1)[3] - trip[0][3] < 90000) return null;                                                              /* too little, or too quick to be a walk through a store */
+  const pairs = {...old.pairs}, spots = {...old.spots}, by = new Map();
+  for (const x of seen) by.set(x.aisle, [...(by.get(x.aisle) || []), x]);
+  const middle = [...by].map(([aisle, l]) => [aisle, l[l.length - 1 >> 1].n / 2 + l[l.length >> 1].n / 2]);
+  for (const [a, x] of middle) for (const [b, y] of middle) if (x < y) {
+    pairs[`${a}>${b}`] = Math.round(((pairs[`${a}>${b}`] || 0) * .75 + 1) * 100) / 100;
+    const less = Math.round((pairs[`${b}>${a}`] || 0) * 75) / 100; if (less > .05) pairs[`${b}>${a}`] = less; else delete pairs[`${b}>${a}`];
+  }
+  for (const l of by.values()) if (l.length > 1) l.forEach((x, i) => {
+    const [spot, times] = spots[x.key] || [0, 0], weight = Math.max(1 / (times + 1), .35);
+    delete spots[x.key]; spots[x.key] = [Math.round((spot * (1 - weight) + i / (l.length - 1) * weight) * 100) / 100, times + 1];
+  });
+  return {...old, trips: (old.trips || 0) + 1, pairs, spots: Object.fromEntries(Object.entries(spots).slice(-400))};
+}
+/* The order of the aisles that agrees with most of what was seen. Where nothing was seen yet, the usual order decides.
+   With ten aisles all possibilities can be compared: the best order of a few aisles is the best order of one less, plus one. */
+const waysKnown = new WeakMap();
+function wayOf(store) {
+  if (!store.pairs) return AISLES;
+  if (!waysKnown.has(store)) {
+    const list = AISLES.filter(a => a !== 'home'), n = list.length, p = store.pairs, all = 1 << n, best = new Float64Array(all).fill(-Infinity), last = new Int8Array(all);
+    const gain = list.map((a, i) => list.map((b, j) => (p[`${a}>${b}`] || 0) + (i < j ? .1 : 0)));
+    best[0] = 0;
+    for (let have = 0; have < all; have++) for (let j = 0; j < n; j++) if (!(have >> j & 1)) {
+      let sum = best[have]; for (let i = 0; i < n; i++) if (have >> i & 1) sum += gain[i][j];
+      if (sum > best[have | 1 << j] + 1e-9) { best[have | 1 << j] = sum; last[have | 1 << j] = j; }
+    }
+    const way = []; for (let have = all - 1; have; have ^= 1 << last[have]) way.unshift(list[last[have]]);
+    waysKnown.set(store, [...way, 'home']);
+  }
+  return waysKnown.get(store);
+}
+/* The things in one aisle, in the order you usually find them */
+const inWay = (list, spots = storeOf().spots || {}) => { const at = g => spots[g.key]?.[0] ?? .5; return list.sort((a, b) => at(a) - at(b) || shownName(a).localeCompare(shownName(b), lang)); };
+
+/* ---- On the screen ---- */
+function paintWay(left) {
+  const doc = storeOf(), more = storeIds().length > 1, link = `<button class="link" data-a="stores" id="way-b">${esc(storeName())}</button>`;
+  fill($('#way'), left > 1 && (doc.trips || more) ? `<p class="way">${t('storeLine')} ${link}</p>` : left > 3 ? `<p class="way">${t('storeHint')} <button class="link" data-a="stores" id="way-b">${t('storeMore')}</button></p>` : '');
+}
+function popStores(rename) {
+  const now = storeNow(), doc = storeOf(now), many = storeIds().length > 1;
+  const form = (id, label, value, button) => `<form id="${id}" autocomplete="off"><label><b>${label}</b><span class="row" style="flex-wrap:nowrap"><input class="field" id="${id}-name" maxlength="40" value="${esc(value)}" enterkeyhint="done"><button class="btn go">${button}</button></span></label></form>`;
+  pop(`<div class="sheet" id="stores">${sheetHead(t('storeT'), t('storeText'))}
+    <div class="opts">${storeIds().map(id => `<button data-a="tostore" data-id="${id}" id="st-${id}" aria-pressed="${id === now}"><span>${esc(storeName(id))}<small>${storeOf(id).trips ? t('storeTrips', {n: storeOf(id).trips}) : t('storeNew')}</small></span>${id === now ? icon('check') : ''}</button>`).join('')}</div>
+    ${rename ? form('storename', t('storeRename'), doc.name || '', t('save')) : form('storeadd', t('storeAdd'), '', t('addShort'))}
+    <div class="row">${rename ? '' : `<button class="btn" data-a="namestore">${icon('edit')}${t('storeRename')}</button>`}${doc.trips ? `<button class="btn" data-a="forgetway">${t('storeForget')}</button>` : ''}${many && now !== 'main' ? `<button class="btn" data-a="dropstore">${icon('bin')}${t('storeDrop')}</button>` : ''}</div></div>`);
+  if (rename) $('#storename-name').focus();
+}
+function saveStore(f) {
+  const el = f.querySelector('.field'), name = el.value.trim(); if (!name) return el.focus();
+  if (f.id === 'storename') change([['settings/store-' + storeNow(), {...storeOf(), name}]]);
+  else { endTrip(); const id = newId(); remember('store', id); change([['settings/store-' + id, {name}]]); }
+  popStores();
+}
+const wayActs = {
+  stores() { popStores(); },
+  tostore({id}) { endTrip(); remember('store', id); popStores(); draw(); },
+  namestore() { popStores(true); },
+  forgetway() { const {trips, pairs, spots, ...rest} = storeOf(); shut(); change([['settings/store-' + storeNow(), Object.keys(rest).length ? rest : null]], t('storeForgot')); },
+  dropstore() { const id = storeNow(), name = storeName(id); shut(); remember('store', 'main'); change([['settings/store-' + id, null]], t('deleted', {t: name})); }
+};
+</script>
+<script>
+/* ============================================================
    STORAGE
    Everything is saved in this browser first, so the app is quick
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-23.8';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-23.9';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
 
-/* ---- This browser's own storage ---- */
+/* ---- This browser's own storage ----
+   Every open window of the app shares it: on Android that is the app on the home screen and any Chrome tab with the same page.
+   They take turns. Android puts windows in the background to sleep, and one that falls asleep in the middle of its turn keeps
+   all the others waiting. That is why "commit" is there: it ends the turn at once, without waiting for the window itself. */
 const disk = {
   db: null, spare: {docs: new Map(), photos: new Map(), meta: new Map()},      /* "spare" is used if the browser offers no storage */
+  name: () => recall('shelf', 'wuerdingers-list'),
   open: () => new Promise((yes, no) => {
-    const r = indexedDB.open('wuerdingers-list', 1);
+    const r = indexedDB.open(disk.name(), 1); let late = false;
     r.onupgradeneeded = () => ['docs', 'photos', 'meta'].forEach(s => r.result.createObjectStore(s));
-    r.onsuccess = () => { disk.db = r.result; disk.db.onversionchange = () => disk.db.close(); yes(); };
+    r.onsuccess = () => { if (late) return r.result.close(); disk.db = r.result; disk.db.onversionchange = () => disk.db.close(); yes(); };
     r.onerror = () => no(r.error);
-    setTimeout(() => no('slow'), 5000);
+    setTimeout(() => { late = true; no('slow'); }, 10000);
   }),
   ask: (shelf, mode, job) => new Promise((yes, no) => {
-    const tx = disk.db.transaction(shelf, mode), q = job(tx.objectStore(shelf));
-    tx.oncomplete = () => yes(q.result); tx.onerror = tx.onabort = () => no(tx.error);
+    const tx = disk.db.transaction(shelf, mode), q = job(tx.objectStore(shelf)), over = end => () => { disk.answered(tx); end(); };
+    tx.oncomplete = over(() => yes(q.result)); tx.onerror = tx.onabort = over(() => no(tx.error));
+    tx.commit?.(); disk.waitFor(tx);
   }),
+  /* No answer for four seconds, although this window is awake? Then an older window of the app is in the way */
+  waiting: new Map(), late: new Set(),
+  waitFor(tx, n = 0) {
+    const from = Date.now();
+    disk.waiting.set(tx, setTimeout(() => {
+      const slept = document.hidden || Date.now() - from > 3500;            /* then it was this window that slept, and the count starts again */
+      if (slept || !n) disk.waitFor(tx, slept ? 0 : 1); else { disk.late.add(tx); store.blocked(true); }
+    }, 2000));
+  },
+  answered(tx) { clearTimeout(disk.waiting.get(tx)); disk.waiting.delete(tx); if (disk.late.delete(tx) && !disk.late.size) store.blocked(false); },
+  /* It is there, but can't be read any more? Then the app starts a new one, and everything comes back from Google */
+  async anew() { disk.db?.close(); disk.db = null; remember('shelf', 'wuerdingers-list-' + Date.now()); try { await disk.open(); } catch { store.broken = true; } },
   get: async (shelf, key) => disk.db ? disk.ask(shelf, 'readonly', s => s.get(key)) : disk.spare[shelf].get(key),
   put: async (shelf, key, value) => disk.db ? disk.ask(shelf, 'readwrite', s => s.put(value, key)) : void disk.spare[shelf].set(key, value),
   drop: async (shelf, key) => disk.db ? disk.ask(shelf, 'readwrite', s => s.delete(key)) : void disk.spare[shelf].delete(key),
@@ -2532,7 +2775,7 @@ async function call(job, extra = {}) {
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const store = {
-  ready: false, broken: false,
+  ready: false, broken: false, stuck: false,
   google: null,                    /* {link, key, sheet} once connected */
   pending: {},                     /* changes Google hasn't confirmed yet */
   since: 0, epoch: '',             /* the last change number we have seen, and from which spreadsheet */
@@ -2543,9 +2786,7 @@ const store = {
     store.changed = changed;
     const linked = window.CONNECTED;                        /* the page came from the family link, with everything already in it */
     try { await disk.open(); navigator.storage?.persist?.(); } catch { store.broken = !linked; }
-    for (const [path, value] of await disk.all('docs')) { const [box, id] = path.split('/'); data[box]?.set(id, value); }
-    const saved = await disk.get('meta', 'google') || {};
-    Object.assign(store, {google: saved.google || null, since: saved.since || 0, epoch: saved.epoch || '', pending: await disk.get('meta', 'pending') || {}});
+    try { await store.load(); } catch { await disk.anew(); await store.load(); }
     if (linked) { store.google = {...store.google, link: linked.link, key: linked.key}; if (linked.start) await store.digest(linked.start); }
     if (!store.google && !data.recipes.size && !(await disk.get('meta', 'started'))) await store.seed();
     store.ready = true;
@@ -2553,6 +2794,21 @@ const store = {
     changed();
     store.listen();
     if (store.google) { await store.sync(); store.update().catch(() => {}); }
+  },
+  async load() {
+    await store.reread();
+    const saved = await disk.get('meta', 'google') || {}, pending = await disk.get('meta', 'pending') || {};
+    Object.assign(store, {google: saved.google || recall('family', null), since: saved.since || 0, epoch: saved.epoch || '', pending, kept: Object.keys(pending).length});
+  },
+  async reread() {
+    const all = new Map(await disk.all('docs'));
+    for (const box of BOXES) for (const id of [...data[box].keys()]) if (!all.has(`${box}/${id}`)) data[box].delete(id);
+    for (const [path, value] of all) { const [box, id] = path.split('/'); data[box]?.set(id, value); }
+  },
+  /* Another window is in the way. The helper (sw.js) restarts the app's windows in the background, and if that isn't enough, the screen says what to do */
+  blocked(on) {
+    store.stuck = on; store.changed(); clearTimeout(store.nudge);
+    if (on) { navigator.serviceWorker?.controller?.postMessage('others'); store.nudge = setTimeout(() => store.blocked(store.stuck), 5000); }
   },
   /* The first time ever: the dishes that came with this file */
   async seed() {
@@ -2573,7 +2829,7 @@ const store = {
         for (const k in base || {}) if (!(k in next)) set[k] = null;
       }
       store.pending = {...store.pending, [path]: !next ? {gone: true} : !base || old?.whole ? {set, whole: true} : {set}};
-      disk.put('meta', 'pending', store.pending).catch(() => {});
+      store.kept = 1; disk.put('meta', 'pending', store.pending).catch(() => {});
       clearTimeout(store.soon); store.soon = setTimeout(store.sync, 400);
       store.tell('busy');
     }
@@ -2634,7 +2890,11 @@ const store = {
     store.pending = all; store.again = true;
     for (const id of await disk.keys('photos')) { const p = await disk.get('photos', id); if (p?.sent) await disk.put('photos', id, {...p, sent: false}); }
   },
-  keep: () => Promise.all([disk.put('meta', 'google', {google: store.google, since: store.since, epoch: store.epoch}), disk.put('meta', 'pending', store.pending)]).catch(() => {}),
+  keep() {
+    const n = store.waiting(), both = n || store.kept; store.kept = n;       /* nothing waiting, before or now? Then leave alone what another window may have noted there */
+    remember('family', store.google);                                       /* a second note of the connection, in case the storage gets lost */
+    return Promise.all([disk.put('meta', 'google', {google: store.google, since: store.since, epoch: store.epoch}), both && disk.put('meta', 'pending', store.pending)]).catch(() => {});
+  },
 
   /* First time: what is already in Google wins, what only this device has is sent there */
   async connect(link, key) {
@@ -2672,9 +2932,14 @@ const store = {
     document.addEventListener('visibilitychange', look);
     let beat = 0;
     setInterval(() => { beat++; if (route === 'groceries' || beat % 3 === 0) look(); }, 8000);       /* the grocery list checks more often */
-    try {                                                                                            /* two windows on the same computer */
-      store.channel = new BroadcastChannel('wuerdingers-list');
-      store.channel.onmessage = async e => { const path = String(e.data), [box, id] = path.split('/'), v = await disk.get('docs', path); if (data[box]) { v ? data[box].set(id, v) : data[box].delete(id); store.changed(); } };
+    try {                                                                                            /* two windows on the same device tell each other what changed */
+      let missed = false;
+      store.channel = new BroadcastChannel('wuerdingers-list-2');
+      store.channel.onmessage = async e => {
+        if (document.hidden) { missed = true; return; }                                            /* a window in the background catches up when you come back to it */
+        const path = String(e.data), [box, id] = path.split('/'), v = await disk.get('docs', path); if (data[box]) { v ? data[box].set(id, v) : data[box].delete(id); store.changed(); }
+      };
+      document.addEventListener('visibilitychange', async () => { if (!document.hidden && missed) { missed = false; await store.reread(); store.changed(); } });
     } catch {}
   },
 
@@ -2883,7 +3148,7 @@ if (hosted && 'serviceWorker' in navigator) {
 const homeActs = {
   later({k}) { remember(k, k === 'homeoff' ? ICON : true); draw(); },
   async install() { shut(); if (home.prompt) { home.prompt.prompt(); await home.prompt.userChoice.catch(() => {}); home.prompt = null; draw(); } else pop(`<div class="sheet">${sheetHead(t('homeTitle'), t('homeText'))}<p>${t(isApple ? 'homeIos' : 'homeOther')}</p></div>`); },
-  rejoin() { joinFamily(); },
+  rejoin() { store.google ? store.sync() : joinFamily(); },
   newaddress() { ui.newAddress = true; draw(); }
 };
 </script>
@@ -3264,11 +3529,11 @@ function paintRecipes() {
   $('#welcome').hidden = !!all.length; $('#box').hidden = !all.length;
   if (!all.length) {
     fill($('#hello-plate'), plateArt('empty'));
-    const join = hosted && store.ready && !store.google, busy = !store.ready || home.joining === 'busy';
-    $('#hello').textContent = !store.ready ? t('opening') : home.joining === 'busy' ? t('joining') : join ? t('joinTitle') : t('emptyTitle');
-    $('#hello-text').textContent = home.joining === 'bad' ? t('joinBad') : t(join ? 'joinText' : 'emptyText');
-    $('#hello-text').hidden = busy; $('#hello-buttons').hidden = busy || join; $('#rejoin').hidden = home.joining !== 'bad';
-    $('#j-form').hidden = busy || !join || home.joining === 'bad'; if (join) $('#hello-join').append($('#j-form'));
+    const join = hosted && store.ready && !store.google, first = store.ready && store.google && !store.epoch, bad = home.joining === 'bad' || (first && ['off', 'error'].includes(store.state)), busy = !store.ready || home.joining === 'busy' || (first && !bad);
+    $('#hello').textContent = store.stuck ? t('stuckT') : !store.ready ? t('opening') : busy ? t('joining') : join ? t('joinTitle') : bad ? t('joining') : t('emptyTitle');
+    $('#hello-text').textContent = t(store.stuck ? 'stuckText' : bad ? 'joinBad' : join ? 'joinText' : 'emptyText');
+    $('#hello-text').hidden = busy && !store.stuck; $('#hello-buttons').hidden = busy || join || bad; $('#rejoin').hidden = !bad;
+    $('#j-form').hidden = busy || !join || bad; if (join) $('#hello-join').append($('#j-form'));
     return;
   }
   const hint = hintNow(); $('#hint').hidden = !hint; fill($('#hint'), hint);
@@ -3521,13 +3786,13 @@ const bareDish = (title, i = 0) => ({title, kind: guessKind(title), shuffle: gue
    ============================================================ */
 const weekDays = () => Array.from({length: 7}, (_, i) => addDays(todayKey(), ui.week * 7 + i));
 const newDish = (r, keep) => ({id: newId(), recipe: r.id, title: data.recipes.get(r.id)?.title || r.title, serves: r.serves ? (['Main', 'Side', 'Breakfast'].includes(r.kind) && people()) || r.serves : null, keep, listed: null});
-const planned = (days, test) => days.filter(d => d >= todayKey()).flatMap(date => dishes(date).filter(x => x.recipe && !x.listed && data.recipes.has(x.recipe) && test(recipe(x.recipe))).map(x => ({...x, date})));
+const planned = (days, test) => days.filter(d => d >= todayKey()).flatMap(date => dishes(date).filter(x => x.recipe && !x.left && !x.listed && data.recipes.has(x.recipe) && test(recipe(x.recipe))).map(x => ({...x, date})));
 const unlisted = days => planned(days, buys), bare = days => planned(days, r => !buys(r));
 function paintWeek() {
   const days = weekDays(), today = todayKey(), first = !ui.week, list = first ? days.slice(1) : days, empty = !recipes().length;
   const ds = dishes(today), main = ds[0], known = main && data.recipes.has(main.recipe), r = main && (known ? view(recipe(main.recipe)) : {id: main.id, title: nameOf(main), photos: []});
   fill($('#tonight'), !first ? '' : `<div class="tonight"><div><div><p>${t('tonightLong', {d: dayName(today, {weekday: 'long', month: 'long', day: 'numeric'})})}</p>${main
-    ? `<h1>${esc(r.title)}</h1>${ds.length > 1 ? `<p style="margin-bottom:12px">${esc(t('with', {x: ds.slice(1).map(nameOf).join(', ')}))}</p>` : ''}${known ? facts(r, main.serves, whyOn(recipe(main.recipe), today)) : ''}<div class="row">${known && r.steps?.length ? `<a class="btn white" href="#cook-${main.recipe}">${icon('pot')}${t('cookNow')}</a>` : ''}${known ? `<a class="btn ${r.steps?.length ? 'clear' : 'white'}" href="#r-${main.recipe}">${t('seeRecipe')}</a>` : ''}<button class="btn clear" data-a="dish" data-date="${today}" data-id="${main.id}">${t('change')}</button></div>`
+    ? `<h1>${esc(r.title)}</h1>${main.left ? `<p style="margin-bottom:18px">${leftText(main, today)}. ${t('leftNothing')}</p>` : ''}${ds.length > 1 ? `<p style="margin-bottom:12px">${esc(t('with', {x: ds.slice(1).map(labelOf).join(', ')}))}</p>` : ''}${known && !main.left ? facts(r, main.serves, whyOn(recipe(main.recipe), today)) : ''}<div class="row">${known && !main.left && r.steps?.length ? `<a class="btn white" href="#cook-${main.recipe}">${icon('pot')}${t('cookNow')}</a>` : ''}${known ? `<a class="btn ${r.steps?.length && !main.left ? 'clear' : 'white'}" href="#r-${main.recipe}">${t('seeRecipe')}</a>` : ''}<button class="btn clear" data-a="dish" data-date="${today}" data-id="${main.id}">${t('change')}</button>${known && !main.left && (leftOf(today, main) || leftDay(today)) ? `<button class="btn clear" data-a="leftover" data-date="${today}" data-id="${main.id}" aria-pressed="${!!leftOf(today, main)}">${icon(leftOf(today, main) ? 'check' : 'left')}${t('leftOn', {d: forDay(leftOf(today, main)?.[0] || leftDay(today))})}</button>` : ''}</div>`
     : `<h1>${t('dinnerQ')}</h1><div class="row">${empty ? `<button class="btn white" data-a="add">${t('addFirst')}</button>` : `<button class="btn white" data-a="dealday" data-date="${today}">${icon('dice')}${t('surprise')}</button><button class="btn clear" data-a="choose" data-date="${today}">${t('pickDinner')}</button><button class="btn clear" data-a="fridgefor" data-date="${today}">${icon('fridge')}${t('fridge')}</button>`}</div>`}</div>
     ${known ? picture(r, 'bigplate') : `<span class="plate drawn">${plateArt('empty')}</span>`}</div></div>`);
   const short = k => dayName(k, {month: 'short', day: 'numeric'}), more = unlisted(days).length, wait = bare(days).length;
@@ -3538,8 +3803,8 @@ function paintWeek() {
     const day = dishes(date);
     return [date, `<div class="day"><time datetime="${date}">${dayName(date, {weekday: 'short'})}<b>${toDate(date).getDate()}</b></time><div>${day.map(d => {
       const has = data.recipes.has(d.recipe), r = has ? view(recipe(d.recipe)) : {id: d.id, title: nameOf(d), photos: []};
-      const note = [has && whyOn(recipe(d.recipe), date), r.minutes && minutesText(r.minutes), has && d.serves && t('serves', {n: d.serves}), has && isHeart(r) && t('byHeart'), d.listed && has && buys(r) && t('onList')].filter(Boolean).map((s, i) => i ? s.charAt(0).toLowerCase() + s.slice(1) : s).join(', ');
-      return `<div class="slot"><button class="dish" data-a="dish" data-date="${date}" data-id="${d.id}" id="d-${d.id}">${has ? picture(r, 'plate') : `<span class="plate drawn">${plateArt('empty')}</span>`}<span><b>${esc(r.title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</span></button>${has ? `<button class="icon" data-a="keep" data-date="${date}" data-id="${d.id}" id="p-${d.id}" aria-pressed="${!!d.keep}" aria-label="${esc(t('keepA', {t: r.title}))}" title="${esc(t('keepA', {t: r.title}))}">${icon('pin')}</button>` : ''}</div>`;
+      const note = d.left ? leftText(d, date) : [has && whyOn(recipe(d.recipe), date), r.minutes && minutesText(r.minutes), has && d.serves && t('serves', {n: d.serves}), has && isHeart(r) && t('byHeart'), d.listed && has && buys(r) && t('onList')].filter(Boolean).map((s, i) => i ? s.charAt(0).toLowerCase() + s.slice(1) : s).join(', ');
+      return `<div class="slot"><button class="dish ${d.left ? 'left' : ''}" data-a="dish" data-date="${date}" data-id="${d.id}" id="d-${d.id}">${d.left ? `<i class="boxed">${icon('left')}</i>` : ''}${has ? picture(r, 'plate') : `<span class="plate drawn">${plateArt('empty')}</span>`}<span><b>${esc(r.title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</span></button>${has ? `<button class="icon" data-a="keep" data-date="${date}" data-id="${d.id}" id="p-${d.id}" aria-pressed="${!!d.keep}" aria-label="${esc(t('keepA', {t: r.title}))}" title="${esc(t('keepA', {t: r.title}))}">${icon('pin')}</button>` : ''}</div>`;
     }).join('') || `<div class="slot"><button class="dish" data-a="choose" data-date="${date}" id="e-${date}"><span class="hole">${icon('plus')}</span><span class="plain">${t('pickDinner')}</span></button></div>`}</div></div>`];
   }));
 }
@@ -3602,7 +3867,8 @@ function paintGroceries() {
   fill($('#ask'), (more.length ? `<div class="ask"><p>${more.length === 1 ? esc(t('notYet1', {t: nameOf(more[0]), d: nearDay(more[0].date)})) : t('notYetN', {n: more.length})}</p><button class="btn go" data-a="listsoon">${t('addThem')}</button></div>` : '')
     + (wait.length ? `<div class="ask"><p>${t('bare')}</p><div class="row">${wait.map(d => `<button class="btn" data-a="need" data-date="${d.date}" data-id="${d.id}">${icon('plus')}${esc(nameOf(d))}</button>`).join('')}</div></div>` : ''));
   const row = g => { const from = forWhat(g), away = g.done && !ui.ticked.has(g.id), maybe = from && g.parts.every(p => p.guess); return `<li class="item ${maybe ? 'maybe' : ''}"><label><input type="checkbox" id="g-${g.id}" data-got="${g.id}" ${g.done ? 'checked' : ''}><span>${esc(g.shown)}${from && !away ? `<small>${esc(maybe ? t('suggestedFor', {t: from}) : from)}</small>` : ''}</span><b>${esc(g.text || totalText(g.parts))}</b></label>${away ? '' : `<button class="icon" data-a="item" data-id="${g.id}" id="i-${g.id}" aria-label="${esc(t('editA', {t: g.shown}))}">${icon('more')}</button>`}</li>`; };
-  rows($('#pad'), AISLES.map(a => [a, left.filter(g => (AISLES.includes(g.aisle) ? g.aisle : 'other') === a).sort((x, y) => x.shown.localeCompare(y.shown, lang))]).filter(([, l]) => l.length).map(([a, l]) => [a, `<section class="aisle"><h2>${t(a)}</h2><ul>${l.map(row).join('')}</ul></section>`]));
+  paintWay(left.filter(g => g.aisle !== 'home').length);
+  rows($('#pad'), wayOf(storeOf()).map(a => [a, inWay(left.filter(g => (AISLES.includes(g.aisle) ? g.aisle : 'other') === a))]).filter(([, l]) => l.length).map(([a, l]) => [a, `<section class="aisle"><h2>${t(a)}</h2><ul>${l.map(row).join('')}</ul></section>`]));
   fill($('#cart'), done.length ? `<section class="aisle done"><h2>${t('inCart')}</h2><ul>${done.map(row).join('')}</ul><button class="btn" data-a="clearcart" style="margin:16px 0 0 60px">${t('clearN', {n: done.length})}</button></section>` : '');
   $('#nolist').hidden = !!all.length || !!more.length || !!wait.length;
   if (!all.length) fill($('#nolist'), `<p>${store.ready ? t('nothing') : t('opening')}</p><a class="btn" href="#week">${t('planWeek')}</a>`);
@@ -3674,11 +3940,11 @@ function popSurprise() {                                  /* deals one dish from
   ui.deal = r.id;
 }
 function popPlan(id) {                                    /* which day should this dish go on? */
-  pop(`<div class="sheet">${sheetHead(t('planT', {t: view(recipe(id)).title}), t('whichDay'))}<div class="opts">${nextDays(14).map(d => { const now = dishes(d); return `<button data-a="puton" data-date="${d}" data-id="${id}"><span>${dayLabel(d)}${now.length ? `<small>${esc(now.map(nameOf).join(', '))}</small>` : ''}</span>${icon('plus')}</button>`; }).join('')}</div></div>`);
+  pop(`<div class="sheet">${sheetHead(t('planT', {t: view(recipe(id)).title}), t('whichDay'))}<div class="opts">${nextDays(14).map(d => { const now = dishes(d); return `<button data-a="puton" data-date="${d}" data-id="${id}"><span>${dayLabel(d)}${now.length ? `<small>${esc(now.map(labelOf).join(', '))}</small>` : ''}</span>${icon('plus')}</button>`; }).join('')}</div></div>`);
 }
 function popChoose(date, swap = '') {                     /* pick a dish for one day */
   pop(`<div class="sheet">${sheetHead(t('pickDish'), dayLabel(date))}<input id="pick-q" class="field" type="search" placeholder="${t('searchDishes')}" aria-label="${t('searchDishes')}" autocomplete="off" data-date="${date}" data-swap="${swap}">
-    <div class="row">${['leftovers', 'eatingOut'].map(k => `<button class="pill" data-a="putnote" data-date="${date}" data-swap="${swap}" data-say="${k}">${t(k)}</button>`).join('')}<button class="pill" data-a="fridgefor" data-date="${date}" data-swap="${swap}">${t('fridge')}</button></div><div class="opts" id="pick-list"></div></div>`);
+    <div class="row">${maybeLeft(date).map(x => `<button class="pill" data-a="putleft" data-date="${date}" data-swap="${swap}" data-from="${x.date}" data-id="${x.id}">${esc(t('leftFrom', {t: nameOf(x)}))}</button>`).join('')}${['leftovers', 'eatingOut'].map(k => `<button class="pill" data-a="putnote" data-date="${date}" data-swap="${swap}" data-say="${k}">${t(k)}</button>`).join('')}<button class="pill" data-a="fridgefor" data-date="${date}" data-swap="${swap}">${t('fridge')}</button></div><div class="opts" id="pick-list"></div></div>`);
   paintPicks();
 }
 function paintPicks() {
@@ -3689,8 +3955,8 @@ function paintPicks() {
 function popDish(date, id) {                              /* everything you can do with one planned dish */
   const d = dishes(date).find(x => x.id === id); if (!d) return shut();
   const has = data.recipes.has(d.recipe), at = `data-date="${date}" data-id="${id}"`;
-  pop(`<div class="sheet">${sheetHead(nameOf(d), dayLabel(date))}${has ? `<div class="row" style="justify-content:space-between"><a class="btn go" href="#r-${d.recipe}" data-a="shut">${t('seeRecipe')}</a>${d.serves ? `<span class="stepper"><button class="icon" data-a="dishserve" ${at} data-by="-1" id="ds-less" aria-label="${t('fewer')}">${icon('minus')}</button><b>${t('servings', {n: d.serves})}</b><button class="icon" data-a="dishserve" ${at} data-by="1" id="ds-more" aria-label="${t('more')}">${icon('plus')}</button></span>` : ''}</div>` : ''}
-    <div class="opts"><button data-a="redeal" ${at}>${icon('dice')}<span>${t('else1')}</span></button><button data-a="choose" data-date="${date}" data-swap="${id}">${icon('find')}<span>${t('else2')}</span></button><button data-a="fridgefor" data-date="${date}" data-swap="${id}">${icon('fridge')}<span>${t('fromFridge')}</span></button><button data-a="choose" data-date="${date}">${icon('plus')}<span>${t('second')}</span></button>
+  pop(`<div class="sheet">${sheetHead(labelOf(d), dayLabel(date))}${has ? `<div class="row" style="justify-content:space-between"><a class="btn go" href="#r-${d.recipe}" data-a="shut">${t('seeRecipe')}</a>${d.serves ? `<span class="stepper"><button class="icon" data-a="dishserve" ${at} data-by="-1" id="ds-less" aria-label="${t('fewer')}">${icon('minus')}</button><b>${t('servings', {n: d.serves})}</b><button class="icon" data-a="dishserve" ${at} data-by="1" id="ds-more" aria-label="${t('more')}">${icon('plus')}</button></span>` : ''}</div>` : ''}
+    <div class="opts">${has && !d.left && date >= todayKey() ? leftRows(date, d) : ''}<button data-a="redeal" ${at}>${icon('dice')}<span>${t('else1')}</span></button><button data-a="choose" data-date="${date}" data-swap="${id}">${icon('find')}<span>${t('else2')}</span></button><button data-a="fridgefor" data-date="${date}" data-swap="${id}">${icon('fridge')}<span>${t('fromFridge')}</span></button><button data-a="choose" data-date="${date}">${icon('plus')}<span>${t('second')}</span></button>
     ${has ? `<button data-a="keep" ${at} data-again="1" aria-pressed="${!!d.keep}">${icon('pin')}<span>${d.keep ? t('pinned') : t('pin')}</span></button>` : ''}<button data-a="undish" ${at}>${icon('bin')}<span>${t('takeOff')}</span></button></div></div>`);
 }
 function popNeed(date, id) {                              /* a planned dish nobody has written ingredients for */
@@ -3777,8 +4043,9 @@ function deleteRecipe(id) {
 const editDish = (date, id, edit) => { const l = dishes(date), d = l.find(x => x.id === id); if (d) edit(d); return planDoc(date, l); };
 const putOn = (date, dish, swap) => {                      /* puts a dish on a day, replacing one if asked */
   const l = dishes(date), i = swap ? l.findIndex(x => x.id === swap) : -1;
+  const gone = i >= 0 ? without(date, swap) : [], more = bringLeft(date, dish, gone), later = new Set(more.map(([path]) => path));
   if (i >= 0) l[i] = dish; else l.push(dish);
-  return [planDoc(date, l), ...(i >= 0 ? unlist(new Set([swap])) : [])];
+  return [planDoc(date, l), ...gone.filter(([path]) => !later.has(path)), ...more, ...(i >= 0 ? unlist(new Set([swap])) : [])];
 };
 const act = {
   shut, add: popAdd, more: popMore, langs: popLangs, surprise: popSurprise, backup() { shut(); backup(); },
@@ -3801,11 +4068,10 @@ const act = {
   dealday({date}) { const pool = recipes().filter(inShuffle), r = dealFor(date, pool.length ? pool : recipes()); r ? change(putOn(date, newDish(r, false))) : toast(t('noShuffle')); },
   redeal({date, id}) { const old = dishes(date).find(d => d.id === id), kind = recipe(old?.recipe)?.kind || 'Main', r = dealFor(date, recipes().filter(r => r.kind === kind && r.id !== old?.recipe && (kind !== 'Main' || inShuffle(r))), old?.recipe || '-'); if (!r) return toast(t('noOther')); const d = newDish(r, false); change(putOn(date, d, id)); popDish(date, d.id); },
   dish({date, id}) { popDish(date, id); },
-  keep({date, id, again}) { change([editDish(date, id, d => d.keep = !d.keep)]); if (again) popDish(date, id); },
-  undish({date, id}) { shut(); change([planDoc(date, dishes(date).filter(d => d.id !== id)), ...unlist(new Set([id]))], t('takenOff')); },
+  keep({date, id, again}) { const d = dishes(date).find(x => x.id === id), keep = !d.keep, has = leftOf(date, d); change([editDish(date, id, x => x.keep = keep), ...(has ? [editDish(has[0], has[1].id, x => x.keep = keep)] : [])]); if (again) popDish(date, id); },
+  undish({date, id}) { shut(); change([planDoc(date, dishes(date).filter(d => d.id !== id)), ...without(date, id), ...unlist(new Set([id]))], t('takenOff')); },
   dishserve({date, id, by}, b) {
-    const d = dishes(date).find(x => x.id === id), n = Math.min(99, Math.max(1, d.serves + +by)), k = n / d.serves;
-    change([editDish(date, id, x => x.serves = n), ...items().filter(g => !g.done && g.parts.some(p => p.dish === id)).map(({id: gid, ...g}) => ['groceries/' + gid, {...g, parts: g.parts.map(p => p.dish === id && p.amount != null ? {...p, amount: p.amount * k} : p)}])]);
+    change(serveEdits(date, id, Math.min(99, Math.max(1, dishes(date).find(x => x.id === id).serves + +by))));
     popDish(date, id); document.getElementById(b.id)?.focus();
   },
   turn({by}) { ui.week += +by; draw(); $('#main').scrollTop = 0; },
@@ -3818,17 +4084,17 @@ const act = {
     change([trimmed(r, i => !(shown.guess?.includes(shown.ingredients[i]) && toBuy(shown.ingredients[i]).some(x => x.key === g.key))), ['groceries/' + id, parts.length ? {...g, parts} : null]], t('tookOff', {t: shownName(g)}));
   },
   clearguess() { $('#f-ingredients').value = ''; paintPreview(); paintFormGuess(); saveDraft(); $('#f-ingredients').focus(); },
-  ...cookActs, ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs,
+  ...cookActs, ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...leftActs, ...wayActs,
   need({date, id}) { popNeed(date, id); },
   neednone({date, id}) { shut(); change([editDish(date, id, d => { d.listed = true; d.keep = true; })]); },
   item({id}) { popItem(id); },
   dropitem({id}) { const g = data.groceries.get(id); shut(); if (g) change([['groceries/' + id, null]], t('tookOff', {t: shownName(g)})); },
-  clearcart() { const done = items().filter(g => g.done); change(done.map(g => ['groceries/' + g.id, null]), t('clearedN', {n: done.length})); },
+  clearcart() { endTrip(); const done = items().filter(g => g.done); change(done.map(g => ['groceries/' + g.id, null]), t('clearedN', {n: done.length})); },
   addnote() { const el = $('#add-text'), text = el.value.trim(); if (text) { el.value = ''; change([['notes/' + newId(), {text, added: Date.now()}]]); } el.focus(); },
   memo({id}) { popMemo(id); },
   unmemo({id}) { shut(); change([['notes/' + id, null]], t('noteGone')); },
   copylist() {
-    const lines = AISLES.map(a => [a, items().filter(g => !g.done && g.aisle === a)]).filter(([, l]) => l.length).map(([a, l]) => `${t(a)}\n${l.map(g => { const n = g.text || totalText(g.parts); return `- ${shownName(g)}${n ? ` (${n})` : ''}`; }).join('\n')}`);
+    const lines = wayOf(storeOf()).map(a => [a, inWay(items().filter(g => !g.done && g.aisle === a))]).filter(([, l]) => l.length).map(([a, l]) => `${t(a)}\n${l.map(g => { const n = g.text || totalText(g.parts); return `- ${shownName(g)}${n ? ` (${n})` : ''}`; }).join('\n')}`);
     const memos = [...data.notes.values()].map(m => `- ${m.text}`);
     copyText([...lines, ...(memos.length ? [`${t('notes')}\n${memos.join('\n')}`] : [])].join('\n\n'), t('copied'));
   },
@@ -3861,6 +4127,7 @@ document.addEventListener('change', e => {
     ui.ticked.delete(id);
     if (el.checked) { ui.ticked.add(id); setTimeout(() => { if (ui.ticked.delete(id)) draw(); }, 1100); }      /* it stays put for a second, so a quick thumb doesn't hit the next one */
     change([['groceries/' + id, {...g, done: el.checked, doneAt: el.checked ? Date.now() : null}], ...(el.checked ? restocked(g.key) : [])]);
+    noteTick(id, g, el.checked);
   }
   else if (el.dataset.tick) { const s = ui.ticks[el.dataset.id] ||= new Set(); el.checked ? s.add(+el.dataset.tick) : s.delete(+el.dataset.tick); }
   else if (el.dataset.card) { const p = form.photos[+el.dataset.card]; if (el.checked) p.card = true; else delete p.card; paintShots(); saveDraft(); }
@@ -3886,6 +4153,7 @@ document.addEventListener('submit', e => {
   if (f.id === 'form') saveForm();
   if (f.id === 'have-form') typedHave();
   if (f.id === 'cheerform') writeCheer();
+  if (f.id === 'storeadd' || f.id === 'storename') saveStore(f);
   if (f.id === 'missform') saveMissing(f);
   if (f.id === 'g-form') connectGoogle();
   if (f.id === 'j-form') connectGoogle('j');
@@ -3982,7 +4250,7 @@ function paint() {
   $('#count').textContent = left; $('#count').hidden = !left;
   $('#cloud').dataset.s = store.google ? store.state : 'local'; $('#cloud').title = stateText();
   $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; if (at.screen !== 'fridge') $('#to-hits').hidden = true;
-  $('#notice').hidden = !store.broken && !inPreview; $('#notice').textContent = t(inPreview ? 'gPreview' : 'notSaved');
+  $('#notice').hidden = !store.broken && !inPreview && !(store.stuck && store.ready); $('#notice').textContent = t(inPreview ? 'gPreview' : store.stuck ? 'stuckText' : 'notSaved');
   document.body.classList.toggle('cooking', at.screen === 'cook'); paintTimers();
   ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), cook: () => paintCook(at.id), week: paintWeek, groceries: paintGroceries, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
   if (key !== here) stayAwake();
@@ -3995,8 +4263,8 @@ speak(recall('lang', null) || spoken || 'en');
 route = (!fromLink && routeOf(location.hash)) || recall('tab', 'recipes');
 if (trail) try { trail.replace({to: route}, null, null); } catch {}
 tooShort(); paint();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });      /* back again: a new day may have started */
-store.open(draw).then(bringLines).then(draw).then(joinFamily);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { oldTrip(); draw(); } });      /* back again: a new day may have started, and the last trip to the store is over */
+store.open(draw).then(bringLines).then(oldTrip).then(draw).then(joinFamily);
 if (allTimers().length) keepTimers();
 $('#main').addEventListener('scroll', () => { if (route === 'fridge') hitsBelow(); }, {passive: true});
 </script>
