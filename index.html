@@ -52,7 +52,7 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 .cloth{background-color:var(--c);background-image:repeating-linear-gradient(90deg,#ffffff59 0 14px,#0000 14px 28px),repeating-linear-gradient(#ffffff59 0 14px,#0000 14px 28px)}.cloth svg{height:88%;max-width:92%}
 .plate{position:relative;display:block;aspect-ratio:1;border-radius:50%}.plate:not(.drawn){background:#fff}.plate:not(.drawn)::before{content:"";position:absolute;inset:3.500%;border-radius:50%;border:max(2px,.12em) solid #1d41b5}.plate img{position:absolute;inset:14%;width:72%;height:72%;border-radius:50%;object-fit:cover}.plate svg{display:block;width:100%}
 .stepper{display:inline-flex;align-items:center;border-radius:10px;background:var(--soft)}.stepper b{min-width:7.200em;text-align:center}.ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;border-radius:12px;background:var(--butter);color:#101b46}.ask p{flex:1 1 230px;font-weight:600}.ask .long{flex-basis:100%;max-width:70ch;font-weight:400}.ask .long b{display:block;margin-bottom:3px}.ask .btn:not(.go){background:#fff8;color:#101b46}
-*,::before,::after{font-variant-numeric:lining-nums!important}#timers b{font-variant-numeric:lining-nums tabular-nums!important}
+*,::before,::after{font-variant-numeric:lining-nums!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -85,8 +85,8 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 <symbol id="i-paste" viewBox="0 0 24 24"><path d="M8 5.500H5.500V20h13V5.500H16M8.500 4h7v3.500h-7zM9 12h6M9 15.500h4"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.500h14V15l-4.500 4.500H5zM14.500 19.500V15H19M8.500 9h7M8.500 12.500h4"/></symbol>
 <symbol id="i-words" viewBox="0 0 24 24"><path d="M3.500 6.500h9M8 4v2.500M10.500 6.500c-.8 4-3.500 7-6.500 8.500M5.500 9.500c1.200 2.500 3.200 4.300 5.500 5M12.500 20l4-10 4 10M14 17h5"/></symbol>
-<symbol id="i-pot" viewBox="0 0 24 24"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2.500 12H5M19 12h2.500M9 6.500c-1-1 1-2 0-3.500M13 6.500c-1-1 1-2 0-3.500"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3.500h5M12 3.500v3M18.500 6.500l1.300 1.300"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 5.500h14V20H5zM5 9.500h14M9 3.500v4M15 3.500v4M9 14.800l2.200 2.200 4.300-4.500"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M4.500 11.500a7.500 7.500 0 0 1 13.200-4.300L20 9.500M20 4v5.500h-5.500M19.500 12.500a7.500 7.500 0 0 1-13.200 4.300L4 14.500M4 20v-5.500h5.500"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol>
 <symbol id="i-fridge" viewBox="0 0 24 24"><path d="M7.500 3h9A1.500 1.500 0 0 1 18 4.500v14.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19V4.500A1.500 1.500 0 0 1 7.500 3zM6 10h12M9 5.800v1.700M9 13v3.500"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M3 8.500h18M5 8.500l1.200 9.700A1.500 1.500 0 0 0 7.700 19.500h8.600a1.500 1.500 0 0 0 1.500-1.300L19 8.500M7.300 13.500c1.600-1.200 3.100 1.200 4.700 0s3.100 1.200 4.700 0M8.500 5.500c-.6-.8.6-1.500 0-2.500M12 5.500c-.6-.8.6-1.500 0-2.500M15.500 5.500c-.6-.8.6-1.500 0-2.500"/></symbol>
@@ -95,11 +95,11 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l5 5L19.500 7"/></symbol>
 </svg>
 
-<!-- ========== THE BLUE BAR AND THE THREE TABS ========== -->
+<!-- ========== THE BLUE BAR AND THE FOUR TABS ========== -->
 <style>
-body{display:grid;grid-template:"mark tools" auto "main main" minmax(0,1fr) "timers timers" auto "tabs tabs" auto/minmax(0,1fr) auto}
+body{display:grid;grid-template:"mark tools" auto "main main" minmax(0,1fr) "tabs tabs" auto/minmax(0,1fr) auto}
 /* The blue header is one piece, with a band of kitchen stamps along its edge like on Boleslawiec pottery */
-body::before{content:"";grid-row:1;grid-column:1/-1;border-bottom:3px solid #1d41b5;box-shadow:inset 0 -4px var(--rim);background:var(--rimstamps) 50% calc(100% - 11px) repeat-x,var(--cobalt)}body.cooking::before{display:none}
+body::before{content:"";grid-row:1;grid-column:1/-1;border-bottom:3px solid #1d41b5;box-shadow:inset 0 -4px var(--rim);background:var(--rimstamps) 50% calc(100% - 11px) repeat-x,var(--cobalt)}
 .mark,.tools,#tabs{position:relative;display:flex;align-items:center;color:#fff}
 .mark{grid-area:mark;padding:calc(9px + env(safe-area-inset-top,0px) + var(--lift)) 0 43px max(16px,4vw)}.mark a{font:900 clamp(25px,3.300vw,34px)/1.050 var(--head);letter-spacing:-.012em;color:#fff;text-decoration:none;white-space:nowrap}
 .tools{grid-area:tools;gap:0;padding:calc(3px + env(safe-area-inset-top,0px) + var(--lift)) max(6px,calc(4vw - 10px)) 37px 0}#lang-now{font-weight:700;font-size:16px}
@@ -109,15 +109,14 @@ body::before{content:"";grid-row:1;grid-column:1/-1;border-bottom:3px solid #1d4
 #tabs a[aria-current]{background:#fff;color:#1d41b5;font-weight:700}#tabs i{position:absolute;top:3px;left:calc(50% + 9px);min-width:21px;padding:0 5px;border-radius:11px;background:var(--tomato);color:#fff;font:700 14px/21px Lato,sans-serif;text-align:center}
 #cheer{position:fixed;inset:0 0 auto;z-index:20;padding:calc(26px + env(safe-area-inset-top,0px) + var(--lift)) max(20px,6vw) 74px;border-bottom:3px solid #1d41b5;box-shadow:inset 0 -4px var(--rim);background:var(--rimstamps) 50% calc(100% - 11px) repeat-x,var(--cobalt);color:#fff;cursor:pointer;transform:translateY(-103%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}#cheer.open{transform:none}#cheer p{max-width:21em;padding-right:26px;font:700 clamp(29px,7.800vw,50px)/1.170 var(--head);letter-spacing:-.008em;text-wrap:balance}#cheer.long p{font-size:clamp(25px,6.500vw,42px)}#cheer .icon{position:absolute;right:max(8px,calc(4vw - 10px));top:calc(10px + env(safe-area-inset-top,0px) + var(--lift))}
 main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;background:var(--bg);overflow:auto;overscroll-behavior:contain;outline:0}#notice{padding:12px max(16px,4vw);background:var(--butter);color:#101b46;font-weight:600}
-#timers{grid-area:timers;display:flex;gap:2px;margin:0;padding:0;list-style:none;overflow-x:auto;background:var(--butter);color:#101b46}#timers li{flex:1 0 auto;display:flex;align-items:center;padding:0 6px 0 max(12px,2vw)}#timers a{flex:1;display:flex;align-items:center;gap:9px;min-height:50px;color:inherit;text-decoration:none}#timers b{font-size:21px;font-variant-numeric:lining-nums tabular-nums}
-body.cooking #timers{padding-bottom:calc(env(safe-area-inset-bottom,0px)*var(--low))}body.cooking{grid-template:"main" minmax(0,1fr) "timers" auto/minmax(0,1fr)}body.cooking>.mark,body.cooking>.tools,body.cooking>#tabs{display:none}@media(display-mode:standalone){html,body{height:100vh;height:100dvh}}
+@media(display-mode:standalone){html,body{height:100vh;height:100dvh}}
 /* iPhones. iOS gives the bar with the clock the color of whatever is fixed to the top of the page: that is what #sky is for.
    On an app that was added before December 24, 2026, the page still lies under the clock, and iOS blurs its upper 100 pixels or so.
    --lift moves everything below that. There, the page also ends above the lower edge: see tooShort in the script */
 :root{--lift:0px;--low:1}#sky{display:none}
 @supports (-webkit-touch-callout:none){:root{--lift:min(30px,env(safe-area-inset-top,0px))}#sky{display:block;position:fixed;inset:0 0 auto;z-index:19;height:calc(12px + env(safe-area-inset-top,0px));background-color:var(--cobalt)}.tools{z-index:20}@media(min-width:760px){:root{--lift:max(9px,min(30px,env(safe-area-inset-top,0px)))}}}:root.short{--low:0}
-@media(max-width:359px){.mark a{font-size:21px}.tools .icon{width:38px}}
-@media(min-width:760px){body{grid-template:"mark tabs tools" auto "main main main" minmax(0,1fr) "timers timers timers" auto/minmax(0,1fr) auto auto}#tabs{padding:calc(6px + env(safe-area-inset-top,0px) + var(--lift)) 12px 40px;border-top:0;box-shadow:none;background:none}
+@media(max-width:384px){.mark a{font-size:6.300vw}}@media(max-width:359px){.mark a{font-size:21px}.tools .icon{width:38px}}
+@media(min-width:760px){body{grid-template:"mark tabs tools" auto "main main main" minmax(0,1fr)/minmax(0,1fr) auto auto}#tabs{padding:calc(6px + env(safe-area-inset-top,0px) + var(--lift)) 12px 40px;border-top:0;box-shadow:none;background:none}
 #tabs a{flex:none;flex-direction:row;gap:8px;max-width:none;min-height:44px;padding:0 15px;font-size:17px}#tabs i{position:static}}
 @media(min-width:760px) and (max-width:1020px){#tabs{padding-inline:4px;gap:2px}#tabs a{padding:0 11px}#tabs .i{display:none}}
 </style>
@@ -125,8 +124,9 @@ body.cooking #timers{padding-bottom:calc(env(safe-area-inset-bottom,0px)*var(--l
 <header class="mark"><a href="#recipes">Wuerdinger’s List</a></header>
 <nav id="tabs" data-al="screens">
   <a href="#recipes" data-tab="recipes"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg><span data-t="recipes"></span></a>
-  <a href="#week" data-tab="week"><svg class="i" aria-hidden="true"><use href="#i-week"/></svg><span data-t="week"></span></a>
+  <a href="#week" data-tab="week"><svg class="i" aria-hidden="true"><use href="#i-fork"/></svg><span data-t="dinners"></span></a>
   <a href="#groceries" data-tab="groceries"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-t="list"></span><i id="count" hidden></i></a>
+  <a href="#tasks" data-tab="tasks"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg><span data-t="tasks"></span><i id="todo" hidden></i></a>
 </nav>
 <div class="tools">
   <button class="icon" data-a="langs" id="lang-now" data-al="language">EN</button>
@@ -195,8 +195,8 @@ body.cooking #timers{padding-bottom:calc(env(safe-area-inset-bottom,0px)*var(--l
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(20px,4vw,56px);align-items:center}.top .pic{aspect-ratio:4/3;width:100%}.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-10px 0 6px -6px;color:var(--ink);font-weight:600;text-decoration:none}.zoom{display:block;width:100%;padding:0;border:0;background:none;border-radius:14px;cursor:zoom-in}
 .thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.thumbs button{flex:none;width:64px;height:64px;padding:0;border:3px solid var(--bg);border-radius:10px;overflow:hidden;background:var(--soft)}.thumbs button[aria-pressed=true]{border-color:var(--blue)}.thumbs img{width:100%;height:100%;object-fit:cover}
 .top .facts{margin:12px 0 18px;font-size:17px}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(20px,4vw,56px);margin-top:36px}.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:57px;padding-bottom:10px;border-bottom:3px solid var(--red)}.love[aria-pressed=true]{color:var(--red)}
-.lines{list-style:none;margin:0;padding:0}.lines li{border-bottom:2px solid var(--rule)}.lines label{display:flex;gap:12px;padding:10px 0}.lines .sub{padding:16px 0 6px;font:700 19px/1.200 var(--head);color:var(--blue)}.lines input,.item input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2.500px solid var(--blue);border-radius:50%;background:var(--bg);cursor:pointer}
-.lines input:checked,.item input:checked{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E")}.lines input:checked+span{color:var(--dim);text-decoration:line-through}
+.lines{list-style:none;margin:0;padding:0}.lines li{border-bottom:2px solid var(--rule)}.lines label{display:flex;gap:12px;padding:10px 0}.lines .sub{padding:16px 0 6px;font:700 19px/1.200 var(--head);color:var(--blue)}.lines input,.item input,.task input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2.500px solid var(--blue);border-radius:50%;background:var(--bg);cursor:pointer}
+.lines input:checked,.item input:checked,.task input:checked{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E")}.lines input:checked+span{color:var(--dim);text-decoration:line-through}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);padding:13px 0;border-bottom:2px solid var(--rule);font-size:18px;max-width:68ch}.steps li::before{content:counter(s);font:700 28px/1 var(--head);color:var(--blue)}.steps .sub{display:block;font:700 19px/1.200 var(--head);counter-increment:none}.steps .sub::before{content:none}
 .note{white-space:pre-line;margin-top:10px;max-width:68ch;overflow-wrap:anywhere}.quick{display:flex;gap:8px;margin-top:14px}.byheart{padding:20px 20px 22px;border-radius:16px;background:var(--soft)}.byheart p{margin-top:8px;max-width:52ch}.byheart .field{border-color:transparent}.byheart .row .btn:not(.text){background:var(--bg)}.byheart .quick .btn{background:var(--blue);color:var(--bg)}
 .tag{display:inline-block;margin-bottom:10px;padding:2px 11px;border:2px dashed var(--blue);border-radius:8px;color:var(--blue);font-weight:700;font-size:16px}.guesses{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}.guesses li{display:flex;align-items:center;max-width:100%;border:2px solid var(--blue);border-radius:22px;background:var(--bg)}.guesses span{padding:5px 0 5px 14px;line-height:1.250}.guesses .icon{width:40px;height:40px;color:var(--dim)}.guesses .maybe{border-style:dashed;border-color:var(--dim)}.maybe input{border-style:dashed!important}.lines small{display:inline-block;margin-left:8px;padding:0 8px;border:1.500px dashed var(--dim);border-radius:6px;color:var(--dim);font-size:14px}
@@ -204,18 +204,6 @@ body.cooking #timers{padding-bottom:calc(env(safe-area-inset-bottom,0px)*var(--l
 @media(max-width:600px){.love span{display:none}.love{padding-inline:13px}}@media(max-width:700px){.top,.two{grid-template-columns:minmax(0,1fr)}.top{gap:18px}.two{margin-top:28px}}
 </style>
 <section id="v-recipe" class="view" hidden><div class="wrap" id="one"></div></section>
-
-<!-- ========== THE COOKING VIEW ========== -->
-<style>
-#v-cook{height:100%;display:grid;grid-template:"head" auto "track" auto "step" minmax(0,1fr) "foot" auto/minmax(0,1fr);gap:0 clamp(24px,5vw,72px);padding:calc(8px + env(safe-area-inset-top,0px) + var(--lift)) max(16px,4vw) calc(12px + env(safe-area-inset-bottom,0px)*var(--low));background:linear-gradient(180deg,var(--cobalt) calc(74px + env(safe-area-inset-top,0px) + var(--lift)),#1d41b500 calc(120px + env(safe-area-inset-top,0px) + var(--lift))),linear-gradient(0deg,var(--cobalt) 58%,#1d41b500 90%),var(--stamps) var(--cobalt);color:#fff}
-#v-cook header{grid-area:head;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;text-align:center}#v-cook header b{font:700 21px/1.150 var(--head);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:2px}#v-cook header .icon:first-child{margin-left:-10px}.track{grid-area:track;display:flex;gap:5px;margin:10px 0 0}.track i{flex:1;height:7px;border-radius:4px;background:#ffffff47}.track .past{background:#fff}.track .now{background:var(--butter)}
-.step{grid-area:step;align-self:center;max-height:100%;overflow:auto;padding:22px 4px 22px 0;outline:0;max-width:820px}.count{display:flex;align-items:baseline;gap:12px;font-size:20px;font-weight:600}.count b{font:800 clamp(76px,17vw,136px)/.9 var(--head)}.step h2{margin:14px 0 0;color:var(--butter)}.say{margin:12px 0 26px;font-size:clamp(27px,6.200vw,44px);line-height:1.280;font-weight:600;text-wrap:pretty}.say.long{font-size:clamp(22px,4.600vw,31px);line-height:1.400}.say b{color:var(--butter)}.step .btn{min-height:54px;font-size:18px}
-#v-cook footer{grid-area:foot;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:10px}.step.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),#0000);mask-image:linear-gradient(#000 calc(100% - 70px),#0000)}.set{display:flex;flex-wrap:wrap;gap:10px;flex:1 0 100%}#v-cook footer .set .btn{min-height:52px;font-size:18px;padding-inline:16px}#v-cook footer .btn{min-height:64px;font-size:20px;border-radius:14px}#cook-next{flex:1}#cook-back{width:72px;padding:0}#awake{display:none;font-size:16px}#v-cook aside{display:none}#v-cook .lines li{border-color:#ffffff40}#v-cook .lines .sub{color:var(--butter)}#v-cook .lines input{border-color:#fff;background-color:#ffffff14}#v-cook .lines input:checked{background-color:#ffffff40}#v-cook .lines input:checked+span{color:#ffffffb3}#v-cook .lines small{color:#fff;border-color:#fff}
-.end{justify-self:center;display:grid;justify-items:center;gap:18px;text-align:center}.end .plate{width:min(300px,64vw,32vh)}.end form{display:grid;gap:8px;width:min(460px,100%);margin:0}.end form span{display:flex;gap:8px}.end .field{color:var(--ink)}@media(max-height:800px){.end{gap:10px;padding-block:8px}.end .plate{width:min(64vw,24vh)}}@media(max-height:600px){.end .plate{width:17vh}}
-body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:2px 8px}.track{margin-top:2px}.count{position:absolute;margin-top:2px}.count b{font-size:46px}.step:not(.end){position:relative;padding:4px 4px 4px 0}.step:not(.end) .say{margin:8px 0 4px 118px;font-size:25px}.step:not(.end) .say.long{font-size:20px}.step:not(.end) h2{margin:4px 0 0 118px;font-size:20px}#v-cook footer{flex-wrap:nowrap;padding-top:4px}#v-cook footer .set{flex:0 1 auto;flex-wrap:nowrap}#v-cook footer .btn,#v-cook footer .set .btn{min-height:48px;font-size:17px}body.cooking #toast{bottom:70px}}
-@media(min-width:900px){#v-cook{background-image:linear-gradient(var(--cobalt),var(--cobalt));grid-template:"head head" auto "track track" auto "side step" minmax(0,1fr) "side foot" auto/minmax(260px,4fr) minmax(0,8fr)}#v-cook aside{grid-area:side;display:block;min-height:0;overflow:auto;overscroll-behavior:contain;margin:22px 0 0;padding:0 14px 20px 0;font-size:18px;scrollbar-color:#ffffff66 transparent}#v-cook aside h2{margin-bottom:8px}#cook-list{visibility:hidden}#awake{display:block;flex:1;text-align:center}#cook-next{flex:0 1 320px;margin-left:auto}#awake:not([hidden])+#cook-next{margin-left:0}}
-</style>
-<section id="v-cook" class="view" hidden></section>
 
 <!-- ========== WRITE DOWN OR EDIT A RECIPE ========== -->
 <style>
@@ -287,6 +275,32 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
   <div id="ask"></div><div id="way"></div><div class="pad" id="pad"></div><div id="cart"></div><div class="quiet" id="nolist" hidden></div>
 </div></section>
 
+<!-- ========== SCREEN 4: THE WEEK'S TASKS ========== -->
+<style>
+/* Today is a page of a tear-off calendar on the kitchen wall. The yellow note next to it is for things without a day */
+.board{background:var(--stamps) var(--cobalt);padding:20px 0 30px;overflow:hidden}.board>div{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw);display:grid;gap:24px;align-items:start}
+.leaf{position:relative;border-radius:5px 5px 2px 2px;background:var(--bg);box-shadow:0 5px 0 -2px var(--rule),0 9px 0 -4px var(--soft),0 11px 0 -5px var(--rule)}
+.leaf::before{content:"";display:block;height:18px;border-radius:5px 5px 0 0;background:radial-gradient(circle at 50% 100%,var(--cobalt) 2.200px,#0000 2.800px) 0 100%/11px 6px repeat-x,linear-gradient(#ffffffd0,#ffffffd0) 24% 5px/30px 3px no-repeat,linear-gradient(#ffffffd0,#ffffffd0) 76% 5px/30px 3px no-repeat,#d4361e}
+.leafhead{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:17px 16px 11px}.num{font:900 clamp(68px,20vw,104px)/.8 var(--head);letter-spacing:-.035em;color:var(--blue)}.num.red,.day time b.red{color:var(--red)}.leafhead p{font-weight:700}.leafhead p span{color:var(--dim);font-weight:400}.leafhead h1{margin-top:3px;font-size:clamp(25px,6.700vw,40px)}
+.supper{display:flex;align-items:center;gap:10px;max-width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--dim);font-size:16px;line-height:1.200;text-align:left}.supper .plate{flex:none;width:34px;font-size:7px}.supper>span:last-child{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#leafsupper .supper{margin:-6px 16px 6px 18px}#leaftip{padding:12px 16px 16px;border-top:2px solid var(--rule);color:var(--dim);font-size:16px}#leaftip:empty{display:none}
+.todo{list-style:none;margin:0;padding:0}.task{display:flex;align-items:start;border-top:2px solid var(--rule)}.task label{flex:none;display:grid;place-items:center;width:44px;height:48px;cursor:pointer}.leaf .task label,.anynote .task label{width:50px}.task button{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px 8px 0;border:0;background:none;text-align:left}.task span{flex:1;line-height:1.300;overflow-wrap:anywhere}.task small{display:block;color:var(--dim);font-size:15px}.task .i{width:17px;height:17px;color:var(--dim)}
+.did span{color:var(--dim);text-decoration:line-through}.did b{font-weight:400}.over span{color:var(--dim)}.who{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--k);color:#101b46;font:700 15px/1 Lato,sans-serif}.did .who{opacity:.5}
+.line{display:flex;align-items:center;border-top:2px solid var(--rule)}.line label{flex:1;display:flex;align-items:center;cursor:text}.line .i{width:44px;color:var(--blue)}.leaf .line .i,.anynote .line .i{width:50px}.line input{flex:1;min-height:50px;padding:0;border:0;outline:0;background:none}.line:focus-within{box-shadow:inset 0 -3px var(--blue)}.line .btn{min-height:40px;margin:0 8px;padding-inline:14px}.line:has(input:placeholder-shown) .btn{display:none}
+.anynote{--bg:#ffe69a;--ink:#101b46;--dim:#5b5128;--rule:#e2c053;--blue:#1d41b5;--soft:#ffd25c;padding-top:12px;border-radius:3px 3px 20px 3px;background:var(--bg);color:var(--ink);box-shadow:0 2px 0 #c9a02f}.anynote h2{padding:0 16px 9px;font-size:22px}.anynote.bare{padding:0}.anynote.bare h2,.anynote.bare .todo{display:none}.anynote.bare .line{border:0}.anynote .btn.text{margin:2px 0 2px 44px}.anynote ::placeholder{opacity:1}
+.tday{gap:10px;min-height:0;padding:10px 0}.tday>div{position:relative}.tday time{padding-top:3px}.dayhead{display:flex;align-items:center;min-height:44px;padding-right:44px}.dayhead>span{flex:1}.dayhead .icon{position:absolute;right:-6px;top:0;color:var(--blue)}.tday .todo:not(:empty){margin-top:2px}.tday .task span{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:9 4 4}.tday.nosup .dayhead{min-height:0;padding:0}.tday.nosup .todo{margin-top:-2px}.tday.nosup .task:first-child{margin-right:40px;border-color:transparent}
+.torn{position:absolute;inset:18px 0 0;z-index:2;background:var(--bg);transform-origin:12% 0;box-shadow:0 0 0 2px var(--rule);pointer-events:none;animation:torn 1.100s .35s cubic-bezier(.5,0,.9,.6) both}@keyframes torn{18%{transform:rotate(3deg)}72%{opacity:1}to{transform:translate(14%,115%) rotate(38deg);opacity:0}}
+.clear .num{position:relative}.clear .leafhead::after{content:"";position:absolute;left:8px;top:2px;width:clamp(78px,23vw,120px);aspect-ratio:1.200;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50' fill='none' stroke='%23d4361e' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 27c5 4 10 10 14 17C28 28 39 14 54 5'/%3E%3C/svg%3E") 50%/contain no-repeat;animation:drawn .45s ease-out}.clear .num{opacity:.38}@keyframes drawn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-width:380px){.tday .task label,.tday .line .i{width:38px}.tday .task button{gap:7px;padding-right:4px}}@media(max-width:340px){.tday{grid-template-columns:42px minmax(0,1fr);gap:6px}.tday .task span{font-size:17px}}
+@media(min-width:760px){.board{padding-block:30px 44px}.board>div{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}.leafhead{padding:22px 24px 15px;gap:24px}.leaf .task label,.anynote .task label,.leaf .line .i,.anynote .line .i{width:56px}#leafsupper .supper{margin-left:24px}}
+</style>
+<section id="v-tasks" class="view" hidden>
+  <div class="board" id="board"><div>
+    <div class="leaf" id="leaf"><div class="leafhead" id="leafhead"></div><div id="leafsupper"></div><ul class="todo" id="td-today"></ul><div id="leafline"></div><p id="leaftip"></p></div>
+    <section class="anynote" id="anynote"><h2 id="anytitle"></h2><ul class="todo" id="td-any"></ul><div id="anyline"></div></section>
+  </div></div>
+  <div class="wrap"><div class="weekbar" id="taskbar"></div><div class="days" id="taskdays"></div><p class="quiet" id="nothingdone" data-t="nothingDone" hidden></p></div>
+</section>
+
 <!-- ========== GOOGLE DRIVE ========== -->
 <style>
 #g-join{margin-top:26px;padding:20px 22px 24px;border-radius:16px;background:var(--soft);max-width:760px}#g-join p{margin:8px 0 16px;max-width:60ch}#g-first{margin-top:44px;max-width:28em}.addr{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}.addr p{margin:8px 0 16px;max-width:62ch}#a-form{display:grid;gap:12px;justify-items:start;max-width:520px}#a-form label{display:block;width:100%}#a-form b{display:block;margin-bottom:5px}.link{padding:4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}#g-bad ul{display:grid;gap:8px;margin:10px 0 18px;padding-left:20px;color:var(--ink);font-weight:400}.how{list-style:none;margin:28px 0 0;padding:0;counter-reset:h;max-width:760px}.how>li{counter-increment:h;display:grid;grid-template-columns:64px minmax(0,1fr);padding:18px 0 22px;border-top:2px solid var(--rule)}.how>li::before{content:counter(h);font:800 46px/1 var(--head);color:var(--blue)}.how h2{font-size:23px}.how p{margin:8px 0 14px;max-width:62ch}.how .field{margin-bottom:10px}
@@ -308,7 +322,6 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
 </div></section>
 </main>
 <button id="to-hits" class="btn go" data-a="tohits" hidden><svg class="i" aria-hidden="true"><use href="#i-below"/></svg><span></span></button>
-<ul id="timers" data-al="timers" hidden></ul>
 
 <button id="fab" class="btn go" data-a="add" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="addDish"></span></button>
 
@@ -316,10 +329,10 @@ body.cooking #toast{bottom:172px}@media(max-height:520px){#v-cook{padding-block:
 <style>
 dialog{width:min(520px,calc(100% - 24px));max-height:88%;margin:auto;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#060d2bb8}.sheet{padding:20px 22px 24px;display:grid;gap:16px}.sheet header{display:flex;align-items:start;justify-content:space-between;gap:12px}.sheet header p{color:var(--dim);margin-top:4px}.sheet header .icon{margin:-6px -8px 0 0}
 .opts{display:grid;gap:0}.opts>*{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 2px;border:0;border-top:2px solid var(--rule);background:none;color:inherit;text-align:left;text-decoration:none}.opts .plate{width:46px;flex:none;font-size:10px}.opts span:not(.plate){flex:1;line-height:1.250}.opts small{display:block;color:var(--dim);font-size:15px}.opts .i{color:var(--blue)}.deal{background:linear-gradient(0deg,var(--cobalt) 30%,#1d41b500 46%),var(--stamps) var(--cobalt);color:#fff;padding:26px 22px;text-align:center}.deal .plate{width:min(300px,76%);margin:0 auto 16px;font-size:40px}.deal h2{font-size:32px}.deal .facts{justify-content:center;color:#fff}.spin .plate{animation:spin .650s cubic-bezier(.2,.7,.2,1)}@keyframes spin{from{transform:rotate(-540deg) scale(.55)}}
-.sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.need .pick span{border-style:solid;border-color:var(--rule);color:var(--ink);text-decoration:none;padding-left:14px}.need .pick .i{display:none}.need .pick input:checked+span{padding-left:10px}.need .pick input:checked+span .i{display:block}.week7{display:flex;gap:6px}.week7 button{flex:1;min-height:46px;padding:0;border:2px solid var(--rule);border-radius:10px;background:none;font-weight:600}.week7 button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}#rules fieldset>p{margin-top:8px;font-size:16px;line-height:1.400}#rules h3{margin:18px 0 9px;font-size:18px}.pill.maybe{border-style:dashed;border-color:var(--dim)}.pill small{margin-left:7px;color:var(--dim);font-size:14.500px}.btn.maybe{box-shadow:none;outline:2px dashed var(--dim);outline-offset:-2px}#tune legend{margin-bottom:8px}#tune header+.tick{margin:-8px 0 0}#cheers header+div{margin-top:-14px}#tune .kinds span{padding:9px 15px}
-.stick{position:sticky;bottom:0;margin:0 -22px -24px;padding:14px 22px 24px;background:var(--bg);border-top:2px solid var(--rule)}.ringing{justify-items:center;text-align:center}.ringing>.i{width:84px;height:84px;color:var(--red);animation:shake .5s infinite}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}.ringing h2{font-size:34px}
+.sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.need .pick span{border-style:solid;border-color:var(--rule);color:var(--ink);text-decoration:none;padding-left:14px}.need .pick .i{display:none}.need .pick input:checked+span{padding-left:10px}.need .pick input:checked+span .i{display:block}.pill .who{min-width:24px;height:24px;margin:0 7px 0 -7px;font-size:13px}.pill.dash{border-style:dashed;color:var(--blue)}#taskform{gap:14px}#tf-moves[hidden]{display:none!important}#taskform .pair{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}#taskform .pair .field{padding-inline:11px;font-size:17px}#taskform .stick{flex-wrap:nowrap}#taskform .stick .btn{padding-inline:15px}#taskform header .icon{margin:0 -8px 0 -4px}#taskform .dim{display:block;margin-bottom:3px;font-size:16px}#taskform fieldset legend{margin-bottom:8px}input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;text-align:left}::-webkit-date-and-time-value{text-align:left}.week7{display:flex;gap:6px}.week7 button{flex:1;min-height:46px;padding:0;font-size:16px;border:2px solid var(--rule);border-radius:10px;background:none;font-weight:600}.week7 button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}#rules fieldset>p{margin-top:8px;font-size:16px;line-height:1.400}#rules h3{margin:18px 0 9px;font-size:18px}.pill.maybe{border-style:dashed;border-color:var(--dim)}.pill small{margin-left:7px;color:var(--dim);font-size:14.500px}.btn.maybe{box-shadow:none;outline:2px dashed var(--dim);outline-offset:-2px}#tune legend{margin-bottom:8px}#tune header+.tick{margin:-8px 0 0}#cheers header+div{margin-top:-14px}#tune .kinds span{padding:9px 15px}
+.stick{position:sticky;bottom:0;margin:0 -22px -24px;padding:14px 22px 24px;background:var(--bg);border-top:2px solid var(--rule)}
 dialog.photo{width:auto;max-width:96%;max-height:96%;background:#0a1233}dialog.photo img{max-width:100%;margin:auto}dialog.photo .icon{position:fixed;right:18px;top:calc(18px + env(safe-area-inset-top,0px) + var(--lift));background:#fff;color:#101b46;border-radius:50%}
-#toast{position:fixed;left:50%;bottom:92px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px 8px 6px 18px;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;line-height:1.300}#toast span:last-child{padding-right:10px}#toast span{flex:1 1 auto}#toast button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(min-width:760px){#toast{bottom:28px}}body:has(#timers:not([hidden])) #toast{margin-bottom:52px}
+#toast{position:fixed;left:50%;bottom:92px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px 8px 6px 18px;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;line-height:1.300}#toast span:last-child{padding-right:10px}#toast span{flex:1 1 auto}#toast button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(min-width:760px){#toast{bottom:28px}}
 @media(max-width:600px){dialog:not(.photo){width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}.short dialog:not(.photo){width:calc(100% - 20px);margin:auto auto 10px;border-radius:20px}.sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)*var(--low))}.stick{margin-bottom:calc(-24px - env(safe-area-inset-bottom,0px)*var(--low));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)*var(--low))}}
 </style>
 <dialog id="sheet"></dialog>
@@ -593,12 +606,14 @@ function t(key, fill = {}) {
 const SAY = {
   /* tabs and top bar */
   recipes: ['Recipes', 'Rezepte', 'Przepisy'],
-  week: ['This week', 'Diese Woche', 'Ten tydzień'],
+  dinners: ['Dinners', 'Essen', 'Kolacje'],
   list: ['Groceries', 'Einkauf', 'Zakupy'],
+  tasks: ['Tasks', 'Aufgaben', 'Zadania'],
   screens: ['Screens', 'Bereiche', 'Ekrany'],
   settings: ['Settings', 'Einstellungen', 'Ustawienia'],
   language: ['Language', 'Sprache', 'Język'],
   close: ['Close', 'Schließen', 'Zamknij'],
+  done: ['Done', 'Fertig', 'Gotowe'],
   storeOur: ['Our store', 'Unser Laden', 'Nasz sklep'],
   storeLine: ['In the order of:', 'In der Reihenfolge von:', 'W kolejności jak tu:'],
   storeHint: ['Tick things off as you find them, and the list learns the way through your store.', 'Hakt beim Einkaufen gleich ab, dann lernt die Liste den Weg durch euren Laden.', 'Odhaczajcie od razu podczas zakupów, a lista nauczy się drogi przez Wasz sklep.'],
@@ -714,27 +729,6 @@ const SAY = {
   neverFor: ["We don’t use this for {t}", 'Brauchen wir nicht für {t}', 'Nie używamy tego do: {t}'],
   formGuess: ['These are only suggestions. Overwrite them with your own ingredients.', 'Das sind nur Vorschläge. Überschreibt sie mit euren Zutaten.', 'To tylko propozycje. Zastąpcie je własnymi składnikami.'],
   clear: ['Clear', 'Leeren', 'Wyczyść'],
-
-  /* cooking view */
-  cook: ['Cook', 'Kochen', 'Gotuj'],
-  cookNow: ['Start cooking', 'Loskochen', 'Zacznij gotować'],
-  endCook: ['Close the cooking view', 'Kochansicht schließen', 'Zamknij widok gotowania'],
-  stepOf: ['of {n}', 'von {n}', 'z {n}'],
-  nextStep: ['Next step', 'Nächster Schritt', 'Następny krok'],
-  prevStep: ['Previous step', 'Voriger Schritt', 'Poprzedni krok'],
-  lastStep: ['Finish', 'Fertig', 'Koniec'],
-  enjoy: ['Enjoy your meal!', 'Guten Appetit!', 'Smacznego!'],
-  tweak: ['Anything to remember for next time?', 'Was wollt ihr euch fürs nächste Mal merken?', 'Co warto zapamiętać na następny raz?'],
-  done: ['Done', 'Fertig', 'Gotowe'],
-  setTimer: ['Set {t} timer', 'Timer auf {t} stellen', 'Ustaw minutnik: {t}'],
-  timers: ['Timers', 'Timer', 'Minutniki'],
-  timeUp: ["Time’s up", 'Die Zeit ist um', 'Czas minął'],
-  timeUpAgo: ["Time’s up since {t}", 'Seit {t} abgelaufen', 'Czas minął {t} temu'],
-  stopRing: ['Stop', 'Stopp', 'Wyłącz'],
-  moreTime: ['5 more minutes', 'Noch 5 Minuten', 'Jeszcze 5 minut'],
-  stopTimer: ['Stop this timer', 'Diesen Timer stoppen', 'Zatrzymaj ten minutnik'],
-  keepOpen: ['Keep the app open so it can ring.', 'Lasst die App offen, damit sie klingeln kann.', 'Zostawcie aplikację otwartą, żeby mogła zadzwonić.'],
-  awake: ['The screen stays on', 'Der Bildschirm bleibt an', 'Ekran nie zgaśnie'],
 
   /* the form */
   newRecipe: ['New recipe', 'Neues Rezept', 'Nowy przepis'],
@@ -974,6 +968,48 @@ const SAY = {
   addedItems: ['Added {n} item to groceries.|Added {n} items to groceries.', '{n} Artikel auf die Einkaufsliste gesetzt.', 'Dodano do zakupów: {n}.'],
   noIngr: ['No ingredients written down for this dish yet.', 'Für dieses Gericht sind noch keine Zutaten notiert.', 'To danie nie ma jeszcze zapisanych składników.'],
   noteGone: ['Note deleted.', 'Notiz gelöscht.', 'Usunięto notatkę.'],
+
+  /* tasks */
+  nToDo: ['{n} thing to do|{n} things to do', '{n} Aufgabe|{n} Aufgaben', '{n} zadanie|{n} zadania|{n} zadań'],
+  taskAllDone: ['All done for today', 'Für heute alles geschafft', 'Na dziś wszystko zrobione'],
+  taskNone: ['Nothing to do today', 'Heute ist nichts zu tun', 'Dziś nic do zrobienia'],
+  taskTip: ['Write things down like on a paper planner, here or on one of the days below. “Trash out every Tuesday” comes back by itself, and what you don’t get to moves to the next day.', 'Schreibt es auf wie in einen Wandkalender, hier oder an einem der Tage darunter. „Müll raus jeden Dienstag“ kommt von selbst wieder, und was ihr nicht schafft, rutscht auf den nächsten Tag.', 'Zapisujcie jak w kalendarzu na ścianie, tutaj albo przy jednym z dni poniżej. „Śmieci w każdy wtorek” wraca samo, a to, czego nie zdążycie, przechodzi na następny dzień.'],
+  linePh: ['Write something down', 'Etwas aufschreiben', 'Zapisz coś'],
+  lineEg: ['Dentist 3 pm / Trash every week / Call Mom tomorrow', 'Zahnarzt 15 Uhr / Müll jede Woche / Oma anrufen morgen', 'Dentysta o 15 / Śmieci co tydzień / Telefon do mamy jutro'],
+  lineA: ['Add a task: {d}', 'Aufgabe hinzufügen: {d}', 'Dodaj zadanie: {d}'],
+  anyDayT: ['Whenever there’s time', 'Wenn mal Zeit ist', 'Kiedy będzie czas'],
+  anyDay: ['Any day', 'Egal wann', 'Dowolny dzień'],
+  openSince: ['open since {d}', 'offen seit {d}', 'czeka od {d}'],
+  taskFor: ['Added for {d}.', 'Eingetragen für {d}.', 'Dodano na {d}.'],
+  taskOften: ['Added. It comes back {e}.', 'Eingetragen. Kommt {e} wieder.', 'Dodano. Wraca {e}.'],
+  taskAny: ['Added under “Whenever there’s time”.', 'Steht jetzt unter „Wenn mal Zeit ist“.', 'Dodano pod „Kiedy będzie czas”.'],
+  everyDay: ['every day', 'jeden Tag', 'codziennie'],
+  everyDayOne: ['every {d}', 'jeden {d}', 'w każdy {d}'],
+  everyDayA: ['every {d}', 'jeden {d}', 'w każdą {d}'],
+  everyWorkday: ['Monday to Friday', 'Montag bis Freitag', 'od poniedziałku do piątku'],
+  everyNDays: ['every {n} days', 'alle {n} Tage', 'co {n} dni'],
+  everyWeek: ['every week', 'jede Woche', 'co tydzień'],
+  everyNWeeks: ['every {n} weeks', 'alle {n} Wochen', 'co {n} tydzień|co {n} tygodnie|co {n} tygodni'],
+  everyMonth: ['every month', 'jeden Monat', 'co miesiąc'],
+  everyNMonths: ['every {n} months', 'alle {n} Monate', 'co {n} miesiąc|co {n} miesiące|co {n} miesięcy'],
+  everyYear: ['every year', 'jedes Jahr', 'co rok'],
+  everyNYears: ['every {n} years', 'alle {n} Jahre', 'co {n} rok|co {n} lata|co {n} lat'],
+  once: ['Just once', 'Nur einmal', 'Tylko raz'],
+  taskWhat: ['What to do', 'Was ist zu tun', 'Co zrobić'],
+  taskWhen: ['When?', 'Wann?', 'Kiedy?'],
+  oftenQ: ['How often?', 'Wie oft?', 'Jak często?'],
+  whoQ: ['Who?', 'Wer?', 'Kto?'],
+  anyone: ['Anyone', 'Egal wer', 'Ktokolwiek'],
+  addName2: ['Add a name', 'Name hinzufügen', 'Dodaj imię'],
+  firstName: ['Name', 'Name', 'Imię'],
+  names: ['Edit names', 'Namen bearbeiten', 'Edytuj imiona'],
+  timeL: ['Time', 'Uhrzeit', 'Godzina'],
+  otherDate: ['Another day', 'Anderer Tag', 'Inny dzień'],
+  nextTime: ['Next time', 'Nächstes Mal', 'Następnym razem'],
+  movesOn: ['If it isn’t done, it moves to the next day', 'Was offen bleibt, rutscht auf den nächsten Tag', 'Niezrobione przechodzi na następny dzień'],
+  skipOnce: ['Skip this time', 'Diesmal auslassen', 'Tym razem pomiń'],
+  skipped: ['Skipped this time.', 'Diesmal ausgelassen.', 'Tym razem pominięte.'],
+  nothingDone: ['Nothing was ticked off in these days.', 'In diesen Tagen wurde nichts abgehakt.', 'W tych dniach nic nie odhaczono.'],
 
   /* settings, backup */
   planFor: ['Plan dinners for', 'Kochen für', 'Gotujemy dla'],
@@ -2335,6 +2371,29 @@ function typedHave() {
    ============================================================ */
 const EFFORTS = ['quick', 'normal', 'slow'], SEASONS = ['spring', 'summer', 'fall', 'winter'], FEASTS = ['christmas', 'easter'];
 
+/* ---- Times in the steps of a recipe: "about 30 minutes", "eine Stunde", "pół godziny" ---- */
+const TIME_UNIT = {h: 3600, m: 60, s: 1};
+const COUNTS = {...WORDS, eineinhalb: 1.5, zweieinhalb: 2.5, 'jedną': 1, 'dwóch': 2, 'trzech': 3};
+const COUNT = `(?:${NUM}|${Object.keys(COUNTS).sort((a, b) => b.length - a.length).join('|')})`;
+const TIME = new RegExp(`(?:(${COUNT})\\s*(?:(?:-|–|—|to|or|bis|oder|do|lub)\\s*${COUNT}\\s*)?-?\\s*)?(?:(hours?|hrs?|h|stunden?|std|godzin[aęy]?|godz)|(minutes?|mins?|minuten?|minut[aęy]?)|(seconds?|secs?|sekunden?|sek|sekund[aęy]?))(?![\\p{L}\\d])`, 'giu');
+const FIXED_TIMES = [[/\bquarter of an hour\b|\bviertelstunde\b|\bkwadrans/i, 900], [/dreiviertelstunde|three[- ]quarters of an hour/i, 2700]];
+function timesIn(text) {
+  const found = [];
+  for (const [words, seconds] of FIXED_TIMES) if (words.test(text)) found.push({at: text.search(words), end: 0, seconds, text: text.match(words)[0]});
+  let m; TIME.lastIndex = 0;
+  if (!found.length) while ((m = TIME.exec(text))) {
+    const before = text[m.index - 1];
+    if (before && /[\p{L}\d]/u.test(before)) { TIME.lastIndex = m.index + 1; continue; }      /* the middle of another word: look again right after it */
+    if (!m[1] && !/^(?:godzinę|minutę)$/iu.test(m[0])) continue;             /* "odstawić na godzinę" means one hour, "the minutes" means nothing */
+    const size = TIME_UNIT[m[2] ? 'h' : m[3] ? 'm' : 's'], n = m[1] ? COUNTS[m[1].toLowerCase()] ?? toNumber(m[1]) : 1;
+    if (!(n > 0)) continue;
+    const last = found.at(-1), gap = last && text.slice(last.end, m.index);
+    if (last && last.unit > size && /^\.?\s*(?:and|und|i|,)?\s*$/i.test(gap)) { last.seconds += n * size; last.end = m.index + m[0].length; last.text = text.slice(last.at, last.end); last.unit = size; continue; }      /* "1 hour 30 minutes" */
+    found.push({at: m.index, end: m.index + m[0].length, unit: size, seconds: n * size, text: m[0]});
+  }
+  return found.map(({seconds, text}) => ({seconds: Math.round(seconds), text})).filter((x, i, all) => x.seconds >= 10 && x.seconds <= 86400 && all.findIndex(y => y.seconds === x.seconds) === i);
+}
+
 /* ---- How long does a dish take? What you say counts most, then the minutes in the recipe, then the times
    in its steps ("let it rise for an hour, bake 30 minutes"), and otherwise a guess from its name ---- */
 const TAKES_AGES = /zopf|braid|babka|challah|chalka|sourdough|sauerteig|drozdz/;
@@ -2705,12 +2764,405 @@ const wayActs = {
 </script>
 <script>
 /* ============================================================
+   THE WEEK'S TASKS
+   A planner like the one on the kitchen wall. Every day has its
+   lines, and what you don't get to moves to the next day.
+   Each task is one row in the Google Sheet ("settings/task-..."):
+     text   what to do
+     day    the day it is for. Empty means any day
+     every  how often it comes back: 'w' every week, '14d' every
+            14 days, '1m' every month. Empty means just once
+     days   for 'w': on which days of the week (0 is Sunday)
+     at     a time, like "15:00"
+     who    one of the names you entered
+     stay   true: it stays on its day and doesn't move along
+     done   when it was ticked off. A task that comes back keeps
+            that for each day: {"2026-12-29": 1798550000000}
+   ============================================================ */
+const taskList = () => [...data.settings].filter(([k, x]) => k.startsWith('task-') && x?.text).map(([k, x]) => ({...x, id: k.slice(5)}));
+const crew = () => data.settings.get('names')?.list || [];
+const weekday = k => toDate(k).getDay();
+const mondayOf = k => addDays(k, -((weekday(k) + 6) % 7));
+const nextWeekday = (from, days) => { let k = from; while (!days.includes(weekday(k))) k = addDays(k, 1); return k; };
+const tickedOn = ms => dateKey(new Date(ms));
+const laterOf = (a, b) => a > b ? a : b;
+
+/* ============================================================
+   WHAT BELONGS TO WHICH DAY
+   ============================================================ */
+/* The day of the month some months later. The 31st becomes the 30th in a shorter month */
+const inMonth = (day, n) => { const [y, m, d] = day.split('-').map(Number); return dateKey(new Date(y, m - 1 + n, Math.min(d, new Date(y, m + n, 0).getDate()))); };
+const monthsFrom = (a, b) => (b.slice(0, 4) - a.slice(0, 4)) * 12 + (b.slice(5, 7) - a.slice(5, 7));
+/* Does a task that comes back fall on this day? */
+function fallsOn(x, k) {
+  if (!x.day || k < x.day) return false;
+  if (x.every === 'w') return (x.days?.length ? x.days : [weekday(x.day)]).includes(weekday(k));
+  const n = parseInt(x.every), gap = monthsFrom(x.day, k);
+  return x.every.endsWith('d') ? daysBetween(x.day, k) % n === 0 : gap % n === 0 && inMonth(x.day, gap) === k;
+}
+/* The last time before today that it should have been done */
+function lastTurn(x, today) {
+  if (x.every === 'w') { for (let n = 1; n < 8; n++) { const k = addDays(today, -n); if (fallsOn(x, k)) return k; } return ''; }
+  const n = parseInt(x.every), gone = daysBetween(x.day, today) - 1; if (gone < 0) return '';
+  if (x.every.endsWith('d')) return addDays(x.day, Math.floor(gone / n) * n);
+  const gap = monthsFrom(x.day, today), last = inMonth(x.day, gap - gap % n); return last < today ? last : gap >= n ? inMonth(x.day, gap - gap % n - n) : '';
+}
+
+/* Everything to show on one day.  on: the day it was meant for,  since: it was meant for an earlier day and is still open,
+   over: something with a time, and that time has passed */
+function tasksOn(date, now = new Date()) {
+  const today = dateKey(now), out = [], add = (x, on, more = {}) => out.push({x, id: x.id, on, done: 0, since: '', over: false, ...more});
+  const open = (x, on) => add(x, on, {over: !!x.stay && (date < today || (date === today && !!x.at && now - new Date(`${date}T${x.at}`) > 36e5))});
+  for (const x of taskList()) {
+    if (x.every) {
+      if (!x.day) continue;
+      for (const [on, ms] of Object.entries(x)) if (ms > 0 && /^\d{4}-/.test(on) && laterOf(on, tickedOn(ms)) === date) add(x, on, {done: ms});
+      if (fallsOn(x, date) && !x[date] && (date >= today || x.stay)) open(x, date);
+      if (date === today && !x.stay && !fallsOn(x, today)) { const on = lastTurn(x, today); if (on && !x[on]) add(x, on, {since: on}); }
+    }
+    else if (x.done) { if (x.day ? laterOf(x.day, tickedOn(x.done)) === date : date < today && tickedOn(x.done) === date) add(x, x.day, {done: x.done}); }
+    else if (x.day === date && (date >= today || x.stay)) open(x, date);
+    else if (x.day && x.day < today && date === today && !x.stay) add(x, x.day, {since: x.day});
+  }
+  return inOrder(out);
+}
+/* First what has a time, then what is still open from before, then the rest as you wrote it down */
+const inOrder = list => { const place = e => [e.x.at || '~', e.since || '~', String(e.x.added || 0).padStart(15, '0'), e.id].join(' '); return list.sort((a, b) => place(a) < place(b) ? -1 : 1); };
+
+/* Tasks for any day. If they come back, they do so on a Monday, or on the first of a month */
+function turnOf(x, today) {
+  const n = parseInt(x.every) || 7, first = mondayOf(x.from || today), month = (x.from || today).slice(0, 8) + '01';
+  if (x.every.endsWith('m')) { const gap = monthsFrom(month, today); return inMonth(month, gap - gap % n); }
+  return addDays(first, Math.floor(daysBetween(first, today) / n) * n);
+}
+function anyDay(now = new Date()) {
+  const today = dateKey(now);
+  return inOrder(taskList().filter(x => !x.day).map(x => { const on = x.every ? turnOf(x, today) : ''; return {x, id: x.id, on, done: (x.every ? x[on] : x.done) || 0, since: '', over: false}; }).filter(e => !e.done || (e.done > 0 && tickedOn(e.done) === today)));
+}
+const openToday = () => tasksOn(todayKey()).filter(e => !e.done && !e.over).length;
+
+/* Ticking off. Days long gone are forgotten along the way */
+function ticked(x, on, done) {
+  const {id, ...next} = x;
+  if (!x.every) next.done = done || null;
+  else { next[on] = done || null; for (const k of Object.keys(next)) if (/^\d{4}-/.test(k) && daysBetween(k, todayKey()) > 60) delete next[k]; }
+  return ['settings/task-' + id, next];
+}
+/* Once things are done and forty days have passed, they are thrown away */
+const oldTasks = () => taskList().filter(x => !x.every && (x.done ? Date.now() - x.done > 40 * 864e5 : x.stay && x.day && daysBetween(x.day, todayKey()) > 40)).map(x => ['settings/task-' + x.id, null]);
+
+/* ============================================================
+   READING A LINE
+   "Trash out every Tuesday", "Zahnarzt am Donnerstag um 15 Uhr",
+   "basen w każdy czwartek o 16". All three languages always work.
+   ============================================================ */
+const flat = s => Array.from(s, c => { const p = plain(c); return p.length === c.length ? p : (p + '  ').slice(0, c.length); }).join('');      /* small letters, no accents, and exactly as long as before */
+const DAY_WORDS = ['sundays?|sonntags?|niedziel[aei]', 'mondays?|montags?|poniedzial(?:ek|ki|ku)', 'tuesdays?|dienstags?|wtor(?:ek|ki|ku)', 'wednesdays?|mittwochs?|srod[aey]', 'thursdays?|donnerstags?|czwart(?:ek|ki|ku)', 'fridays?|freitags?|piat(?:ek|ki|ku)', 'saturdays?|samstags?|sonnabends?|sobot[aey]'];
+const DAY_SHORT = {en: ['Sun', 'mon', 'tues?', 'Wed', 'thu(?:rs?)?', 'fri', 'Sat'], de: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], pl: ['niedz|ndz?', 'pon|pn', 'wt', 'sr', 'czw', 'pt', 'sob|sb']};      /* a capital here means: only with a capital, because "the sun" is no Sunday */
+const MONTH_WORDS = ['jan(?:uary|uar)?|stycznia', 'feb(?:ruary|ruar)?|lutego', 'mar(?:ch)?|marz|marca', 'apr(?:il)?|kwietnia', 'may|mai|maja', 'june?|juni|czerwca', 'july?|juli|lipca', 'aug(?:ust)?|sierpnia', 'sep(?:t|tember)?|wrzesnia', 'oct(?:ober)?|okt(?:ober)?|pazdziernika', 'nov(?:ember)?|listopada', 'dec(?:ember)?|dez(?:ember)?|grudnia'];
+const MONTH_IN = ['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrzesniu', 'pazdzierniku', 'listopadzie', 'grudniu'];
+const DAY_LONG = DAY_WORDS.join('|'), DAY_ALL = [DAY_LONG, ...Object.values(DAY_SHORT).flat()].join('|').toLowerCase(), MONTH_ALL = MONTH_WORDS.join('|');
+const DAY_MANY = 'sundays|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sonntags|montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonnabends|poniedzialki|wtorki|srody|czwartki|piatki|soboty';
+const dayFrom = word => { for (const list of [DAY_WORDS, ...Object.values(DAY_SHORT)]) { const n = list.findIndex(p => new RegExp(`^(?:${p})$`, 'i').test(word)); if (n >= 0) return n; } return -1; };
+const AND = '\\s*(?:,|&|\\+|/|and|und|i|oraz)\\s*(?:(?:every|each|on|jeden|jeder?|am|we?|kazd[ay]|co) )*';
+const HOW_MANY = {two: 2, zwei: 2, dwa: 2, other: 2, second: 2, three: 3, drei: 3, trzy: 3, four: 4, vier: 4, cztery: 4, five: 5, funf: 5, piec: 5, six: 6, sechs: 6, szesc: 6, eight: 8, acht: 8, osiem: 8};
+const OFTEN = [
+  [(n, what) => (n = HOW_MANY[n] || +n) && n > 1 && (/^[mj]|^r|^y/.test(what) ? `${n * (/^m/.test(what) ? 1 : 12)}m` : `${n * (/^[wt](?!a)/.test(what) ? 7 : 1)}d`), `(?:every|alle|co) (\\d{1,3}|${Object.keys(HOW_MANY).join('|')}) (weeks?|wochen|tygodni[ae]?|months?|monate|miesi(?:ace|ecy)|days?|tage|dni|years?|jahre|lata)`],
+  ['14d', 'every fortnight|fortnightly|biweekly|jede (?:zweite|2\\.) woche|co drugi tydzien'], ['2d', 'jeden zweiten tag|co drugi dzien'],
+  ['1m', '(?:every|each|once a) month|monthly|jeden monat|einmal (?:im|pro) monat|monatlich|co miesiac|raz w miesiacu|(?:w )?kazdego miesiaca'],
+  ['3m', 'every quarter|quarterly|jedes quartal|vierteljahrlich|co kwartal'], ['6m', 'twice a year|every half year|halbjahrlich|co pol roku'],
+  ['12m', '(?:every|each|once a) year|yearly|annually|jedes jahr|einmal im jahr|jahrlich|co roku?|raz w roku|kazdego roku'],
+  ['w', '(?:every|each|once a) week|weekly|jede woche|einmal (?:die|pro|in der) woche|wochentlich|co tydzien|raz w tygodniu|(?:w )?kazdego tygodnia'],
+  ['1234560', '(?:every|each) ?day|daily|jeden tag|taglich|codziennie|co dzien|kazdego dnia'],
+  ['12345', '(?:(?:every|each) |on )?(?:weekdays?|workdays?)|jeden werktag|an werktagen|werktags|w dni robocze|w kazdy dzien roboczy'],
+  ['6', 'every weekend|(?:on )?weekends|jedes wochenende|co weekend|w kazdy weekend|w weekendy'],
+  ['stays 1234560', '(?:every|each) (?:morning|evening|night)|jeden (?:morgen|abend)|co (?:rano|wieczor)|kazdego (?:ranka|wieczoru)']      /* "Vitamins every morning" is right as it stands, every day */
+];
+/* "for Friday" or "until tomorrow" say what it is for, not when to do it */
+const NOT_THEN = /(?:^|[^a-z0-9])(?:for|by|until|till?|before|after|since|last|from|to|than|of|the|a|black|good|easter|ash|fat|palm|fur|bis|vor|nach|ab|seit|von|zum|zur|der|den|das|guten|jeden|letzten?|na|do|przed|po|od|za|tlusty|wielk[ia]|ostatni\w*) $/;
+/* "tomorrow morning" becomes "in the morning" when it stands on that day */
+const PARTS = {morning: 'in the morning', afternoon: 'in the afternoon', evening: 'in the evening', night: 'at night', abend: 'am Abend', mittag: 'mittags', vormittag: 'am Vormittag', nachmittag: 'am Nachmittag', nacht: 'nachts', morgen: 'am Morgen', fruh: 'früh', rano: 'rano', wieczorem: 'wieczorem', wieczor: 'wieczorem'};
+
+function readTask(raw, day = todayKey(), today = todayKey()) {
+  const whole = raw.normalize('NFC').replace(/\s+/g, ' ').trim(), out = {day, every: '', days: null, at: '', who: ''}, base = day || today; let text = whole, found = '';
+  const tidyUp = () => { text = text.replace(/\s+/g, ' ').replace(/ ([,;:.!?])/g, '$1').replace(/^[\s,;:.–—-]+|[\s,;:–—-]+$/g, ''); };
+  /* Looks for a pattern, at the start, at the end or anywhere, and cuts it out if "use" agrees */
+  const cut = (pattern, where, use) => {
+    const f = flat(text), m = f.match(new RegExp((where === 'start' ? '^()' : '(^|[^a-z0-9])') + `(?:${pattern})` + (where === 'end' ? '[.!]?$' : '(?![a-z0-9])')));
+    if (!m) return false;
+    const from = m.index + m[1].length, put = use(m.slice(2), f.slice(0, from), text.slice(from, m.index + m[0].length), f.slice(m.index + m[0].length), text.slice(m.index + m[0].length)); if (put === false) return false;
+    text = text.slice(0, from) + (typeof put === 'string' ? put : ' ') + text.slice(m.index + m[0].length); tidyUp(); return true;
+  };
+
+  /* Who: "Anna: call the bank" or "@Anna" */
+  for (const p of crew()) { const n = flat(p.name).replace(/[^a-z0-9 ]/g, '.'); if (n && (cut(`${n} ?:`, 'start', () => { out.who = p.id; }) || cut(`@${n}`, '', () => { out.who = p.id; }))) break; }
+
+  /* The time. "3 to 5 pm" stays in the text as it is */
+  const clockTime = (h, m = 0, half = '', loose = false) => {
+    h = +h; m = +m || 0; if (h > 24 || m > 59 || (half && (h > 12 || !h))) return false;
+    if (/^p/.test(half)) h = h % 12 + 12; else if (/^a/.test(half)) h %= 12; else if (loose && h > 0 && h < 7) h += 12;
+    out.at = `${pad(h % 24)}:${pad(m)}`;
+  };
+  const bare = where => cut('(at|um|gegen|o) (\\d{1,2})', where, ([at, h], before, typed, after, rest) => !where && !(at === 'at' ? /^ (?:from|with|in|on|for|to|and|at|before|after|by|or) / : at === 'o' ? /^ (?:z|ze|w|we|do|na|od|i|u|przy|pod|oraz|dla) / : /^ (?!(?:kg|g|km|m|cm|mm|ml|l|x|mal|jahre|prozent|euro|eur|uhr)\b)\p{Ll}/u).test(rest) ? false : clockTime(h, 0, '', true));
+  const readTime = () => !out.at && !/\d\s?(?:-|–|—|to|bis|do)\s?\d{1,2}(?:[:.]\d\d|\s?(?:uhr|[ap]\.?m|h\b|$))/.test(flat(text)) && (
+    cut('(?:at )?(?:12 )?noon|(?:o )?(?:12 )?w poludnie', '', () => clockTime(12)) ||
+    cut('(?:(?:um|o) )?(?:halb|wpol do) (\\d{1,2})', '', ([h]) => +h > 0 && clockTime(+h - 1 || 12, 30, '', true)) ||
+    cut('(?:(?:at|um|ab|o|od|gegen|kurz vor|godz\\.?|o godz\\.?|o godzinie) )?(\\d{1,2})(?:[:.](\\d\\d))? ?([ap])\\.?m\\.?', '', ([h, m, half]) => clockTime(h, m, half)) ||
+    cut('(?:(?:um|ab|gegen) )?(\\d{1,2})(?:[:.](\\d\\d))? ?uhr(?: (\\d\\d))?', '', ([h, m, more]) => clockTime(h, m || more)) ||
+    cut('(?:(?:at|um|ab|o|od|gegen|godz\\.?|o godz\\.?|o godzinie) )?(\\d{1,2}):(\\d\\d)', '', ([h, m]) => clockTime(h, m, '', lang === 'en')) ||
+    cut('(?:at|um|ab|o|od|gegen|godz\\.?|o godz\\.?|o godzinie) (\\d{1,2})\\.(\\d\\d)', '', ([h, m]) => clockTime(h, m)) ||
+    cut('(?:o godz\\.?|godz\\.?|o godzinie) (\\d{1,2})', '', ([h]) => clockTime(h, 0, '', true)) ||
+    bare('end') || bare('start') || bare(''));
+
+  /* How often */
+  const part = `(?: ?(${Object.keys(PARTS).join('|')}|po poludniu|w nocy))?`, says = p => p ? ` ${PARTS[p] || p} ` : ' ';
+  const repeat = (every, days) => { out.every = every; out.days = days; };
+  const readOften = () => {
+    if (out.every) return false;
+    const list = words => [...new Set(words.split(/[^a-z]+/).map(dayFrom).filter(n => n >= 0))];
+    if (cut(`(?:every (?:other|second|2nd)|jeden (?:zweiten|2\\.)|(?:w )?co drug[ia]) (${DAY_ALL})${part}`, '', ([w, p]) => { repeat('14d'); found = nextWeekday(base, [dayFrom(w)]); return says(p); })) return true;
+    if (cut(`(?:every|each|jeden|(?:we? )?kazd[ay]|co) ((?:${DAY_ALL})(?:${AND}(?:${DAY_ALL}))*)${part}`, '', ([w, p]) => { repeat('w', list(w)); return says(p); })) return true;
+    if (cut(`(?:(?:always )?on |always |immer |zawsze (?:we? )?|we? )?((?:${DAY_MANY})(?:${AND}(?:${DAY_MANY}))*)${part}`, '', ([w, p]) => { repeat('w', list(w)); return says(p); })) return true;
+    return OFTEN.some(([how, p]) => cut(p, '', (got, before, typed) => {
+      const every = typeof how === 'function' ? how(...got) : how, days = every && every.match(/^(?:stays )?(\d+)$/);
+      if (!every) return false;
+      days ? repeat('w', [...days[1]].map(Number)) : repeat(every); if (/^stays/.test(every)) return typed;
+    }));
+  };
+
+  /* Which day. Only at the start or at the end of the line */
+  const dated = (d, m, y) => { d = +d; if (!d || d > 31 || m > 12 || !m) return false; const at = year => `${year}-${pad(m)}-${pad(d)}`; let k = y ? at(+y < 100 ? 2000 + +y : +y) : at(+today.slice(0, 4)); if (!y && k < today) k = at(+today.slice(0, 4) + 1); if (dateKey(toDate(k)) !== k || k < today) return false; found = k; };
+  const monthOf = w => MONTH_WORDS.findIndex(p => new RegExp(`^(?:${p})$`).test(w)) + 1;
+  const shorts = DAY_SHORT[lang].join('|'), several = new RegExp(`(?:^|[^a-z0-9])(?:${DAY_ALL})\\.? ?(?:,|&|\\+|/|and|und|i|oraz)? ?$`), more = new RegExp(`^\\.? ?(?:,|&|\\+|/|and|und|i|oraz)? ?(?:${DAY_ALL})(?![a-z0-9])`);      /* "Mon, Wed, Fri" could mean many things, so it stays as it is */
+  const range = () => new RegExp(`(?:^|[^a-z0-9])(?:${DAY_ALL})\\.? ?(?:-|–|to|bis|till|until|through|do) ?(?:${DAY_ALL})(?![a-z0-9])`).test(flat(text));
+  const readDay = where => {
+    const middle = !where;
+    /* "Snacks for the party on Friday": then the party is on Friday, and the snacks are needed before. With a time it is clear again */
+    const then = before => where === 'start' || !(NOT_THEN.test(before + (before && !before.endsWith(' ') ? ' ' : '')) || (!out.at && /(?:^|[^a-z0-9])(?:for|fur|na) (?:[^ ]+ ){1,4}$/.test(before)));
+    const ahead = n => ([p], before) => { if (!then(before) || (n && /(?:^|[^a-z])(?:am|heute|gestern|diesen) $/.test(before))) return false; found = addDays(today, n); return says(p); };
+    if (cut('(?:the )?day after tomorrow|ubermorgen|pojutrze', where, ahead(2))) return true;
+    if (cut(`(?:tomorrow|morgen|jutro)${part}`, where, ahead(1)) || cut(`(?:today|heute|dzis(?:iaj)?)${part}`, where, ahead(0))) return true;
+    if (!middle && cut(`(?:(?:on |am |we? )?(${DAY_LONG}) )?(?:in the next week|next week|(?:in der )?nachsten? woche|(?:w )?(?:przyszlym|nastepnym) tygodniu)(?: (?:on |am |we? )?(${DAY_LONG}))?`, where, ([a, b]) => { found = addDays(mondayOf(today), 7 + (a || b ? (dayFrom(a || b) + 6) % 7 : 0)); })) return true;
+    if (!middle && cut(`(?:in|za) (?:(\\d{1,2}|${Object.keys(HOW_MANY).join('|')}|an?|one|einer|einem|jeden) )?(days?|tage?n?|dni|dzien|weeks?|wochen?|tygodni[ea]?|tydzien)`, where, ([n, what]) => { n = HOW_MANY[n] || +n || 1; found = addDays(today, n * (/^[wt](?!a)/.test(what) ? 7 : 1)); })) return true;
+    if (!middle && cut('(?:some time )?this week|sometime|someday|diese woche|irgendwann|w tym tygodniu|kiedys', where, () => { found = 'any'; })) return true;
+    if (cut('(?:on |at )?(?:this|the) weekend|(?:am|dieses) wochenende|w (?:ten )?weekend', where, (_, before) => then(before) ? void (found = weekday(today) ? nextWeekday(today, [6]) : today) : false)) return true;
+    if (cut(`(?:on |am |we? )?(?:(next|nachste[nr]?|nastepn[ya]|przyszl[ya]) |(?:this|diese[nr]?|kommende[nr]?|ten|te) )?(${DAY_LONG}${middle ? '' : '|' + shorts.toLowerCase()})\\.?${part}`, where, ([next, w, p], before, typed, after) => {
+      const own = /^(?:on|am|we?|this|diese|kommende|te|next|nachst|nastepn|przyszl)/.test(flat(typed)), short = !new RegExp(`^(?:${DAY_LONG})$`).test(w);
+      if ((!own && NOT_THEN.test(before)) || !then(/^(?:on|am|we?) /.test(flat(typed)) ? before.replace(NOT_THEN, '') : before) || several.test(before) || more.test(after)) return false;
+      if (middle && !own && !/(?:tag|mittwoch|abend)s?$/.test(w)) return false;      /* "Oma Sonntag besuchen" is a day, "make Friday playlist" isn't */
+      if (short) { const way = DAY_SHORT[lang][dayFrom(w)], big = typed.match(new RegExp(w, 'i')); if (/^[A-Z]/.test(way) && !(big && /^\p{Lu}/u.test(big[0]))) return false; if (where === 'start' && /^(?:so|sun|sat|wed|fr)$/.test(w) && !/^\w+\.? ?(?:[:,]|\d|at |um )/.test(flat(whole))) return false; }      /* "So viel wie möglich", "Fr. Müller anrufen" */
+      if (where === 'start' && after && !/^[\s:,–-]/.test(after)) return false;
+      const n = dayFrom(w); found = next ? addDays(mondayOf(today), 7 + (n + 6) % 7) : nextWeekday(base, [n]);
+      return p || (where === 'start' && /^ (?:is|ist|jest|are|sind|has|hat|ma|will|wird|bedzie|comes|kommt) /.test(after)) ? typed : ' ';      /* "Friday night" stays in the text: it is still right on Friday */
+    })) return true;
+    const on = middle ? '(?:on (?:the )?|am |dnia )' : '(?:on (?:the )?|am |dnia )?', date = (d, m, y, before) => then(before) ? dated(d, m, y) : false;
+    return cut(`${on}(${MONTH_ALL})\\.? (\\d{1,2})(?:st|nd|rd|th)?(?:,? (\\d{4}))?`, where, ([m, d, y], b) => date(d, monthOf(m), y, b))
+      || cut(`${on}(\\d{1,2})(?:\\.|st|nd|rd|th)?(?: of)? (${MONTH_ALL})\\.?(?: (\\d{4}))?`, where, ([d, m, y], b) => date(d, monthOf(m), y, b))
+      || cut('(?:am |dnia )(\\d{1,2})\\. ?(\\d{1,2})\\.?(\\d{4}|\\d\\d)?', where, ([d, m, y], b) => date(d, +m, y, b)) || (!middle && cut('(\\d{1,2})\\. ?(\\d{1,2})\\.(\\d{4}|\\d\\d)?', where, ([d, m, y], b) => date(d, +m, y, b)))
+      || (!middle && cut(`(?:in|im|w|we) (${MONTH_ALL}|${MONTH_IN.join('|')})`, where, ([m]) => { const n = monthOf(m) || MONTH_IN.indexOf(m) + 1, at = `-${pad(n)}-01`, y = +today.slice(0, 4); found = +today.slice(5, 7) === n ? today : (y + at < today ? y + 1 : y) + at; }))      /* "Do the taxes in March": from the first on */
+      || (!middle && cut(out.every === '1m' ? '(?:on the |am |zum )?(\\d{1,2})(?:\\.|st|nd|rd|th)' : '(?:on the |am )(\\d{1,2})(?:\\.|st|nd|rd|th)', where, ([d], b) => { if (!then(b)) return false; let k = base; for (let n = 0; n < 62 && +k.slice(8) !== +d; n++) k = addDays(k, 1); if (+k.slice(8) !== +d) return false; found = k; }));
+  };
+  for (let n = 0; n < 3; n++) { const some = [readTime(), readOften(), !found && !range() && (readDay('end') || readDay('start') || readDay(''))]; if (!some.some(Boolean)) break; }
+
+  if (!text) return {text: cap(whole), day};                /* nothing left to do? Then it was meant as it stands */
+  if (found) out.day = found === 'any' ? '' : found;
+  if (/d$/.test(out.every) && parseInt(out.every) % 7 && !out.day) out.day = today;
+  if (out.every === 'w') { if (!out.days && out.day) out.days = [weekday(out.day)]; if (out.days) out.day = nextWeekday(out.day || base, out.days); }
+  return Object.fromEntries(Object.entries({...out, text: cap(text), stay: !!out.at, from: out.every && !out.day ? today : ''}).filter(([k, v]) => k === 'day' || (Array.isArray(v) ? v.length : v)));
+}
+
+/* ====== SCREEN 4: THE TASKS ======
+   Today is a page of a tear-off calendar. Next to it a yellow note for things without a day, and below them the next days. */
+const WHO_COLORS = ['#ffd25c', '#f6b0c0', '#a7cf6c', '#98c6f5', '#c7b6f3', '#f58b73'];
+/* One letter, or two if somebody else begins with the same one */
+function initials(p) {
+  const all = Array.from(p.name.trim()), twin = crew().some(q => q.id !== p.id && flat(q.name.trim())[0] === flat(p.name.trim())[0]);
+  return (all[0] || '?').toLocaleUpperCase(LOCALE[lang]) + (twin ? all[1] || '' : '');
+}
+const whoColor = p => WHO_COLORS[(p.c || 0) % WHO_COLORS.length];
+const clockText = at => { const [h, m] = at.split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(LOCALE[lang], {hour: 'numeric', ...((m || lang !== 'en') && {minute: '2-digit'})}).replace(/\s/g, '\u00a0'); };
+const isRed = k => !weekday(k) || !!feastOn(k) || k.endsWith('-01-01');      /* as on a paper calendar: Sundays and holidays */
+
+/* "open since Monday". Polish bends the days here, too */
+const PL_SINCE = ['niedzieli', 'poniedziałku', 'wtorku', 'środy', 'czwartku', 'piątku', 'soboty'];
+const sinceDay = k => { const n = daysBetween(k, todayKey()); return n === 1 ? t('yesterday') : n < 7 ? (lang === 'pl' ? PL_SINCE[weekday(k)] : dayName(k, {weekday: 'long'})) : dayName(k, {day: 'numeric', month: lang === 'en' ? 'short' : 'long'}); };
+/* "every Tuesday", "every two weeks" */
+function oftenText(x) {
+  const n = parseInt(x.every) || 1, days = x.days || [];
+  if (x.every === 'w') {
+    if (!days.length) return t('everyWeek');
+    if (days.length === 7) return t('everyDay');
+    if (days.length === 1) { const d = dayName(nextWeekday(todayKey(), days), {weekday: 'long'}); return t(/a$/.test(d) ? 'everyDayA' : 'everyDayOne', {d: d.replace(/a$/, 'ę')}); }
+    if (days.length === 5 && !days.includes(0) && !days.includes(6)) return t('everyWorkday');
+    return t('everyDayOne', {d: new Intl.ListFormat(LOCALE[lang]).format([1, 2, 3, 4, 5, 6, 0].filter(d => days.includes(d)).map(d => t('days7').split(',')[(d + 6) % 7]))});
+  }
+  const many = (one, more, n) => n === 1 ? t(one) : t(more, {n});
+  if (x.every.endsWith('d')) return n % 7 ? many('everyDay', 'everyNDays', n) : many('everyWeek', 'everyNWeeks', n / 7);
+  return n % 12 ? many('everyMonth', 'everyNMonths', n) : many('everyYear', 'everyNYears', n / 12);
+}
+
+function taskRow(e) {
+  const {x, id, on} = e, p = crew().find(p => p.id === x.who), at = `data-id="${id}" data-on="${on}"`;
+  return `<li class="task ${e.done ? 'did' : ''} ${e.over ? 'over' : ''}"><label><input type="checkbox" id="tk-${id}-${on}" data-task="${id}" data-on="${on}" ${e.done ? 'checked' : ''} aria-label="${esc(x.text)}"></label><button data-a="task" ${at} id="tb-${id}-${on}"><span>${x.at ? `<b>${clockText(x.at)}</b> ` : ''}${esc(x.text)}${e.since ? `<small>${t('openSince', {d: sinceDay(e.since)})}</small>` : ''}</span>${x.every ? `<svg class="i" role="img" aria-label="${esc(oftenText(x))}"><use href="#i-again"/></svg>` : ''}${p ? `<i class="who" style="--k:${whoColor(p)}" title="${esc(p.name)}">${esc(initials(p))}</i>` : ''}</button></li>`;
+}
+const taskRows = list => list.map(e => [`${e.id}/${e.on}`, taskRow(e)]);
+/* An empty line to write on. On the days below, it appears when you tap the plus */
+const lineHtml = (day, name) => `<form class="line" data-line="${day}" autocomplete="off" ${/^\d/.test(day) ? 'hidden' : ''}><label>${icon('plus')}<input id="ln-${day || 'any'}" placeholder=" " data-hint=" " aria-label="${esc(t('lineA', {d: name}))}" maxlength="300" enterkeyhint="done"></label><button class="btn">${t('addShort')}</button></form>`;
+const lineHint = (id, hint) => { const el = document.getElementById(id); el.dataset.hint = hint; if (el !== document.activeElement) el.placeholder = hint; };
+/* What's for dinner that day */
+function supper(date) {
+  const ds = dishes(date), d = ds[0]; if (!d) return '';
+  return `<button class="supper" data-a="dish" data-date="${date}" data-id="${d.id}">${data.recipes.has(d.recipe) ? picture(view(recipe(d.recipe)), 'plate') : `<span class="plate drawn">${plateArt('empty')}</span>`}<span>${esc(ds.map(labelOf).join(', '))}</span></button>`;
+}
+const leafHead = (k, title) => `<b class="num ${isRed(k) ? 'red' : ''}">${toDate(k).getDate()}</b><div><p>${cap(dayName(k, {weekday: 'long'}))} <span>${dayName(k, {month: 'long'})}</span></p><h1>${title}</h1></div>`;
+
+function paintTasks() {
+  const today = todayKey(), first = !ui.tweek, past = ui.tweek < 0, days = Array.from({length: 7}, (_, i) => addDays(today, ui.tweek * 7 + i)).slice(first ? 1 : 0);
+  $('#board').hidden = !first;
+  if (first) {
+    const list = tasksOn(today), left = list.filter(e => !e.done && !e.over).length, note = anyDay(), short = ui.allAny ? note : note.slice(0, 5);
+    fill($('#leafhead'), leafHead(today, !store.ready ? '&nbsp;' : left ? t('nToDo', {n: left}) : list.length ? t('taskAllDone') : t('taskNone')));
+    $('#leaf').classList.toggle('clear', !left && list.some(e => e.done));
+    fill($('#leafsupper'), supper(today));
+    rows($('#td-today'), taskRows(list));
+    fill($('#leafline'), lineHtml('today', t('today'))); lineHint('ln-today', t('linePh'));
+    fill($('#leaftip'), store.ready && !taskList().length ? t('taskTip') : '');
+    $('#anynote').classList.toggle('bare', !note.length); $('#anytitle').textContent = t('anyDayT');
+    rows($('#td-any'), [...taskRows(short), ...(note.length > short.length ? [['more', `<li><button class="btn text" data-a="allany">${t('moreHits', {n: note.length - short.length})}</button></li>`]] : [])]);
+    fill($('#anyline'), lineHtml('', t('anyDay'))); lineHint('ln-any', t(note.length ? 'linePh' : 'anyDayT'));
+    tearOff(today);
+  }
+  const short = k => dayName(k, {month: 'short', day: 'numeric'});
+  fill($('#taskbar'), `<h2><button class="icon" data-a="turntasks" data-by="-1" id="tw-back" aria-label="${t('earlier')}" style="margin-left:-12px">${icon('back')}</button><span>${t('range', {a: short(days[0]), b: short(days.at(-1))})}</span><button class="icon" data-a="turntasks" data-by="1" id="tw-next" aria-label="${t('laterWeek')}">${icon('next')}</button></h2>`);
+  const lists = new Map(days.map(d => [d, tasksOn(d)])), shown = past ? days.filter(d => lists.get(d).length) : days;
+  /* The lines to write on stay as they are while everything around them changes, so nobody loses what they are typing */
+  rows($('#taskdays'), shown.map(d => [d, `<div class="day tday"><time datetime="${d}">${dayName(d, {weekday: 'short'})}<b class="${isRed(d) ? 'red' : ''}">${toDate(d).getDate()}</b></time><div><div class="dayhead"><span id="su-${d}"></span>${past ? '' : `<button class="icon" data-a="addtask" data-date="${d}" id="pl-${d}" aria-label="${esc(t('lineA', {d: forDay(d)}))}">${icon('plus')}</button>`}</div><ul class="todo" id="td-${d}"></ul>${past ? '' : lineHtml(d, forDay(d))}</div></div>`]));
+  for (const d of shown) { const meal = supper(d), box = $('#su-' + d); fill(box, meal); rows($('#td-' + d), taskRows(lists.get(d))); box.closest('.day').classList.toggle('nosup', !meal && lists.get(d).length > 0); }
+  $('#nothingdone').hidden = !past || !!shown.length;
+}
+
+/* A new day: yesterday's page comes off the calendar, once */
+function tearOff(today) {
+  const was = recall('leafday', null); if (was === today) return;
+  remember('leafday', today);
+  if (!was || was > today || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const old = document.createElement('div'); old.className = 'torn'; old.setAttribute('aria-hidden', 'true'); old.innerHTML = `<div class="leafhead">${leafHead(was, '').replace(/h1>/g, 'i>')}</div>`;
+  $('#leaf').append(old); old.onanimationend = () => old.remove(); setTimeout(() => old.remove(), 2500);
+}
+
+/* ---- Writing on a line ---- */
+function writeLine(f, text = f.querySelector('input').value) {
+  const el = f.querySelector('input'), lines = textLines(text); el.value = '';
+  if (!lines.length) return;
+  const day = f.dataset.line === 'today' ? todayKey() : f.dataset.line, got = lines.map((l, i) => ({...readTask(l, day), added: Date.now() + i})), x = got.find(x => x.every || x.day !== day);
+  change(got.map(x => ['settings/task-' + newId(), x]), !x ? '' : x.every ? t('taskOften', {e: oftenText(x)}) : x.day ? t('taskFor', {d: forDay(x.day)}) : t('taskAny'));
+  requestAnimationFrame(() => requestAnimationFrame(() => {      /* the line moved down by one: is it still above the keyboard? */
+    const main = $('#main'), under = el.getBoundingClientRect().bottom + 14 - Math.min(seenDown(), main.getBoundingClientRect().bottom);
+    if (under <= 0 || el !== document.activeElement) return;
+    const page = $('#v-tasks'), was = main.scrollTop; main.scrollTop += under;
+    const rest = was + under - main.scrollTop; if (rest > 1) { page.style.paddingBottom = `${(parseFloat(page.style.paddingBottom) || 0) + rest}px`; main.scrollTop += rest; }      /* the last day: a little more room below, as long as you write */
+  }));
+}
+document.addEventListener('focusin', e => { const el = e.target; if (el.closest?.('.line') && el.matches('input')) { const eg = t('lineEg').split(' / '); el.placeholder = eg[ui.eg = ((ui.eg ?? -1) + 1) % eg.length]; } });
+document.addEventListener('focusout', e => {
+  const f = e.target.closest?.('.line'); if (!f || !e.target.matches('input')) return;
+  e.target.placeholder = e.target.dataset.hint; $('#v-tasks').style.paddingBottom = '';
+  if (/^\d{4}-/.test(f.dataset.line)) setTimeout(() => { if (!f.contains(document.activeElement) && !f.querySelector('input').value) f.hidden = true; }, 200);
+});
+/* A tap on "Add" keeps the keyboard open for the next line */
+document.addEventListener('pointerdown', e => { if (e.target.closest?.('.line .btn')) e.preventDefault(); });
+document.addEventListener('paste', e => { const f = e.target.closest?.('.line'), text = f && e.clipboardData?.getData('text') || ''; if (/\S\s*\n\s*\S/.test(text)) { e.preventDefault(); writeLine(f, text); } });
+
+/* ---- One task: everything about it. Every tap in here is saved right away ---- */
+function popTask(id, on = '', addName = false) {
+  const x = data.settings.get('task-' + id); if (!x) return shut();
+  const today = todayKey(), every = x.every || '', day = !x.day ? '' : every ? nextTurn(x) : x.day < today && !x.stay ? today : x.day, near = nextDays(7), short = t('days7').split(',');
+  const pill = (k, v, yes, text) => `<button type="button" class="pill" data-a="settask" data-k="${k}" data-v="${v}" id="tp-${k}-${v || 'none'}" aria-pressed="${yes}">${text}</button>`;
+  const usual = ['', 'w', '14d', '1m'], label = v => cap(!v ? t('once') : v === 'w' ? t('everyWeek') : oftenText({every: v}));
+  pop(`<form class="sheet" id="taskform" data-id="${id}" data-on="${on}"><header><input class="field" id="tf-text" maxlength="300" value="${esc(x.text)}" aria-label="${t('taskWhat')}" enterkeyhint="done"><button type="button" class="icon" data-a="shut" aria-label="${t('close')}" autofocus>${icon('x')}</button></header>
+    <fieldset><legend>${t('taskWhen')}</legend>${every === 'w'
+      ? `<div class="week7">${short.map((d, i) => { const n = (i + 1) % 7; return `<button type="button" data-a="settask" data-k="wd" data-v="${n}" id="tp-wd-${n}" aria-pressed="${!!x.days?.includes(n)}" aria-label="${dayName(addDays('2026-12-20', n), {weekday: 'long'})}">${d}</button>`; }).join('')}</div><div class="picks" style="margin-top:8px">${pill('day', '', !x.day, t('anyDay'))}</div>`
+      : `<div class="picks">${pill('day', '', !x.day, t('anyDay'))}${near.map((d, i) => pill('day', d, day === d, i === 0 ? cap(t('today')) : i === 1 ? t('tomorrowCap') : `${short[(weekday(d) + 6) % 7]} ${toDate(d).getDate()}`)).join('')}</div>`}
+      <div class="pair">${every === 'w' ? '' : `<label><span class="dim">${t(every ? 'nextTime' : 'otherDate')}</span><input class="field" type="date" id="tf-day" min="${today}" value="${day && (every || !near.includes(day)) ? day : ''}"></label>`}<label><span class="dim">${t('timeL')}</span><input class="field" type="time" id="tf-at" value="${x.at || ''}"></label></div></fieldset>
+    <fieldset><legend>${t('oftenQ')}</legend><div class="picks">${[...usual, ...(usual.includes(every) ? [] : [every])].map(v => pill('every', v, every === v, label(v))).join('')}</div></fieldset>
+    <fieldset><legend>${t('whoQ')}</legend><div class="picks">${pill('who', '', !crew().some(p => p.id === x.who), t('anyone'))}${crew().map(p => pill('who', p.id, x.who === p.id, `<i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i>${esc(p.name)}`)).join('')}${addName ? '' : `<button type="button" class="pill dash" data-a="newname">${t('addName2')}</button>`}</div>
+      ${addName ? `<div class="quick"><input class="field" id="tf-name" maxlength="30" placeholder="${t('firstName')}" aria-label="${t('firstName')}" autocapitalize="words" enterkeyhint="done"><button type="button" class="btn go" data-a="savename">${t('addShort')}</button></div>` : crew().length ? `<button type="button" class="link" data-a="names" style="min-height:44px;margin:4px 0 -8px -4px">${t('names')}</button>` : ''}</fieldset>
+    <label class="tick" id="tf-moves" style="margin:-4px 0" ${x.day ? '' : 'hidden'}><input type="checkbox" id="tf-move" ${x.stay ? '' : 'checked'}><span>${t('movesOn')}</span></label>
+    <div class="row stick"><button class="btn go">${t('done')}</button>${every ? `<button type="button" class="btn" data-a="skiptask">${t('skipOnce')}</button>` : ''}<button type="button" class="btn" data-a="droptask" aria-label="${t('delete')}" title="${t('delete')}">${icon('bin')}</button></div></form>`);
+}
+const slim = x => Object.fromEntries(Object.entries(x).filter(([k, v]) => !['every', 'days', 'at', 'who', 'stay', 'from'].includes(k) || (Array.isArray(v) ? v.length : v)));
+/* Saves a change and shows the pop-up again, just as it was */
+function saveTask(edit, open = true) {
+  const {id, on} = $('#taskform').dataset, old = data.settings.get('task-' + id); if (!old) return shut();
+  const el = $('#tf-text'), text = el.value !== el.defaultValue && el.value.trim(), next = structuredClone(old), y = sheet.scrollTop, focus = document.activeElement?.id;
+  if (text) { next.text = text; el.defaultValue = el.value; }
+  edit?.(next, on);
+  if (!same(slim(next), slim(old))) change([['settings/task-' + id, slim(next)]]);
+  if (open) { popTask(id, on); sheet.scrollTop = y; if (focus) document.getElementById(focus)?.focus({preventScroll: true}); }
+}
+/* A field in the pop-up. It isn't drawn again here, because somebody may still be typing the time */
+function taskField(el) {
+  if (el.id === 'tf-text') saveTask(null, false);
+  if (el.id === 'tf-day' && (!el.value || el.validity.valid)) {
+    saveTask(x => { x.day = el.value; x.from = x.every && !el.value ? todayKey() : ''; }, false);
+    document.querySelectorAll('#taskform [data-k=day]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === el.value)); $('#tf-moves').hidden = !el.value;
+  }
+  if (el.id === 'tf-at') { saveTask(x => { x.at = el.value; x.stay = !!el.value; }, false); $('#tf-move').checked = !el.value; }      /* something with a time belongs to its day, unless you say otherwise */
+  if (el.id === 'tf-move') saveTask(x => { x.stay = !el.checked; }, false);
+}
+const nextTurn = x => { for (let k = todayKey(), n = 0; n < 1500; n++, k = addDays(k, 1)) if (fallsOn(x, k) && !x[k]) return k; return todayKey(); };
+/* Which time is meant: the one that was tapped, unless the task has moved to other days since then */
+const turnMeant = (x, on) => !x.day ? turnOf(x, todayKey()) : on && fallsOn(x, on) ? on : nextTurn(x);
+/* From once to every week and back, without losing the day */
+function setOften(x, v, on) {
+  if (v === (x.every || '')) return;
+  const turn = x.every && turnMeant(x, on), day = !x.day ? '' : turn || x.day, tick = turn ? x[turn] : x.done;
+  Object.assign(x, {every: v, day, days: v === 'w' && day ? [weekday(day)] : null, from: v && !day ? todayKey() : '', done: null});
+  if (tick > 0) { if (!v) x.done = tick; else x[day || turnOf(x, todayKey())] = tick; }
+}
+function setWeekday(x, n) {
+  const days = x.days?.includes(n) ? x.days.filter(d => d !== n) : [...(x.days || []), n];
+  x.days = days; x.day = days.length ? nextWeekday(todayKey(), days) : ''; x.from = days.length ? '' : todayKey();
+}
+const addNewName = () => { const el = $('#tf-name'), name = el.value.trim(); if (!name) return el.focus(); const list = crew(), p = {id: newId().slice(0, 6), name, c: [0, 1, 2, 3, 4, 5].find(c => !list.some(q => (q.c || 0) === c)) ?? list.length}; change([['settings/names', {list: [...list, p]}]]); saveTask(x => { x.who = p.id; }); };
+
+function popNames() {
+  pop(`<form class="sheet" id="namesform">${sheetHead(t('names'))}<div class="opts">${crew().map(p => `<div><i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i><input class="field" data-name="${p.id}" id="nm-${p.id}" value="${esc(p.name)}" maxlength="30" aria-label="${t('firstName')}"><button type="button" class="icon" data-a="dropname" data-id="${p.id}" aria-label="${esc(t('takeOut', {t: p.name}))}">${icon('bin')}</button></div>`).join('')}</div><button class="btn go">${t('done')}</button></form>`);
+}
+const saveNames = () => { const list = crew().map(p => ({...p, name: document.getElementById('nm-' + p.id)?.value.trim() || p.name})); if (!same(list, crew())) change([['settings/names', {list}]]); };
+
+const taskActs = {
+  turntasks({by}) { ui.tweek += +by; draw(); $('#main').scrollTop = 0; },
+  addtask({date}) { const f = document.querySelector(`.line[data-line="${date}"]`); f.hidden = false; f.querySelector('input').focus(); },
+  allany() { ui.allAny = true; draw(); },
+  task({id, on}) { popTask(id, on); },
+  settask({k, v}) {
+    saveTask((x, on) => {
+      if (k === 'every') setOften(x, v, on);
+      if (k === 'wd') setWeekday(x, +v);
+      if (k === 'day') { x.day = v; x.days = v && x.every === 'w' ? [weekday(v)] : null; x.from = x.every && !v ? todayKey() : ''; }
+      if (k === 'who') x.who = v;
+    });
+  },
+  skiptask() { const {id, on} = $('#taskform').dataset, x = data.settings.get('task-' + id); shut(); change([['settings/task-' + id, {...x, [turnMeant(x, on)]: -1}]], t('skipped')); },
+  droptask() { const {id} = $('#taskform').dataset, x = data.settings.get('task-' + id); shut(); change([['settings/task-' + id, null]], t('deleted', {t: x.text})); },
+  newname() { const {id, on} = $('#taskform').dataset; saveTask(null, false); const y = sheet.scrollTop; popTask(id, on, true); sheet.scrollTop = y; $('#tf-name').focus(); },
+  savename: addNewName, names: popNames,
+  dropname({id}) { saveNames(); change([['settings/names', {list: crew().filter(p => p.id !== id)}]]); crew().length ? popNames() : shut(); }
+};
+/* A pop-up that is closed by a tap next to it keeps what was typed, too */
+const keepTyped = () => { if ($('#taskform')) saveTask(null, false); if ($('#namesform')) saveNames(); };
+/* The tick */
+function tickTask(el) { const {task: id, on} = el.dataset, x = data.settings.get('task-' + id); if (x) change([ticked({...x, id}, on, el.checked ? Date.now() : 0)]); }
+</script>
+<script>
+/* ============================================================
    STORAGE
    Everything is saved in this browser first, so the app is quick
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-23.9';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-24.1';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
 
@@ -2931,7 +3383,7 @@ const store = {
     addEventListener('online', look); addEventListener('focus', look);
     document.addEventListener('visibilitychange', look);
     let beat = 0;
-    setInterval(() => { beat++; if (route === 'groceries' || beat % 3 === 0) look(); }, 8000);       /* the grocery list checks more often */
+    setInterval(() => { beat++; if (['groceries', 'tasks'].includes(route) || beat % 3 === 0) look(); }, 8000);       /* the grocery list and the tasks check more often */
     try {                                                                                            /* two windows on the same device tell each other what changed */
       let missed = false;
       store.channel = new BroadcastChannel('wuerdingers-list-2');
@@ -3089,7 +3541,7 @@ const familyLink = () => address() ? `${address()}#j=${packed(store.google)}` : 
 /* An iPhone gives the app on the home screen a memory of its own and opens exactly the address
    you saved. So as long as you are still in Safari, the family link stays in the address. */
 const tail = () => hosted && isApple && !installed && store.google ? '~j=' + packed(store.google) : '';
-const routeOf = hash => { const h = hash.replace(/^#/, '').split('~j=')[0]; return h.startsWith('j=') ? '' : h; };
+const routeOf = hash => { const h = hash.replace(/^#/, '').split('~j=')[0]; return h.startsWith('j=') ? '' : h.replace(/^cook-/, 'r-'); };
 const tidyAddress = () => { try { history.replaceState(null, '', `${location.pathname}#${route}${tail()}`); } catch {} };
 
 /* Opened from the family link for the first time: connect this device */
@@ -3154,148 +3606,6 @@ const homeActs = {
 </script>
 <script>
 /* ============================================================
-   THE COOKING VIEW
-   One step at a time in big letters, timers found in the text,
-   and a screen that stays on while you cook.
-   ============================================================ */
-
-/* ---- Finding times in a step: "about 30 minutes", "eine Stunde", "pół godziny" ---- */
-const TIME_UNIT = {h: 3600, m: 60, s: 1};
-const COUNTS = {...WORDS, eineinhalb: 1.5, zweieinhalb: 2.5, 'jedną': 1, 'dwóch': 2, 'trzech': 3};
-const COUNT = `(?:${NUM}|${Object.keys(COUNTS).sort((a, b) => b.length - a.length).join('|')})`;
-const TIME = new RegExp(`(?:(${COUNT})\\s*(?:(?:-|–|—|to|or|bis|oder|do|lub)\\s*${COUNT}\\s*)?-?\\s*)?(?:(hours?|hrs?|h|stunden?|std|godzin[aęy]?|godz)|(minutes?|mins?|minuten?|minut[aęy]?)|(seconds?|secs?|sekunden?|sek|sekund[aęy]?))(?![\\p{L}\\d])`, 'giu');
-const FIXED_TIMES = [[/\bquarter of an hour\b|\bviertelstunde\b|\bkwadrans/i, 900], [/dreiviertelstunde|three[- ]quarters of an hour/i, 2700]];
-function timesIn(text) {
-  const found = [];
-  for (const [words, seconds] of FIXED_TIMES) if (words.test(text)) found.push({at: text.search(words), end: 0, seconds, text: text.match(words)[0]});
-  let m; TIME.lastIndex = 0;
-  if (!found.length) while ((m = TIME.exec(text))) {
-    const before = text[m.index - 1];
-    if (before && /[\p{L}\d]/u.test(before)) { TIME.lastIndex = m.index + 1; continue; }      /* the middle of another word: look again right after it */
-    if (!m[1] && !/^(?:godzinę|minutę)$/iu.test(m[0])) continue;             /* "odstawić na godzinę" means one hour, "the minutes" means nothing */
-    const size = TIME_UNIT[m[2] ? 'h' : m[3] ? 'm' : 's'], n = m[1] ? COUNTS[m[1].toLowerCase()] ?? toNumber(m[1]) : 1;
-    if (!(n > 0)) continue;
-    const last = found.at(-1), gap = last && text.slice(last.end, m.index);
-    if (last && last.unit > size && /^\.?\s*(?:and|und|i|,)?\s*$/i.test(gap)) { last.seconds += n * size; last.end = m.index + m[0].length; last.text = text.slice(last.at, last.end); last.unit = size; continue; }      /* "1 hour 30 minutes" */
-    found.push({at: m.index, end: m.index + m[0].length, unit: size, seconds: n * size, text: m[0]});
-  }
-  return found.map(({seconds, text}) => ({seconds: Math.round(seconds), text})).filter((x, i, all) => x.seconds >= 10 && x.seconds <= 86400 && all.findIndex(y => y.seconds === x.seconds) === i);
-}
-const timeText = s => s < 60 ? `${s} s` : [s >= 3600 && `${Math.floor(s / 3600)} h`, s % 3600 >= 60 && `${Math.round(s % 3600 / 60)} min`].filter(Boolean).join(' ');
-const clock = s => { const n = Math.max(0, Math.ceil(s)), h = Math.floor(n / 3600), two = x => String(x).padStart(2, '0'); return `${h ? h + ':' + two(Math.floor(n % 3600 / 60)) : Math.floor(n / 60)}:${two(n % 60)}`; };
-
-/* ---- Timers. They are remembered, so closing the app by accident doesn't lose them ---- */
-let timers = null, beat = null, sound = null, ringing = null;
-const allTimers = () => timers ??= recall('timers', []);
-function keepTimers() { remember('timers', timers.length ? timers : null); clearInterval(beat); beat = timers.length ? setInterval(tickTimers, 500) : null; stayAwake(); paintTimers(); }
-function startTimer(seconds, id, step, title) {
-  try { sound ??= new (window.AudioContext || window.webkitAudioContext)(); sound.resume(); } catch {}      /* a browser only allows sound after a tap, and this is one */
-  allTimers().push({id: newId(), end: Date.now() + seconds * 1000, recipe: id, step, title});
-  keepTimers(); toast(t('keepOpen'));
-}
-function endTimer(id) { timers = allTimers().filter(x => x.id !== id); if (ringing === id) hush(); keepTimers(); }
-function tickTimers() {
-  const now = Date.now();
-  document.querySelectorAll('[data-end]').forEach(e => e.textContent = clock((e.dataset.end - now) / 1000));
-  const over = allTimers().find(x => x.end <= now);
-  if (over && !ringing) ring(over);
-}
-function paintTimers() {
-  const box = $('#timers'), list = allTimers();
-  box.hidden = !list.length;
-  rows(box, list.map(x => [x.id, `<li><a href="#cook-${esc(x.recipe)}">${icon('bell')}<b data-end="${x.end}">${clock((x.end - Date.now()) / 1000)}</b><span>${esc(data.recipes.has(x.recipe) ? view(recipe(x.recipe)).title : x.title)}</span></a><button class="icon" data-a="stoptimer" data-id="${x.id}" aria-label="${t('stopTimer')}">${icon('x')}</button></li>`]));
-  fadeStep();
-}
-let bell = null;
-function ring(x) {
-  ringing = x.id;
-  const late = Math.round((Date.now() - x.end) / 1000), steps = data.recipes.has(x.recipe) ? cookSteps(view(recipe(x.recipe), ui.original[x.recipe])) : [];
-  if (sound && late < 600) try {                                             /* three rising notes, again and again for two minutes */
-    sound.resume(); bell = sound.createGain(); bell.connect(sound.destination);
-    for (let i = 0; i < 60; i++) [784, 988, 1319].forEach((pitch, j) => { const at = sound.currentTime + i * 2 + j * .17, o = sound.createOscillator(), g = sound.createGain(); o.frequency.value = pitch; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.35, at + .02); g.gain.exponentialRampToValueAtTime(.001, at + .5); o.connect(g).connect(bell); o.start(at); o.stop(at + .55); });
-  } catch {}
-  navigator.vibrate?.(Array(20).fill([300, 150, 300, 1250]).flat());
-  pop(`<div class="sheet ringing">${icon('bell')}<h2>${late > 90 ? t('timeUpAgo', {t: timeText(late)}) : t('timeUp')}</h2><p><b>${esc(x.title)}</b></p>${steps[x.step] ? `<p class="dim">${esc(steps[x.step].text)}</p>` : ''}<div class="row"><button class="btn go" data-a="stoptimer" data-id="${x.id}">${t('stopRing')}</button><button class="btn" data-a="moretime" data-id="${x.id}">${t('moreTime')}</button></div></div>`);
-}
-function hush() { ringing = null; navigator.vibrate?.(0); if (bell) { try { bell.disconnect(); } catch {} bell = null; } if (sheet.querySelector('.ringing')) shut(); }
-
-/* ---- Keeping the screen on, as long as you cook or a timer runs ---- */
-let lamp = null;
-async function stayAwake() {
-  const want = !document.hidden && (route.startsWith('cook-') || allTimers().length > 0);
-  try {
-    if (want && !lamp) { lamp = 'asked'; lamp = await navigator.wakeLock.request('screen'); lamp.addEventListener('release', () => { lamp = null; showLamp(); }); if (!route.startsWith('cook-') && !allTimers().length) lamp.release(); }
-    else if (!want && lamp?.release) lamp.release();
-  } catch { lamp = null; }
-  showLamp();
-}
-const showLamp = () => { const e = $('#awake'); if (e) e.hidden = !lamp?.release; };
-document.addEventListener('visibilitychange', () => { if (running() && !document.hidden) { stayAwake(); if (allTimers().length) { sound?.resume?.(); tickTimers(); } } });
-
-/* ---- The view itself ---- */
-function cookSteps(r) {                                      /* a line like "For the glaze:" belongs to the steps below it */
-  const out = []; let head = '';
-  for (const s of r.steps || []) if (/^[^.]{2,50}:$/.test(s)) head = s.slice(0, -1); else out.push({head, text: s});
-  return out;
-}
-/* Times and temperatures stand out, so a glance is enough */
-function glance(text) {
-  const marks = [...timesIn(text).map(x => x.text), ...(text.match(/\d{2,3}\s*(?:°\s*[CF]?|degrees|Grad|stopni\p{L}*)/giu) || [])].filter(Boolean).sort((a, b) => b.length - a.length);
-  if (!marks.length) return esc(text);
-  const cut = new RegExp(`(${marks.map(m => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu');
-  return text.split(cut).map((s, i) => i % 2 ? `<b>${esc(s)}</b>` : esc(s)).join('');
-}
-function cookLines(id, r, as) {
-  const n = ui.serves[id] || r.serves, factor = r.serves && n ? n / r.serves : 1;
-  return (r.ingredients || []).map((l, i) => { const p = readLine(l); if (!p) return ''; if (p.head) return `<li class="sub">${esc(p.head)}</li>`; const s = scaledLine(p, factor, as); return `<li><label><input type="checkbox" id="cook-tick-${i}" data-tick="${i}" data-id="${id}" ${ui.ticks[id]?.has(i) ? 'checked' : ''}><span>${s.amount ? `<b>${esc(s.amount)}</b> ` : ''}${esc(s.rest)}</span></label></li>`; }).join('');
-}
-function paintCook(id) {
-  const box = $('#v-cook'), raw = recipe(id), steps = raw ? cookSteps(view(raw, ui.original[id])) : [];
-  if (!steps.length) return store.ready ? go('r-' + id, true) : fill(box, '');
-  const r = view(raw, ui.original[id]), as = ui.original[id] || !translated(raw) ? raw.lang || 'en' : lang, n = Math.min(ui.cook[id] || 0, steps.length), step = steps[n], has = !!r.ingredients?.length, times = step ? timesIn(step.text).slice(0, 3) : [];
-  const kept = ['aside', '#step-' + n].map(s => [s, box.querySelector(s)?.scrollTop || 0]);
-  fill(box, `<header><button class="icon" data-a="endcook" data-id="${id}" aria-label="${t('endCook')}">${icon('x')}</button><b lang="${as}">${esc(r.title.replace(/\s*\(.*\)/, '') || r.title)}</b>${has ? `<button class="icon" id="cook-list" data-a="cooklist" data-id="${id}" aria-label="${t('ingredients')}">${icon('list')}</button>` : '<span></span>'}</header>
-    <div class="track" aria-hidden="true">${steps.map((_, i) => `<i class="${i < n ? 'past' : i === n ? 'now' : ''}"></i>`).join('')}</div>
-    ${has ? `<aside><h2>${t('ingredients')}</h2><ul class="lines" lang="${as}">${cookLines(id, r, as)}</ul></aside>` : ''}
-    ${step ? `<div class="step" id="step-${n}" tabindex="-1"><p class="count"><b>${n + 1}</b> ${t('stepOf', {n: steps.length})}</p>${step.head ? `<h2 lang="${as}">${esc(step.head)}</h2>` : ''}<p class="say ${step.text.length > 260 ? 'long' : ''}" lang="${as}">${glance(step.text)}</p></div>`
-    : `<div class="step end"><span class="plate drawn">${plateArt(foodFor(raw))}</span><h1>${t('enjoy')}</h1><form class="quick" data-quick="notes" data-id="${id}"><label for="quick-notes">${t('tweak')}</label><span><input class="field" id="quick-notes" placeholder="${esc(t('notePh'))}" autocomplete="off" enterkeyhint="done"><button class="btn white">${t('addShort')}</button></span></form>${r.notes ? `<p class="note">${esc(r.notes)}</p>` : ''}</div>`}
-    <footer>${times.length ? `<div class="set">${times.map(x => { const say = t('setTimer', {t: timeText(x.seconds)}); return `<button class="btn clear" data-a="settimer" data-id="${id}" data-n="${n}" data-s="${x.seconds}" aria-label="${say}">${icon('bell')}${times.length > 1 ? timeText(x.seconds) : say}</button>`; }).join('')}</div>` : ''}<button class="btn clear" data-a="cookstep" data-id="${id}" data-by="-1" id="cook-back" aria-label="${t('prevStep')}" ${n ? '' : 'disabled'}>${icon('back')}</button><p id="awake" hidden>${t('awake')}</p>${step ? `<button class="btn white" data-a="cookstep" data-id="${id}" data-by="1" id="cook-next">${n === steps.length - 1 ? t('lastStep') : t('nextStep')}${icon('next')}</button>` : `<button class="btn white" data-a="endcook" data-id="${id}" id="cook-next">${t('done')}${icon('check')}</button>`}</footer>`);
-  kept.forEach(([s, y]) => { const part = y && box.querySelector(s); if (part) part.scrollTop = y; });
-  showLamp(); fadeStep();
-}
-/* A step too long for the screen scrolls, and its last line fades while there is more */
-function fadeStep() { const s = $('#v-cook .step'); if (s) s.classList.toggle('more', s.scrollHeight - s.scrollTop - s.clientHeight > 8); }
-document.addEventListener('scroll', e => { if (e.target.classList?.contains('step')) fadeStep(); }, {capture: true, passive: true});
-addEventListener('resize', () => { if (running()) fadeStep(); });
-addEventListener('load', () => document.fonts?.ready.then(fadeStep));
-const cookActs = {
-  cookstep({id, by}) {
-    const steps = cookSteps(view(recipe(id), ui.original[id])).length;
-    ui.cook[id] = Math.min(steps, Math.max(0, (ui.cook[id] || 0) + +by)); remember('cook', ui.cook);
-    paint(); $('#v-cook .step')?.focus({preventScroll: true}); $('#main').scrollTop = 0;
-  },
-  endcook({id}) { const steps = cookSteps(view(recipe(id), ui.original[id])).length; if ((ui.cook[id] || 0) >= steps) { delete ui.cook[id]; delete ui.ticks[id]; } remember('cook', ui.cook); go('r-' + id, true); },
-  cooklist({id}) { const raw = recipe(id), r = view(raw, ui.original[id]), as = ui.original[id] || !translated(raw) ? raw.lang || 'en' : lang; pop(`<div class="sheet">${sheetHead(t('ingredients'))}<ul class="lines" lang="${as}">${cookLines(id, r, as)}</ul></div>`); },
-  settimer({id, n, s}) { startTimer(+s, id, +n, view(recipe(id)).title); },
-  stoptimer({id}) { endTimer(id); },
-  moretime({id}) { const x = allTimers().find(x => x.id === id); hush(); if (x) { x.end = Date.now() + 3e5; keepTimers(); } }
-};
-/* Swipe or use the arrow keys to move between steps */
-let touch = null;
-document.addEventListener('touchstart', e => { touch = running() && route.startsWith('cook-') && !sheet.open && e.touches.length === 1 && !e.target.closest('input,aside') ? {x: e.touches[0].clientX, y: e.touches[0].clientY} : null; }, {passive: true});
-document.addEventListener('touchend', e => {
-  if (!touch) return;
-  const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y; touch = null;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) cookKey(dx < 0 ? 1 : -1);
-}, {passive: true});
-function cookKey(by) { const b = $(by > 0 ? '#cook-next' : '#cook-back'); if (b && !b.disabled && b.dataset.a === 'cookstep') b.click(); }
-document.addEventListener('keydown', e => {
-  if (!running() || !route.startsWith('cook-') || sheet.open || e.target.matches('input,textarea,select')) return;
-  if (e.key === 'ArrowRight' || e.key === 'PageDown') cookKey(1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') cookKey(-1); else if (e.key === 'Escape') go('r-' + route.slice(5), true);
-});
-</script>
-<script>
-/* ============================================================
    A KIND WORD AT THE START
    When the app opens, the blue header can open up and say
    something nice: one line out of many, and none of them twice
@@ -3350,9 +3660,9 @@ function cheer(words = nextCheer()) {
   clearTimeout(cheerTimer); cheerTimer = setTimeout(hushCheer, 3500 + words.length * 65);
 }
 function hushCheer() { const box = $('#cheer'); clearTimeout(cheerTimer); box.classList.remove('open'); cheerTimer = setTimeout(() => { box.hidden = true; }, 600); }
-/* Once per visit, as soon as the lines are there. Not over a recipe you are cooking, and not long after you started */
+/* Once per visit, as soon as the lines are there. Not long after you started */
 function cheerSoon() {
-  if (cheered || !store.ready || !cheerHere() || Date.now() - openedAt > 20000 || !(cheers() || cheerOwn().own?.length) || route.startsWith('cook-') || sheet.open) return;
+  if (cheered || !store.ready || !cheerHere() || Date.now() - openedAt > 20000 || !(cheers() || cheerOwn().own?.length) || sheet.open) return;
   cheered = true; cheer();
 }
 /* Coming back after a while counts as opening the app */
@@ -3411,7 +3721,7 @@ const recall = (k, other) => { try { return JSON.parse(localStorage.getItem('wl.
 
 const KINDS = ['Main', 'Side', 'Breakfast', 'Dessert', 'Snack', 'Drink'];
 const KIND_COLORS = {'': '#98c6f5', fav: '#f6b0c0', Main: '#f58b73', Side: '#a7cf6c', Breakfast: '#ffd25c', Dessert: '#f6b0c0', Snack: '#c7b6f3', Drink: '#98c6f5'};
-const ui = {q: '', kind: '', tags: [], sort: recall('sort', 'new'), week: 0, serves: {}, ticks: {}, shot: {}, scroll: {}, original: {}, ticked: new Set(), cook: recall('cook', {}), deal: null, importAs: null, fridge: recall('fridge', []), offer: [], allHits: false, back: 'recipes', target: null};
+const ui = {q: '', kind: '', tags: [], sort: recall('sort', 'new'), week: 0, tweek: 0, serves: {}, ticks: {}, shot: {}, scroll: {}, original: {}, ticked: new Set(), deal: null, importAs: null, fridge: recall('fridge', []), offer: [], allHits: false, back: 'recipes', target: null};
 
 /* ---- Dishes, in the language of whoever is looking ---- */
 const recipe = id => data.recipes.has(id) ? withGuess({...data.recipes.get(id), id}) : null;
@@ -3451,7 +3761,12 @@ function toast(text, undo, label = t('undo')) {
   el.hidden = false;
   if (undo) el.querySelector('button').onclick = () => { el.hidden = true; undo(); };
   toastTimer = setTimeout(() => el.hidden = true, undo ? 8000 : 5000);
+  liftToast();
 }
+/* The keyboard of a phone lies on top of the page. While it is open, messages sit right above it */
+const seenDown = () => { const v = window.visualViewport; return v ? v.offsetTop + v.height : innerHeight; };
+function liftToast() { const under = document.documentElement.clientHeight - seenDown(); $('#toast').style.bottom = under > 120 ? `${under + 10}px` : ''; }
+window.visualViewport?.addEventListener('resize', liftToast); window.visualViewport?.addEventListener('scroll', liftToast);
 
 /* Puts a list on screen, touching only the rows that changed */
 function rows(box, list) {
@@ -3580,7 +3895,7 @@ function paintRecipe(id) {
     <div class="top"><div class="stage">${pics.length ? `<button class="zoom" data-a="zoom" data-photo-id="${esc(pics[shot].id)}" aria-label="${t('enlarge')}">${picture(r, 'large', pics[shot])}</button>` : picture(r, 'large')}${pics.length > 1 ? `<div class="thumbs">${pics.map((p, i) => `<button data-a="shot" data-id="${id}" data-n="${i}" id="s-${i}" aria-pressed="${i === shot}" aria-label="${t('photos')} ${i + 1}">${imgTag(p.small || p.id)}</button>`).join('')}</div>` : ''}${cards.map(p => `<button class="paper" data-a="zoom" data-photo-id="${esc(p.id)}" aria-label="${t('card')}, ${t('enlarge')}">${imgTag(p.small || p.id)}</button>`).join('')}</div>
       <div><h1 lang="${as}">${esc(r.title)}</h1>${facts({...r, serves: null})}
         ${h || next ? `<p style="margin:-8px 0 16px">${[next && t('plannedFor', {d: nearDay(next)}), h && t('lastHad', {d: agoText(h.last)})].filter(Boolean).join('. ')}</p>` : ''}
-        <div class="row"><button class="btn go" data-a="planit" data-id="${id}">${icon('week')}${t('planIt')}</button>${r.steps?.length ? `<a class="btn" href="#cook-${id}">${icon('pot')}${t('cook')}</a>` : ''}${buys(r) ? `<button class="btn" data-a="buy" data-id="${id}">${icon('list')}${t('toList')}</button>` : ''}</div>
+        <div class="row"><button class="btn go" data-a="planit" data-id="${id}">${icon('week')}${t('planIt')}</button>${buys(r) ? `<button class="btn" data-a="buy" data-id="${id}">${icon('list')}${t('toList')}</button>` : ''}</div>
         <div class="row" style="margin-top:10px"><button class="btn love" data-a="fav" data-id="${id}" id="fav-one" aria-pressed="${!!r.fav}" aria-label="${t('favorite')}">${icon('heart')}<span>${t('favorite')}</span></button><a class="btn" href="#edit-${id}">${icon('edit')}${t('edit')}</a><button class="btn ${effortKnown(raw) ? '' : 'maybe'}" data-a="tune" data-id="${id}" id="tune-one" title="${t('tuneA')}">${icon('clock')}${tuneText(raw)}</button>${words}</div>
       </div></div>
     ${draft ? `<div class="two"><section class="byheart"><span class="tag">${t('guessTag')}</span><h2>${t('guessTitle')}</h2><p>${t('guessText')}</p><ul class="guesses">${raw.ingredients.map((l, i) => `<li class="${maybe(i) ? 'maybe' : ''}"><span>${esc(r.ingredients[i] ?? l)}</span><button class="icon" data-a="takeout" data-id="${id}" data-n="${i}" aria-label="${esc(t('takeOut', {t: r.ingredients[i] ?? l}))}">${icon('x')}</button></li>`).join('')}</ul>${quick('ingredients', 'quickLabel', 'quickPh')}<div class="row" style="margin-top:16px">${confirm}<a class="btn text" href="#edit-${id}">${icon('edit')}${t('writeOurs')}</a></div></section>
@@ -3792,7 +4107,7 @@ function paintWeek() {
   const days = weekDays(), today = todayKey(), first = !ui.week, list = first ? days.slice(1) : days, empty = !recipes().length;
   const ds = dishes(today), main = ds[0], known = main && data.recipes.has(main.recipe), r = main && (known ? view(recipe(main.recipe)) : {id: main.id, title: nameOf(main), photos: []});
   fill($('#tonight'), !first ? '' : `<div class="tonight"><div><div><p>${t('tonightLong', {d: dayName(today, {weekday: 'long', month: 'long', day: 'numeric'})})}</p>${main
-    ? `<h1>${esc(r.title)}</h1>${main.left ? `<p style="margin-bottom:18px">${leftText(main, today)}. ${t('leftNothing')}</p>` : ''}${ds.length > 1 ? `<p style="margin-bottom:12px">${esc(t('with', {x: ds.slice(1).map(labelOf).join(', ')}))}</p>` : ''}${known && !main.left ? facts(r, main.serves, whyOn(recipe(main.recipe), today)) : ''}<div class="row">${known && !main.left && r.steps?.length ? `<a class="btn white" href="#cook-${main.recipe}">${icon('pot')}${t('cookNow')}</a>` : ''}${known ? `<a class="btn ${r.steps?.length && !main.left ? 'clear' : 'white'}" href="#r-${main.recipe}">${t('seeRecipe')}</a>` : ''}<button class="btn clear" data-a="dish" data-date="${today}" data-id="${main.id}">${t('change')}</button>${known && !main.left && (leftOf(today, main) || leftDay(today)) ? `<button class="btn clear" data-a="leftover" data-date="${today}" data-id="${main.id}" aria-pressed="${!!leftOf(today, main)}">${icon(leftOf(today, main) ? 'check' : 'left')}${t('leftOn', {d: forDay(leftOf(today, main)?.[0] || leftDay(today))})}</button>` : ''}</div>`
+    ? `<h1>${esc(r.title)}</h1>${main.left ? `<p style="margin-bottom:18px">${leftText(main, today)}. ${t('leftNothing')}</p>` : ''}${ds.length > 1 ? `<p style="margin-bottom:12px">${esc(t('with', {x: ds.slice(1).map(labelOf).join(', ')}))}</p>` : ''}${known && !main.left ? facts(r, main.serves, whyOn(recipe(main.recipe), today)) : ''}<div class="row">${known ? `<a class="btn white" href="#r-${main.recipe}">${t('seeRecipe')}</a>` : ''}<button class="btn clear" data-a="dish" data-date="${today}" data-id="${main.id}">${t('change')}</button>${known && !main.left && (leftOf(today, main) || leftDay(today)) ? `<button class="btn clear" data-a="leftover" data-date="${today}" data-id="${main.id}" aria-pressed="${!!leftOf(today, main)}">${icon(leftOf(today, main) ? 'check' : 'left')}${t('leftOn', {d: forDay(leftOf(today, main)?.[0] || leftDay(today))})}</button>` : ''}</div>`
     : `<h1>${t('dinnerQ')}</h1><div class="row">${empty ? `<button class="btn white" data-a="add">${t('addFirst')}</button>` : `<button class="btn white" data-a="dealday" data-date="${today}">${icon('dice')}${t('surprise')}</button><button class="btn clear" data-a="choose" data-date="${today}">${t('pickDinner')}</button><button class="btn clear" data-a="fridgefor" data-date="${today}">${icon('fridge')}${t('fridge')}</button>`}</div>`}</div>
     ${known ? picture(r, 'bigplate') : `<span class="plate drawn">${plateArt('empty')}</span>`}</div></div>`);
   const short = k => dayName(k, {month: 'short', day: 'numeric'}), more = unlisted(days).length, wait = bare(days).length;
@@ -3924,7 +4239,7 @@ const sheet = $('#sheet');
 function pop(html, cls = '') { sheet.className = cls; sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; }
 const shut = () => sheet.open && sheet.close();
 sheet.addEventListener('click', e => { if (e.target === sheet) shut(); });
-sheet.addEventListener('close', () => { ui.deal = null; if (ringing) endTimer(ringing); });      /* closing the alarm in any way stops it */
+sheet.addEventListener('close', () => { ui.deal = null; keepTyped(); });
 const sheetHead = (title, sub = '') => `<header><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div><button class="icon" data-a="shut" aria-label="${t('close')}">${icon('x')}</button></header>`;
 
 function popAdd() {
@@ -4084,7 +4399,7 @@ const act = {
     change([trimmed(r, i => !(shown.guess?.includes(shown.ingredients[i]) && toBuy(shown.ingredients[i]).some(x => x.key === g.key))), ['groceries/' + id, parts.length ? {...g, parts} : null]], t('tookOff', {t: shownName(g)}));
   },
   clearguess() { $('#f-ingredients').value = ''; paintPreview(); paintFormGuess(); saveDraft(); $('#f-ingredients').focus(); },
-  ...cookActs, ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...leftActs, ...wayActs,
+  ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...leftActs, ...wayActs, ...taskActs,
   need({date, id}) { popNeed(date, id); },
   neednone({date, id}) { shut(); change([editDish(date, id, d => { d.listed = true; d.keep = true; })]); },
   item({id}) { popItem(id); },
@@ -4118,7 +4433,11 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'), b = e.target.closest('[data-a]');
   if (a) { e.preventDefault(); }
   if (b && !b.disabled) act[b.dataset.a]?.(b.dataset, b);
-  if (a) go(a.getAttribute('href').slice(1));
+  if (a) {
+    const to = a.getAttribute('href').slice(1);
+    if (a.closest('#tabs') && to === route) { ui.week = ui.tweek = 0; $('#main').scrollTop = 0; }      /* the tab you are on: back to the start */
+    go(to);
+  }
 });
 document.addEventListener('change', e => {
   const el = e.target;
@@ -4129,6 +4448,10 @@ document.addEventListener('change', e => {
     change([['groceries/' + id, {...g, done: el.checked, doneAt: el.checked ? Date.now() : null}], ...(el.checked ? restocked(g.key) : [])]);
     noteTick(id, g, el.checked);
   }
+  else if (el.dataset.task) tickTask(el);
+  else if (el.closest('.line')) writeLine(el.form);
+  else if (el.closest('#taskform')) taskField(el);
+  else if (el.dataset.name) saveNames();
   else if (el.dataset.tick) { const s = ui.ticks[el.dataset.id] ||= new Set(); el.checked ? s.add(+el.dataset.tick) : s.delete(+el.dataset.tick); }
   else if (el.dataset.card) { const p = form.photos[+el.dataset.card]; if (el.checked) p.card = true; else delete p.card; paintShots(); saveDraft(); }
   else if (el.id === 'sort') { ui.sort = el.value; remember('sort', ui.sort); draw(); }
@@ -4150,6 +4473,9 @@ document.addEventListener('input', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
+  if (f.matches('.line')) { writeLine(f); f.querySelector('input').focus(); }
+  if (f.id === 'taskform') { if (document.activeElement?.id === 'tf-name') addNewName(); else shut(); }
+  if (f.id === 'namesform') shut();
   if (f.id === 'form') saveForm();
   if (f.id === 'have-form') typedHave();
   if (f.id === 'cheerform') writeCheer();
@@ -4217,8 +4543,8 @@ function go(to, replace) {
 if (trail) trail.setChangeHandler(e => { route = e?.state?.to || 'recipes'; paint(); });
 else if (!fromLink) addEventListener('hashchange', () => { const h = routeOf(location.hash); if (h !== route) { route = h; paint(); } });
 function where() {
-  const m = route.match(/^(r|edit|cook)-(\w+)$/);
-  return m ? {screen: {r: 'recipe', edit: 'form', cook: 'cook'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: ['week', 'groceries', 'import', 'google', 'fridge'].includes(route) ? route : 'recipes'};
+  const m = route.match(/^(r|edit)-(\w+)$/);
+  return m ? {screen: {r: 'recipe', edit: 'form'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: ['week', 'groceries', 'tasks', 'import', 'google', 'fridge'].includes(route) ? route : 'recipes'};
 }
 /* Puts every fixed word on the page into the chosen language */
 function speak(l) {
@@ -4239,22 +4565,20 @@ function paint() {
   if (key !== here) {
     if (here !== null) ui.scroll[here] = main.scrollTop;
     if (at.screen === 'fridge') ui.back = 'fridge'; else if (!at.id) { ui.back = 'recipes'; ui.target = null; }
+    if (at.screen === 'tasks') ui.tweek = 0;
     if (form && at.screen !== 'form') { saveDraft(); form = null; }
     shut();
   }
   if (at.screen === 'form' && (!form || key !== here) && !openForm(at.id) && store.ready) return go('recipes', true);
   document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'v-' + at.screen || (at.screen === 'form' && !form));
-  const tab = ['week', 'groceries'].includes(at.screen) ? at.screen : 'recipes';
+  const tab = ['week', 'groceries', 'tasks'].includes(at.screen) ? at.screen : 'recipes';
   document.querySelectorAll('#tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const left = toGet();
-  $('#count').textContent = left; $('#count').hidden = !left;
+  for (const [id, n] of [['#count', toGet()], ['#todo', openToday()]]) { $(id).textContent = n; $(id).hidden = !n; }
   $('#cloud').dataset.s = store.google ? store.state : 'local'; $('#cloud').title = stateText();
   $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; if (at.screen !== 'fridge') $('#to-hits').hidden = true;
-  $('#notice').hidden = !store.broken && !inPreview && !(store.stuck && store.ready); $('#notice').textContent = t(inPreview ? 'gPreview' : store.stuck ? 'stuckText' : 'notSaved');
-  document.body.classList.toggle('cooking', at.screen === 'cook'); paintTimers();
-  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), cook: () => paintCook(at.id), week: paintWeek, groceries: paintGroceries, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
-  if (key !== here) stayAwake();
-  if (key !== here) { here = key; main.scrollTop = ui.scroll[key] && at.screen !== 'form' ? ui.scroll[key] : 0; if (['recipes', 'week', 'groceries'].includes(at.screen)) remember('tab', at.screen); }
+  $('#notice').hidden = !store.broken && !inPreview && !(store.stuck && (store.ready || at.screen !== 'recipes')); $('#notice').textContent = t(inPreview ? 'gPreview' : store.stuck ? 'stuckText' : 'notSaved');
+  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
+  if (key !== here) { here = key; main.scrollTop = ui.scroll[key] && at.screen !== 'form' ? ui.scroll[key] : 0; if (['recipes', 'week', 'groceries', 'tasks'].includes(at.screen)) remember('tab', at.screen); }
   cheerSoon();
 }
 
@@ -4264,8 +4588,9 @@ route = (!fromLink && routeOf(location.hash)) || recall('tab', 'recipes');
 if (trail) try { trail.replace({to: route}, null, null); } catch {}
 tooShort(); paint();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { oldTrip(); draw(); } });      /* back again: a new day may have started, and the last trip to the store is over */
-store.open(draw).then(bringLines).then(oldTrip).then(draw).then(joinFamily);
-if (allTimers().length) keepTimers();
+store.open(draw).then(bringLines).then(oldTrip).then(() => oldTasks().forEach(([path]) => store.save(path, null))).then(draw).then(joinFamily);
+let day = todayKey(); setInterval(() => { if (day !== todayKey()) { day = todayKey(); draw(); } }, 30000);      /* still open at midnight? Then the day changes on screen, too */
+['cook', 'timers'].forEach(k => remember(k, null));      /* left behind by the cooking view that the app had until December 2026 */
 $('#main').addEventListener('scroll', () => { if (route === 'fridge') hitsBelow(); }, {passive: true});
 </script>
 </body>
