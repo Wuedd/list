@@ -87,6 +87,8 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 <symbol id="i-words" viewBox="0 0 24 24"><path d="M3.500 6.500h9M8 4v2.500M10.500 6.500c-.8 4-3.500 7-6.500 8.500M5.500 9.500c1.200 2.500 3.200 4.300 5.500 5M12.500 20l4-10 4 10M14 17h5"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 5.500h14V20H5zM5 9.500h14M9 3.500v4M15 3.500v4M9 14.800l2.200 2.200 4.300-4.500"/></symbol>
 <symbol id="i-again" viewBox="0 0 24 24"><path d="M4.500 11.500a7.500 7.500 0 0 1 13.200-4.300L20 9.500M20 4v5.500h-5.500M19.500 12.500a7.500 7.500 0 0 1-13.200 4.300L4 14.500M4 20v-5.500h5.500"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20.500 3.500 10.300 13.700M20.500 3.500l-5.800 17-4.400-6.800-6.800-4.400z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.700 2H4.300zM10 21.200h4M12 5V3.200"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol>
 <symbol id="i-fridge" viewBox="0 0 24 24"><path d="M7.500 3h9A1.500 1.500 0 0 1 18 4.500v14.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19V4.500A1.500 1.500 0 0 1 7.500 3zM6 10h12M9 5.800v1.700M9 13v3.500"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M3 8.500h18M5 8.500l1.200 9.700A1.500 1.500 0 0 0 7.700 19.500h8.600a1.500 1.500 0 0 0 1.500-1.300L19 8.500M7.300 13.500c1.600-1.200 3.100 1.200 4.700 0s3.100 1.200 4.700 0M8.500 5.500c-.6-.8.6-1.500 0-2.500M12 5.500c-.6-.8.6-1.500 0-2.500M15.500 5.500c-.6-.8.6-1.500 0-2.500"/></symbol>
@@ -148,8 +150,8 @@ main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;backg
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,44%),1fr));gap:26px 20px;margin-top:20px}.card{position:relative}.card a{display:block;color:inherit;text-decoration:none}.card .pic{aspect-ratio:1}.card h3{margin-top:11px;overflow-wrap:anywhere}
 .facts{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:5px;color:var(--dim);font-size:16px}.facts span{display:inline-flex;align-items:center;gap:5px}.facts .i{width:17px;height:17px}.heart{position:absolute;top:8px;right:8px;background:#fff;color:#101b46;border-radius:50%}.heart[aria-pressed=true]{color:var(--tomato)}[aria-pressed=true] [href="#i-heart"],[aria-pressed=true] [href="#i-pin"]{fill:currentColor}
 #v-recipes{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr)}.welcome{background:linear-gradient(90deg,var(--cobalt) 40%,#1d41b500 62%),var(--stamps) var(--cobalt);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding:32px max(16px,7vw);overflow:hidden}.welcome p{font-size:19px;max-width:30em;margin:16px 0 24px}.welcome .plate{width:min(560px,118%)}
-#j-form{display:grid;gap:12px;justify-items:start;max-width:460px}#j-form label{display:block;width:100%}#j-form b{display:block;margin-bottom:5px}#j-form .field{color:var(--ink)}.welcome .bad{padding:10px 14px;border-radius:10px;background:var(--bg)}#fab{display:none}.quiet{padding:48px 0;text-align:center;font-size:19px}.quiet .btn{margin-top:16px}
-@media(max-width:979px){.ideas .go{display:none}.ideas .btn{flex:1;padding-inline:12px}#fab{grid-area:main;place-self:end;z-index:5;margin:0 16px 16px;display:inline-flex;min-height:54px;border-radius:27px;padding:0 22px;box-shadow:0 0 0 4px var(--bg)}.wrap{padding-bottom:110px}}
+#j-form{display:grid;gap:12px;justify-items:start;max-width:460px}#j-form label{display:block;width:100%}#j-form b{display:block;margin-bottom:5px}#j-form .field{color:var(--ink)}.welcome .bad{padding:10px 14px;border-radius:10px;background:var(--bg)}#fab,#fabtask{display:none}.quiet{padding:48px 0;text-align:center;font-size:19px}.quiet .btn{margin-top:16px}
+@media(max-width:979px){.ideas .go{display:none}.ideas .btn{flex:1;padding-inline:12px}#fab,#fabtask{grid-area:main;place-self:end;z-index:5;margin:0 16px 16px;display:inline-flex;min-height:54px;border-radius:27px;padding:0 22px;box-shadow:0 0 0 4px var(--bg)}.wrap{padding-bottom:110px}}
 @media(max-width:359px){.ideas .i{display:none}}
 @media(max-width:600px){.sort .i{display:block;position:absolute;left:12px;top:12px;pointer-events:none}.sort select{width:46px;padding:0;color:transparent;appearance:none}.sort option{color:var(--ink);background:var(--bg)}.grid{gap:22px 14px;margin-top:16px}.card h3{font-size:18px}.welcome{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding-top:0;background-image:linear-gradient(0deg,var(--cobalt) 50%,#1d41b500 68%),var(--stamps)}.welcome .plate{order:-1;width:92%;margin:-22% -14% 0 auto}.facts{font-size:15px;gap:2px 11px}}
 </style>
@@ -287,7 +289,7 @@ main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;backg
 .did span{color:var(--dim);text-decoration:line-through}.did b{font-weight:400}.over span{color:var(--dim)}.who{flex:none;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--k);color:#101b46;font:700 15px/1 Lato,sans-serif}.did .who{opacity:.5}
 .line{display:flex;align-items:center;border-top:2px solid var(--rule)}.line label{flex:1;display:flex;align-items:center;cursor:text}.line .i{width:44px;color:var(--blue)}.leaf .line .i,.anynote .line .i{width:50px}.line input{flex:1;min-height:50px;padding:0;border:0;outline:0;background:none}.line:focus-within{box-shadow:inset 0 -3px var(--blue)}.line .btn{min-height:40px;margin:0 8px;padding-inline:14px}.line:has(input:placeholder-shown) .btn{display:none}
 .anynote{--bg:#ffe69a;--ink:#101b46;--dim:#5b5128;--rule:#e2c053;--blue:#1d41b5;--soft:#ffd25c;padding-top:12px;border-radius:3px 3px 20px 3px;background:var(--bg);color:var(--ink);box-shadow:0 2px 0 #c9a02f}.anynote h2{padding:0 16px 9px;font-size:22px}.anynote.bare{padding:0}.anynote.bare h2,.anynote.bare .todo{display:none}.anynote.bare .line{border:0}.anynote .btn.text{margin:2px 0 2px 44px}.anynote ::placeholder{opacity:1}
-.tday{gap:10px;min-height:0;padding:10px 0}.tday>div{position:relative}.tday time{padding-top:3px}.dayhead{display:flex;align-items:center;min-height:44px;padding-right:44px}.dayhead>span{flex:1}.dayhead .icon{position:absolute;right:-6px;top:0;color:var(--blue)}.tday .todo:not(:empty){margin-top:2px}.tday .task span{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:9 4 4}.tday.nosup .dayhead{min-height:0;padding:0}.tday.nosup .todo{margin-top:-2px}.tday.nosup .task:first-child{margin-right:40px;border-color:transparent}
+.tday{gap:10px;min-height:0;padding:10px 0}.tday>div{position:relative}.tday time{padding-top:3px}.dayhead{display:flex;align-items:center;min-height:44px;padding-right:44px}.dayhead>span{flex:1}.dayhead .icon{position:absolute;right:-6px;top:0;color:var(--blue)}.tday .todo:not(:empty){margin-top:2px}.tday .task span{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:9 4 4}:lang(de) h1,:lang(de) h2,:lang(de) h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:13 5 5}.tday.nosup .dayhead{min-height:0;padding:0}.tday.nosup .todo{margin-top:-2px}.tday.nosup .task:first-child{margin-right:40px;border-color:transparent}
 .torn{position:absolute;inset:18px 0 0;z-index:2;background:var(--bg);transform-origin:12% 0;box-shadow:0 0 0 2px var(--rule);pointer-events:none;animation:torn 1.100s .35s cubic-bezier(.5,0,.9,.6) both}@keyframes torn{18%{transform:rotate(3deg)}72%{opacity:1}to{transform:translate(14%,115%) rotate(38deg);opacity:0}}
 .clear .num{position:relative}.clear .leafhead::after{content:"";position:absolute;left:8px;top:2px;width:clamp(78px,23vw,120px);aspect-ratio:1.200;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50' fill='none' stroke='%23d4361e' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 27c5 4 10 10 14 17C28 28 39 14 54 5'/%3E%3C/svg%3E") 50%/contain no-repeat;animation:drawn .45s ease-out}.clear .num{opacity:.38}@keyframes drawn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(max-width:380px){.tday .task label,.tday .line .i{width:38px}.tday .task button{gap:7px;padding-right:4px}}@media(max-width:340px){.tday{grid-template-columns:42px minmax(0,1fr);gap:6px}.tday .task span{font-size:17px}}
@@ -303,7 +305,7 @@ main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;backg
 
 <!-- ========== GOOGLE DRIVE ========== -->
 <style>
-#g-join{margin-top:26px;padding:20px 22px 24px;border-radius:16px;background:var(--soft);max-width:760px}#g-join p{margin:8px 0 16px;max-width:60ch}#g-first{margin-top:44px;max-width:28em}.addr{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}.addr p{margin:8px 0 16px;max-width:62ch}#a-form{display:grid;gap:12px;justify-items:start;max-width:520px}#a-form label{display:block;width:100%}#a-form b{display:block;margin-bottom:5px}.link{padding:4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}#g-bad ul{display:grid;gap:8px;margin:10px 0 18px;padding-left:20px;color:var(--ink);font-weight:400}.how{list-style:none;margin:28px 0 0;padding:0;counter-reset:h;max-width:760px}.how>li{counter-increment:h;display:grid;grid-template-columns:64px minmax(0,1fr);padding:18px 0 22px;border-top:2px solid var(--rule)}.how>li::before{content:counter(h);font:800 46px/1 var(--head);color:var(--blue)}.how h2{font-size:23px}.how p{margin:8px 0 14px;max-width:62ch}.how .field{margin-bottom:10px}
+#g-join{margin-top:26px;padding:20px 22px 24px;border-radius:16px;background:var(--soft);max-width:760px}#g-join p{margin:8px 0 16px;max-width:60ch}#g-bell{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}#g-bell>p{margin-top:8px}#gb-msg{min-height:1.5em;margin:12px 0 0!important;font-weight:700}#g-first{margin-top:44px;max-width:28em}.addr{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}.addr p{margin:8px 0 16px;max-width:62ch}#a-form{display:grid;gap:12px;justify-items:start;max-width:520px}#a-form label{display:block;width:100%}#a-form b{display:block;margin-bottom:5px}.link{padding:4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}#g-bad ul{display:grid;gap:8px;margin:10px 0 18px;padding-left:20px;color:var(--ink);font-weight:400}.how{list-style:none;margin:28px 0 0;padding:0;counter-reset:h;max-width:760px}.how>li{counter-increment:h;display:grid;grid-template-columns:64px minmax(0,1fr);padding:18px 0 22px;border-top:2px solid var(--rule)}.how>li::before{content:counter(h);font:800 46px/1 var(--head);color:var(--blue)}.how h2{font-size:23px}.how p{margin:8px 0 14px;max-width:62ch}.how .field{margin-bottom:10px}
 .linked{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(20px,4vw,48px);align-items:start;margin-top:26px;max-width:860px}.qr{width:min(260px,64vw);padding:6px;border:3px solid var(--blue);border-radius:16px;background:#fff}.linked h2{margin-bottom:8px}.linked p{max-width:52ch;margin-bottom:14px}@media(max-width:700px){.linked{grid-template-columns:minmax(0,1fr)}.how>li{grid-template-columns:44px minmax(0,1fr)}.how>li::before{font-size:36px}}
 </style>
 <section id="v-google" class="view" hidden><div class="wrap">
@@ -311,6 +313,12 @@ main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;backg
   <h1 data-t="google"></h1><p id="g-state" role="status" style="margin-top:10px;max-width:64ch"></p>
   <div id="g-linked" hidden></div>
   <section id="g-join" hidden><h2 data-t="joinTitle"></h2><p data-t="joinText"></p><div id="g-join-box"></div></section>
+  <section id="g-bell" hidden><h2 data-t="gbT"></h2><p data-t="gbLead"></p><ol class="how" style="margin-top:18px">
+    <li><div><h2 data-t="gb1"></h2><p></p><button class="btn" data-a="copyscript"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="g2b"></span></button></div></li>
+    <li><div><h2 data-t="gb2"></h2><p data-h="gb2t"></p><a class="btn" id="gb-sheet" target="_blank" rel="noopener" data-t="gOpen"></a></div></li>
+    <li><div><h2 data-t="gb3"></h2><p data-h="gb3t"></p></div></li>
+    <li><div><h2 data-t="gb4"></h2><p data-h="gb4t"></p></div></li>
+    <li><div><h2 data-t="gb5"></h2><p></p><button class="btn go" id="gb-go" data-a="bellready" data-t="gb5b"></button><p id="gb-msg" role="status"></p></div></li></ol></section>
   <h2 id="g-first" data-t="firstTime" hidden></h2>
   <ol class="how" id="g-how" hidden>
     <li><div><h2 data-t="g1"></h2><p data-t="g1t"></p><a class="btn" href="https://sheets.new" target="_blank" rel="noopener" data-t="g1b"></a></div></li>
@@ -324,12 +332,13 @@ main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;backg
 <button id="to-hits" class="btn go" data-a="tohits" hidden><svg class="i" aria-hidden="true"><use href="#i-below"/></svg><span></span></button>
 
 <button id="fab" class="btn go" data-a="add" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="addDish"></span></button>
+<button id="fabtask" class="btn go" data-a="newtask" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="remindQ"></span></button>
 
 <!-- ========== POP-UPS AND THE LITTLE MESSAGE AT THE BOTTOM ========== -->
 <style>
 dialog{width:min(520px,calc(100% - 24px));max-height:88%;margin:auto;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#060d2bb8}.sheet{padding:20px 22px 24px;display:grid;gap:16px}.sheet header{display:flex;align-items:start;justify-content:space-between;gap:12px}.sheet header p{color:var(--dim);margin-top:4px}.sheet header .icon{margin:-6px -8px 0 0}
 .opts{display:grid;gap:0}.opts>*{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 2px;border:0;border-top:2px solid var(--rule);background:none;color:inherit;text-align:left;text-decoration:none}.opts .plate{width:46px;flex:none;font-size:10px}.opts span:not(.plate){flex:1;line-height:1.250}.opts small{display:block;color:var(--dim);font-size:15px}.opts .i{color:var(--blue)}.deal{background:linear-gradient(0deg,var(--cobalt) 30%,#1d41b500 46%),var(--stamps) var(--cobalt);color:#fff;padding:26px 22px;text-align:center}.deal .plate{width:min(300px,76%);margin:0 auto 16px;font-size:40px}.deal h2{font-size:32px}.deal .facts{justify-content:center;color:#fff}.spin .plate{animation:spin .650s cubic-bezier(.2,.7,.2,1)}@keyframes spin{from{transform:rotate(-540deg) scale(.55)}}
-.sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.need .pick span{border-style:solid;border-color:var(--rule);color:var(--ink);text-decoration:none;padding-left:14px}.need .pick .i{display:none}.need .pick input:checked+span{padding-left:10px}.need .pick input:checked+span .i{display:block}.pill .who{min-width:24px;height:24px;margin:0 7px 0 -7px;font-size:13px}.pill.dash{border-style:dashed;color:var(--blue)}#taskform{gap:14px}#tf-moves[hidden]{display:none!important}#taskform .pair{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}#taskform .pair .field{padding-inline:11px;font-size:17px}#taskform .stick{flex-wrap:nowrap}#taskform .stick .btn{padding-inline:15px}#taskform header .icon{margin:0 -8px 0 -4px}#taskform .dim{display:block;margin-bottom:3px;font-size:16px}#taskform fieldset legend{margin-bottom:8px}input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;text-align:left}::-webkit-date-and-time-value{text-align:left}.week7{display:flex;gap:6px}.week7 button{flex:1;min-height:46px;padding:0;font-size:16px;border:2px solid var(--rule);border-radius:10px;background:none;font-weight:600}.week7 button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}#rules fieldset>p{margin-top:8px;font-size:16px;line-height:1.400}#rules h3{margin:18px 0 9px;font-size:18px}.pill.maybe{border-style:dashed;border-color:var(--dim)}.pill small{margin-left:7px;color:var(--dim);font-size:14.500px}.btn.maybe{box-shadow:none;outline:2px dashed var(--dim);outline-offset:-2px}#tune legend{margin-bottom:8px}#tune header+.tick{margin:-8px 0 0}#cheers header+div{margin-top:-14px}#tune .kinds span{padding:9px 15px}
+.sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.need .pick span{border-style:solid;border-color:var(--rule);color:var(--ink);text-decoration:none;padding-left:14px}.need .pick .i{display:none}.need .pick input:checked+span{padding-left:10px}.need .pick input:checked+span .i{display:block}.pill .who{min-width:24px;height:24px;margin:0 7px 0 -7px;font-size:13px}.pill.dash{border-style:dashed;color:var(--blue)}#taskform{gap:14px}#tf-moves[hidden]{display:none!important}#taskform .pair{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}#taskform .pair .field{padding-inline:11px;font-size:17px}#taskform .stick{flex-wrap:nowrap}#taskform .stick .btn{padding-inline:15px}#taskform header .icon{margin:0 -8px 0 -4px}#taskform .dim{display:block;margin-bottom:3px;font-size:16px}#taskform fieldset legend{margin-bottom:8px}input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;text-align:left}::-webkit-date-and-time-value{text-align:left}.week7{display:flex;gap:6px}.week7 button{flex:1;min-height:46px;padding:0;font-size:16px;border:2px solid var(--rule);border-radius:10px;background:none;font-weight:600}.week7 button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}#rules fieldset>p{margin-top:8px;font-size:16px;line-height:1.400}#rules h3{margin:18px 0 9px;font-size:18px}.pill.maybe{border-style:dashed;border-color:var(--dim)}.pill small{margin-left:7px;color:var(--dim);font-size:14.500px}.btn.maybe{box-shadow:none;outline:2px dashed var(--dim);outline-offset:-2px}#tune legend{margin-bottom:8px}#tune header+.tick{margin:-8px 0 0}#cheers header+div{margin-top:-14px}#bells section{display:grid;gap:10px}#bells h3{font-size:19px}.bell{display:grid;gap:10px}.bell .tick{margin:0}.bell .tick small{font-size:15px;line-height:1.300}.withtime{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.withtime .field{width:142px;padding-inline:10px;font-size:16px}.bell>b{margin-bottom:-4px}#bells h2{font-size:min(26px,7.200vw)}#bells .good,#msgform .good{font-weight:600;color:var(--blue)}.bell .quick{margin:0}.belldev{border-top:2px solid var(--rule)}.belldev summary{padding:13px 0;font-weight:700;color:var(--blue)}.belldev[open]{padding-bottom:8px}#bells form+details{margin-top:2px}.pick.to span{padding-left:14px;text-decoration:none}.pick.to .i{display:none}#tf-remind:empty{display:none}.ownring{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ownring .field{flex:1 1 140px;min-width:0;font-size:17px;padding-inline:10px}#tf-rings{margin-top:8px;color:var(--dim)}#tf-rings.bad{color:var(--red)}#tf-rings:empty{display:none}#fabtask.away{visibility:hidden}#taskbar .btn{display:none}@media(min-width:980px){#taskbar .btn{display:inline-flex;flex:none}}#msgform .link{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:2px 0 -10px -4px}#msgform .pair .field{padding-inline:11px;font-size:17px}#msgform textarea.field{min-height:92px}#msgform .opts span{overflow-wrap:anywhere}#tune .kinds span{padding:9px 15px}
 .stick{position:sticky;bottom:0;margin:0 -22px -24px;padding:14px 22px 24px;background:var(--bg);border-top:2px solid var(--rule)}
 dialog.photo{width:auto;max-width:96%;max-height:96%;background:#0a1233}dialog.photo img{max-width:100%;margin:auto}dialog.photo .icon{position:fixed;right:18px;top:calc(18px + env(safe-area-inset-top,0px) + var(--lift));background:#fff;color:#101b46;border-radius:50%}
 #toast{position:fixed;left:50%;bottom:92px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px 8px 6px 18px;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;line-height:1.300}#toast span:last-child{padding-right:10px}#toast span{flex:1 1 auto}#toast button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(min-width:760px){#toast{bottom:28px}}
@@ -352,12 +361,30 @@ dialog.photo{width:auto;max-width:96%;max-height:96%;background:#0a1233}dialog.p
  * one spreadsheet, and hands changes back and forth between your devices.
  * It only answers requests that know the password below.
  *
+ * It also looks at the clock every five minutes. When something is due, it knocks
+ * at the notification service of your phone (Google's or Apple's). A knock is empty:
+ * the phone then comes here to ask what it is about, so nobody else gets to read it.
+ *
  * What it can't do: open anything else in your Google Drive. The line at the
  * very top tells Google to allow it this one spreadsheet and nothing more.
  */
 const KEY = '%KEY%';
 const TABS = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const memory = PropertiesService.getScriptProperties();
+
+/* ---- Run this once: choose "start" at the top of this window and click "Run". It winds up the clock ---- */
+function start() {
+  if (ScriptApp.requireAllScopes) ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);      /* a box not ticked? Then Google asks again */
+  wind();
+  console.log('The clock is running. Last step: Deploy, Manage deployments, the pencil, New version, Deploy.');
+}
+function wind() {
+  if (!rings()) ScriptApp.newTrigger('ring').timeBased().everyMinutes(5).create();
+  const s = book().getSheetByName('settings'), keep = {};
+  if (s) s.getDataRange().getValues().forEach(function (r) { if (String(r[0]).indexOf('bell-') === 0) { const doc = r[5] && read(r[5]); keep['bell ' + r[0].slice(5)] = JSON.stringify(doc && doc.sub ? ringTimes(doc) : []); } });
+  memory.setProperties(keep);
+}
+function rings() { return ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'ring'; }); }
 
 /* ---- Someone opens the link in a browser: show the app, already filled ---- */
 function doGet(e) {
@@ -383,7 +410,7 @@ function api(text) {
   let ask;
   try { ask = JSON.parse(text); } catch (err) { return JSON.stringify({error: 'unreadable'}); }
   if (ask.key !== KEY) return JSON.stringify({error: 'key'});
-  const jobs = {hello: hello, sync: sync, install: install, photosMissing: photosMissing, photoIn: photoIn, photosOut: photosOut, photosGone: photosGone, page: page, translate: translate};
+  const jobs = {hello: hello, sync: sync, install: install, photosMissing: photosMissing, photoIn: photoIn, photosOut: photosOut, photosGone: photosGone, page: page, translate: translate, bell: bell, ring: ringNow, soon: soon, due: due};
   if (!jobs[ask.job]) return JSON.stringify({error: 'This script is older than the app. Copy the script again.'});
   try { return JSON.stringify(jobs[ask.job](ask)); } catch (err) { return JSON.stringify({error: String((err && err.message) || err)}); }
 }
@@ -463,6 +490,7 @@ function sync(ask) {
         count += 1;
         where.set(id, i);
         rows[i] = [id].concat(readable(name, id, doc), [stamp, String(count), json]);
+        if (name === 'settings' && id.indexOf('bell-') === 0) keep['bell ' + id.slice(5)] = JSON.stringify(doc && doc.sub ? ringTimes(doc) : []);
         if (touched.indexOf(i) < 0) touched.push(i);
       });
       rows.forEach(function (r) {
@@ -569,6 +597,83 @@ function page(ask) {
   cell.clearContent();
   s.hideSheet();
   return {found: found.filter(Boolean)};
+}
+
+/* ---- Notifications ----
+   The app plans what should ring when, for each phone, and keeps the plan in the tab "settings" ("bell-...").
+   For each phone, the times alone are also noted in the memory of this script. So the clock can look every
+   five minutes without opening the spreadsheet. If something is due before its next look, it waits for that moment. */
+function ringTimes(doc) { return (doc.list || []).concat(doc.extra || []).map(function (x) { return x[0]; }).filter(function (t) { return t > Date.now() - 3600000; }).sort().slice(0, 400); }
+function ring(ask) {                                         /* the clock calls this. So does the app, if something is due before the clock looks again */
+  const end = Date.now() + 290000, tried = {};
+  try {
+    for (let next = firstDue(tried); next && next < end; next = firstDue(tried)) {
+      const wait = Math.max(0, next - Date.now()), exact = !wait || (ask && ask.soon) || mayWait(wait);
+      if (!exact && wait > 150000) return;
+      if (exact && wait) Utilities.sleep(wait);
+      tried[next] = true;                                                                   /* a hiccup? Then it tries again in five minutes */
+      knockAll('', exact ? 2000 : wait + 2000);
+    }
+  } catch (err) { console.log('Not this time: ' + err); }
+}
+function soon() { ring({soon: true}); return {ok: true}; }
+/* Google lets the clock work for 90 minutes a day. At most 40 of them are for waiting. After that, things ring up to two and a half minutes early or late */
+function mayWait(ms) {
+  const today = new Date().toDateString(), was = String(memory.getProperty('waited') || '').split('|'), sum = (was[0] === today ? Number(was[1]) : 0) + ms;
+  if (sum > 2400000) return false;
+  memory.setProperty('waited', today + '|' + sum);
+  return true;
+}
+/* What is due for a phone and hasn't rung yet. Nothing older than an hour */
+function timesDue(m, id, until) { const from = Math.max(Number(m['rang ' + id] || 0), Date.now() - 3600000); return JSON.parse(m['bell ' + id] || '[]').filter(function (t) { return t > from && t <= until; }); }
+const phonesIn = function (m) { return Object.keys(m).filter(function (k) { return k.indexOf('bell ') === 0; }).map(function (k) { return k.slice(5); }); };
+function firstDue(tried) {
+  const m = memory.getProperties(), all = [].concat.apply([], phonesIn(m).map(function (id) { return timesDue(m, id, Infinity); })).filter(function (t) { return !tried[t]; });
+  return all.length ? Math.min.apply(null, all) : 0;
+}
+/* Knocks at every phone that has something due, or only at one, even if nothing is */
+function knockAll(only, ahead) {
+  const lock = LockService.getUserLock(), about = {}, keep = {};
+  if (!lock.tryLock(20000)) return;
+  try {
+    const m = memory.getProperties(), next = {};
+    (only ? [only] : phonesIn(m)).forEach(function (id) { const times = timesDue(m, id, Date.now() + ahead); if (only || times.length) next[id] = Math.max.apply(null, times.concat(Number(m['rang ' + id] || 0))); });
+    if (!Object.keys(next).length) return;
+    const rows = book().getSheetByName('settings').getDataRange().getValues(), doc = function (id) { const row = rows.find(function (r) { return r[0] === id; }); return row && row[5] ? read(row[5]) : null; };
+    Object.keys(next).forEach(function (id) { about['upto ' + id] = String(next[id]); });
+    memory.setProperties(about);                                                            /* first note what the knock is about, because the phone asks at once */
+    Object.keys(next).forEach(function (id) {
+      const phone = doc('bell-' + id), said = phone && phone.sub ? knock(phone.sub, doc('bell')) : 'off';
+      keep['said ' + id] = said;
+      if (!/^(5|429|error)/.test(said)) keep['rang ' + id] = String(next[id]);
+      if (/^(404|410)/.test(said)) keep['bell ' + id] = '[]';                                /* the app isn't on that phone any more */
+    });
+    memory.setProperties(keep);
+  } finally { lock.releaseLock(); }
+}
+/* The knock. The passes were signed by the app; each is good for one service and less than a day.
+   A phone without internet gets it later, up to three hours, and only one of them ("Topic") */
+function knock(url, bell) {
+  const service = (url.match(/^https?:[/][/][^/]+/) || [''])[0], now = Date.now() / 1000;
+  const pass = ((bell && bell.passes && bell.passes[service]) || []).find(function (p) { return p[0] > now + 600 && p[0] < now + 86000; });
+  if (!pass) return 'pass missing';
+  try {
+    const r = UrlFetchApp.fetch(url, {method: 'post', headers: {TTL: '10800', Topic: 'bell', Urgency: 'high', Authorization: 'vapid t=' + pass[1] + ', k=' + bell.pub}, muteHttpExceptions: true});
+    return (r.getResponseCode() + ' ' + r.getContentText()).slice(0, 160).trim();
+  } catch (err) { return 'error ' + String((err && err.message) || err).slice(0, 140); }
+}
+function ringNow(ask) { knockAll(String(ask.device), 60000); return bell({}); }                  /* a minute of room, in case the clock of the phone that sent it is ahead */
+function bell(ask) {                                         /* is the clock running, and what did the services answer last time? */
+  if (ask.on) UrlFetchApp.getRequest('https://fcm.googleapis.com/');                       /* sends nothing, but says if the permission is missing */
+  if (ask.on && !rings()) wind();
+  const m = memory.getProperties(), said = {};
+  Object.keys(m).forEach(function (k) { if (k.indexOf('said ') === 0) said[k.slice(5)] = m[k]; });
+  return {on: rings(), said: said};
+}
+function due(ask) {                                          /* the phone asks what the knock was about */
+  const row = book().getSheetByName('settings').getDataRange().getValues().find(function (r) { return r[0] === 'bell-' + ask.device; }), doc = (row && row[5] && read(row[5])) || {}, upto = Number(memory.getProperty('upto ' + ask.device) || 0);
+  const plan = (doc.list || []).concat(doc.extra || []).filter(function (x) { return x[0] > Date.now() - 10800000; }).sort(function (a, b) { return a[0] - b[0]; });
+  return {list: plan.filter(function (x) { return x[0] <= upto; }), plan: plan.slice(0, 60)};      /* and what comes next, for a moment without internet */
 }
 
 /* ---- Google's translator ---- */
@@ -975,7 +1080,7 @@ const SAY = {
   taskNone: ['Nothing to do today', 'Heute ist nichts zu tun', 'Dziś nic do zrobienia'],
   taskTip: ['Write things down like on a paper planner, here or on one of the days below. “Trash out every Tuesday” comes back by itself, and what you don’t get to moves to the next day.', 'Schreibt es auf wie in einen Wandkalender, hier oder an einem der Tage darunter. „Müll raus jeden Dienstag“ kommt von selbst wieder, und was ihr nicht schafft, rutscht auf den nächsten Tag.', 'Zapisujcie jak w kalendarzu na ścianie, tutaj albo przy jednym z dni poniżej. „Śmieci w każdy wtorek” wraca samo, a to, czego nie zdążycie, przechodzi na następny dzień.'],
   linePh: ['Write something down', 'Etwas aufschreiben', 'Zapisz coś'],
-  lineEg: ['Dentist 3 pm / Trash every week / Call Mom tomorrow', 'Zahnarzt 15 Uhr / Müll jede Woche / Oma anrufen morgen', 'Dentysta o 15 / Śmieci co tydzień / Telefon do mamy jutro'],
+  lineEg: ['Dentist 3 pm / Remind me at 5 pm: laundry / Trash every week / Call Mom tomorrow', 'Zahnarzt 15 Uhr / Erinner mich um 17 Uhr: Müll / Müll jede Woche / Oma anrufen morgen', 'Dentysta o 15 / Przypomnij mi o 17: pranie / Śmieci co tydzień / Telefon do mamy jutro'],
   lineA: ['Add a task: {d}', 'Aufgabe hinzufügen: {d}', 'Dodaj zadanie: {d}'],
   anyDayT: ['Whenever there’s time', 'Wenn mal Zeit ist', 'Kiedy będzie czas'],
   anyDay: ['Any day', 'Egal wann', 'Dowolny dzień'],
@@ -1010,6 +1115,96 @@ const SAY = {
   skipOnce: ['Skip this time', 'Diesmal auslassen', 'Tym razem pomiń'],
   skipped: ['Skipped this time.', 'Diesmal ausgelassen.', 'Tym razem pominięte.'],
   nothingDone: ['Nothing was ticked off in these days.', 'In diesen Tagen wurde nichts abgehakt.', 'W tych dniach nic nie odhaczono.'],
+
+  /* notifications */
+  bellToday: ['Today: {x}', 'Heute: {x}', 'Dziś: {x}'],
+  bellTomorrow: ['Tomorrow: {x}', 'Morgen: {x}', 'Jutro: {x}'],
+  bellMeal: ['Dinner: {x}', 'Abendessen: {x}', 'Kolacja: {x}'],
+  bellAt: ['{d} at {t}', '{d} um {t}', '{d} o {t}'],
+  bellT: ['Notifications', 'Benachrichtigungen', 'Powiadomienia'],
+  bellLead: ['Reminders, and a kind word now and then. Even when the app is closed.', 'Erinnerungen und ab und zu ein gutes Wort. Auch wenn die App zu ist.', 'Przypomnienia, a czasem dobre słowo. Nawet gdy aplikacja jest zamknięta.'],
+  bellOn: ['On for this device', 'Auf diesem Gerät an', 'Włączone na tym urządzeniu'],
+  bellOff: ['Off for this device', 'Auf diesem Gerät aus', 'Wyłączone na tym urządzeniu'],
+  bellGo: ['Turn on for this device', 'Auf diesem Gerät einschalten', 'Włącz na tym urządzeniu'],
+  bellHome: ['On an iPhone, this only works in the app on your home screen, not in Safari. Open the app from there and come back to this page.', 'Auf dem iPhone geht das nur in der App auf dem Home-Bildschirm, nicht in Safari. Öffne die App von dort und komm hierher zurück.', 'Na iPhonie działa to tylko w aplikacji na ekranie głównym, nie w Safari. Otwórz ją stamtąd i wróć tutaj.'],
+  bellCant: ['This browser can’t show notifications. An iPhone needs iOS 16.4 or newer for this.', 'Dieser Browser kann keine Benachrichtigungen zeigen. Ein iPhone braucht dafür iOS 16.4 oder neuer.', 'Ta przeglądarka nie pokazuje powiadomień. iPhone potrzebuje do tego iOS 16.4 lub nowszego.'],
+  bellNo: ['Notifications are blocked for this app. Allow them in your phone’s settings, then come back here.', 'Benachrichtigungen sind für diese App gesperrt. Erlaube sie in den Einstellungen deines Handys und komm dann wieder hierher.', 'Powiadomienia są zablokowane dla tej aplikacji. Zezwól na nie w ustawieniach telefonu i wróć tutaj.'],
+  bellScript: ['Your Google script needs an update for this first. It takes a few minutes on a computer, and only once.', 'Dafür braucht euer Google-Skript erst ein Update. Das dauert ein paar Minuten am Computer, und nur einmal.', 'Najpierw trzeba zaktualizować skrypt Google. To kilka minut na komputerze, i tylko raz.'],
+  bellHow: ['Show me how', 'So geht das', 'Pokaż, jak'],
+  bellBad: ['That didn’t work. The answer was: {e}', 'Das hat nicht geklappt. Die Antwort war: {e}', 'Nie udało się. Odpowiedź: {e}'],
+  bellThis: ['This device', 'Dieses Gerät', 'To urządzenie'],
+  bellRemind: ['Things with a time', 'Termine mit Uhrzeit', 'Rzeczy z godziną'],
+  bellRemindX: ['An hour before, unless the entry says otherwise', 'Eine Stunde vorher, falls beim Eintrag nichts anderes steht', 'Godzinę wcześniej, chyba że we wpisie jest inaczej'],
+  bellDay: ['What’s to do today', 'Was heute ansteht', 'Co jest dziś do zrobienia'],
+  bellDayX: ['From 3 PM on, it’s about the next day', 'Ab 15 Uhr geht es um den nächsten Tag', 'Od 15:00 dotyczy następnego dnia'],
+  bellKind: ['A kind word every day', 'Jeden Tag ein gutes Wort', 'Codziennie dobre słowo'],
+  bellKindX: ['Without a time, it comes as a surprise', 'Ohne Uhrzeit kommt es als Überraschung', 'Bez godziny przyjdzie niespodziewanie'],
+  bellGone: ['This device doesn’t answer any more. Turn notifications on again there, or remove it here.', 'Dieses Gerät antwortet nicht mehr. Schalte die Benachrichtigungen dort neu ein oder entferne es hier.', 'To urządzenie już nie odpowiada. Włącz tam powiadomienia ponownie albo usuń je tutaj.'],
+  bellTest: ['Send a test', 'Test schicken', 'Wyślij test'],
+  bellTestT: ['It works!', 'Es klappt!', 'Działa!'],
+  bellTestX: ['This is what reminders look like.', 'So sehen Erinnerungen aus.', 'Tak wyglądają przypomnienia.'],
+  bellOwn: ['Later on, it can also come as a notification, where other people might see it.', 'Später kann es auch als Benachrichtigung kommen, und die sehen vielleicht auch andere.', 'Później może też przyjść jako powiadomienie, a to mogą zobaczyć inni.'],
+  bellPc: ['Computer', 'Computer', 'Komputer'],
+  bellSent: ['A test is on its way. Nothing within a minute? Then check that Do Not Disturb is off.', 'Ein Test ist unterwegs. Kommt nach einer Minute nichts? Dann schau, ob „Nicht stören“ aus ist.', 'Test jest w drodze. Nic po minucie? Sprawdź, czy tryb „Nie przeszkadzać” jest wyłączony.'],
+  bellSentTo: ['Sent to: {x}', 'Geschickt an: {x}', 'Wysłano do: {x}'],
+  bellOffB: ['Turn off', 'Ausschalten', 'Wyłącz'],
+  bellDrop: ['Remove', 'Entfernen', 'Usuń'],
+  bellDropped: ['Removed.', 'Entfernt.', 'Usunięto.'],
+  bellWho: ['Whose device is this?', 'Wem gehört das Gerät?', 'Czyje to urządzenie?'],
+  bellHelper: ['One file is still missing online: the new sw.js. Put it on GitHub next to index.html, wait a few minutes, close the app and try again.', 'Online fehlt noch eine Datei: die neue sw.js. Leg sie auf GitHub neben die index.html, warte ein paar Minuten, schließ die App und versuch es noch einmal.', 'W sieci brakuje jeszcze jednego pliku: nowego sw.js. Dodaj go na GitHubie obok index.html, poczekaj kilka minut, zamknij aplikację i spróbuj ponownie.'],
+  bellPh: ['You’re awesome!', 'Du bist toll!', 'Jesteś super!'],
+  bellPick: ['Pick a line for me', 'Such mir einen Spruch aus', 'Wybierz coś za mnie'],
+  bellSend: ['Send', 'Schicken', 'Wyślij'],
+  bellFall: ['Something is due. Open the app to see what.', 'Etwas steht an. Öffne die App, dann siehst du es.', 'Coś czeka. Otwórz aplikację, żeby zobaczyć.'],
+  bellHint: ['Reminders, and a kind word now and then: turn on notifications here too?', 'Erinnerungen und ab und zu ein gutes Wort: Benachrichtigungen auch hier einschalten?', 'Przypomnienia, a czasem dobre słowo: włączyć powiadomienia także tutaj?'],
+  bellYes: ['Turn on', 'Einschalten', 'Włącz'],
+  remindQ: ['Reminder', 'Erinnerung', 'Przypomnienie'],
+  remindNone: ['None', 'Keine', 'Brak'],
+  remind_0: ['At the time', 'Zur Uhrzeit', 'O tej godzinie'],
+  remind_10: ['10 min before', '10 Min. vorher', '10 min wcześniej'],
+  remind_60: ['1 hour before', '1 Stunde vorher', 'Godzinę wcześniej'],
+  remind_1440: ['1 day before', '1 Tag vorher', 'Dzień wcześniej'],
+  remindMin: ['{n} min before', '{n} Min. vorher', '{n} min wcześniej'],
+  remindOwn: ['Another time', 'Andere Zeit', 'Inna pora'],
+  before0: ['That day', 'Am selben Tag', 'Tego dnia'],
+  before1: ['The day before', 'Am Tag davor', 'Dzień wcześniej'],
+  before7: ['A week before', 'Eine Woche davor', 'Tydzień wcześniej'],
+  beforeN: ['{n} days before', '{n} Tage davor', '{n} dni wcześniej'],
+  ringLate: ['That would be too late, it starts before.', 'Das wäre zu spät, es fängt vorher an.', 'To byłoby za późno, zaczyna się wcześniej.'],
+  ringsOver: ['That time is already over, so nothing will ring.', 'Diese Zeit ist schon vorbei, es klingelt also nicht.', 'Ta pora już minęła, więc nic nie zadzwoni.'],
+  ringsOn: ['Rings on: {x}', 'Klingelt bei: {x}', 'Zadzwoni na: {x}'],
+  ringsNone: ['Written down. But no phone rings yet: turn on notifications first.', 'Steht drin. Aber es klingelt noch kein Handy: Schalte zuerst die Benachrichtigungen ein.', 'Zapisane. Ale żaden telefon jeszcze nie dzwoni: najpierw włącz powiadomienia.'],
+  ringsNobody: ['No phone rings for {x} yet.', 'Für {x} klingelt noch kein Handy.', '{x}: na razie żaden telefon nie dzwoni.'],
+  remindWhat: ['What’s it about?', 'Worum geht’s?', 'O co chodzi?'],
+  remindSet: ['Reminder set for {w}.', 'Erinnerung gesetzt: {w}.', 'Przypomnienie ustawione na {w}.'],
+  remindWhen: ['When should it ring?', 'Wann soll es klingeln?', 'Kiedy ma zadzwonić?'],
+  remindPick: ['Choose', 'Auswählen', 'Wybierz'],
+  msgT: ['Message to {x}', 'Nachricht an {x}', 'Wiadomość do: {x}'],
+  msgAny: ['Write a message', 'Nachricht schreiben', 'Napisz wiadomość'],
+  msgSub: ['Pops up on the phone, now or later', 'Erscheint auf dem Handy, jetzt oder später', 'Pojawi się na telefonie, teraz lub później'],
+  msgLead: ['It pops up on the phone, even when the app is closed.', 'Sie erscheint auf dem Handy, auch wenn die App zu ist.', 'Pojawi się na telefonie, nawet gdy aplikacja jest zamknięta.'],
+  msgNow: ['Right away', 'Sofort', 'Od razu'],
+  msgLater: ['Later', 'Später', 'Później'],
+  msgPlan: ['Schedule', 'Einplanen', 'Zaplanuj'],
+  msgPlanned: ['Scheduled: {w}. Until then it’s our secret.', 'Eingeplant: {w}. Bis dahin bleibt es geheim.', 'Zaplanowane: {w}. Do tego czasu to tajemnica.'],
+  msgPast: ['That time is already over. Choose a later one.', 'Diese Zeit ist schon vorbei. Wähl eine spätere.', 'Ta pora już minęła. Wybierz późniejszą.'],
+  msgComing: ['Still to come', 'Kommt noch', 'Zaplanowane'],
+  msgSoon: ['Once a second phone has notifications on, you can send each other messages, too.', 'Sobald ein zweites Handy Benachrichtigungen anhat, könnt ihr euch auch Nachrichten schicken.', 'Gdy drugi telefon włączy powiadomienia, będziecie mogli wysyłać sobie wiadomości.'],
+  remindGet: ['Get a reminder on your phone', 'Eine Erinnerung aufs Handy bekommen', 'Przypomnienie na telefon'],
+  gbT: ['Notifications: update the script once', 'Benachrichtigungen: einmal das Skript erneuern', 'Powiadomienia: jednorazowa aktualizacja skryptu'],
+  gbLead: ['Do this on a computer. Your recipes and lists stay where they are, and your link stays the same.', 'Mach das an einem Computer. Eure Rezepte und Listen bleiben, wo sie sind, und euer Link bleibt gleich.', 'Zrób to na komputerze. Przepisy i listy zostają tam, gdzie są, a link się nie zmienia.'],
+  gb1: ['Copy the new script', 'Das neue Skript kopieren', 'Skopiuj nowy skrypt'],
+  gb2: ['Paste it over the old one', 'Über das alte einfügen', 'Wklej go w miejsce starego'],
+  gb2t: ['In your Google Sheet, open the menu <b>Extensions</b> and click <b>Apps Script</b>. Click into the code, select everything (Ctrl+A), paste, and click the disk icon to save.', 'In eurer Google-Tabelle im Menü <b>Erweiterungen</b> (Extensions) auf <b>Apps Script</b> klicken. In den Code klicken, alles markieren (Strg+A), einfügen und auf das Diskettensymbol klicken.', 'W arkuszu Google otwórz menu <b>Rozszerzenia</b> (Extensions) i kliknij <b>Apps Script</b>. Kliknij w kod, zaznacz wszystko (Ctrl+A), wklej i kliknij ikonę dyskietki.'],
+  gb3: ['Wind up the clock', 'Die Uhr aufziehen', 'Nakręć zegar'],
+  gb3t: ['Above the code, next to <b>Debug</b>, choose <b>start</b> and click <b>Run</b>. Google asks for two more permissions: to run by itself every few minutes, and to reach the notification services of Google and Apple. Allow them like the first time: <b>Advanced</b>, then <b>Go to … (unsafe)</b>. If you see boxes to tick, tick all of them.', 'Über dem Code neben <b>Debuggen</b> (Debug) <b>start</b> auswählen und auf <b>Ausführen</b> (Run) klicken. Google fragt nach zwei weiteren Erlaubnissen: alle paar Minuten von selbst zu laufen und die Benachrichtigungsdienste von Google und Apple zu erreichen. Erlaube beides wie beim ersten Mal: <b>Erweitert</b>, dann <b>… öffnen (unsicher)</b>. Falls du Kästchen siehst, hake alle an.', 'Nad kodem, obok <b>Debuguj</b> (Debug), wybierz <b>start</b> i kliknij <b>Uruchom</b> (Run). Google poprosi o dwie dodatkowe zgody: na samodzielne działanie co kilka minut i na kontakt z usługami powiadomień Google i Apple. Zezwól tak jak za pierwszym razem: <b>Zaawansowane</b>, potem <b>Otwórz: … (niebezpieczne)</b>. Jeśli widzisz pola do zaznaczenia, zaznacz wszystkie.'],
+  gb4: ['Put it live', 'Live schalten', 'Opublikuj'],
+  gb4t: ['Top right: <b>Deploy</b>, then <b>Manage deployments</b>. Click the pencil, choose <b>New version</b> under Version, and click <b>Deploy</b>. Not “New deployment”, because that would make a new link.', 'Oben rechts auf <b>Bereitstellen</b> (Deploy), dann <b>Bereitstellungen verwalten</b> (Manage deployments). Auf den Stift klicken, unter Version <b>Neue Version</b> (New version) wählen und auf <b>Bereitstellen</b>. Nicht „Neue Bereitstellung“, denn das ergäbe einen neuen Link.', 'W prawym górnym rogu <b>Wdróż</b> (Deploy), potem <b>Zarządzaj wdrożeniami</b> (Manage deployments). Kliknij ołówek, w polu Wersja wybierz <b>Nowa wersja</b> (New version) i kliknij <b>Wdróż</b>. Nie „Nowe wdrożenie”, bo wtedy powstałby nowy link.'],
+  gb5: ['Check it', 'Prüfen', 'Sprawdź'],
+  gb5b: ['Is it ready?', 'Ist es so weit?', 'Czy już działa?'],
+  gbOk: ['It’s ready! Now open the app on each phone, tap the three dots, then Notifications.', 'Es ist so weit! Öffnet jetzt die App auf jedem Handy und tippt auf die drei Punkte, dann auf Benachrichtigungen.', 'Gotowe! Teraz otwórzcie aplikację na każdym telefonie, stuknijcie trzy kropki, a potem Powiadomienia.'],
+  gbOld: ['Google still answers with the old version. Look at step 4 again: the pencil, then “New version”.', 'Google antwortet noch mit der alten Version. Schau noch einmal bei Schritt 4: der Stift, dann „Neue Version“.', 'Google nadal odpowiada starą wersją. Sprawdź jeszcze raz krok 4: ołówek, potem „Nowa wersja”.'],
+  gbPerm: ['The new script is live, but a permission is still missing. Do step 3 once more, and tick all the boxes.', 'Das neue Skript ist live, aber es fehlt noch eine Erlaubnis. Mach Schritt 3 noch einmal und hake alle Kästchen an.', 'Nowy skrypt już działa, ale brakuje jeszcze zgody. Powtórz krok 3 i zaznacz wszystkie pola.'],
 
   /* settings, backup */
   planFor: ['Plan dinners for', 'Kochen für', 'Gotujemy dla'],
@@ -1070,7 +1265,7 @@ const SAY = {
   g3: ['Switch it on', 'Einschalten', 'Włącz go'],
   g3t: ['Top right: <b>Deploy</b>, then <b>New deployment</b>. Click the gear next to "Select type" and choose <b>Web app</b>. Set <b>Execute as</b> to <b>Me</b> and <b>Who has access</b> to <b>Anyone</b> (not "Anyone with Google account"). Click <b>Deploy</b>.', 'Oben rechts auf <b>Bereitstellen</b> (Deploy), dann <b>Neue Bereitstellung</b> (New deployment). Auf das Zahnrad klicken und <b>Web-App</b> wählen. <b>Ausführen als</b> (Execute as): <b>Ich</b> (Me). <b>Zugriff</b> (Who has access): <b>Jeder</b> (Anyone), nicht „Jeder mit Google-Konto“. Dann <b>Bereitstellen</b>.', 'W prawym górnym rogu kliknij <b>Wdróż</b> (Deploy), potem <b>Nowe wdrożenie</b> (New deployment). Kliknij koło zębate i wybierz <b>Aplikacja internetowa</b> (Web app). <b>Wykonaj jako</b> (Execute as): <b>Ja</b> (Me). <b>Kto ma dostęp</b> (Who has access): <b>Każdy</b> (Anyone), nie „z kontem Google”. Potem <b>Wdróż</b>.'],
   g4: ['Give it permission', 'Erlaubnis geben', 'Daj mu zgodę'],
-  g4t: ['Click <b>Authorize access</b>, pick your account and allow it. Google may warn that it hasn\'t verified this app. That is normal here, because the "app" is your own script: click <b>Advanced</b>, then <b>Go to … (unsafe)</b>.', 'Auf <b>Zugriff autorisieren</b> (Authorize access) klicken, dein Konto wählen und zulassen. Vielleicht warnt Google, dass die App nicht überprüft ist. Das ist hier normal, denn die „App“ ist dein eigenes Skript: auf <b>Erweitert</b> klicken, dann auf <b>… öffnen (unsicher)</b>.', 'Kliknij <b>Autoryzuj dostęp</b> (Authorize access), wybierz konto i zezwól. Google może ostrzec, że nie zweryfikowało tej aplikacji. Tutaj to normalne, bo „aplikacją” jest Twój własny skrypt: kliknij <b>Zaawansowane</b>, potem <b>Otwórz: … (niebezpieczne)</b>.'],
+  g4t: ['Click <b>Authorize access</b>, pick your account and allow it. Google may warn that it hasn\'t verified this app. That is normal here, because the "app" is your own script: click <b>Advanced</b>, then <b>Go to … (unsafe)</b>. The list you allow: this one spreadsheet and, for notifications, running by itself and reaching an outside service.', 'Auf <b>Zugriff autorisieren</b> (Authorize access) klicken, dein Konto wählen und zulassen. Vielleicht warnt Google, dass die App nicht überprüft ist. Das ist hier normal, denn die „App“ ist dein eigenes Skript: auf <b>Erweitert</b> klicken, dann auf <b>… öffnen (unsicher)</b>. Du erlaubst damit: diese eine Tabelle und für Benachrichtigungen das selbstständige Laufen und einen Dienst von außen.', 'Kliknij <b>Autoryzuj dostęp</b> (Authorize access), wybierz konto i zezwól. Google może ostrzec, że nie zweryfikowało tej aplikacji. Tutaj to normalne, bo „aplikacją” jest Twój własny skrypt: kliknij <b>Zaawansowane</b>, potem <b>Otwórz: … (niebezpieczne)</b>. Zezwalasz na: ten jeden arkusz, a dla powiadomień na samodzielne działanie i kontakt z usługą zewnętrzną.'],
   g5: ['Connect', 'Verbinden', 'Połącz'],
   g5t: ['Copy the <b>Web app URL</b> Google shows you and paste it here.', 'Die <b>Web app URL</b> kopieren, die Google anzeigt, und hier einfügen.', 'Skopiuj <b>Web app URL</b>, który pokaże Google, i wklej go tutaj.'],
   g5b: ['Connect', 'Verbinden', 'Połącz'],
@@ -2595,7 +2790,8 @@ function serveEdits(date, id, serves, more = {}) {
 const twoDays = d => !!(d.serves && people());
 
 /* "for Thursday", and further away "for Monday, Jan 25". In Polish some days change their ending: na środę */
-const forDay = k => (daysBetween(todayKey(), k) > 6 ? dayName(k, {weekday: 'long', month: 'short', day: 'numeric'}) : nearDay(k)).replace(/^(środ|sobot|niedziel)a/, '$1ę');
+const whichDay = k => daysBetween(todayKey(), k) > 6 ? dayName(k, {weekday: 'long', month: 'short', day: 'numeric'}) : nearDay(k);
+const forDay = k => whichDay(k).replace(/^(środ|sobot|niedziel)a/, '$1ę');
 const labelOf = d => d.left ? t('leftFrom', {t: nameOf(d)}) : nameOf(d);
 /* Usually the next day. If you eat out then, or it is a holiday with its own dish, one of the two days after. Later than that they are no longer good */
 const leftDay = date => [1, 2, 3].map(n => addDays(date, n)).find(k => k >= todayKey() && !dishes(k).some(x => (!x.recipe && x.say !== 'leftovers') || (!x.left && feastOn(k))));
@@ -2775,12 +2971,15 @@ const wayActs = {
      days   for 'w': on which days of the week (0 is Sunday)
      at     a time, like "15:00"
      who    one of the names you entered
+     remind when it rings: minutes before, or a time of its own like
+            "1 20:00", eight in the evening one day before (bell.js)
      stay   true: it stays on its day and doesn't move along
      done   when it was ticked off. A task that comes back keeps
             that for each day: {"2026-12-29": 1798550000000}
    ============================================================ */
 const taskList = () => [...data.settings].filter(([k, x]) => k.startsWith('task-') && x?.text).map(([k, x]) => ({...x, id: k.slice(5)}));
 const crew = () => data.settings.get('names')?.list || [];
+const whoAmI = () => crew().find(p => p.id === myBell()?.who)?.id || '';      /* the name chosen for this device, under Notifications */
 const weekday = k => toDate(k).getDay();
 const mondayOf = k => addDays(k, -((weekday(k) + 6) % 7));
 const nextWeekday = (from, days) => { let k = from; while (!days.includes(weekday(k))) k = addDays(k, 1); return k; };
@@ -2883,7 +3082,7 @@ const NOT_THEN = /(?:^|[^a-z0-9])(?:for|by|until|till?|before|after|since|last|f
 /* "tomorrow morning" becomes "in the morning" when it stands on that day */
 const PARTS = {morning: 'in the morning', afternoon: 'in the afternoon', evening: 'in the evening', night: 'at night', abend: 'am Abend', mittag: 'mittags', vormittag: 'am Vormittag', nachmittag: 'am Nachmittag', nacht: 'nachts', morgen: 'am Morgen', fruh: 'früh', rano: 'rano', wieczorem: 'wieczorem', wieczor: 'wieczorem'};
 
-function readTask(raw, day = todayKey(), today = todayKey()) {
+function readTask(raw, day = todayKey(), today = todayKey(), now = new Date().toTimeString().slice(0, 5)) {
   const whole = raw.normalize('NFC').replace(/\s+/g, ' ').trim(), out = {day, every: '', days: null, at: '', who: ''}, base = day || today; let text = whole, found = '';
   const tidyUp = () => { text = text.replace(/\s+/g, ' ').replace(/ ([,;:.!?])/g, '$1').replace(/^[\s,;:.–—-]+|[\s,;:–—-]+$/g, ''); };
   /* Looks for a pattern, at the start, at the end or anywhere, and cuts it out if "use" agrees */
@@ -2893,6 +3092,12 @@ function readTask(raw, day = todayKey(), today = todayKey()) {
     const from = m.index + m[1].length, put = use(m.slice(2), f.slice(0, from), text.slice(from, m.index + m[0].length), f.slice(m.index + m[0].length), text.slice(m.index + m[0].length)); if (put === false) return false;
     text = text.slice(0, from) + (typeof put === 'string' ? put : ' ') + text.slice(m.index + m[0].length); tidyUp(); return true;
   };
+
+  /* "Remind me at 5 pm to call Mom", "Remind Anna tomorrow at 9: vitamins": then it rings right at that time */
+  let asked = '';
+  const called = crew().map(p => [flat(p.name).replace(/[^a-z0-9 ]/g, '.'), p.id]).filter(([n]) => n), bent = called.map(([n, id]) => [`${n.slice(0, Math.max(3, n.length - 2))}[a-z]*`, id]);      /* "Przypomnij Annie": in Polish, names change their ending */
+  const remind = (verb, names) => cut(`(?:(?:please|bitte|prosze),? )?(${verb}) (me|us|mich|uns|mi|nam${names.map(([n]) => '|' + n).join('')})(?:,? (?:please|bitte|prosze))?(?:,? daran)?`, 'start', ([word, who]) => { asked = word[0]; out.who = /^m(?:e|ich|i)$/.test(who) ? whoAmI() : names.find(([n]) => new RegExp(`^${n}$`).test(who))?.[1] || ''; });
+  remind('remind|erinner[en]?', called) || remind('przypomnij', bent);
 
   /* Who: "Anna: call the bank" or "@Anna" */
   for (const p of crew()) { const n = flat(p.name).replace(/[^a-z0-9 ]/g, '.'); if (n && (cut(`${n} ?:`, 'start', () => { out.who = p.id; }) || cut(`@${n}`, '', () => { out.who = p.id; }))) break; }
@@ -2964,10 +3169,13 @@ function readTask(raw, day = todayKey(), today = todayKey()) {
   };
   for (let n = 0; n < 3; n++) { const some = [readTime(), readOften(), !found && !range() && (readDay('end') || readDay('start') || readDay(''))]; if (!some.some(Boolean)) break; }
 
+  if (asked) text = text.replace({r: /^(?:to|about|that|of) /i, e: /^(?:an|dass) /i, p: /^(?:żeby|zeby|że|ze|aby|by) /i}[asked], '') || (out.at ? t('remindQ') : '');
   if (!text) return {text: cap(whole), day};                /* nothing left to do? Then it was meant as it stands */
   if (found) out.day = found === 'any' ? '' : found;
   if (/d$/.test(out.every) && parseInt(out.every) % 7 && !out.day) out.day = today;
   if (out.every === 'w') { if (!out.days && out.day) out.days = [weekday(out.day)]; if (out.days) out.day = nextWeekday(out.day || base, out.days); }
+  if (asked && out.at && !out.every) { out.day ||= today; if (!found && out.day === today && out.at <= now) out.day = addDays(today, 1); }      /* "at 8 am", and it's nine already? Then tomorrow */
+  if (asked && out.day) { if (out.at) out.remind = [0]; else if (out.every || out.day > today) out.remind = ['0 09:00']; else out.ask = true; }      /* no time, and it's for today? Then the app asks for one */
   return Object.fromEntries(Object.entries({...out, text: cap(text), stay: !!out.at, from: out.every && !out.day ? today : ''}).filter(([k, v]) => k === 'day' || (Array.isArray(v) ? v.length : v)));
 }
 
@@ -3033,7 +3241,7 @@ function paintTasks() {
     tearOff(today);
   }
   const short = k => dayName(k, {month: 'short', day: 'numeric'});
-  fill($('#taskbar'), `<h2><button class="icon" data-a="turntasks" data-by="-1" id="tw-back" aria-label="${t('earlier')}" style="margin-left:-12px">${icon('back')}</button><span>${t('range', {a: short(days[0]), b: short(days.at(-1))})}</span><button class="icon" data-a="turntasks" data-by="1" id="tw-next" aria-label="${t('laterWeek')}">${icon('next')}</button></h2>`);
+  fill($('#taskbar'), `<h2><button class="icon" data-a="turntasks" data-by="-1" id="tw-back" aria-label="${t('earlier')}" style="margin-left:-12px">${icon('back')}</button><span>${t('range', {a: short(days[0]), b: short(days.at(-1))})}</span><button class="icon" data-a="turntasks" data-by="1" id="tw-next" aria-label="${t('laterWeek')}">${icon('next')}</button></h2>${canRemind() ? `<button class="btn" data-a="newtask">${icon('plus')}${t('remindQ')}</button>` : ''}`);
   const lists = new Map(days.map(d => [d, tasksOn(d)])), shown = past ? days.filter(d => lists.get(d).length) : days;
   /* The lines to write on stay as they are while everything around them changes, so nobody loses what they are typing */
   rows($('#taskdays'), shown.map(d => [d, `<div class="day tday"><time datetime="${d}">${dayName(d, {weekday: 'short'})}<b class="${isRed(d) ? 'red' : ''}">${toDate(d).getDate()}</b></time><div><div class="dayhead"><span id="su-${d}"></span>${past ? '' : `<button class="icon" data-a="addtask" data-date="${d}" id="pl-${d}" aria-label="${esc(t('lineA', {d: forDay(d)}))}">${icon('plus')}</button>`}</div><ul class="todo" id="td-${d}"></ul>${past ? '' : lineHtml(d, forDay(d))}</div></div>`]));
@@ -3054,8 +3262,9 @@ function tearOff(today) {
 function writeLine(f, text = f.querySelector('input').value) {
   const el = f.querySelector('input'), lines = textLines(text); el.value = '';
   if (!lines.length) return;
-  const day = f.dataset.line === 'today' ? todayKey() : f.dataset.line, got = lines.map((l, i) => ({...readTask(l, day), added: Date.now() + i})), x = got.find(x => x.every || x.day !== day);
-  change(got.map(x => ['settings/task-' + newId(), x]), !x ? '' : x.every ? t('taskOften', {e: oftenText(x)}) : x.day ? t('taskFor', {d: forDay(x.day)}) : t('taskAny'));
+  const day = f.dataset.line === 'today' ? todayKey() : f.dataset.line, got = lines.map((l, i) => ({...readTask(l, day), added: Date.now() + i, id: newId()})), x = got.find(x => x.remind) || got.find(x => x.every || x.day !== day), ask = got.find(x => x.ask);
+  change(got.map(({id, ask, ...x}) => ['settings/task-' + id, x]), !x || ask ? '' : x.remind || x.every ? savedText(x) : x.day ? t('taskFor', {d: forDay(x.day)}) : t('taskAny'));
+  if (ask && somebodyRings()) toast(t('remindWhen'), () => popTask(ask.id), t('remindPick'));
   requestAnimationFrame(() => requestAnimationFrame(() => {      /* the line moved down by one: is it still above the keyboard? */
     const main = $('#main'), under = el.getBoundingClientRect().bottom + 14 - Math.min(seenDown(), main.getBoundingClientRect().bottom);
     if (under <= 0 || el !== document.activeElement) return;
@@ -3063,9 +3272,10 @@ function writeLine(f, text = f.querySelector('input').value) {
     const rest = was + under - main.scrollTop; if (rest > 1) { page.style.paddingBottom = `${(parseFloat(page.style.paddingBottom) || 0) + rest}px`; main.scrollTop += rest; }      /* the last day: a little more room below, as long as you write */
   }));
 }
-document.addEventListener('focusin', e => { const el = e.target; if (el.closest?.('.line') && el.matches('input')) { const eg = t('lineEg').split(' / '); el.placeholder = eg[ui.eg = ((ui.eg ?? -1) + 1) % eg.length]; } });
+document.addEventListener('focusin', e => { const el = e.target; if (el.closest?.('.line') && el.matches('input')) { $('#fabtask').classList.add('away'); const eg = t('lineEg').split(' / '); el.placeholder = eg[ui.eg = ((ui.eg ?? -1) + 1) % eg.length]; } });
 document.addEventListener('focusout', e => {
   const f = e.target.closest?.('.line'); if (!f || !e.target.matches('input')) return;
+  $('#fabtask').classList.remove('away');
   e.target.placeholder = e.target.dataset.hint; $('#v-tasks').style.paddingBottom = '';
   if (/^\d{4}-/.test(f.dataset.line)) setTimeout(() => { if (!f.contains(document.activeElement) && !f.querySelector('input').value) f.hidden = true; }, 200);
 });
@@ -3073,31 +3283,50 @@ document.addEventListener('focusout', e => {
 document.addEventListener('pointerdown', e => { if (e.target.closest?.('.line .btn')) e.preventDefault(); });
 document.addEventListener('paste', e => { const f = e.target.closest?.('.line'), text = f && e.clipboardData?.getData('text') || ''; if (/\S\s*\n\s*\S/.test(text)) { e.preventDefault(); writeLine(f, text); } });
 
+/* ---- The button "Reminder": a new entry. It goes into the list once it has words and the pop-up is closed ---- */
+let draft = null;
+const taskOf = id => draft?.id === id ? draft.x : data.settings.get('task-' + id);
+function popNewTask() {
+  const soon = new Date(Date.now() + 75 * 6e4), today = todayKey(), still = dateKey(soon) === today;      /* the next full hour, but at least a quarter of an hour from now */
+  draft = {id: newId(), x: {text: '', day: still ? today : addDays(today, 1), at: still ? `${pad(soon.getHours())}:00` : '09:00', stay: true, who: whoAmI(), remind: [0], added: Date.now()}};
+  popTask(draft.id); $('#tf-text').focus();
+}
+/* What to say once it is written down. "Reminder set for tomorrow at 3 PM", but only if a phone is really going to ring */
+function savedText(x) {
+  if (x.every) return t('taskOften', {e: oftenText(x)}); if (!x.day) return t('taskAny');
+  if (!canRemind() || !ringsOf(x).length) return t('taskFor', {d: forDay(x.day)});
+  if (!somebodyRings()) return t('ringsNone'); if (!whoRings(x).length || ringsOver(x)) return ringsText(x);
+  const own = !x.at && ringsOf(x)[0];
+  return t('remindSet', {w: t('bellAt', {d: forDay(own ? addDays(x.day, -parseInt(own)) : x.day), t: clockText(x.at || own.split(' ')[1])})});
+}
+function keepDraft() { const d = draft; draft = null; if (d?.x.text) change([['settings/task-' + d.id, d.x]], savedText(d.x)); }
+
 /* ---- One task: everything about it. Every tap in here is saved right away ---- */
 function popTask(id, on = '', addName = false) {
-  const x = data.settings.get('task-' + id); if (!x) return shut();
+  const x = taskOf(id), isNew = draft?.id === id; if (!x) return shut();
   const today = todayKey(), every = x.every || '', day = !x.day ? '' : every ? nextTurn(x) : x.day < today && !x.stay ? today : x.day, near = nextDays(7), short = t('days7').split(',');
   const pill = (k, v, yes, text) => `<button type="button" class="pill" data-a="settask" data-k="${k}" data-v="${v}" id="tp-${k}-${v || 'none'}" aria-pressed="${yes}">${text}</button>`;
   const usual = ['', 'w', '14d', '1m'], label = v => cap(!v ? t('once') : v === 'w' ? t('everyWeek') : oftenText({every: v}));
-  pop(`<form class="sheet" id="taskform" data-id="${id}" data-on="${on}"><header><input class="field" id="tf-text" maxlength="300" value="${esc(x.text)}" aria-label="${t('taskWhat')}" enterkeyhint="done"><button type="button" class="icon" data-a="shut" aria-label="${t('close')}" autofocus>${icon('x')}</button></header>
+  pop(`<form class="sheet" id="taskform" data-id="${id}" data-on="${on}"><header><input class="field" id="tf-text" maxlength="300" value="${esc(x.text)}" ${isNew ? `placeholder="${t('remindWhat')}" autofocus` : ''} aria-label="${t('taskWhat')}" enterkeyhint="done"><button type="button" class="icon" data-a="shut" aria-label="${t('close')}" ${isNew ? '' : 'autofocus'}>${icon('x')}</button></header>
     <fieldset><legend>${t('taskWhen')}</legend>${every === 'w'
       ? `<div class="week7">${short.map((d, i) => { const n = (i + 1) % 7; return `<button type="button" data-a="settask" data-k="wd" data-v="${n}" id="tp-wd-${n}" aria-pressed="${!!x.days?.includes(n)}" aria-label="${dayName(addDays('2026-12-20', n), {weekday: 'long'})}">${d}</button>`; }).join('')}</div><div class="picks" style="margin-top:8px">${pill('day', '', !x.day, t('anyDay'))}</div>`
-      : `<div class="picks">${pill('day', '', !x.day, t('anyDay'))}${near.map((d, i) => pill('day', d, day === d, i === 0 ? cap(t('today')) : i === 1 ? t('tomorrowCap') : `${short[(weekday(d) + 6) % 7]} ${toDate(d).getDate()}`)).join('')}</div>`}
+      : `<div class="picks">${isNew ? '' : pill('day', '', !x.day, t('anyDay'))}${near.map((d, i) => pill('day', d, day === d, i === 0 ? cap(t('today')) : i === 1 ? t('tomorrowCap') : `${short[(weekday(d) + 6) % 7]} ${toDate(d).getDate()}`)).join('')}</div>`}
       <div class="pair">${every === 'w' ? '' : `<label><span class="dim">${t(every ? 'nextTime' : 'otherDate')}</span><input class="field" type="date" id="tf-day" min="${today}" value="${day && (every || !near.includes(day)) ? day : ''}"></label>`}<label><span class="dim">${t('timeL')}</span><input class="field" type="time" id="tf-at" value="${x.at || ''}"></label></div></fieldset>
+    <fieldset><legend>${t('whoQ')}</legend><div class="picks">${pill('who', '', !crew().some(p => p.id === x.who), t('anyone'))}${crew().map(p => pill('who', p.id, x.who === p.id, `<i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i>${esc(p.name)}`)).join('')}${addName || (isNew && crew().length > 1) ? '' : `<button type="button" class="pill dash" data-a="newname">${t('addName2')}</button>`}</div>
+      ${addName ? `<div class="quick"><input class="field" id="tf-name" maxlength="30" placeholder="${t('firstName')}" aria-label="${t('firstName')}" autocapitalize="words" enterkeyhint="done"><button type="button" class="btn go" data-a="savename">${t('addShort')}</button></div>` : crew().length && !isNew ? `<button type="button" class="link" data-a="names" style="min-height:44px;margin:4px 0 -8px -4px">${t('names')}</button>` : ''}</fieldset>
+    <fieldset id="tf-remind">${remindRow(x, id)}</fieldset>
     <fieldset><legend>${t('oftenQ')}</legend><div class="picks">${[...usual, ...(usual.includes(every) ? [] : [every])].map(v => pill('every', v, every === v, label(v))).join('')}</div></fieldset>
-    <fieldset><legend>${t('whoQ')}</legend><div class="picks">${pill('who', '', !crew().some(p => p.id === x.who), t('anyone'))}${crew().map(p => pill('who', p.id, x.who === p.id, `<i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i>${esc(p.name)}`)).join('')}${addName ? '' : `<button type="button" class="pill dash" data-a="newname">${t('addName2')}</button>`}</div>
-      ${addName ? `<div class="quick"><input class="field" id="tf-name" maxlength="30" placeholder="${t('firstName')}" aria-label="${t('firstName')}" autocapitalize="words" enterkeyhint="done"><button type="button" class="btn go" data-a="savename">${t('addShort')}</button></div>` : crew().length ? `<button type="button" class="link" data-a="names" style="min-height:44px;margin:4px 0 -8px -4px">${t('names')}</button>` : ''}</fieldset>
     <label class="tick" id="tf-moves" style="margin:-4px 0" ${x.day ? '' : 'hidden'}><input type="checkbox" id="tf-move" ${x.stay ? '' : 'checked'}><span>${t('movesOn')}</span></label>
-    <div class="row stick"><button class="btn go">${t('done')}</button>${every ? `<button type="button" class="btn" data-a="skiptask">${t('skipOnce')}</button>` : ''}<button type="button" class="btn" data-a="droptask" aria-label="${t('delete')}" title="${t('delete')}">${icon('bin')}</button></div></form>`);
+    <div class="row stick"><button class="btn go">${t(isNew ? 'save' : 'done')}</button>${isNew ? '' : `${every ? `<button type="button" class="btn" data-a="skiptask">${t('skipOnce')}</button>` : ''}<button type="button" class="btn" data-a="droptask" aria-label="${t('delete')}" title="${t('delete')}">${icon('bin')}</button>`}</div></form>`);
 }
-const slim = x => Object.fromEntries(Object.entries(x).filter(([k, v]) => !['every', 'days', 'at', 'who', 'stay', 'from'].includes(k) || (Array.isArray(v) ? v.length : v)));
+const slim = x => Object.fromEntries(Object.entries(x).filter(([k, v]) => !['every', 'days', 'at', 'who', 'stay', 'from', 'remind'].includes(k) || (k === 'remind' && v != null) || (Array.isArray(v) ? v.length : v)));
 /* Saves a change and shows the pop-up again, just as it was */
 function saveTask(edit, open = true) {
-  const {id, on} = $('#taskform').dataset, old = data.settings.get('task-' + id); if (!old) return shut();
+  const {id, on} = $('#taskform').dataset, old = taskOf(id); if (!old) return shut();
   const el = $('#tf-text'), text = el.value !== el.defaultValue && el.value.trim(), next = structuredClone(old), y = sheet.scrollTop, focus = document.activeElement?.id;
   if (text) { next.text = text; el.defaultValue = el.value; }
   edit?.(next, on);
-  if (!same(slim(next), slim(old))) change([['settings/task-' + id, slim(next)]]);
+  if (draft?.id === id) draft.x = slim(next); else if (!same(slim(next), slim(old))) change([['settings/task-' + id, slim(next)]]);
   if (open) { popTask(id, on); sheet.scrollTop = y; if (focus) document.getElementById(focus)?.focus({preventScroll: true}); }
 }
 /* A field in the pop-up. It isn't drawn again here, because somebody may still be typing the time */
@@ -3109,6 +3338,7 @@ function taskField(el) {
   }
   if (el.id === 'tf-at') { saveTask(x => { x.at = el.value; x.stay = !!el.value; }, false); $('#tf-move').checked = !el.value; }      /* something with a time belongs to its day, unless you say otherwise */
   if (el.id === 'tf-move') saveTask(x => { x.stay = !el.checked; }, false);
+  if (el.id === 'tf-day' || el.id === 'tf-at') { const {id} = $('#taskform').dataset; $('#tf-remind').innerHTML = remindRow(taskOf(id), id); }
 }
 const nextTurn = x => { for (let k = todayKey(), n = 0; n < 1500; n++, k = addDays(k, 1)) if (fallsOn(x, k) && !x[k]) return k; return todayKey(); };
 /* Which time is meant: the one that was tapped, unless the task has moved to other days since then */
@@ -3124,7 +3354,12 @@ function setWeekday(x, n) {
   const days = x.days?.includes(n) ? x.days.filter(d => d !== n) : [...(x.days || []), n];
   x.days = days; x.day = days.length ? nextWeekday(todayKey(), days) : ''; x.from = days.length ? '' : todayKey();
 }
-const addNewName = () => { const el = $('#tf-name'), name = el.value.trim(); if (!name) return el.focus(); const list = crew(), p = {id: newId().slice(0, 6), name, c: [0, 1, 2, 3, 4, 5].find(c => !list.some(q => (q.c || 0) === c)) ?? list.length}; change([['settings/names', {list: [...list, p]}]]); saveTask(x => { x.who = p.id; }); };
+function addPerson(name) {                                  /* with a color nobody has yet. Gives back who it is */
+  const list = crew(), there = list.find(p => plain(p.name) === plain(name)); if (there) return there.id;
+  const p = {id: newId().slice(0, 6), name, c: [0, 1, 2, 3, 4, 5].find(c => !list.some(q => (q.c || 0) === c)) ?? list.length};
+  change([['settings/names', {list: [...list, p]}]]); return p.id;
+}
+const addNewName = () => { const el = $('#tf-name'), name = el.value.trim(); if (!name) return el.focus(); const id = addPerson(name); saveTask(x => { x.who = id; }); };
 
 function popNames() {
   pop(`<form class="sheet" id="namesform">${sheetHead(t('names'))}<div class="opts">${crew().map(p => `<div><i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i><input class="field" data-name="${p.id}" id="nm-${p.id}" value="${esc(p.name)}" maxlength="30" aria-label="${t('firstName')}"><button type="button" class="icon" data-a="dropname" data-id="${p.id}" aria-label="${esc(t('takeOut', {t: p.name}))}">${icon('bin')}</button></div>`).join('')}</div><button class="btn go">${t('done')}</button></form>`);
@@ -3135,25 +3370,392 @@ const taskActs = {
   turntasks({by}) { ui.tweek += +by; draw(); $('#main').scrollTop = 0; },
   addtask({date}) { const f = document.querySelector(`.line[data-line="${date}"]`); f.hidden = false; f.querySelector('input').focus(); },
   allany() { ui.allAny = true; draw(); },
-  task({id, on}) { popTask(id, on); },
+  task({id, on}) { ui.ownRing = ''; popTask(id, on); }, newtask() { ui.ownRing = ''; popNewTask(); },
   settask({k, v}) {
     saveTask((x, on) => {
       if (k === 'every') setOften(x, v, on);
       if (k === 'wd') setWeekday(x, +v);
       if (k === 'day') { x.day = v; x.days = v && x.every === 'w' ? [weekday(v)] : null; x.from = x.every && !v ? todayKey() : ''; }
       if (k === 'who') x.who = v;
+      if (k === 'remind') { const r = /^\d+$/.test(v) ? +v : v, now = ringsOf(x); x.remind = !v ? [] : now.includes(r) ? now.filter(q => q !== r) : [...now, r]; }
     });
   },
   skiptask() { const {id, on} = $('#taskform').dataset, x = data.settings.get('task-' + id); shut(); change([['settings/task-' + id, {...x, [turnMeant(x, on)]: -1}]], t('skipped')); },
   droptask() { const {id} = $('#taskform').dataset, x = data.settings.get('task-' + id); shut(); change([['settings/task-' + id, null]], t('deleted', {t: x.text})); },
   newname() { const {id, on} = $('#taskform').dataset; saveTask(null, false); const y = sheet.scrollTop; popTask(id, on, true); sheet.scrollTop = y; $('#tf-name').focus(); },
-  savename: addNewName, names: popNames,
+  savename: addNewName, names() { keepTyped(); popNames(); },
+  ownring() { ui.ownRing = $('#taskform').dataset.id; saveTask(); $('#tf-ownday').focus(); },
+  addring() {
+    const {id} = $('#taskform').dataset, x = taskOf(id), day = $('#tf-ownday').value, at = $('#tf-ownat').value, note = $('#tf-rings'); if (!at) return $('#tf-ownat').focus();
+    if (x.at && day === '0' && at > x.at) { note.className = 'bad'; note.textContent = t('ringLate'); return; }
+    ui.ownRing = ''; saveTask(x => { x.remind = [...new Set([...ringsOf(x), `${day} ${at}`])]; });
+  },
   dropname({id}) { saveNames(); change([['settings/names', {list: crew().filter(p => p.id !== id)}]]); crew().length ? popNames() : shut(); }
 };
 /* A pop-up that is closed by a tap next to it keeps what was typed, too */
-const keepTyped = () => { if ($('#taskform')) saveTask(null, false); if ($('#namesform')) saveNames(); };
+const keepTyped = () => { if ($('#taskform')) { saveTask(null, false); keepDraft(); } if ($('#namesform')) saveNames(); };
 /* The tick */
 function tickTask(el) { const {task: id, on} = el.dataset, x = data.settings.get('task-' + id); if (x) change([ticked({...x, id}, on, el.checked ? Date.now() : 0)]); }
+</script>
+<script>
+/* ============================================================
+   NOTIFICATIONS
+   The phones can ring, even while the app is closed. Three parts work together:
+   1. The app plans what should ring when, for each phone, four weeks ahead, and puts the plan into your Google Sheet
+      ("settings/bell-..."). So your phone can plan for hers, too.
+   2. The script in the sheet looks at the clock every five minutes. If something is due before its next look, it waits for
+      the right moment and then knocks at the notification service of that phone (Google's or Apple's). A knock is empty.
+   3. The knock wakes up the helper on the phone (sw.js). It asks the sheet what this is about, and shows it.
+   So the words stay between your sheet and your phones.
+   ============================================================ */
+const BELL_PLAN = 2;                                         /* the way the plan is made. Change it? Raise this number, so an older app leaves the new plan alone */
+const bells = () => [...data.settings].filter(([k, x]) => k.startsWith('bell-') && x).map(([k, x]) => ({...x, id: k.slice(5)}));
+const DAYS_AHEAD = 28, LEAD = 60;                            /* something with a time rings an hour before, unless it says otherwise */
+
+/* ---- The clock on that phone: what moment is "2027-01-15, 15:30" in its time zone? ---- */
+const clocks = {};
+function wallClock(zone, at) {                               /* as numbers, because every browser writes dates a little differently */
+  const how = {hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'};
+  if (!clocks[zone]) try { clocks[zone] = new Intl.DateTimeFormat('en-US', {...how, timeZone: zone || undefined}); } catch { clocks[zone] = new Intl.DateTimeFormat('en-US', how); }
+  return Object.fromEntries(clocks[zone].formatToParts(at).map(x => [x.type, +x.value]));
+}
+function momentIn(zone, day, time) {
+  const wall = Date.parse(`${day}T${time}:00Z`), ahead = at => { const p = wallClock(zone, at); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - at; };
+  const near = wall - ahead(wall); return wall - ahead(near);
+}
+const dayThere = (zone, now) => { const p = wallClock(zone, now); return `${p.year}-${pad(p.month)}-${pad(p.day)}`; };
+
+/* ---- When does an entry ring? "remind" holds any number of these:
+   60          minutes before its time, 0 is right at the time
+   "1 20:00"   a time of its own: eight in the evening, one day before. This also works for things without a time ---- */
+const ringsOf = x => (x.remind == null ? [LEAD] : [].concat(x.remind)).filter(r => typeof r === 'string' ? /^\d+ \d\d:\d\d$/.test(r) : typeof r === 'number' && r >= 0 && !!x.at);
+const ringMoment = (zone, x, day, r) => typeof r === 'string' ? momentIn(zone, addDays(day, -parseInt(r)), r.split(' ')[1]) : momentIn(zone, day, x.at) - r * 60000;
+/* "Tomorrow at 3 PM", seen from the day it rings on */
+function ringText(from, day, at) {
+  const n = daysBetween(from, day), d = cap(n < 1 ? t('today') : n === 1 ? t('tomorrowCap') : dayName(day, {weekday: 'long', ...(n > 6 && {day: 'numeric', month: 'long'})}));
+  return at ? t('bellAt', {d, t: clockText(at)}) : d;
+}
+
+/* ---- A kind word: one line a day, and none twice until all have been out.
+   Which one it is depends only on the day, so both phones come to the same result.
+   Lines that belong to a group are more personal and never ring: anyone who sees the phone can read a notification ---- */
+const inBag = (list, seed) => list.map((x, i) => [hash(`${seed} ${i} ${x.en || x.text}`), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+function kindWord(d, day, time) {
+  const at = new Date(`${day}T${time}:00`), all = (cheers()?.lines || []).filter(x => !x.group), special = all.find(x => oneDay(x.when) && suitsNow(x, at));
+  if (special) return cheerWords(special, at);
+  const pool = [...all.filter(x => !x.when), ...(cheerOwn().own || [])], n = daysBetween('2026-01-01', day); if (!pool.length) return '';
+  return cheerWords(inBag(pool, d.id + Math.floor(n / pool.length))[n % pool.length], at);
+}
+/* No time chosen? Then it comes at a different time every day, between nine in the morning and eight in the evening */
+const kindTime = (d, day) => { if (d.kindAt) return d.kindAt; const m = 540 + hash(`${d.id} ${day} when`) % 660; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+
+/* ---- The plan: [moment, title, text, screen, what it is]. What is over stays the way it was, so nothing from this morning
+   rings when you change something at noon. Only a reminder may come late: if you write down at 2:20 what starts at 3, "an hour before"
+   is over already, so it rings right away ---- */
+const forThem = (d, x) => !d.who || !x.who || x.who === d.who || !crew().some(p => p.id === x.who);
+function bellPlan(d, now = new Date()) {
+  const first = dayThere(d.zone, now), past = (d.list || []).filter(x => x[0] <= now && x[0] > now - 108e5), out = past.filter(x => x[4] !== 'time'), was = lang, at = (day, time) => momentIn(d.zone, day, time);
+  const add = (moment, title, text, to, what, until = moment) => {
+    if (moment <= now && what === 'time') {
+      const rung = past.find(x => x[4] === 'time' && x[1] === title && x[0] >= moment); if (!rung && !(until > now && moment > now - 36e5)) return;
+      moment = rung ? rung[0] : now.getTime();
+    } else if (moment <= now) return;
+    if (what !== 'time' || !out.some(x => x[0] === moment && x[1] === title)) out.push([moment, title, text, to, what]);
+  };
+  lang = LANGS[d.lang] ? d.lang : 'en';
+  try {
+    for (let n = 0; n < DAYS_AHEAD; n++) {
+      const day = addDays(first, n), list = tasksOn(day, new Date(`${day}T00:00:00`)).filter(e => !e.done && forThem(d, e.x));
+      if (d.remind) for (const e of list) if (!e.since || !n) for (const r of ringsOf(e.x)) {
+        const moment = ringMoment(d.zone, e.x, day, r); add(moment, e.x.text, ringText(dayThere(d.zone, moment), day, e.x.at), 'tasks', 'time', e.x.at ? at(day, e.x.at) : moment);
+      }
+      if (d.morning && list.length) {
+        const time = d.morningAt || '07:30', before = time >= '15:00', meal = dishes(day).map(labelOf).join(', '), lines = list.slice(0, 6).map(e => `${e.x.at ? clockText(e.x.at) + ' ' : ''}${e.x.text}`);
+        if (list.length > 6) lines.push(`+${list.length - 6}`);
+        add(at(before ? addDays(day, -1) : day, time), t(before ? 'bellTomorrow' : 'bellToday', {x: t('nToDo', {n: list.length})}), [...lines, meal && t('bellMeal', {x: meal})].filter(Boolean).join('\n'), 'tasks', 'day');
+      }
+      if (d.kind) { const time = kindTime(d, day), words = kindWord(d, day, time); if (words) add(at(day, time), `${cheers()?.name || ''} 💙`.trim(), words, '', 'kind'); }
+    }
+  } finally { lang = was; }
+  let room = 40000;                                          /* it has to fit into one cell of the spreadsheet */
+  return out.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).filter(x => (room -= JSON.stringify(x).length + 1) > 0);
+}
+/* Everything the plan depends on, as one number. As long as it stays the same, nobody needs to plan again */
+const steady = x => Array.isArray(x) ? `[${x.map(steady)}]` : x && typeof x === 'object' ? `{${Object.keys(x).sort().filter(k => x[k] != null).map(k => `${k}:${steady(x[k])}`)}}` : JSON.stringify(x) ?? '';
+function bellSign(d, now = new Date()) {
+  const first = dayThere(d.zone, now), last = addDays(first, DAYS_AHEAD + 1), {id, who, lang: l, zone, remind, morning, morningAt, kind, kindAt} = d;
+  const meals = [...data.plan].filter(([k]) => k >= first && k <= last).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, p]) => [k, (p.dishes || []).map(x => [x.recipe, x.say, x.title, x.left, data.recipes.get(x.recipe)?.title, data.recipes.get(x.recipe)?.tr?.[l]?.title])]);
+  return hash(steady([BELL_PLAN, first, {id, who, l, zone, remind, morning, morningAt, kind, kindAt}, taskList().sort((a, b) => a.id < b.id ? -1 : 1), crew().map(p => p.id), meals, kind && [cheers()?.v, cheers()?.name, cheerOwn().own]]));
+}
+
+/* ====== SCREEN: SETTING IT UP ======
+   Every device has its own page of settings in the sheet, so you can change hers from your phone. */
+const canBell = () => hosted && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const bellOf = id => data.settings.get('bell-' + id);
+const myDevice = () => { let id = recall('device', null); if (!id) { id = newId(); remember('device', id); } return id; };
+const myBell = () => bellOf(recall('device', ''));
+const bellHere = () => canBell() && !!myBell()?.sub && Notification.permission === 'granted';
+const zoneHere = () => Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+const deviceKind = () => { const a = navigator.userAgent; return /iPhone|iPod/.test(a) ? 'iPhone' : /iPad/.test(a) || (isApple && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(a) ? 'Android' : 'Computer'; };
+const deviceName = d => [crew().find(p => p.id === d.who)?.name, d.device === 'Computer' ? t('bellPc') : d.device].filter(Boolean).join(', ');
+const saveBell = (id, more) => change([['settings/bell-' + id, {...bellOf(id), ...more}]]);
+
+/* ---- Knocking needs a pass, signed with a key of your own. Each pass is good for one service and less than a day,
+   so the app writes a month's worth of them in advance. The script itself then has nothing to calculate ---- */
+const b64url = bytes => toBase64(bytes).replace(/[+/=]/g, c => ({'+': '-', '/': '_'})[c] || '');
+const fromB64url = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const EC = {name: 'ECDSA', namedCurve: 'P-256'};
+async function bellKey() {
+  const old = data.settings.get('bell'); if (old?.pub) return old;
+  const pair = await crypto.subtle.generateKey(EC, true, ['sign', 'verify']), {kty, crv, x, y, d} = await crypto.subtle.exportKey('jwk', pair.privateKey);
+  const key = {pub: b64url(await crypto.subtle.exportKey('raw', pair.publicKey)), key: {kty, crv, x, y, d}, passes: {}};
+  await change([['settings/bell', key]]); return key;
+}
+async function bellPasses() {
+  const key = data.settings.get('bell'), now = Math.floor(Date.now() / 1000); if (!key?.pub) return;
+  const services = [...new Set(bells().filter(d => d.sub).map(d => new URL(d.sub).origin))]; if (services.every(s => key.passes?.[s]?.at(-1)?.[0] > now + 14 * 86400)) return;
+  const pen = await crypto.subtle.importKey('jwk', key.key, EC, false, ['sign']), words = x => b64url(new TextEncoder().encode(JSON.stringify(x))), passes = {};
+  for (const aud of services) {
+    passes[aud] = [];
+    for (let exp = now + 72000; exp < now + 30 * 86400; exp += 72000) {
+      const text = `${words({typ: 'JWT', alg: 'ES256'})}.${words({aud, exp, sub: address()})}`;
+      passes[aud].push([exp, `${text}.${b64url(await crypto.subtle.sign({name: 'ECDSA', hash: 'SHA-256'}, pen, new TextEncoder().encode(text)))}`]);
+    }
+  }
+  await change([['settings/bell', {...data.settings.get('bell'), passes}]]);
+}
+
+/* ---- Planning again whenever something changed ---- */
+let bellTimer, bellNoted = '';
+const bellSoon = () => { clearTimeout(bellTimer); bellTimer = setTimeout(planBells, 250); };      /* quicker than the app sends things to the sheet, so both go together */
+/* Leaving the app right after writing something down: first plan it, then send it */
+document.addEventListener('visibilitychange', () => { if (document.hidden && store.ready && store.google) { clearTimeout(bellTimer); planBells(); if (store.waiting()) store.sync(); } });
+function planBells() {
+  if (!store.ready || !store.google) return;
+  let news = false;
+  for (const d of bells()) {
+    const sign = d.sub && !(d.plan > BELL_PLAN) && bellSign(d); if (!sign || sign === d.sign) continue;
+    store.save('settings/bell-' + d.id, {...bellOf(d.id), list: bellPlan(d), sign, plan: BELL_PLAN}); news = true;
+  }
+  noteForHelper().then(missedBell).catch(() => {}); if (news) tellSoon().catch(() => {});
+}
+/* The script only looks at the clock every five minutes. Is something new due before that? Then it gets told, and rings on time, too */
+const toldSoon = new Set();
+async function tellSoon() {
+  const now = Date.now(), next = bells().filter(d => d.sub).flatMap(d => [...(d.list || []), ...(d.extra || [])].map(x => `${d.id} ${x[0]}`)).filter(k => { const at = +k.split(' ')[1]; return at > now - 3e4 && at < now + 33e4 && !toldSoon.has(k); });
+  if (!next.length) return;
+  await store.sync(); if (bells().some(d => store.pending['settings/bell-' + d.id])) return;
+  next.forEach(k => toldSoon.add(k)); try { await call('soon'); } catch { next.forEach(k => toldSoon.delete(k)); }
+}
+/* Something the other one wrote, but no notification ever showed it: the phone had no internet for hours, or Google was too slow.
+   Then it is at the top of the app when it opens. The same if a notification could only say that something is due */
+async function missedBell() {
+  const d = myBell(); if (!canBell() || !d?.sub || document.hidden || sheet.open) return;
+  const box = await caches.open('wuerdingers-bell'), look = (name, other) => box.match(name).then(r => r.json()).catch(() => other), shown = await look('shown', []), blank = await look('blank', 0), now = Date.now(), name = x => `${x[0]} ${x[1]}`;
+  const due = blank ? [...(d.list || []), ...(d.extra || [])].filter(x => x[0] > now - 108e5 && x[0] < now + 18e4) : (d.extra || []).filter(x => !x[3] && x[0] > now - 2592e5 && x[0] < now - 6e4), missed = due.filter(x => !shown.includes(name(x)));
+  if (missed.length || blank < now - 6e5) await box.delete('blank');
+  if (!missed.length) return;
+  await box.put('shown', new Response(JSON.stringify([...shown, ...missed.map(name)].slice(-80))));
+  cheered = true; cheer(missed.slice(-3).map(x => `${x[1]} ${x[2]}`).join(' ')); clearTimeout(cheerTimer); cheerTimer = setTimeout(hushCheer, 15000);
+}
+/* The helper (sw.js) can't look into the app. So it gets a note: where the sheet is, and the plan for this phone, in case it has no internet */
+async function noteForHelper() {
+  if (!canBell()) return;
+  const d = myBell(), on = d?.sub && store.google, me = on && {link: store.google.link, key: store.google.key, device: recall('device', ''), lang, text: t('bellFall')}, plan = on ? [...(d.list || []), ...(d.extra || [])] : [], now = JSON.stringify([me, plan]);
+  if (now === bellNoted) return;
+  const box = await caches.open('wuerdingers-bell'); bellNoted = now;
+  if (!on) return void await box.delete('me');
+  await box.put('me', new Response(JSON.stringify(me))); await box.put('plan', new Response(JSON.stringify(plan)));
+}
+/* Every time the app opens: is everything still in place on this phone? */
+async function bellCheck() {
+  const d = myBell(); if (!canBell() || !d?.sub) return;
+  try {
+    let sub = null;
+    if (Notification.permission === 'granted') sub = await subscribe();
+    if ((sub?.endpoint || null) !== d.sub || d.zone !== zoneHere() || d.lang !== lang) await saveBell(recall('device', ''), {sub: sub?.endpoint || null, zone: zoneHere(), lang});
+    await bellPasses();
+  } catch {}
+}
+async function subscribe() {
+  const key = await bellKey(), to = (await navigator.serviceWorker.ready).pushManager, old = await to.getSubscription(), has = old?.options?.applicationServerKey;
+  if (old && (!has || b64url(has) === key.pub)) return old;
+  await old?.unsubscribe();
+  return to.subscribe({userVisibleOnly: true, applicationServerKey: fromB64url(key.pub)});
+}
+
+/* This device doesn't ring any more */
+async function bellQuiet() {
+  await saveBell(recall('device', ''), {sub: null}); await noteForHelper().catch(() => {});
+  navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(s => s?.unsubscribe()).catch(() => {});
+}
+/* Does the helper on this device know how to show notifications? If it is still the one from before, this gets the new one */
+async function helperReady() {
+  const at = await Promise.race([navigator.serviceWorker.ready, new Promise(done => setTimeout(done, 8000))]);
+  for (let n = 0; at && n < 6; n++) {
+    const line = new MessageChannel(), yes = new Promise(done => { line.port1.onmessage = () => done(true); setTimeout(() => done(false), 1500); });
+    at.active?.postMessage('bell?', [line.port2]); if (await yes) return true;
+    if (!n) await at.update().catch(() => {});
+  }
+  return false;
+}
+/* ---- What does the script in the sheet say? ---- */
+const noAnswer = e => e?.code === 'net' ? t('gNoAnswer') : t('bellBad', {e: e?.message || String(e)});
+async function askBell(extra) {
+  try { const a = await call('bell', extra); return {state: a.on ? 'ok' : 'perm', said: a.said, text: ''}; }
+  catch (e) { return {state: e?.code === 'net' ? 'net' : /older than the app/.test(e?.message) ? 'old' : /script\.scriptapp|external_request|permission/i.test(e?.message) ? 'perm' : 'bad', text: noAnswer(e)}; }
+}
+const isGone = said => /^(404|410)/.test(said || '');         /* the service says: there is no such phone any more */
+/* Something of its own for one phone, now or later. Gives back what went wrong, or nothing. The last ten that are over are kept for a day */
+async function addExtra(id, moment, title, text, to = '') {
+  const now = Date.now(), path = 'settings/bell-' + id, all = (bellOf(id).extra || []).filter(x => x[0] !== moment), ahead = x => x[0] > now;
+  await saveBell(id, {extra: [...all.filter(x => !ahead(x) && x[0] > now - 864e5).slice(-9), ...all.filter(ahead), [moment, title, text, to]].sort((a, b) => a[0] - b[0])});
+  for (let n = 0; n < 3 && (!n || store.pending[path]); n++) await store.sync();      /* it has to be in the sheet */
+  if (!store.pending[path]) return '';
+  await saveBell(id, {extra: (bellOf(id).extra || []).filter(x => x[0] !== moment)}); return noAnswer(store.problem || {code: 'net'});
+}
+/* Rings right now: a test, or a message */
+async function ringAt(id, title, text, to) {
+  let said = ''; const bad = await addExtra(id, Date.now(), title, text, to); if (bad) return bad;
+  try {
+    for (let n = 0; n < 2 && (!n || said === 'pass missing'); n++) {
+      if (n) { await bellPasses(); await store.sync(); }
+      const a = await call('ring', {device: id}); ui.bell = {...ui.bell, said: a.said}; said = a.said?.[id] || '?';
+    }
+  } catch (e) { return e?.code === 'net' ? '' : noAnswer(e); }      /* it is in the sheet already, so the clock takes care of it */
+  return /^20/.test(said) ? '' : isGone(said) ? t('bellGone') : t('bellBad', {e: said});
+}
+const testBell = async id => { const bad = await ringAt(id, ...inTheirs(id, () => [t('bellTestT'), t('bellTestX')]), 'tasks'); bellSay(id, bad || t('bellSent'), !!bad); };
+const inTheirs = (id, f) => { const was = lang; lang = LANGS[bellOf(id)?.lang] ? bellOf(id).lang : lang; try { return f(); } finally { lang = was; } };
+
+/* What came of it, right below the button. The usual message bar would be hidden behind this pop-up */
+const bellSay = (at, text, bad) => { ui.bell = {...ui.bell, note: {at, text, bad}}; if (sheet.open && $('#bells')) againBells(); else if (sheet.open && $('#msgform')) againMessage(); else toast(text); };
+const bellNote = at => ui.bell?.note?.at === at ? `<p class="${ui.bell.note.bad ? 'bad' : 'good'}" role="status">${esc(ui.bell.note.text)}</p>` : '';
+
+function bellBox(d, mine) {
+  const {id} = d, said = ui.bell?.said?.[id] || '', at = `data-id="${id}"`;
+  const tick = (what, text, more = '') => `<label class="tick"><input type="checkbox" data-bell="${what}" ${at} id="bl-${what}-${id}" ${d[what] ? 'checked' : ''}><span>${text}${more ? `<small>${more}</small>` : ''}</span></label>`;
+  const time = (what, value) => `<input class="field" type="time" data-bell="${what}" ${at} id="bl-${what}-${id}" value="${value || ''}" aria-label="${t('timeL')}">`;
+  return `<div class="bell"><b>${t('bellWho')}</b><div class="picks">${[...(crew().length ? [{id: '', name: t('anyone')}] : []), ...crew()].map(p => `<button type="button" class="pill" data-a="bellwho" ${at} data-v="${p.id}" id="bl-who-${p.id || 'any'}-${id}" aria-pressed="${(crew().some(q => q.id === d.who) ? d.who : '') === p.id}">${p.id ? `<i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i>` : ''}${esc(p.name)}</button>`).join('')}${ui.bellName === id ? '' : `<button type="button" class="pill dash" data-a="bellname" ${at}>${t('addName2')}</button>`}</div>
+    ${ui.bellName === id ? `<form class="quick" id="bellname" ${at} autocomplete="off"><input class="field" id="bl-name" maxlength="30" placeholder="${t('firstName')}" aria-label="${t('firstName')}" autocapitalize="words" enterkeyhint="done"><button class="btn go">${t('addShort')}</button></form>` : ''}
+    ${tick('remind', t('bellRemind'), t('bellRemindX'))}
+    <div class="withtime">${tick('morning', t('bellDay'), t('bellDayX'))}${d.morning ? time('morningAt', d.morningAt || '07:30') : ''}</div>
+    ${cheers() ? `<div class="withtime">${tick('kind', t('bellKind'), d.kind ? t('bellKindX') : '')}${d.kind ? time('kindAt', d.kindAt) : ''}</div>` : ''}
+    ${isGone(said) && ui.bell.note?.at !== id ? `<p class="bad">${t('bellGone')}</p>` : ''}
+    <div class="row"><button type="button" class="btn" data-a="belltest" ${at}>${icon('bell')}${t('bellTest')}</button><button type="button" class="btn text" data-a="${mine ? 'belloff' : 'belldrop'}" ${at}>${t(mine ? 'bellOffB' : 'bellDrop')}</button></div>${bellNote(id)}</div>`;
+}
+function popBells() {
+  const s = ui.bell?.state, busy = ui.bell?.busy, me = myBell(), id = recall('device', ''), on = bellHere(), others = bells().filter(d => d.id !== id && d.sub), needs = s === 'old' || s === 'perm';
+  const here = isApple && !installed ? `<p>${t('bellHome')}</p>` : !canBell() ? `<p>${t('bellCant')}</p>` : busy ? `<button class="btn go" id="bell-on" disabled>${icon('bell')}${t('gTrying')}</button>` : on ? bellBox({...me, id}, true) : Notification.permission === 'denied' ? `<p>${t('bellNo')}</p>` : `<button class="btn go" data-a="bellon" id="bell-on">${icon('bell')}${t('bellGo')}</button>`;
+  pop(`<div class="sheet" id="bells">${sheetHead(t('bellT'), t('bellLead'))}
+    ${needs ? `<div class="ask"><p>${t('bellScript')}</p><button class="btn go" data-a="bellhow">${t('bellHow')}</button></div>` : ''}${ui.bell?.text && !needs ? `<p class="bad" role="alert">${esc(ui.bell.text)}</p>` : ''}
+    ${needs && !on ? '' : `<section>${others.length ? `<h3>${on && deviceName(me) ? esc(deviceName(me)) : t('bellThis')}</h3>` : ''}${here}</section>`}
+    ${on && !others.length && !needs ? `<p class="dim">${t('msgSoon')}</p>` : ''}${others.length ? `<div class="row"><button type="button" class="btn" data-a="message">${icon('send')}${esc(msgTitle())}</button></div>
+      ${others.map(d => `<details class="belldev" ${ui.bellOpen === d.id ? 'open' : ''} data-id="${d.id}"><summary>${esc(deviceName(d))}</summary>${bellBox(d, false)}</details>`).join('')}` : ''}</div>`);
+  sheet.querySelectorAll('.belldev').forEach(e => e.addEventListener('toggle', () => { if (e.open) ui.bellOpen = e.dataset.id; else if (ui.bellOpen === e.dataset.id) ui.bellOpen = ''; }));
+}
+const againBells = () => { if (!sheet.open || !$('#bells')) return; const y = sheet.scrollTop, on = document.activeElement?.id; popBells(); sheet.scrollTop = y; if (on) document.getElementById(on)?.focus({preventScroll: true}); };
+
+/* A switch or a time in that pop-up. A time isn't drawn again, because somebody may still be typing it */
+function tickBell(el) {
+  const {id, bell: what} = el.dataset; if (!bellOf(id)) return;
+  saveBell(id, {[what]: el.type === 'checkbox' ? el.checked : el.value}); if (el.type === 'checkbox') againBells();
+}
+/* ---- In an entry: when should it ring, and where? Any number of times, each one switched on and off with a tap ---- */
+const canRemind = () => hosted && !!store.google, somebodyRings = () => canRemind() && bells().some(d => d.sub && d.remind);
+const daysBefore = n => t(n === 0 ? 'before0' : n === 1 ? 'before1' : n === 7 ? 'before7' : 'beforeN', {n});
+const ringLabel = r => typeof r === 'string' ? `${daysBefore(parseInt(r))}, ${clockText(r.split(' ')[1])}` : [0, 10, 60, 1440].includes(r) ? t('remind_' + r) : t('remindMin', {n: r});
+const deviceText = d => { const name = crew().find(p => p.id === d.who)?.name, kind = d.device === 'Computer' ? t('bellPc') : d.device; return name ? `${name} (${kind})` : kind; };
+const whoRings = x => bells().filter(d => d.sub && d.remind && forThem(d, x));
+/* Is it too late for all of it? */
+const ringsOver = x => !x.every && !!x.stay && !!x.day && ringsOf(x).length > 0 && ringsOf(x).every(r => { const now = Date.now(), at = ringMoment('', x, x.day, r); return at <= now && !(x.at && momentIn('', x.day, x.at) > now && at > now - 36e5); });
+function ringsText(x) {
+  if (!ringsOf(x).length) return ''; if (ringsOver(x)) return t('ringsOver');
+  const on = whoRings(x);
+  return on.length ? t('ringsOn', {x: on.map(deviceText).join(', ')}) : t('ringsNobody', {x: crew().find(p => p.id === x.who)?.name});
+}
+function remindRow(x, id) {
+  if (!x.day || !canRemind()) return '';
+  const head = `<legend>${t('remindQ')}</legend>`; if (!somebodyRings()) return `${head}<button type="button" class="link" data-a="bells" style="min-height:44px;margin:-6px 0 -8px -4px">${t('remindGet')}</button>`;
+  const on = ringsOf(x), usual = x.at ? [0, 10, 60, 1440] : ['0 08:00', '1 20:00'], own = ui.ownRing === id;
+  const pill = (r, yes, text) => `<button type="button" class="pill" data-a="settask" data-k="remind" data-v="${r}" id="tp-remind-${String(r).replace(/\W/g, '-') || 'none'}" aria-pressed="${yes}">${text}</button>`;
+  return `${head}<div class="picks">${pill('', !on.length, t('remindNone'))}${[...usual, ...on.filter(r => !usual.includes(r))].map(r => pill(r, on.includes(r), ringLabel(r))).join('')}${own ? '' : `<button type="button" class="pill dash" data-a="ownring" id="tp-own">${t('remindOwn')}</button>`}</div>
+    ${own ? `<div class="ownring"><select class="field" id="tf-ownday" aria-label="${t('taskWhen')}">${[0, 1, 2, 3, 7].map(n => `<option value="${n}">${daysBefore(n)}</option>`).join('')}</select><input class="field" type="time" id="tf-ownat" value="${x.at && x.at <= '08:00' ? '' : '08:00'}" aria-label="${t('timeL')}"><button type="button" class="btn go" data-a="addring">${t('addShort')}</button></div>` : ''}<p id="tf-rings" class="${ringsOver(x) ? 'bad' : ''}">${esc(ringsText(x))}</p>`;
+}
+
+/* ---- A message for the other phone: right away, or at a time you choose. What is still to come is only shown to the
+   one who sends it. The phone it is for keeps quiet about it ---- */
+const theirs = () => bells().filter(d => d.id !== recall('device', '') && d.sub);
+const nameFor = d => crew().find(p => p.id === d.who)?.name || deviceText(d);
+const msgTitle = () => { const names = [...new Set(theirs().map(nameFor))]; return names.length === 1 ? t('msgT', {x: names[0]}) : t('msgAny'); };
+const msgTo = () => theirs().find(d => d.id === ui.msg?.to) || theirs()[0];
+const momentText = ms => { const d = new Date(ms); return `${whichDay(dateKey(d))}, ${clockText(`${pad(d.getHours())}:${pad(d.getMinutes())}`)}`; };
+function popMessage() {
+  const all = theirs(), to = msgTo(), m = ui.msg ||= {}; if (!to) return shut();
+  const pill = (a, v, yes, text) => `<button type="button" class="pill" data-a="${a}" data-v="${v}" id="ms-${a}-${v || 'no'}" aria-pressed="${yes}">${text}</button>`, coming = all.flatMap(d => (d.extra || []).filter(x => x[0] > Date.now()).map(x => ({d, x}))).sort((a, b) => a.x[0] - b.x[0]);
+  pop(`<form class="sheet lift" id="msgform" autocomplete="off">${sheetHead(msgTitle(), t('msgLead'))}
+    ${all.length > 1 ? `<div class="picks">${all.map(d => pill('msgto', d.id, d.id === to.id, esc(deviceText(d)))).join('')}</div>` : ''}
+    <div><textarea class="field" id="ms-text" rows="3" maxlength="200" placeholder="${esc(t('bellPh'))}" aria-label="${esc(msgTitle())}">${esc(m.text || '')}</textarea>${cheers() ? `<button type="button" class="link" data-a="msgpick" id="ms-pick">${icon('dice')}${t('bellPick')}</button>` : ''}</div>
+    <div class="picks">${pill('msglater', '', !m.later, t('msgNow'))}${pill('msglater', '1', !!m.later, t('msgLater'))}</div>
+    ${m.later ? `<div class="pair"><label><b>${t('taskWhen').replace('?', '')}</b><input class="field" type="date" id="ms-day" min="${todayKey()}" value="${m.day}"></label><label><b>${t('timeL')}</b><input class="field" type="time" id="ms-at" value="${m.at}"></label></div>` : ''}
+    <div class="row"><button class="btn go" id="ms-go" ${m.busy ? 'disabled' : ''}>${icon('send')}${t(m.busy ? 'gTrying' : m.later ? 'msgPlan' : 'bellSend')}</button></div>${bellNote('write')}
+    ${coming.length ? `<fieldset><legend>${t('msgComing')}</legend><div class="opts">${coming.map(({d, x}) => `<div><span>${esc(x[2])}<small>${cap(momentText(x[0]))}${all.length > 1 ? `, ${esc(deviceText(d))}` : ''}</small></span><button type="button" class="icon" data-a="msgdrop" data-id="${d.id}" data-v="${x[0]}" aria-label="${esc(t('takeOut', {t: x[2]}))}">${icon('bin')}</button></div>`).join('')}</div></fieldset>` : ''}</form>`);
+}
+const keepMessage = () => { if (!$('#msgform')) return; ui.msg.text = $('#ms-text').value; if ($('#ms-day')) Object.assign(ui.msg, {day: $('#ms-day').value, at: $('#ms-at').value}); };
+const againMessage = () => { if (!sheet.open || !$('#msgform')) return; const y = sheet.scrollTop, on = document.activeElement?.id; popMessage(); sheet.scrollTop = y; if (on) document.getElementById(on)?.focus({preventScroll: true}); };
+async function sendMessage() {
+  keepMessage(); const m = ui.msg, to = msgTo(), text = m.text.trim(); if (!to) return shut(); if (!text) return $('#ms-text').focus();
+  const when = m.later ? new Date(`${m.day}T${m.at}`).getTime() : 0; if (m.later && !(when > Date.now())) return bellSay('write', t('msgPast'), true);
+  const people = crew(), from = people.find(p => p.id === whoAmI()) || (people.length === 2 && to.who && people.find(p => p.id !== to.who)), title = from ? `${from.name} 💙` : '💙';
+  m.busy = true; ui.bell = {...ui.bell, note: null}; againMessage();
+  const bad = when ? await addExtra(to.id, when, title, text) : await ringAt(to.id, title, text);
+  m.busy = false; if (!bad) m.text = ''; if (when && !bad) tellSoon().catch(() => {});
+  bellSay('write', bad || (when ? t('msgPlanned', {w: momentText(when)}) : t('bellSentTo', {x: deviceText(to)})), !!bad);
+}
+
+/* On a phone that doesn't ring yet, although another one already does */
+const bellHint = () => canBell() && (!isApple || installed) && data.settings.get('bell')?.pub && !myBell() && Notification.permission !== 'denied' && !recall('belloff', false);
+
+const bellActs = {
+  bells() { keepTyped(); ui.bell = {said: ui.bell?.said}; ui.bellName = ''; popBells(); askBell().then(a => { ui.bell = {...ui.bell, ...a, text: a.state === 'net' ? '' : a.text}; againBells(); }); },
+  async bellon() {
+    const asked = Notification.requestPermission(); ui.bell = {...ui.bell, text: ''};      /* the question comes first: an iPhone only allows it right after a tap */
+    if (await asked !== 'granted') return popBells();
+    ui.bell.busy = true; popBells();
+    try {
+      const answer = await askBell({on: true}); ui.bell = {...ui.bell, ...answer};
+      if (answer.state === 'ok' && !await helperReady()) ui.bell = {...ui.bell, state: 'bad', text: t('bellHelper')};
+      if (ui.bell.state === 'ok') {
+        const sub = await subscribe(), id = myDevice(), old = bells().filter(d => d.id !== id && (d.sub === sub.endpoint || isGone(answer.said[d.id])));
+        await saveBell(id, {remind: true, morning: true, kind: !!cheers() && cheerHere(), ...bellOf(id), device: deviceKind(), sub: sub.endpoint, lang, zone: zoneHere()});
+        if (old.length) await change(old.map(d => ['settings/bell-' + d.id, null]));      /* the same phone from before the app was deleted and added again */
+        await bellPasses(); planBells(); await store.sync();
+      }
+    } catch (e) { ui.bell = {...ui.bell, state: 'bad', text: noAnswer(e)}; }
+    ui.bell.busy = false; if (!sheet.open || $('#bells')) popBells(); draw();
+    if (bellHere() && ui.bell.state === 'ok') await testBell(recall('device', ''));      /* and the first one comes right away */
+  },
+  async belloff() { await bellQuiet(); ui.bell = {...ui.bell, note: null}; againBells(); },
+  belldrop({id}) { shut(); change([['settings/bell-' + id, null]], t('bellDropped')); },
+  bellwho({id, v}) { saveBell(id, {who: v}); againBells(); },
+  bellname({id}) { ui.bellName = id; againBells(); $('#bl-name').focus(); },
+  async belltest({id}, b) { b.disabled = true; await testBell(id); },
+  message() { ui.msg = {...ui.msg, busy: false}; ui.bell = {...ui.bell, note: null}; popMessage(); $('#ms-text').focus(); },
+  msgto({v}) { keepMessage(); ui.msg.to = v; againMessage(); },
+  msglater({v}) { keepMessage(); Object.assign(ui.msg, {later: !!v, day: ui.msg.day || addDays(todayKey(), 1), at: ui.msg.at || '08:00'}); againMessage(); },
+  msgpick() { const all = (cheers()?.lines || []).filter(x => !x.when && !x.group), x = all[Math.floor(Math.random() * all.length)]; if (x) $('#ms-text').value = inTheirs(msgTo().id, () => cheerWords(x)); },
+  msgdrop({id, v}) { keepMessage(); saveBell(id, {extra: (bellOf(id).extra || []).filter(x => x[0] !== +v)}); againMessage(); },
+  bellhow() { ui.bellHow = true; shut(); go('google'); requestAnimationFrame(() => $('#g-bell').scrollIntoView({block: 'start'})); },
+  async bellready() {
+    const msg = $('#gb-msg'), b = $('#gb-go'); b.disabled = true; msg.textContent = t('gTrying');
+    const a = await askBell({on: true}); b.disabled = false; ui.bell = {...ui.bell, ...a};
+    msg.textContent = a.state === 'ok' ? t('gbOk') : a.state === 'old' ? t('gbOld') : a.state === 'perm' ? t('gbPerm') : a.text;
+  }
+};
+function saveBellName(f) {
+  const name = $('#bl-name').value.trim(); if (!name) return $('#bl-name').focus();
+  saveBell(f.dataset.id, {who: addPerson(name)}); ui.bellName = ''; againBells();
+}
 </script>
 <script>
 /* ============================================================
@@ -3162,7 +3764,7 @@ function tickTask(el) { const {task: id, on} = el.dataset, x = data.settings.get
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-24.1';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-24.3';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
 
@@ -3209,7 +3811,7 @@ const disk = {
    refuses that on phones signed in to two accounts. Then the web address is used. */
 const ways = {
   direct: ask => new Promise((yes, no) => { setTimeout(no, 90000); google.script.run.withSuccessHandler(yes).withFailureHandler(no).api(ask); }),
-  address: async ask => (await fetch(store.google.link, {method: 'POST', body: ask, signal: AbortSignal.timeout?.(90000)})).text()
+  address: async ask => (await fetch(store.google.link, {method: 'POST', body: ask, signal: AbortSignal.timeout?.(90000), keepalive: document.hidden && ask.length < 25000})).text()      /* keepalive: it still arrives if you put the phone away right now */
 };
 const fromLink = !!window.google?.script?.run;
 let way = fromLink ? 'direct' : 'address';
@@ -3563,6 +4165,7 @@ function hintNow() {
   const later = k => `<button class="btn" data-a="later" data-k="${k}">${t('later')}</button>`;
   if (fromLink) return data.settings.get('app')?.home && !recall('movedoff', false) ? `<p>${t('moved')}</p><div class="row"><a class="btn go" href="${esc(familyLink())}" target="_top">${t('goThere')}</a>${later('movedoff')}</div>` : '';
   if (!store.google) return hosted || recall('hintoff', false) ? '' : `<p>${t('localOnly')}</p><div class="row"><a class="btn go" href="#google">${t('setUp')}</a>${later('hintoff')}</div>`;
+  if (bellHint()) return `<p>${t('bellHint')}</p><div class="row"><button class="btn go" data-a="bellon">${t('bellYes')}</button>${later('belloff')}</div>`;
   if (!hosted || installed || !onPhone || recall('homeoff', false) === ICON) return '';
   return `<p class="long"><img class="appicon" src="${ICON}-180.png" alt=""><b>${t('homeTitle')}</b>${t('homeText')}${home.prompt ? '' : ` ${t(isApple ? 'homeIos' : 'homeOther')}`}</p><div class="row">${home.prompt ? `<button class="btn go" data-a="install">${t('install')}</button>` : ''}${later('homeoff')}</div>`;
 }
@@ -3595,7 +4198,7 @@ async function useAddress() {
 /* ---- Keeping a copy on the phone, so it opens at once and without internet ---- */
 if (hosted && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
-  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'new version') toast(t('newVersion'), () => location.reload(), t('restart')); });
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'new version') toast(t('newVersion'), () => location.reload(), t('restart')); else if (e.data?.go && running()) { shut(); go(e.data.go); } });
 }
 const homeActs = {
   later({k}) { remember(k, k === 'homeoff' ? ICON : true); draw(); },
@@ -3680,7 +4283,7 @@ function bringLines() {
 function popCheers() {
   const own = cheerOwn().own || [], groups = cheers()?.groups || [], tick = (what, v, on, text) => `<label class="tick"><input type="checkbox" data-cheer="${what}" value="${v}" id="ch-${what}${v}" ${on ? 'checked' : ''}><span>${esc(text)}</span></label>`;
   pop(`<div class="sheet" id="cheers">${sheetHead(t('cheerT'))}<div>${tick('here', '', cheerHere(), t('cheerHere'))}${groups.map(g => tick('group', g.id, groupOn(g.id), g.title[lang] || g.title.en)).join('')}</div>
-    <form id="cheerform" autocomplete="off"><label><b>${t('cheerWrite')}</b><span class="row" style="flex-wrap:nowrap"><input class="field" id="ch-text" maxlength="160" placeholder="${esc(t('cheerPh'))}" enterkeyhint="done"><button class="btn go">${t('addShort')}</button></span></label><p class="dim" style="margin-top:6px;font-size:16px">${t('cheerHint')}</p></form>
+    <form id="cheerform" autocomplete="off"><label><b>${t('cheerWrite')}</b><span class="row" style="flex-wrap:nowrap"><input class="field" id="ch-text" maxlength="160" placeholder="${esc(t('cheerPh'))}" enterkeyhint="done"><button class="btn go">${t('addShort')}</button></span></label><p class="dim" style="margin-top:6px;font-size:16px">${t('cheerHint')}${bells().some(d => d.sub && d.kind) ? ' ' + t('bellOwn') : ''}</p></form>
     ${own.length ? `<div class="opts">${own.map(x => `<div><span>${esc(x.text)}</span><button type="button" class="icon" data-a="uncheer" data-id="${x.id}" id="un-${x.id}" aria-label="${t('delete')}">${icon('x')}</button></div>`).join('')}</div>` : ''}
     <button class="btn" data-a="cheernow">${icon('heart')}${t('cheerNow')}</button></div>`);
 }
@@ -3766,7 +4369,12 @@ function toast(text, undo, label = t('undo')) {
 /* The keyboard of a phone lies on top of the page. While it is open, messages sit right above it */
 const seenDown = () => { const v = window.visualViewport; return v ? v.offsetTop + v.height : innerHeight; };
 function liftToast() { const under = document.documentElement.clientHeight - seenDown(); $('#toast').style.bottom = under > 120 ? `${under + 10}px` : ''; }
-window.visualViewport?.addEventListener('resize', liftToast); window.visualViewport?.addEventListener('scroll', liftToast);
+/* The same for a pop-up made for writing: it moves up, so its button stays in sight. An iPhone does that by itself */
+function liftSheet() {
+  const v = window.visualViewport, under = v && !isApple && sheet.open && sheet.querySelector('.lift') ? document.documentElement.clientHeight - seenDown() : 0, up = under > 120;
+  sheet.style.marginBottom = up ? `${under + 6}px` : ''; sheet.style.maxHeight = up ? `${v.height - 14}px` : '';
+}
+for (const what of ['resize', 'scroll']) window.visualViewport?.addEventListener(what, () => { liftToast(); liftSheet(); });
 
 /* Puts a list on screen, touching only the rows that changed */
 function rows(box, list) {
@@ -4210,11 +4818,12 @@ function stateText() {
 function paintGoogle() {
   const on = !!store.google && !!store.epoch;
   $('#g-state').textContent = on ? stateText() : t('gLead');
+  $('#g-bell').hidden = !on || !hosted || !ui.bellHow; $('#gb-sheet').href = store.google?.sheet || 'https://sheets.google.com';
   $('#g-how').hidden = on || inPreview; $('#g-first').hidden = on || !hosted;
   $('#g-join').hidden = on || !hosted; if (!on && hosted) { $('#g-join-box').append($('#j-form')); $('#j-form').hidden = false; } $('#g-linked').hidden = !on;
   if (on) fill($('#g-linked'), `<div class="linked"><div class="qr">${qrCode(store.familyLink())}</div><div><h2>${t('gPhones')}</h2><p>${t(address() ? 'gPhonesH' : 'gPhonesT')}</p><p class="dim">${t('gSecret')}</p>
     <div class="row"><button class="btn go" data-a="copyfamily">${icon('copy')}${t('gCopy')}</button>${store.google.sheet ? `<a class="btn" href="${esc(store.google.sheet)}" target="_blank" rel="noopener">${t('gOpen')}</a>` : ''}</div>
-    <div class="row" style="margin-top:10px"><button class="btn" data-a="syncnow">${t('gNow')}</button>${fromLink ? '' : `<button class="btn text" data-a="disconnect">${t('gStop')}</button>`}</div>${address() ? `<p class="dim" style="margin-top:16px">${t('addrNow', {a: esc(address().replace(/^https?:\/\//, '').replace(/\/$/, ''))})}${ui.newAddress ? '' : ` <button class="link" data-a="newaddress">${t('addrChange')}</button>`}</p>` : `<p class="dim" style="margin-top:16px;font-size:16px">${t('gTwo')}</p>`}</div></div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-a="syncnow">${t('gNow')}</button>${fromLink ? '' : `<button class="btn text" data-a="disconnect">${t('gStop')}</button>`}</div>${address() ? `<p class="dim" style="margin-top:16px">${t('addrNow', {a: esc(address().replace(/^https?:\/\//, '').replace(/\/$/, ''))})}${ui.newAddress ? '' : ` <button class="link" data-a="newaddress" style="min-height:44px;margin:-10px 0">${t('addrChange')}</button>`}</p>` : `<p class="dim" style="margin-top:16px;font-size:16px">${t('gTwo')}</p>`}</div></div>
     ${address() && !ui.newAddress ? '' : `<section class="addr"><h2>${t('addrTitle')}</h2><p>${t('addrText')}</p><form id="a-form" autocomplete="off"><label><b>${t('addrLabel')}</b><input id="a-link" class="field" placeholder="name.github.io/list" inputmode="url"></label><div class="bad" id="a-bad" role="alert" hidden></div><button class="btn go" id="a-go">${t('addrGo')}</button></form></section>`}`);
 }
 async function connectGoogle(k = 'g') {                    /* "g" is the form in step 5, "j" the one for a family link */
@@ -4236,10 +4845,10 @@ const copyText = (text, yes) => {
    POP-UPS
    ============================================================ */
 const sheet = $('#sheet');
-function pop(html, cls = '') { sheet.className = cls; sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; }
+function pop(html, cls = '') { sheet.className = cls; sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; liftSheet(); }
 const shut = () => sheet.open && sheet.close();
 sheet.addEventListener('click', e => { if (e.target === sheet) shut(); });
-sheet.addEventListener('close', () => { ui.deal = null; keepTyped(); });
+sheet.addEventListener('close', () => { ui.deal = null; keepTyped(); if ($('#msgform')) keepMessage(); liftSheet(); });
 const sheetHead = (title, sub = '') => `<header><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div><button class="icon" data-a="shut" aria-label="${t('close')}">${icon('x')}</button></header>`;
 
 function popAdd() {
@@ -4304,6 +4913,8 @@ function popMore() {
     <div class="opts"><a href="#google" data-a="shut">${icon('cloud')}<span>${store.google ? t('gOn') : t('google')}<small>${stateText()}</small></span></a>
       ${hosted && !installed ? `<button data-a="install">${icon('phone')}<span>${t('homeTitle')}<small>${t('homeText')}</small></span></button>` : ''}
       ${cheers() || cheerOwn().own ? `<button data-a="cheers">${icon('heart')}<span>${t('cheerT')}<small>${t(cheerHere() ? 'cheerOn' : 'cheerOff')}</small></span></button>` : ''}
+      ${store.google && theirs().length ? `<button data-a="message">${icon('send')}<span>${esc(msgTitle())}<small>${t('msgSub')}</small></span></button>` : ''}
+      ${hosted && store.google ? `<button data-a="bells">${icon('bell')}<span>${t('bellT')}<small>${t(bellHere() ? 'bellOn' : 'bellOff')}</small></span></button>` : ''}
       <button data-a="langs">${icon('words')}<span>${t('language')}<small>${LANGS[lang]}</small></span></button>
       <button data-a="backup">${icon('down')}<span>${t('backup')}<small>${t('backupSub')}</small></span></button>
       <label>${icon('up')}<span>${t('restore')}<small>${t('restoreSub')}</small></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div></div>`);
@@ -4322,7 +4933,7 @@ async function backup() {
     const p = await disk.get('photos', id);
     if (p) photos[id] = toBase64(p.buf);
   }
-  const file = {app: "Wuerdinger's List", version: 2, saved: new Date().toISOString(), ...Object.fromEntries(BOXES.map(k => [k, Object.fromEntries(data[k])])), photos};
+  const file = {app: "Wuerdinger's List", version: 2, saved: new Date().toISOString(), ...Object.fromEntries(BOXES.map(k => [k, Object.fromEntries([...data[k]].filter(([id]) => k !== 'settings' || !/^bell(-|$)/.test(id)))])), photos};      /* which phones ring is nothing for a backup */
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(file)], {type: 'application/json'}));
   a.download = `Wuerdingers List ${todayKey()}.json`;
@@ -4334,7 +4945,7 @@ async function restore(file) {
   let b; try { b = JSON.parse(await file.text()); } catch {}
   shut();
   if (!b?.recipes || typeof b.recipes !== 'object') return toast(t('notBackup'));
-  const edits = BOXES.flatMap(box => Object.entries(b[box] || {}).filter(([id, v]) => /^[\w-]+$/.test(id) && v && typeof v === 'object' && !data[box].has(id)).map(([id, v]) => [`${box}/${id}`, v]));
+  const edits = BOXES.flatMap(box => Object.entries(b[box] || {}).filter(([id, v]) => /^[\w-]+$/.test(id) && !(box === 'settings' && /^bell(-|$)/.test(id)) && v && typeof v === 'object' && !data[box].has(id)).map(([id, v]) => [`${box}/${id}`, v]));
   for (const [id, bytes] of Object.entries(b.photos || {})) if (/^\w+$/.test(id) && !await disk.get('photos', id)) try { await disk.put('photos', id, {...fromBase64(bytes), sent: false}); } catch {}
   if (!edits.length) return toast(t('nothingMissing'));
   await change(edits).catch(() => {});
@@ -4364,7 +4975,7 @@ const putOn = (date, dish, swap) => {                      /* puts a dish on a d
 };
 const act = {
   shut, add: popAdd, more: popMore, langs: popLangs, surprise: popSurprise, backup() { shut(); backup(); },
-  setlang({l}) { shut(); speak(l); draw(); },
+  setlang({l}) { shut(); speak(l); draw(); bellCheck(); },
   kind({kind}) { ui.kind = ui.kind === kind ? '' : kind; draw(); },
   tag({tag}) { ui.tags = ui.tags.includes(tag) ? ui.tags.filter(x => x !== tag) : [...ui.tags, tag]; draw(); },
   clearfilters() { ui.q = $('#q').value = ''; ui.kind = ''; ui.tags = []; draw(); },
@@ -4399,7 +5010,7 @@ const act = {
     change([trimmed(r, i => !(shown.guess?.includes(shown.ingredients[i]) && toBuy(shown.ingredients[i]).some(x => x.key === g.key))), ['groceries/' + id, parts.length ? {...g, parts} : null]], t('tookOff', {t: shownName(g)}));
   },
   clearguess() { $('#f-ingredients').value = ''; paintPreview(); paintFormGuess(); saveDraft(); $('#f-ingredients').focus(); },
-  ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...leftActs, ...wayActs, ...taskActs,
+  ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...leftActs, ...wayActs, ...taskActs, ...bellActs,
   need({date, id}) { popNeed(date, id); },
   neednone({date, id}) { shut(); change([editDish(date, id, d => { d.listed = true; d.keep = true; })]); },
   item({id}) { popItem(id); },
@@ -4424,10 +5035,10 @@ const act = {
   addlist() { const have = known(), list = readRecipe($('#im-text').value).dishes.filter(d => !have.has(plain(d))); $('#im-text').value = ''; ui.importAs = null; go('recipes', true); change(list.map((d, i) => ['recipes/' + newId(), bareDish(d, i)]), t('addedN', {n: list.length})); },
   checkimport() { importToForm(readRecipe($('#im-text').value)); },
   readlink: readLink,
-  copyscript() { copyText($('#google-script').textContent.trim().replace('%KEY%', ownKey()), t('g2ok')); },
+  copyscript() { copyText($('#google-script').textContent.trim().replace('%KEY%', store.google?.key || ownKey()), t('g2ok')); },
   copyfamily() { copyText(store.familyLink(), t('gCopied')); },
   syncnow() { store.sync(); },
-  disconnect() { store.disconnect(); toast(t('gStopped')); }
+  async disconnect() { if (canBell() && myBell()?.sub) { await bellQuiet(); await store.sync(); } await store.disconnect(); noteForHelper().catch(() => {}); toast(t('gStopped')); }
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'), b = e.target.closest('[data-a]');
@@ -4452,6 +5063,7 @@ document.addEventListener('change', e => {
   else if (el.closest('.line')) writeLine(el.form);
   else if (el.closest('#taskform')) taskField(el);
   else if (el.dataset.name) saveNames();
+  else if (el.dataset.bell) tickBell(el);
   else if (el.dataset.tick) { const s = ui.ticks[el.dataset.id] ||= new Set(); el.checked ? s.add(+el.dataset.tick) : s.delete(+el.dataset.tick); }
   else if (el.dataset.card) { const p = form.photos[+el.dataset.card]; if (el.checked) p.card = true; else delete p.card; paintShots(); saveDraft(); }
   else if (el.id === 'sort') { ui.sort = el.value; remember('sort', ui.sort); draw(); }
@@ -4474,8 +5086,10 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
   if (f.matches('.line')) { writeLine(f); f.querySelector('input').focus(); }
-  if (f.id === 'taskform') { if (document.activeElement?.id === 'tf-name') addNewName(); else shut(); }
+  if (f.id === 'taskform') { if (document.activeElement?.id === 'tf-name') addNewName(); else if (draft && !$('#tf-text').value.trim()) $('#tf-text').focus(); else shut(); }
   if (f.id === 'namesform') shut();
+  if (f.id === 'msgform') sendMessage();
+  if (f.id === 'bellname') saveBellName(f);
   if (f.id === 'form') saveForm();
   if (f.id === 'have-form') typedHave();
   if (f.id === 'cheerform') writeCheer();
@@ -4575,11 +5189,11 @@ function paint() {
   document.querySelectorAll('#tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   for (const [id, n] of [['#count', toGet()], ['#todo', openToday()]]) { $(id).textContent = n; $(id).hidden = !n; }
   $('#cloud').dataset.s = store.google ? store.state : 'local'; $('#cloud').title = stateText();
-  $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; if (at.screen !== 'fridge') $('#to-hits').hidden = true;
+  $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; $('#fabtask').hidden = at.screen !== 'tasks' || !canRemind(); if (at.screen !== 'fridge') $('#to-hits').hidden = true;
   $('#notice').hidden = !store.broken && !inPreview && !(store.stuck && (store.ready || at.screen !== 'recipes')); $('#notice').textContent = t(inPreview ? 'gPreview' : store.stuck ? 'stuckText' : 'notSaved');
   ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
   if (key !== here) { here = key; main.scrollTop = ui.scroll[key] && at.screen !== 'form' ? ui.scroll[key] : 0; if (['recipes', 'week', 'groceries', 'tasks'].includes(at.screen)) remember('tab', at.screen); }
-  cheerSoon();
+  cheerSoon(); bellSoon();
 }
 
 const spoken = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => LANGS[l]);
@@ -4588,7 +5202,7 @@ route = (!fromLink && routeOf(location.hash)) || recall('tab', 'recipes');
 if (trail) try { trail.replace({to: route}, null, null); } catch {}
 tooShort(); paint();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { oldTrip(); draw(); } });      /* back again: a new day may have started, and the last trip to the store is over */
-store.open(draw).then(bringLines).then(oldTrip).then(() => oldTasks().forEach(([path]) => store.save(path, null))).then(draw).then(joinFamily);
+store.open(draw).then(bringLines).then(oldTrip).then(() => oldTasks().forEach(([path]) => store.save(path, null))).then(draw).then(joinFamily).then(bellCheck);
 let day = todayKey(); setInterval(() => { if (day !== todayKey()) { day = todayKey(); draw(); } }, 30000);      /* still open at midnight? Then the day changes on screen, too */
 ['cook', 'timers'].forEach(k => remember(k, null));      /* left behind by the cooking view that the app had until December 2026 */
 $('#main').addEventListener('scroll', () => { if (route === 'fridge') hitsBelow(); }, {passive: true});
