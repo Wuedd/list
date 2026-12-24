@@ -9,6 +9,16 @@ const FILES = ['./', 'app.webmanifest', 'icon-w-192.png', 'icon-w-512.png', 'ico
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELF).then(shelf => shelf.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
+/* The app says that another of its windows is in the way, usually a forgotten browser tab that Android has put to sleep.
+   So all its windows in the background start again. Your list is saved, nothing gets lost. */
+self.addEventListener('message', e => {
+  if (e.data !== 'others') return;
+  e.waitUntil(self.clients.matchAll({type: 'window'}).then(all => Promise.all(all.filter(c => c.id !== e.source?.id && c.visibilityState === 'hidden').map(c => {
+    const to = new URL(c.url); to.search = '?' + Date.now();
+    return c.navigate(to.href).catch(() => {});
+  }))));
+});
+
 self.addEventListener('fetch', e => {
   const ask = e.request;
   if (ask.method !== 'GET' || new URL(ask.url).origin !== location.origin) return;
