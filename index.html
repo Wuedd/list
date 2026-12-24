@@ -13,8 +13,8 @@
 <meta charset="utf-8">
 <title>Wuerdinger's List</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link data-app rel="icon" type="image/png" href="icon-192.png">
-<link data-app rel="apple-touch-icon" href="apple-touch-icon.png">
+<link data-app rel="icon" type="image/png" href="icon-w-192.png">
+<link data-app rel="apple-touch-icon" href="icon-w-180.png">
 <meta data-app name="theme-color" content="#1d41b5">
 <meta data-app name="robots" content="noindex">
 <meta data-app name="mobile-web-app-capable" content="yes">
@@ -136,7 +136,7 @@ body.cooking #timers{padding-bottom:env(safe-area-inset-bottom,0px)}body.cooking
 
 <!-- ========== SCREEN 1: RECIPES ========== -->
 <style>
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.ideas{grid-column:1/-1;display:flex;gap:10px}.ideas .go{margin-left:auto}.sort{position:relative}.sort .i{display:none}@media(min-width:1180px){.bar{grid-template-columns:minmax(0,1fr) auto auto}.ideas{grid-column:auto}.ideas .go{margin:0}}.find{position:relative}.find .i{position:absolute;left:13px;top:12px;color:var(--dim);pointer-events:none}.find .field{padding-left:44px}#hint{margin-bottom:18px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.ideas{grid-column:1/-1;display:flex;gap:10px}.ideas .go{margin-left:auto}.sort{position:relative}.sort .i{display:none}@media(min-width:1180px){.bar{grid-template-columns:minmax(0,1fr) auto auto}.ideas{grid-column:auto}.ideas .go{margin:0}}.find{position:relative}.find .i{position:absolute;left:13px;top:12px;color:var(--dim);pointer-events:none}.find .field{padding-left:44px}#hint{margin-bottom:18px}.appicon{float:right;width:68px;height:68px;border-radius:16px;margin:2px 0 8px 14px}
 .dividers{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none;border-bottom:5px solid var(--on)}.dividers button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--k) 34%,var(--bg));font-weight:600}
 .dividers button[aria-pressed=true]{background:var(--k);color:#101b46;font-weight:700}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags:empty{display:none}.tags button,.pill{max-width:100%;min-height:40px;padding:4px 14px;border:2px solid var(--rule);border-radius:20px;background:none;font-size:16px}.tags button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,44%),1fr));gap:26px 20px;margin-top:20px}.card{position:relative}.card a{display:block;color:inherit;text-decoration:none}.card .pic{aspect-ratio:1}.card h3{margin-top:11px;overflow-wrap:anywhere}
@@ -743,7 +743,7 @@ const SAY = {
   source: ["Where it’s from", 'Woher es kommt', 'Skąd pochodzi'],
   sourcePh: ['A web link, a cookbook, Mama', 'Ein Link, ein Kochbuch, Mama', 'Link, książka kucharska, mama'],
   ingPh: ['2 onions, diced\n1 lb ground beef\n1 (28 oz) can crushed tomatoes', '2 Zwiebeln, gewürfelt\n500 g Hackfleisch\n1 Dose Tomaten', '2 cebule, pokrojone\n500 g mięsa mielonego\n1 puszka pomidorów'],
-  ingHint: ['One per line, so the app can add them up. A line that ends with a colon becomes a heading, like "Sauce:"', 'Eine pro Zeile, damit die App sie zusammenzählen kann. Eine Zeile mit Doppelpunkt am Ende wird zur Überschrift, z. B. „Soße:“', 'Po jednym w wierszu, żeby aplikacja mogła je zsumować. Wiersz zakończony dwukropkiem będzie nagłówkiem, np. „Sos:”'],
+  ingHint: ['One per line, so the app can add them up. A line that ends with a colon becomes a heading, like “Sauce:”', 'Eine pro Zeile, damit die App sie zusammenzählen kann. Eine Zeile mit Doppelpunkt am Ende wird zur Überschrift, z. B. „Soße:“', 'Po jednym w wierszu, żeby aplikacja mogła je zsumować. Wiersz zakończony dwukropkiem będzie nagłówkiem, np. „Sos:”'],
   preview: ['See how the grocery list reads these', 'So liest die Einkaufsliste die Zutaten', 'Zobacz, jak odczyta to lista zakupów'],
   notOnList: ['Not on the list', 'Nicht auf der Liste', 'Nie trafi na listę'],
   stepsPh: ['Brown the beef in a large pot.\nAdd the onions and cook until soft.', 'Hackfleisch in einem großen Topf anbraten.\nZwiebeln dazugeben und weich dünsten.', 'Podsmaż mięso w dużym garnku.\nDodaj cebulę i smaż do miękkości.'],
@@ -960,8 +960,8 @@ const SAY = {
   /* on the home screen */
   homeTitle: ['Put the app on your home screen', 'Die App auf den Startbildschirm legen', 'Dodaj aplikację do ekranu głównego'],
   homeText: ['Then it opens like any other app, even without internet.', 'Dann öffnet sie sich wie jede andere App, auch ohne Internet.', 'Wtedy otworzy się jak każda inna aplikacja, także bez internetu.'],
-  homeIos: ['In Safari, tap Share (a square with an arrow, sometimes behind •••). Scroll down to "Add to Home Screen". If there is a switch "Open as Web App", leave it on.', 'Tippe in Safari auf Teilen (ein Quadrat mit Pfeil, manchmal hinter •••). Weiter unten steht „Zu Home-Bildschirm hinzufügen“. Falls es den Schalter „Als Web-App öffnen“ gibt, lass ihn an.', 'Stuknij w Safari „Udostępnij” (kwadrat ze strzałką, czasem pod •••). Niżej na liście jest „Do ekranu głównego”. Jeśli jest przełącznik „Otwórz jako aplikację www”, zostaw go włączony.'],
-  homeOther: ['Open the menu of your browser and choose "Install app" or "Add to Home screen".', 'Öffne das Menü des Browsers und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.', 'Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.'],
+  homeIos: ['In Safari, tap Share (a square with an arrow, sometimes behind •••). Scroll down to “Add to Home Screen”. If there is a switch “Open as Web App”, leave it on.', 'Tippe in Safari auf Teilen (ein Quadrat mit Pfeil, manchmal hinter •••). Weiter unten steht „Zu Home-Bildschirm hinzufügen“. Falls es den Schalter „Als Web-App öffnen“ gibt, lass ihn an.', 'Stuknij w Safari „Udostępnij” (kwadrat ze strzałką, czasem pod •••). Niżej na liście jest „Do ekranu głównego”. Jeśli jest przełącznik „Otwórz jako aplikację www”, zostaw go włączony.'],
+  homeOther: ['Open the menu of your browser and choose “Install app” or “Add to Home screen”.', 'Öffne das Menü des Browsers und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.', 'Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.'],
   install: ['Install', 'Installieren', 'Zainstaluj'],
   newVersion: ['A new version of the app is ready.', 'Eine neue Version der App ist da.', 'Nowa wersja aplikacji jest gotowa.'],
   restart: ['Restart', 'Neu starten', 'Uruchom ponownie'],
@@ -1016,7 +1016,7 @@ const SAY = {
   gOther1: ["<b>Script function not found:</b> the script wasn’t saved before you clicked Deploy. Save it now. Then click <b>Deploy</b>, <b>Manage deployments</b>, the pencil, choose <b>New version</b> and click <b>Deploy</b>.", '<b>Skriptfunktion nicht gefunden:</b> Das Skript war beim Bereitstellen noch nicht gespeichert. Speichert es jetzt. Dann <b>Bereitstellen</b> (Deploy), <b>Bereitstellungen verwalten</b> (Manage deployments), Stift, <b>Neue Version</b> (New version), <b>Bereitstellen</b>.', '<b>Nie znaleziono funkcji skryptu:</b> skrypt nie był zapisany w chwili wdrożenia. Zapiszcie go teraz. Potem <b>Wdróż</b> (Deploy), <b>Zarządzaj wdrożeniami</b> (Manage deployments), ołówek, <b>Nowa wersja</b> (New version), <b>Wdróż</b>.'],
   gOther2: ['<b>A sign-in page:</b> "Who has access" is on "Anyone with Google account". Change it to "Anyone" in the same place.', '<b>Eine Anmeldeseite:</b> Der Zugriff steht auf „Jeder mit Google-Konto“. Stellt ihn an derselben Stelle auf „Jeder“ (Anyone).', '<b>Strona logowania:</b> dostęp jest ustawiony na „Każdy z kontem Google”. Zmieńcie go w tym samym miejscu na „Każdy” (Anyone).'],
   gOther3: ['<b>It works!</b> Then the script is fine and something on this computer is in the way, often an ad blocker or a work network. Try another browser or computer.', '<b>It works!</b> Dann ist das Skript in Ordnung und etwas auf diesem Computer steht im Weg, oft ein Werbeblocker oder ein Firmennetz. Versucht es mit einem anderen Browser oder Computer.', '<b>It works!</b> Wtedy skrypt jest w porządku, a przeszkadza coś na tym komputerze, często bloker reklam albo sieć firmowa. Spróbujcie w innej przeglądarce albo na innym komputerze.'],
-  gNoAnswer: ['Google can\'t be reached. Check your connection, that the link ends with /exec, and that "Who has access" is set to "Anyone".', 'Google ist nicht erreichbar. Prüft die Verbindung, ob der Link mit /exec endet und ob „Who has access“ auf „Anyone“ steht.', 'Nie można połączyć się z Google. Sprawdź połączenie, czy link kończy się na /exec i czy „Who has access” jest ustawione na „Anyone”.'],
+  gNoAnswer: ['Google can\'t be reached. Check your connection, that the link ends with /exec, and that “Who has access” is set to “Anyone”.', 'Google ist nicht erreichbar. Prüft die Verbindung, ob der Link mit /exec endet und ob „Who has access“ auf „Anyone“ steht.', 'Nie można połączyć się z Google. Sprawdź połączenie, czy link kończy się na /exec i czy „Who has access” jest ustawione na „Anyone”.'],
   gScript: ['The script ran into a problem: {e}', 'Das Skript hatte ein Problem: {e}', 'Skrypt napotkał problem: {e}'],
   gDone: ['Connected. Your recipe box is now in your Google Drive.', 'Verbunden. Eure Rezeptkiste liegt jetzt in deinem Google Drive.', 'Połączono. Wasze pudełko z przepisami jest teraz na Twoim Dysku Google.'],
   gPhones: ['Put it on both phones', 'Auf beide Handys bringen', 'Dodaj na oba telefony'],
@@ -2479,7 +2479,7 @@ const shuffleActs = {
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-23.6';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-23.7';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
 
@@ -2800,6 +2800,7 @@ const isApple = 'standalone' in navigator;                    /* iPhone and iPad
 const installed = hosted && (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true);
 const onPhone = matchMedia('(pointer: coarse)').matches;
 const home = {joining: null, prompt: null};
+const ICON = 'icon-w';                                        /* the app's picture. Phones only notice a new one when its files have a new name */
 
 /* ---- The family link: which Google Sheet, and its password ----
    Both come after the #. Browsers keep that part to themselves, so
@@ -2840,13 +2841,13 @@ function hintNow() {
   const later = k => `<button class="btn" data-a="later" data-k="${k}">${t('later')}</button>`;
   if (fromLink) return data.settings.get('app')?.home && !recall('movedoff', false) ? `<p>${t('moved')}</p><div class="row"><a class="btn go" href="${esc(familyLink())}" target="_top">${t('goThere')}</a>${later('movedoff')}</div>` : '';
   if (!store.google) return hosted || recall('hintoff', false) ? '' : `<p>${t('localOnly')}</p><div class="row"><a class="btn go" href="#google">${t('setUp')}</a>${later('hintoff')}</div>`;
-  if (!hosted || installed || !onPhone || recall('homeoff', false)) return '';
-  return `<p class="long"><b>${t('homeTitle')}</b>${t('homeText')}${home.prompt ? '' : ` ${t(isApple ? 'homeIos' : 'homeOther')}`}</p><div class="row">${home.prompt ? `<button class="btn go" data-a="install">${t('install')}</button>` : ''}${later('homeoff')}</div>`;
+  if (!hosted || installed || !onPhone || recall('homeoff', false) === ICON) return '';
+  return `<p class="long"><img class="appicon" src="${ICON}-180.png" alt=""><b>${t('homeTitle')}</b>${t('homeText')}${home.prompt ? '' : ` ${t(isApple ? 'homeIos' : 'homeOther')}`}</p><div class="row">${home.prompt ? `<button class="btn go" data-a="install">${t('install')}</button>` : ''}${later('homeoff')}</div>`;
 }
 /* The pieces of the app load one after the other. A tap or a turned phone in the split second before the last piece is there is ignored */
 const running = () => typeof paint === 'function';
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); home.prompt = e; if (running()) draw(); });
-addEventListener('appinstalled', () => { home.prompt = null; if (running()) { remember('homeoff', true); draw(); } });
+addEventListener('appinstalled', () => { home.prompt = null; if (running()) { remember('homeoff', ICON); draw(); } });
 
 /* ---- Giving the app its own address ---- */
 async function useAddress() {
@@ -2857,7 +2858,7 @@ async function useAddress() {
   at = at.replace(/^https?:\/\/[^/]+/i, x => x.toLowerCase());
   if (!/(?:\/|\.html)$/.test(at)) at += '/';
   bad.hidden = true; button.disabled = true;
-  const there = await new Promise(yes => { const i = new Image(); i.onload = () => yes(true); i.onerror = () => yes(false); i.src = `${at.replace(/[^/]*$/, '')}icon-192.png?${Date.now()}`; });
+  const there = await new Promise(yes => { const i = new Image(); i.onload = () => yes(true); i.onerror = () => yes(false); i.src = `${at.replace(/[^/]*$/, '')}${ICON}-192.png?${Date.now()}`; });
   button.disabled = false;
   if (!there) { bad.textContent = t('addrBad'); bad.hidden = false; return; }
   ui.newAddress = false;
@@ -2870,7 +2871,7 @@ if (hosted && 'serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'new version') toast(t('newVersion'), () => location.reload(), t('restart')); });
 }
 const homeActs = {
-  later({k}) { remember(k, true); draw(); },
+  later({k}) { remember(k, k === 'homeoff' ? ICON : true); draw(); },
   async install() { shut(); if (home.prompt) { home.prompt.prompt(); await home.prompt.userChoice.catch(() => {}); home.prompt = null; draw(); } else pop(`<div class="sheet">${sheetHead(t('homeTitle'), t('homeText'))}<p>${t(isApple ? 'homeIos' : 'homeOther')}</p></div>`); },
   rejoin() { joinFamily(); },
   newaddress() { ui.newAddress = true; draw(); }

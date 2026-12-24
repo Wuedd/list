@@ -4,7 +4,7 @@
    When you put a new version online, the phone fetches it in the background and
    the app offers to restart. */
 const SHELF = 'wuerdingers-list';
-const FILES = ['./', 'app.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const FILES = ['./', 'app.webmanifest', 'icon-w-192.png', 'icon-w-512.png', 'icon-w-180.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELF).then(shelf => shelf.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
