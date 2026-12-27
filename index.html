@@ -121,7 +121,7 @@ body::before{content:"";grid-row:1;grid-column:1/-1;border-bottom:3px solid #1d4
 #tabs{grid-area:tabs;justify-content:center;gap:6px;padding:10px 8px calc(6px + env(safe-area-inset-bottom,0px)*var(--low));border-top:3px solid #1d41b5;box-shadow:inset 0 4px var(--rim);background:var(--cobalt)}
 #tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;max-width:150px;min-height:50px;border-radius:10px;color:#fff;font-size:min(15px,4vw);font-weight:700;line-height:1.200;text-decoration:none}
 #tabs a[aria-current]{background:#fff;color:#1d41b5;font-weight:700}#tabs i{position:absolute;top:3px;left:calc(50% + 9px);min-width:21px;padding:0 5px;border-radius:11px;background:var(--tomato);color:#fff;font:700 14px/21px Lato,sans-serif;text-align:center}
-#cheer{position:fixed;inset:0 0 auto;z-index:20;padding:calc(26px + env(safe-area-inset-top,0px) + var(--lift)) max(20px,6vw) 74px;border-bottom:3px solid #1d41b5;box-shadow:inset 0 -4px var(--rim);background:var(--rimstamps) 50% calc(100% - 11px) repeat-x,var(--cobalt);color:#fff;cursor:pointer;transform:translateY(-103%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}#cheer.open{transform:none}#cheer p{max-width:21em;padding-right:26px;font:700 clamp(29px,7.800vw,50px)/1.170 var(--head);letter-spacing:-.008em;text-wrap:balance}#cheer.long p{font-size:clamp(25px,6.500vw,42px)}#cheer small{display:block;margin-bottom:8px;font-size:19px;font-weight:700}#cheer small:empty,#cheer-like:empty{display:none}#cheer-like{margin-top:20px}#cheer>.icon{position:absolute;right:max(8px,calc(4vw - 10px));top:calc(10px + env(safe-area-inset-top,0px) + var(--lift))}
+#cheer{position:fixed;inset:0 0 auto;z-index:20;padding:calc(26px + env(safe-area-inset-top,0px) + var(--lift)) max(20px,6vw) 74px;border-bottom:3px solid #1d41b5;box-shadow:inset 0 -4px var(--rim);background:var(--rimstamps) 50% calc(100% - 11px) repeat-x,var(--cobalt);color:#fff;cursor:pointer;transform:translateY(-103%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}#cheer.open{transform:none}#cheer p{max-width:21em;padding-right:26px;font:700 clamp(29px,7.800vw,50px)/1.170 var(--head);letter-spacing:-.008em;text-wrap:balance}#cheer.long p{font-size:clamp(25px,6.500vw,42px)}@media(max-width:350px){#cheer p{font-size:27px}#cheer.long p{font-size:22px}}#cheer small{display:block;margin-bottom:8px;font-size:19px;font-weight:700}#cheer small:empty,#cheer-like:empty{display:none}#cheer-like{margin-top:20px}#cheer>.icon{position:absolute;right:max(8px,calc(4vw - 10px));top:calc(10px + env(safe-area-inset-top,0px) + var(--lift))}
 main,dialog{overflow-wrap:break-word}main{grid-area:main;position:relative;background:var(--bg);overflow:auto;overscroll-behavior:contain;outline:0}#notice{padding:12px max(16px,4vw);background:var(--butter);color:#101b46;font-weight:600}
 @media(display-mode:standalone){html,body{height:100vh;height:100dvh}}
 /* While you are writing on a phone, the keyboard takes half of the screen. So what you don't need right now makes room */
@@ -326,6 +326,9 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 .mbox{height:clamp(58px,calc((var(--tall,100dvh) - 446px)/var(--weeks)),104px);padding:3px 2px 2px;border:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule);background:none;color:inherit;text-align:left;overflow:hidden;display:flex;flex-direction:column}.mbox:nth-child(7n+1){border-left:0}.mbox .mtop{display:flex;align-items:center;justify-content:space-between;height:21px;padding-left:2px}.mbox .mtop b{flex:none;font:700 16px/21px var(--head);color:var(--blue);white-space:nowrap}.mbox .mtop .red{color:var(--red)}.mbox .plate{flex:none;width:19px;font-size:4px}.mbox .plate.drawn{box-shadow:none}
 .mbox.now .mtop b{min-width:22px;margin-left:-1px;padding:0 4px;border-radius:11px;background:var(--tomato);color:#fff;text-align:center}.mbox[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--blue)}.mbox.far>*{opacity:.4}.mbox:focus-visible{outline-offset:-3px}
 .ebit{flex:none;display:block;margin-top:2px;padding:0 3px;border-radius:3px;background:var(--rule);color:var(--ink);font:400 11.500px/15px Lato,sans-serif;white-space:nowrap;overflow:hidden}.ebit[style]{background:var(--k);color:#101b46}.ebit b{display:none}.ebit.feast{padding-inline:2px;background:var(--tomato);color:#fff;font-size:11px;letter-spacing:-.01em}.ebit.again{background:none;color:var(--dim);padding-left:2px}.ebit.did{opacity:.55;text-decoration:line-through}.solo .ebit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-height:13.500px;padding-block:1px;white-space:normal;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:5 2 2}.mbox em{padding-left:3px;color:var(--dim);font:700 12px/16px Lato,sans-serif}
+/* Categories: the color in the month, the stripe on a line, and what the colors mean */
+.ebit.again[style]{padding-left:6px;border-radius:0;box-shadow:inset 3px 0 var(--k)}.leaf .task[style],.tday .task[style]{box-shadow:inset 5px 0 var(--k)}#monthkey{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;padding:8px 14px 10px;border-top:1px solid var(--rule);color:var(--dim);font-size:15px;list-style:none}#monthkey:empty{display:none}#monthkey li,.topic{display:flex;align-items:center;gap:7px}#monthkey i,.topic i,.topicpill i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--k,none)}.topic i,.topicpill i{width:15px;height:15px}.topic i:not([style]),.topicpill i:not([style]){box-shadow:inset 0 0 0 2px var(--dim)}
+.topic{min-height:44px;margin:-10px 0 -14px;padding:0 6px 0 2px;border:0;background:none;color:var(--dim);font-size:17px}.topic .i{width:16px;height:16px}.topicpill{display:inline-flex;align-items:center;gap:8px}.mbox{position:relative}.addhere{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--blue);color:var(--bg)}.addhere .i{width:13px;height:13px;stroke-width:3}
 @media(max-width:759px) and (max-height:770px){.mbox{padding-bottom:0}.mbox .mtop{height:20px}.ebit{margin-top:1px}.solo .ebit{-webkit-line-clamp:2}}@media(max-width:759px){.s0{display:none!important}.inmonth .page{gap:0;margin-inline:-9px}.inmonth #boardgift:not(:empty){margin-bottom:20px}.inmonth .side{margin-top:24px}#month{border-radius:5px 5px 0 0;box-shadow:none}.inmonth #leaf{border-radius:0 0 2px 2px;border-top:2px solid var(--rule)}.inmonth #leaf::before{display:none}.inmonth .num{font-size:clamp(52px,15vw,76px)}.inmonth .leafhead{padding-top:14px}}
 @media(max-width:374px){.solo .ebit{-webkit-line-clamp:2}.ebit{font-size:11px}#monthbar h2{font-size:22px}#monthbar h2 .i{display:none}.seg button{padding-inline:15px}}@media(max-width:339px){#monthbar{padding-inline:0}#monthbar h2{font-size:20px}.mbox .plate{width:17px}.mbox.now .mtop b{min-width:20px;padding:0 2px}}
 @media(min-width:760px){.w0{display:none!important}.inmonth .page{grid-template-rows:auto 1fr}.inmonth .page:has(#boardgift:not(:empty)){grid-template-rows:auto auto 1fr}.inmonth #boardgift{grid-row:1}.inmonth #month{grid-area:2/1/4/2}.inmonth #leaf{grid-area:2/2}.inmonth .side{grid-area:3/2}.inmonth #boardgift:empty~#month{grid-row:1/3}.inmonth #boardgift:empty~#leaf{grid-row:1}.inmonth #boardgift:empty~.side{grid-row:2}#monthbar{padding:10px 12px 4px}#monthbar h2{font-size:31px}#monthweek{font-size:16px}.mbox{height:clamp(84px,calc((var(--tall,100dvh) - 330px)/var(--weeks)),134px);padding:5px 5px 3px}.mbox .mtop{height:27px}.mbox .mtop b{font-size:20px;line-height:26px}.mbox.now .mtop b{min-width:28px;border-radius:14px}.mbox .plate{width:27px;font-size:6px}.ebit{margin-top:3px;padding:0 6px;font-size:14px;line-height:19px;border-radius:4px}.solo .ebit b{display:inline}.ebit.feast{padding-inline:6px;font-size:14px;font-weight:700;letter-spacing:0}.solo .ebit{line-height:18px}.inmonth .leafhead{padding:14px 18px 12px;gap:16px}.inmonth .num{font-size:64px}.inmonth .leafhead h1{font-size:27px}}
@@ -335,7 +338,7 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 <section id="v-tasks" class="view" hidden>
   <div class="board" id="board"><div class="calbar" id="calbar"></div><div class="page" id="page">
     <div id="boardgift"></div>
-    <div class="leaf" id="month" hidden><div id="monthbar"></div><div id="monthweek" aria-hidden="true"></div><div id="monthgrid"></div></div>
+    <div class="leaf" id="month" hidden><div id="monthbar"></div><div id="monthweek" aria-hidden="true"></div><div id="monthgrid"></div><ul id="monthkey"></ul></div>
     <div class="leaf" id="leaf"><div class="leafhead" id="leafhead"></div><p id="leafrest"></p><div id="leafgot"></div><div id="leafsupper"></div><ul class="todo" id="td-today"></ul><div id="leafline"></div><p id="leaftip"></p><div id="leafpost"></div><div id="leafword"></div></div>
     <div class="side"><section class="anynote" id="anynote"><h2 id="anytitle"></h2><ul class="todo" id="td-any"></ul><div id="anyline"></div></section><div id="teaser"></div></div>
   </div></div>
@@ -393,9 +396,9 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 .whose{display:grid;gap:10px}.whose .btn{justify-content:flex-start;gap:14px;min-height:64px;padding-inline:14px;font:700 23px/1.200 var(--head)}.whose .who{flex:none;min-width:40px;height:40px;border-radius:50%;font-size:18px}.whose .btn span{min-width:0;overflow-wrap:anywhere;text-align:left}#who>.dim{font-size:17px}#who>.link{justify-self:start;min-height:44px;margin:-8px 0 -10px}.opts>button>.who{flex:none;min-width:28px;height:28px;margin:0 -2px;font-size:14px}
 .mine input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blue)}.bit{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:3px;background:var(--c,#fffdf6);color:#1b2352;font:400 18px/1 Kalam,cursive;overflow:hidden}.bit img{width:100%;height:100%;object-fit:cover}.bit.words{background:#2c3634;color:#f6f4ec}.bit.heart{background:none}.bit.heart .i{width:32px;height:32px;color:var(--tomato)}
 #v-admin .wrap{display:grid;gap:36px;max-width:780px}#v-admin header p{margin-top:8px;max-width:56ch;color:var(--dim)}#v-admin .back{margin-bottom:-22px;justify-self:start}#v-admin section{display:grid;gap:16px;min-width:0}#v-admin h3{margin:6px 0 -8px;font:700 19px/1.250 var(--head)}#v-admin .phone,#v-admin .switches{display:grid;gap:14px;min-width:0}#v-admin .phone+.phone{margin-top:26px}#v-admin .opts span{font-size:17.500px;line-height:1.350}#v-admin .opts small{margin-top:3px;font-size:15px;line-height:1.300}#v-admin .opts>*{align-items:flex-start;padding:10px 2px}#v-admin .opts>*>.i{margin-top:3px}#v-admin .opts .icon{flex:none;margin:-6px -6px -6px 0;color:var(--blue)}#v-admin .opts .words{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;white-space:pre-line}#v-admin .opts .plain{align-items:flex-start;min-height:44px}#v-admin .soon{display:grid;gap:16px}#ad-linesT{display:grid;gap:14px}#ad-pool{justify-self:start}#ad-pool .turn{display:inline-grid;margin-left:4px;transition:transform .2s}#ad-pool[aria-expanded=true] .turn{transform:rotate(180deg)}#ad-lines{display:grid;gap:14px}#v-admin .opts .off span{color:var(--dim)}#v-admin s{color:var(--dim)}#ad-findbox{max-width:420px}
-.hello{padding:18px 20px 20px;border-radius:12px;background:var(--cobalt);box-shadow:inset 0 0 0 1px #ffffff2e;color:#fff}.hello>small{display:block;font-size:16px}.hello p{margin:4px 0 0;font:700 25px/1.250 var(--head);text-wrap:balance;overflow-wrap:anywhere}.hello .dim{font:400 17px/1.350 Lato,sans-serif;color:#dbe4ff}.hello .chance{font-weight:700;opacity:.9}.hello .row{margin-top:16px}.seen{display:grid;gap:10px;margin:0;padding:0;list-style:none}.seen li{display:flex;gap:11px;line-height:1.350}.seen .i{flex:none;width:21px;height:21px;margin-top:2px;color:var(--dim)}.seen small{display:block;color:var(--dim);font-size:15px}
+.hello{padding:18px 20px 20px;border-radius:12px;background:var(--cobalt);box-shadow:inset 0 0 0 1px #ffffff2e;color:#fff}.hello .chance{margin:8px 0 0}.hello .row{margin-top:14px}.days7{position:relative;display:flex;gap:7px;margin:0 -20px 10px;padding:3px 20px;overflow-x:auto;scrollbar-width:none}.days7::-webkit-scrollbar{display:none}.days7 .pill{flex:none;border-color:#ffffff66;background:none;color:#fff}.days7 [aria-pressed=true]{border-color:#fff;background:#fff;color:#1d41b5;font-weight:700}.hello ol{display:grid;margin:0;padding:0;list-style:none}.hello li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #ffffff40}.hello li>i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#1d41b5;font:700 17px/1 var(--head)}.hello li>i .i{width:18px;height:18px}.hello li .plain{flex:1;min-width:0;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 19px/1.300 var(--head);text-align:left;overflow-wrap:anywhere}.hello li small{display:block;margin-top:3px;color:#dbe4ff;font:400 16px/1.350 Lato,sans-serif}.hello li small.fate{color:#fff;font-weight:700;font-size:15px}.hello li .icon{flex:none;margin:-8px -9px -8px 0;color:#fff}.hello .was{opacity:.72}.hello .empty>span{flex:1;padding-top:2px;color:#dbe4ff}.hintbox{padding:12px 16px;border-radius:10px;background:var(--soft)}.seen{display:grid;gap:10px;margin:0;padding:0;list-style:none}.seen li{display:flex;gap:11px;line-height:1.350}.seen .i{flex:none;width:21px;height:21px;margin-top:2px;color:var(--dim)}.seen small{display:block;color:var(--dim);font-size:15px}
 .fromto{display:flex;align-items:center;gap:6px}.fromto i{font-style:normal;color:var(--dim)}.withtime .fromto .field{width:118px;padding-inline:9px}#lineform{gap:14px}#lineform .under:not(:empty){margin-top:8px}#lineform fieldset .field{margin-top:10px}#lineform .links{margin:-6px 0 -10px}
-@media(max-width:350px){.hello{padding-inline:15px}.hello p{font-size:22px}}
+@media(max-width:350px){.hello{padding-inline:15px}.hello li .plain{font-size:18px}.days7{margin-inline:-15px;padding-inline:15px}}
 </style>
 <section id="v-admin" class="view" hidden><div class="wrap">
   <a class="back" href="#tasks"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="tasks"></span></a>
@@ -411,7 +414,9 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 .aword{display:flex;align-items:center;border-top:2px solid var(--rule);background:var(--soft)}.aword>button:first-child{flex:1;padding:12px 0 13px 18px;border:0;background:none;text-align:left}.aword b{display:block;font:700 min(25px,6.500vw)/1.150 var(--head);color:var(--blue);overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:14 5 5}.aword small{display:block;margin-top:2px;color:var(--dim);font-size:16px;line-height:1.300}.aword.saying b{font-size:21px;text-wrap:balance}.aword .icon{width:54px;height:54px;margin-right:4px;color:var(--blue)}
 .wordask{padding:12px 18px 16px;border-top:2px solid var(--rule);background:var(--soft)}.wordask p{margin-bottom:9px;font-weight:700}.wordask .pill{border-color:var(--blue);background:var(--bg)}
 .wordtop{position:relative;padding:22px 56px 24px;background:linear-gradient(#1d41b5b8,#1d41b5b8),var(--stamps) #1d41b5;color:#fff;text-align:center}.wordtop>.icon:first-child{position:absolute;right:8px;top:8px}.wordtop>p:first-of-type{font-weight:700}.wordtop h2{margin:10px 0 2px;font:900 38px/1.050 var(--head);letter-spacing:-.014em;overflow-wrap:anywhere}.wordtop h2.long{font-size:26px;line-height:1.150}#sheet .wordtop h2{-webkit-hyphens:manual;hyphens:manual}.wordtop .big{width:56px;height:56px;margin:8px 0 6px;border-radius:50%;background:#fff;color:#1d41b5}.wordtop .big .i{width:28px;height:28px}.wordtop .heard{justify-content:center;font-size:20px;line-height:1.350}.wordtop .heard span{flex:0 1 auto}.lit{font-size:19px;line-height:1.350;text-wrap:balance}
-.heard{display:flex;align-items:center;gap:4px}.heard span{flex:1}.heard .icon{flex:none;margin:-4px 0}.heard.strong{font:700 21px/1.250 var(--head)}#word{gap:20px}#word .heard .icon,#word .opts .icon{color:var(--blue)}#wd-note:empty{display:none}.means{display:grid;gap:14px;margin:0}.means dt{color:var(--dim);font-size:16px}.means dd{margin:0}.before>div{min-height:50px;padding:5px 0}.before time{flex:none;width:46px;color:var(--dim);font-size:16px}.before b{font:700 19px/1.200 var(--head)}#word .withtime .field{width:128px}.tongues{margin:-2px 0 4px 35px}
+.heard{display:flex;align-items:center;gap:4px}.heard span{flex:1}.heard .icon{flex:none;margin:-4px 0}.heard.strong{font:700 21px/1.250 var(--head)}#word{gap:20px}#word .heard .icon,#word .opts .icon{color:var(--blue)}#wd-note:empty{display:none}.means{display:grid;gap:14px;margin:0}.means dt{color:var(--dim);font-size:16px}.means dd{margin:0}.before>div{min-height:50px;padding:5px 0}.before time{flex:none;width:44px;color:var(--dim);font-size:15px;line-height:1.150;text-align:center}.before time b{display:block;color:var(--ink);font-size:21px;line-height:1.100}.before .plain{gap:14px}.before b{font:700 19px/1.200 var(--head)}#learn .withtime .field{width:128px}#wd-all{margin-top:16px}.tongues{margin:-2px 0 4px 35px}
+/* All of them so far */
+#v-words .wrap{display:grid;gap:20px;max-width:780px}#v-words header p{margin:8px 0 14px;max-width:56ch;color:var(--dim)}#v-words .back{margin-bottom:-6px;justify-self:start}#v-words .sift{display:grid;gap:12px}#wo-list{display:grid;gap:30px}#wo-list h2{margin-bottom:8px}#wo-list .before>div{padding:7px 0}#wo-list .before .icon{color:var(--blue)}
 /* The kids' pick fills the whole screen */
 #sheet.kid{overflow:auto;width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;background:linear-gradient(#1d41b5a8,#1d41b5a8),var(--stamps) #1d41b5;color:#fff}.plates{position:relative;display:flex;flex-direction:column;height:100%;padding:calc(8px + env(safe-area-inset-top,0px) + var(--lift)) 16px calc(14px + env(safe-area-inset-bottom,0px)*var(--low))}
 .kidbar{display:flex;align-items:center;justify-content:space-between;font-weight:700}.plates h2{margin:4px 0 8px;font:900 clamp(27px,7.600vw,44px)/1.080 var(--head);text-align:center;letter-spacing:-.012em}.three{flex:1;display:grid;grid-template-rows:repeat(auto-fit,minmax(0,1fr));gap:8px;min-height:0;max-width:640px;width:100%;margin:0 auto}.three button{display:flex;align-items:center;gap:14px;min-height:0;padding:0;border:0;background:none;color:#fff;text-align:left;animation:served .5s calc(var(--i)*.12s) cubic-bezier(.2,.9,.3,1.100) both}.three button:nth-child(even){flex-direction:row-reverse;text-align:right}.three .plate{flex:none;height:100%;width:auto;max-width:58%;aspect-ratio:1;font-size:26px}.three button:active .plate{transform:scale(.94)}.three b{flex:1;font:700 clamp(21px,5.800vw,30px)/1.120 var(--head);overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:9 4 4}@keyframes served{from{opacity:0;transform:translateY(40px) rotate(-14deg)}}
@@ -424,6 +429,12 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 .outs>div{display:flex;gap:0;padding:0}.outs label{flex:1;display:flex;align-items:center;gap:11px;min-height:58px;padding:7px 0}.outs input{flex:none;width:23px;height:23px;margin:0;accent-color:var(--blue)}.outs .icon{color:var(--blue)}#rs-moves{margin-top:8px}#rs-moves:empty{display:none}#restform fieldset .tick{margin-top:2px}#restform .tick span{flex:1}#restform .tells .field{margin-top:6px}
 @media(min-width:760px){#leafsupper{margin:-6px 16px 8px 24px}.aword>button:first-child,.wordask{padding-left:24px}#leafrest{padding-inline:24px}}
 </style>
+<section id="v-words" class="view" hidden><div class="wrap">
+  <a class="back" href="#tasks"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="tasks"></span></a>
+  <header><h1 data-t="wordsT"></h1><p id="wo-lead"></p><div id="wo-set"></div></header>
+  <div class="sift"><div class="find"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg><input type="search" class="field" id="wo-find" data-ph="wordsFind" data-al="wordsFind" autocomplete="off" enterkeyhint="search"></div><div class="picks" id="wo-kinds" role="group"></div></div>
+  <div id="wo-list"></div><p id="wo-none" class="dim" data-t="wordsNone" hidden></p>
+</div></section>
 
 <!-- ========== IN YOUR OWN WORDS ========== -->
 <style>
@@ -470,7 +481,7 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 <button id="to-hits" class="btn go" data-a="tohits" hidden><svg class="i" aria-hidden="true"><use href="#i-below"/></svg><span></span></button>
 
 <button id="fab" class="btn go" data-a="add" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="addDish"></span></button>
-<button id="fabtask" class="btn go" data-a="newtask" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="remindQ"></span></button>
+<button id="fabtask" class="btn go" data-a="newtask" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span></span></button>
 
 <!-- ========== POP-UPS AND THE LITTLE MESSAGE AT THE BOTTOM ========== -->
 <style>
@@ -1105,7 +1116,7 @@ const SAY = {
   cheerHere: ['Show it on this device', 'Auf diesem Gerät zeigen', 'Pokazuj na tym urządzeniu'],
   cheerWrite: ['Write one yourself', 'Selbst etwas schreiben', 'Napisz coś od siebie'],
   cheerPh: ['Dinner was great. So are you.', 'Das Essen war toll. Du auch.', 'Kolacja była super. Ty też.'],
-  cheerHint: ['Comes up next, on every device that shows them.', 'Kommt als Nächstes dran, auf jedem Gerät, das sie zeigt.', 'Pojawi się jako następne, na każdym urządzeniu, które je pokazuje.'],
+  cheerHint: ['Comes up the next time the app opens.', 'Kommt dran, wenn die App das nächste Mal aufgeht.', 'Pojawi się, gdy aplikacja otworzy się następnym razem.'],
   linesT: ['The new lines are in your Google Sheet', 'Die neuen Sprüche sind in eurer Google-Tabelle', 'Nowe teksty są już w Arkuszu Google'],
   linesX: ['Both phones get them by themselves, so you can close this window. This file is private: it never goes on GitHub.', 'Beide Handys bekommen sie von selbst, du kannst dieses Fenster also schließen. Diese Datei ist privat: Sie gehört nie auf GitHub.', 'Oba telefony dostaną je same, więc możesz zamknąć to okno. Ten plik jest prywatny: nigdy nie trafia na GitHuba.'],
   cheerNow: ['Show one now', 'Jetzt eins zeigen', 'Pokaż teraz'],
@@ -1231,6 +1242,18 @@ const SAY = {
   done_4I: ['High five from me. And a kiss.', 'High five von mir. Und ein Kuss.', 'Piątka ode mnie. I buziak.'],
   taskNone: ['Nothing to do today', 'Heute ist nichts zu tun', 'Dziś nic do zrobienia'],
   taskTip: ['Write things down like on a paper planner, here or on one of the days below. “Trash out every Tuesday” comes back by itself, and what you don’t get to moves to the next day.', 'Schreibt es auf wie in einen Wandkalender, hier oder an einem der Tage darunter. „Müll raus jeden Dienstag“ kommt von selbst wieder, und was ihr nicht schafft, rutscht auf den nächsten Tag.', 'Zapisujcie jak w kalendarzu na ścianie, tutaj albo przy jednym z dni poniżej. „Śmieci w każdy wtorek” wraca samo, a to, czego nie zdążycie, przechodzi na następny dzień.'],
+  linePhDay: ['Add to {d}', 'Neu am {d}', 'Dodaj na {d}'],
+  dayWhat: ['What’s on {d}?', 'Was ist am {d}?', 'Co będzie {d}?'],
+  tapAgain: ['Tap again to add something', 'Noch einmal tippen, um etwas einzutragen', 'Dotknij jeszcze raz, aby coś dodać'],
+  topicT: ['Category', 'Kategorie', 'Kategoria'],
+  topicNone: ['No category', 'Keine Kategorie', 'Bez kategorii'],
+  topic_party: ['Birthdays', 'Geburtstage', 'Urodziny'],
+  topic_work: ['Work', 'Arbeit', 'Praca'],
+  topic_home: ['Chores', 'Haushalt', 'Dom'],
+  topic_health: ['Health', 'Gesundheit', 'Zdrowie'],
+  topic_kids: ['Kids', 'Kinder', 'Dzieci'],
+  topic_trips: ['Trips', 'Reisen', 'Podróże'],
+  topic_fun: ['Fun', 'Freizeit', 'Czas wolny'],
   linePh: ['Write something down', 'Etwas aufschreiben', 'Zapisz coś'],
   lineEg: ['Dentist 3 pm / Remind me at 5 pm: laundry / Grandma’s birthday March 3 / Trash every week / Call Mom tomorrow', 'Zahnarzt 15 Uhr / Erinner mich um 17 Uhr: Müll / Omas Geburtstag 3. März / Müll jede Woche / Oma anrufen morgen', 'Dentysta o 15 / Przypomnij mi o 17: pranie / Urodziny babci 3 marca / Śmieci co tydzień / Telefon do mamy jutro'],
   lineA: ['Add an entry: {d}', 'Eintrag hinzufügen: {d}', 'Dodaj wpis: {d}'],
@@ -1525,7 +1548,17 @@ const SAY = {
   wordSunday: ['A saying for Sunday', 'Ein Spruch zum Sonntag', 'Powiedzenie na niedzielę'],
   wordQ: ['Want to learn a word a day?', 'Jeden Tag ein Wort lernen?', 'Codziennie jedno nowe słówko?'],
   wordNo: ['No, thanks', 'Nein, danke', 'Nie, dziękuję'],
-  wordOff: ['Off for this device', 'Auf diesem Gerät aus', 'Wyłączone na tym urządzeniu'],
+  wordOff: ['See them all, and choose what to learn', 'Alle ansehen und aussuchen, was du lernst', 'Zobacz wszystkie i wybierz, czego się uczysz'],
+  wordsT: ['Words and sayings', 'Wörter und Sprüche', 'Słówka i powiedzenia'],
+  wordsSub: ['{n} so far', 'Bisher {n}', 'Dotychczas {n}'],
+  wordsLead: ['Everything since {d}. Nothing gets lost here.', 'Alles seit dem {d}. Hier geht nichts verloren.', 'Wszystko od {d}. Nic tu nie ginie.'],
+  wordsAll: ['All {n} so far', 'Alle {n} bis heute', 'Wszystkie dotychczas ({n})'],
+  wordsMine: ['You’re learning: {x}', 'Du lernst: {x}', 'Język do nauki: {x}'],
+  wordsBoth: ['All', 'Alle', 'Wszystkie'],
+  wordsWord: ['Words', 'Wörter', 'Słówka'],
+  wordsSay: ['Sayings', 'Sprüche', 'Powiedzenia'],
+  wordsFind: ['Find a word', 'Wort suchen', 'Szukaj słówka'],
+  wordsNone: ['Nothing with that in it so far.', 'Bisher war nichts damit dabei.', 'Na razie nic takiego nie było.'],
   wordLearn: ['I’d like to learn', 'Ich möchte lernen', 'Chcę się uczyć'],
   wordNone: ['Nothing right now', 'Gerade nichts', 'Na razie nic'],
   wordRing: ['Also as a notification', 'Auch als Benachrichtigung', 'Także jako powiadomienie'],
@@ -1702,18 +1735,24 @@ const SAY = {
   adminSub: ['What {x} gets, when, and in which words', 'Was {x} bekommt, wann und in welchen Worten', 'Co dostaje {x}, kiedy i jakimi słowami'],
   adLead: ['Everything the app says to {x}, and you decide. This page is only on your phone.', 'Alles, was die App zu {x} sagt, und du entscheidest. Diese Seite gibt es nur auf deinem Handy.', 'Wszystko, co {x} dostaje od aplikacji. Decydujesz Ty. Ta strona jest tylko na Twoim telefonie.'],
   adStart: ['When {x} opens the app', 'Wenn {x} die App öffnet', 'Gdy {x} otwiera aplikację'],
-  show_always: ['Every time', 'Jedes Mal', 'Za każdym razem'],
-  show_some: ['A few times a day', 'Ein paarmal am Tag', 'Kilka razy dziennie'],
-  show_day: ['Once a day', 'Einmal am Tag', 'Raz dziennie'],
-  show_off: ['Never', 'Nie', 'Nigdy'],
-  adNext: ['Next time:', 'Beim nächsten Mal:', 'Następnym razem:'],
-  adChance: ['A surprise from your lines', 'Eine Überraschung aus deinen Sprüchen', 'Niespodzianka z Twoich tekstów'],
+  show_off: ['None', 'Keine', 'Wcale'],
+  adStartX: ['The first times the app opens each day, one of these comes up. You both see the same ones.', 'Wenn die App am Tag die ersten Male aufgeht, kommt jedes Mal einer davon. Ihr seht beide dieselben.', 'Gdy aplikacja otwiera się danego dnia pierwsze razy, za każdym razem pojawia się jeden z tych tekstów. Oboje widzicie te same.'],
+  adStartX1: ['The first times the app opens each day, one of these comes up.', 'Wenn die App am Tag die ersten Male aufgeht, kommt jedes Mal einer davon.', 'Gdy aplikacja otwiera się danego dnia pierwsze razy, za każdym razem pojawia się jeden z tych tekstów.'],
+  adMany: ['{n} a day', '{n} am Tag', '{n} dziennie'],
+  adWhichDay: ['Which day?', 'Welcher Tag?', 'Który dzień?'],
+  adEmpty: ['Nothing here', 'Hier kommt nichts', 'Tu nic nie ma'],
+  adNoLines: ['No lines yet. Write one!', 'Noch keine Sprüche. Schreib einen!', 'Nie ma jeszcze żadnych tekstów. Napisz jakiś!'],
+  adSeenAt: ['Seen at {t}', 'Gesehen um {t}', 'Wyświetlone o {t}'],
+  adNextUp: ['Comes next', 'Kommt als Nächstes', 'Będzie następne'],
+  adMorning: ['Only in the morning', 'Nur am Morgen', 'Tylko rano'],
+  adEvening: ['Only in the evening', 'Nur am Abend', 'Tylko wieczorem'],
+  adOut: ['Not that day', 'Nicht an dem Tag', 'Nie tego dnia'],
+  adNever: ['Never again', 'Nie wieder', 'Nigdy więcej'],
+  adOld: ['These are still the first lines, from before they were in your own words. The newer ones are in the file “Wuerdingers List.html”: open it once on your computer, and they come here by themselves.', 'Das sind noch die ersten Sprüche, aus der Zeit, bevor sie in deinen Worten waren. Die neueren stecken in der Datei „Wuerdingers List.html“: Öffne sie einmal am Computer, dann kommen sie von selbst hierher.', 'To jeszcze pierwsza wersja tekstów, sprzed tych napisanych Twoimi słowami. Nowsze są w pliku „Wuerdingers List.html”: otwórz go raz na komputerze, a same tu trafią.'],
   adPick: ['Deal one', 'Eins ziehen', 'Wylosuj'],
-  adFree: ['Leave it to chance', 'Dem Zufall überlassen', 'Zostaw przypadkowi'],
   adLook: ['Show me what it looks like', 'Zeig mir, wie das aussieht', 'Pokaż, jak to wygląda'],
-  adThen: ['After that', 'Danach', 'A potem'],
   adDays: ['On certain days', 'An bestimmten Tagen', 'W wybrane dni'],
-  adSeen: ['Seen lately', 'Zuletzt gesehen', 'Ostatnio widziane'],
+  adSeen: ['All that came up so far ({n})', 'Alles, was bisher kam ({n})', 'Wszystko, co się dotąd pojawiło ({n})'],
   adSoon: ['Coming up', 'Als Nächstes', 'Najbliższe'],
   adAll: ['All of them, day by day', 'Alle, Tag für Tag', 'Wszystkie, dzień po dniu'],
   adNoBell: ['{x}’s phone doesn’t ring yet. You switch that on over there: ··· → {y}.', 'Das Handy von {x} klingelt noch nicht. Einschalten kann man das nur dort: ··· → {y}.', 'Ten telefon jeszcze nie dzwoni ({x}). Włącza się to na nim: ··· → {y}.'],
@@ -3744,9 +3783,10 @@ function oftenText(x) {
 }
 
 function taskRow(e) {
-  if (e.party) return `<li class="task party"><i class="cake">${icon('cake')}</i><button data-a="task" data-id="${e.id}" data-on="${e.on}" id="tb-${e.id}-${e.on}"><span>${esc(e.x.text)}</span>${likeBadge(`task:${e.id}:${e.on}`)}</button></li>`;
+  const topic = topicOf(e.x), tint = topic && e.on ? topicStyle(topic) : '';
+  if (e.party) return `<li class="task party" ${tint}><i class="cake">${icon('cake')}</i><button data-a="task" data-id="${e.id}" data-on="${e.on}" id="tb-${e.id}-${e.on}"><span>${esc(e.x.text)}</span>${likeBadge(`task:${e.id}:${e.on}`)}</button></li>`;
   const {x, id, on} = e, p = crew().find(p => p.id === x.who), at = `data-id="${id}" data-on="${on}"`, target = `task:${id}:${on}`, thanks = e.done > 0 && x.who !== whoAmI() && tickedOn(e.done) === todayKey() && !recall('ticked', []).includes(`${id}:${on}`);      /* the other one has done it today: time for a heart */
-  return `<li class="task ${e.done ? 'did' : ''} ${e.over ? 'over' : ''}"><label><input type="checkbox" id="tk-${id}-${on}" data-task="${id}" data-on="${on}" ${e.done ? 'checked' : ''} aria-label="${esc(x.text)}"></label><button data-a="task" ${at} id="tb-${id}-${on}"><span>${x.at ? `<b>${clockText(x.at)}</b> ` : ''}${esc(x.text)}${e.since ? `<small>${t('openSince', {d: sinceDay(e.since)})}</small>` : ''}</span>${x.every ? `<svg class="i" role="img" aria-label="${esc(oftenText(x))}"><use href="#i-again"/></svg>` : ''}${thanks ? '' : likeBadge(target)}${p ? `<i class="who" style="--k:${whoColor(p)}" title="${esc(p.name)}">${esc(initials(p))}</i>` : ''}</button>${thanks ? likeButton(target) : ''}</li>`;
+  return `<li class="task ${e.done ? 'did' : ''} ${e.over ? 'over' : ''}" ${tint}><label><input type="checkbox" id="tk-${id}-${on}" data-task="${id}" data-on="${on}" ${e.done ? 'checked' : ''} aria-label="${esc(x.text)}"></label><button data-a="task" ${at} id="tb-${id}-${on}"><span>${x.at ? `<b>${clockText(x.at)}</b> ` : ''}${esc(x.text)}${e.since ? `<small>${t('openSince', {d: sinceDay(e.since)})}</small>` : ''}</span>${x.every ? `<svg class="i" role="img" aria-label="${esc(oftenText(x))}"><use href="#i-again"/></svg>` : ''}${thanks ? '' : likeBadge(target)}${p ? `<i class="who" style="--k:${whoColor(p)}" title="${esc(p.name)}">${esc(initials(p))}</i>` : ''}</button>${thanks ? likeButton(target) : ''}</li>`;
 }
 const taskRows = list => list.map(e => [`${e.id}/${e.on}`, taskRow(e)]);
 /* An empty line to write on. On the days below, it appears when you tap the plus */
@@ -3763,7 +3803,7 @@ const leafHead = (k, title) => `<b class="num ${isRed(k) ? 'red' : ''}">${toDate
 function paintTasks() {
   const today = todayKey(), month = inMonths(), page = pageDay(), now = page === today, gone = page < today, first = month || !ui.tweek, past = ui.tweek < 0, days = Array.from({length: 7}, (_, i) => addDays(today, ui.tweek * 7 + i)).slice(first ? 1 : 0);
   const mail = postman();                                    /* only there for the one who writes, see "In your own words" */
-  fill($('#calbar'), calSwitch()); $('#v-tasks').classList.toggle('inmonth', month); $('#page').hidden = !first; $('#nextdays').hidden = month; paintMonth();
+  fill($('#calbar'), calSwitch()); $('#fabtask').hidden = !canRemind() && !pickedDay(); fill($('#fabtask span'), newLabel()); $('#v-tasks').classList.toggle('inmonth', month); $('#page').hidden = !first; $('#nextdays').hidden = month; paintMonth();
   if (first) {
     const list = tasksOn(page), left = list.filter(isOpen).length, note = anyDay(), short = ui.allAny ? note : note.slice(0, 5);
     const mine = now && iRest(), others = now ? othersRest() : [], all = now && !left && list.some(e => e.done), hint = now ? voiceHint() : '', write = readers()[0];
@@ -3773,7 +3813,8 @@ function paintTasks() {
     fill($('#leafrest'), mine ? esc(restLine()) : others.length ? `${others.map(id => esc(t('restBy', {x: personName(id)}))).join('<br>')}${theirs().length ? ` <button class="link" data-a="message" data-mood="hug">${t('restHug')}</button>` : ''}` : all ? tv('done_' + hash(today) % 5) : '');
     fill($('#leafsupper'), `${supper(page)}${now && canRest() ? `<button class="resting" data-a="rest" id="rest-b">${icon('moon')}${t('restB')}</button>` : ''}`);
     rows($('#td-today'), taskRows(list));
-    $('#leafline').hidden = gone; fill($('#leafline'), lineHtml('today', '')); lineHint('ln-today', t('linePh')); $('#ln-today').setAttribute('aria-label', t('lineA', {d: forDay(page)}));
+    const line = $('#leafline'), spot = $(month ? '#leafsupper' : '#leaftip'); if (line.nextElementSibling !== spot) spot.before(line);      /* in the month, the line for the day you tapped is right below its date */
+    line.hidden = gone; fill(line, lineHtml('today', '')); lineHint('ln-today', pickedDay() ? t('linePhDay', {d: dayTag(page)}) : t('linePh')); $('#ln-today').setAttribute('aria-label', t('lineA', {d: forDay(page)}));
     fill($('#leaftip'), store.ready && !taskList().length ? t('taskTip') : '');
     $('#anynote').classList.toggle('bare', !note.length); $('#anytitle').textContent = t('anyDayT');
     rows($('#td-any'), [...taskRows(short), ...(note.length > short.length ? [['more', `<li><button class="btn text" data-a="allany">${t('moreHits', {n: note.length - short.length})}</button></li>`]] : [])]);
@@ -3824,9 +3865,14 @@ document.addEventListener('paste', e => { const f = e.target.closest?.('.line'),
 /* ---- The button "Reminder": a new entry. It goes into the list once it has words and the pop-up is closed ---- */
 let draft = null;
 const taskOf = id => draft?.id === id ? draft.x : data.settings.get('task-' + id);
-function popNewTask() {
-  const soon = new Date(Date.now() + 75 * 6e4), today = todayKey(), page = pageDay(), still = page <= today && dateKey(soon) === today;      /* the next full hour, but at least a quarter of an hour from now. In the month view, the day you are looking at */
-  draft = {id: newId(), x: {text: '', day: page > today ? page : still ? today : addDays(today, 1), at: still ? `${pad(soon.getHours())}:00` : '09:00', stay: true, who: whoAmI(), remind: [0], added: Date.now()}};
+const dayTag = k => dayName(k, {weekday: 'short', month: 'short', day: 'numeric'});
+/* The day somebody has tapped in the month. Then the button says so, and what you write goes there */
+const pickedDay = () => inMonths() && pageDay() > todayKey() ? pageDay() : '';
+const newLabel = () => pickedDay() ? dayTag(pickedDay()) : t('remindQ');
+/* "pick": for this day. Then it has no time yet, because most things in a calendar don't need one */
+function popNewTask(pick = '') {
+  const soon = new Date(Date.now() + 75 * 6e4), today = todayKey(), still = dateKey(soon) === today;      /* a reminder: the next full hour, but at least a quarter of an hour from now */
+  draft = {id: newId(), pick, x: pick ? {text: '', day: pick, stay: true, who: '', added: Date.now()} : {text: '', day: still ? today : addDays(today, 1), at: still ? `${pad(soon.getHours())}:00` : '09:00', stay: true, who: whoAmI(), remind: [0], added: Date.now()}};
   popTask(draft.id); $('#tf-text').focus();
 }
 /* What to say once it is written down. "Reminder set for tomorrow at 3 PM", but only if a phone is really going to ring */
@@ -3837,18 +3883,18 @@ function savedText(x) {
   const own = !x.at && ringsOf(x)[0];
   return t('remindSet', {w: t('bellAt', {d: forDay(own ? addDays(x.day, -parseInt(own)) : x.day), t: clockText(x.at || own.split(' ')[1])})});
 }
-function keepDraft() { const d = draft; draft = null; if (d?.x.text) change([['settings/task-' + d.id, d.x]], savedText(d.x)); }
+function keepDraft() { const d = draft; draft = null; if (d?.x.text) change([['settings/task-' + d.id, d.x], ...(d.x.topic ? topicLesson(d.x) : [])], savedText(d.x)); }
 
 /* ---- One task: everything about it. Every tap in here is saved right away ---- */
 function popTask(id, on = '', addName = false) {
   const x = taskOf(id), isNew = draft?.id === id; if (!x) return shut();
-  const today = todayKey(), every = x.every || '', day = !x.day ? '' : every ? nextTurn(x) : x.day < today && !x.stay ? today : x.day, near = nextDays(7), short = t('days7').split(',');
+  const today = todayKey(), every = x.every || '', day = !x.day ? '' : every ? nextTurn(x) : x.day < today && !x.stay ? today : x.day, near = nextDays(7), far = isNew && draft.pick || (every ? '' : day), short = t('days7').split(',');      /* "far": a day that isn't one of the next seven gets a button of its own, the first one */
   const pill = (k, v, yes, text) => `<button type="button" class="pill" data-a="settask" data-k="${k}" data-v="${v}" id="tp-${k}-${v || 'none'}" aria-pressed="${yes}">${text}</button>`;
   const usual = ['', 'w', '14d', '1m', '12m'], label = v => cap(!v ? t('once') : v === 'w' ? t('everyWeek') : oftenText({every: v}));
-  pop(`<form class="sheet" id="taskform" data-id="${id}" data-on="${on}"><header><input class="field" id="tf-text" maxlength="300" value="${esc(x.text)}" ${isNew ? `placeholder="${t('remindWhat')}" autofocus` : ''} aria-label="${t('taskWhat')}" enterkeyhint="done"><button type="button" class="icon" data-a="shut" aria-label="${t('close')}" ${isNew ? '' : 'autofocus'}>${icon('x')}</button></header>
+  pop(`<form class="sheet" id="taskform" data-id="${id}" data-on="${on}"><header><input class="field" id="tf-text" maxlength="300" value="${esc(x.text)}" ${isNew ? `placeholder="${esc(draft.pick ? t('dayWhat', {d: dayName(draft.pick, {month: 'long', day: 'numeric'})}) : t('remindWhat'))}" autofocus` : ''} aria-label="${t('taskWhat')}" enterkeyhint="done"><button type="button" class="icon" data-a="shut" aria-label="${t('close')}" ${isNew ? '' : 'autofocus'}>${icon('x')}</button></header><div id="tf-topic">${topicRow(x, id)}</div>
     <fieldset><legend>${t('taskWhen')}</legend>${every === 'w'
       ? `<div class="week7">${short.map((d, i) => { const n = (i + 1) % 7; return `<button type="button" data-a="settask" data-k="wd" data-v="${n}" id="tp-wd-${n}" aria-pressed="${!!x.days?.includes(n)}" aria-label="${dayName(addDays('2026-12-20', n), {weekday: 'long'})}">${d}</button>`; }).join('')}</div><div class="picks" style="margin-top:8px">${pill('day', '', !x.day, t('anyDay'))}</div>`
-      : `<div class="picks">${isNew ? '' : pill('day', '', !x.day, t('anyDay'))}${near.map((d, i) => pill('day', d, day === d, i === 0 ? cap(t('today')) : i === 1 ? t('tomorrowCap') : `${short[(weekday(d) + 6) % 7]} ${toDate(d).getDate()}`)).join('')}</div>`}
+      : `<div class="picks">${far && !near.includes(far) ? pill('day', far, day === far, dayTag(far)) : ''}${isNew ? '' : pill('day', '', !x.day, t('anyDay'))}${near.map((d, i) => pill('day', d, day === d, i === 0 ? cap(t('today')) : i === 1 ? t('tomorrowCap') : `${short[(weekday(d) + 6) % 7]} ${toDate(d).getDate()}`)).join('')}</div>`}
       <div class="pair">${every === 'w' ? '' : `<label><span class="dim">${t(every ? 'nextTime' : 'otherDate')}</span><input class="field" type="date" id="tf-day" min="${today}" value="${day && (every || !near.includes(day)) ? day : ''}"></label>`}<label><span class="dim">${t('timeL')}</span><input class="field" type="time" id="tf-at" value="${x.at || ''}"></label></div></fieldset>
     <fieldset><legend>${t('whoQ')}</legend><div class="picks">${pill('who', '', !crew().some(p => p.id === x.who), t('anyone'))}${crew().map(p => pill('who', p.id, x.who === p.id, `<i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i>${esc(p.name)}`)).join('')}${addName || (isNew && crew().length > 1) ? '' : `<button type="button" class="pill dash" data-a="newname">${t('addName2')}</button>`}</div>
       ${addName ? `<div class="quick"><input class="field" id="tf-name" maxlength="30" placeholder="${t('firstName')}" aria-label="${t('firstName')}" autocapitalize="words" enterkeyhint="done"><button type="button" class="btn go" data-a="savename">${t('addShort')}</button></div>` : crew().length && !isNew ? `<button type="button" class="link" data-a="names" style="min-height:44px;margin:4px 0 -8px -4px">${t('names')}</button>` : ''}</fieldset>
@@ -3857,14 +3903,14 @@ function popTask(id, on = '', addName = false) {
     <label class="tick" id="tf-moves" style="margin:-4px 0" ${x.day && !isParty(x) ? '' : 'hidden'}><input type="checkbox" id="tf-move" ${x.stay ? '' : 'checked'}><span>${t('movesOn')}</span></label>
     <div class="row stick"><button class="btn go">${t(isNew ? 'save' : 'done')}</button>${isNew ? '' : `${every ? `<button type="button" class="btn" data-a="skiptask">${t('skipOnce')}</button>` : ''}<button type="button" class="btn" data-a="droptask" aria-label="${t('delete')}" title="${t('delete')}">${icon('bin')}</button>${likeButton(`task:${id}:${on}`, 'btn')}`}</div></form>`);
 }
-const slim = x => Object.fromEntries(Object.entries(x).filter(([k, v]) => !['every', 'days', 'at', 'who', 'stay', 'from', 'remind'].includes(k) || (k === 'remind' && v != null) || (Array.isArray(v) ? v.length : v)));
+const slim = x => Object.fromEntries(Object.entries(x).filter(([k, v]) => !['every', 'days', 'at', 'who', 'stay', 'from', 'remind', 'topic'].includes(k) || (k === 'remind' && v != null) || (Array.isArray(v) ? v.length : v)));
 /* Saves a change and shows the pop-up again, just as it was */
-function saveTask(edit, open = true) {
+function saveTask(edit, open = true, more = () => []) {      /* "more": what else has to be saved with it */
   const {id, on} = $('#taskform').dataset, old = taskOf(id); if (!old) return shut();
   const el = $('#tf-text'), text = el.value !== el.defaultValue && el.value.trim(), next = structuredClone(old), y = sheet.scrollTop, focus = document.activeElement?.id;
   if (text) { next.text = text; el.defaultValue = el.value; }
   edit?.(next, on);
-  if (draft?.id === id) draft.x = slim(next); else if (!same(slim(next), slim(old))) change([['settings/task-' + id, slim(next)]]);
+  const also = more(next); if (draft?.id === id) { draft.x = slim(next); if (also.length) change(also); } else if (also.length || !same(slim(next), slim(old))) change([['settings/task-' + id, slim(next)], ...also]);
   if (open) { popTask(id, on); sheet.scrollTop = y; if (focus) document.getElementById(focus)?.focus({preventScroll: true}); }
 }
 /* A field in the pop-up. It isn't drawn again here, because somebody may still be typing the time */
@@ -3913,15 +3959,17 @@ const taskActs = {
   turntasks({by}) { ui.tweek += +by; draw(); $('#main').scrollTop = 0; },
   addtask({date}) { const f = document.querySelector(`.line[data-line="${date}"]`); f.hidden = false; f.querySelector('input').focus(); },
   allany() { ui.allAny = true; draw(); },
-  task({id, on}) { ui.ownRing = ''; popTask(id, on); }, newtask() { ui.ownRing = ''; popNewTask(); },
+  task({id, on}) { ui.ownRing = ui.topics = ''; popTask(id, on); }, newtask({date} = {}) { ui.ownRing = ui.topics = ''; popNewTask(date || pickedDay()); },
+  topics() { ui.topics = $('#taskform').dataset.id; topicTyped(); $('#tf-topic [aria-pressed=true]')?.focus({preventScroll: true}); },
   settask({k, v}) {
     saveTask((x, on) => {
       if (k === 'every') setOften(x, v, on);
       if (k === 'wd') setWeekday(x, +v);
       if (k === 'day') { x.day = v; x.days = v && x.every === 'w' ? [weekday(v)] : null; x.from = x.every && !v ? todayKey() : ''; }
       if (k === 'who') x.who = v;
+      if (k === 'topic') x.topic = v === plainTopic(x) ? '' : v;
       if (k === 'remind') { const r = /^\d+$/.test(v) ? +v : v, now = ringsOf(x); x.remind = !v ? [] : now.includes(r) ? now.filter(q => q !== r) : [...now, r]; }
-    });
+    }, true, k === 'topic' ? topicLesson : undefined);
   },
   skiptask() { const {id, on} = $('#taskform').dataset, x = data.settings.get('task-' + id); shut(); change([['settings/task-' + id, {...x, [turnMeant(x, on)]: -1}]], t('skipped')); },
   droptask() { const {id} = $('#taskform').dataset, x = data.settings.get('task-' + id); shut(); change([['settings/task-' + id, null]], t('deleted', {t: x.text})); },
@@ -3943,6 +3991,89 @@ function tickTask(el) {
   remember('ticked', el.checked ? [...mine, `${id}:${on}`].slice(-80) : mine);      /* ticked on this phone: no heart for that one, it would be for yourself */
   change([ticked({...x, id}, on, el.checked ? Date.now() : 0)]);
 }
+/* ============================================================
+   CATEGORIES
+   "Dentist", "Müll raus", "wycieczka do Krakowa": the words say
+   what kind of entry it is, and the kind gives it its color in
+   the month. Nobody has to choose anything. If it is wrong, one
+   tap in the entry corrects it, and the same words are right from
+   then on:
+     x.topic            chosen by hand for this entry
+     settings/topics    {own: {"words of an entry": "work"}}
+   How to read the lists below: a star stands for any letters, so
+   dent* is dentist and dental, and *arzt is Zahnarzt. An underline
+   is a space. Small letters, no accents: Müll is mull, zęby zeby.
+   The first list that fits decides, so the order matters. English,
+   German and Polish all count, whatever language the app speaks.
+   ============================================================ */
+const TOPICS = {party: '#d4361e', work: '#93c0fa', home: '#a7d36c', health: '#66d3c6', kids: '#ffd24f', trips: '#c6b3f8', fun: '#f8a9c3'};
+const TOPIC_WORDS = [
+  /* What would be taken for something else further down */
+  ['home', `gartenarbeit* hausarbeit* hauptuntersuchung housework yard_work yardwork work_(?:in|on)_the_(?:garden|yard|house) prace_domowe post_office repair* fix fixing napraw* reparier* *reparatur*`],
+  ['kids', `homework hausaufgabe* klassenarbeit* praca_domowa prace_domowa pracy_domowej zadani[ea]_domow* parent_teacher*`],
+  ['fun', `workout* work_out baby_shower* bridal_shower* movie_night* game_night* date_night* wizyt[ay]_(?:u_)?(?:babci|dziadk*|rodzicow|mamy|taty|cioci)`],
+  ['work', `business_trip* work_trip* office_party dienstreise* geschaftsreise* firmenfeier* betriebsfeier* betriebsausflug* job_interview* vorstellungsgesprach* rozmowa_(?:kwalifikacyjna|o_prace) podroz_sluzbowa wyjazd_sluzbowy`],
+  ['health', `szkol[aye]_rodzenia op_termin krank krankschreibung krankmeldung`],
+  ['party', `birthday* bday* b_day* *geburtstag* urodzin* name_day* nameday* namenstag* imienin* anniversar* hochzeitstag* jahrestag* rocznic*`],
+  ['health', `doctor* dr doc dentist* dental orthodont* pediatr* paediatr* obgyn ob_gyn obstetric* gyn* midwi* ultrasound* sonogram* checkup* check_ups? physical physio* therap* hospital* clinic clinics clinical vaccin* flu_shots? covid_shots? blood_* bloodwork derm* optometr* ophthalm* optician* eye_(?:doctor|exam|test) pharmac* prescription* medicine medication* meds vitamin* antibiotic* pills? mri x_?rays? surgery surgeon* operation cardiolog* urolog* neurolog* allerg* chiropract* urgent_care glucose* prenatal well_(?:visit|check|child|baby)* teeth tooth vet vets veterinar* due_date lab_work labs massage* mammogra* colonoscop* biops* ct_scan rehab*
+    arzt* *arzt *arzte *arztin zahn* impf* *impfung krankenhaus* klinik* *klinik apotheke* vorsorge* ultraschall* hebamme* blut* orthopad* medikament* tabletten rezept_(?:abholen|holen|einlosen|vom)* krankengymnastik osteopath* *untersuchung* geburtsvorbereitung* entbindung* optiker* psycholog* logopad* darmspiegelung* reha rehasport ekg eeg
+    lekarz* lekark* lekarsk* dentyst* stomatolog* ortoped* szczepi* szpital* przychodni* aptek* aptec* recept[aeyi] badani* badan usg polozn* ginekolog* krew krwi fizjo* rehabilit* okulist* logoped* laryngolog* kardiolog* alergolog* weterynar* tabletk* lekarstw* leki? witamin* zab zeb[yao]* masaz* porod* bilans_* cytologi* morfologi* mammografi* kolonoskopi*`],
+  ['kids', `school* preschool* kindergarten* pre_k daycare* day_care* teacher* pta recess playdate* play_dates? playground* babysit* baby_sit* sitter nanny kids? child childs children* childcare bab(?:y|ies|ys) diaper* stroller* car_seat* crib field_trip* class_trip* class_photo* picture_day report_cards? recital* swim(?:ming)?_lesson* summer_camp* story_?time toys? zoo aquarium
+    schul(?!d|te\\b|ter|tz|ung|z)* *schule kita* kindergarten* krippe* hort tagesmutter* eltern(?:abend|gesprach|sprechtag|beirat|vertreter|zeit)* klassen* lehrer* erzieher* spielplatz* spielgruppe* krabbelgruppe* kinder* kind_(?:abholen|bringen|krank) laternen* martinsumzug* einschulung* zeugnis* windel* tierpark*
+    szkol(?!en)* przedszkol* zlob(?:ek|k)* dzieci* dzieck* niani[aeę]? opiekunk* plac*_zabaw wywiadowk* zebranie_(?:rodzic|w_szkol)* nauczyciel* klasow* lekcj* pieluch* pieluszk* wozek wozk* zabawk* polkoloni* koloni[ae] swietlic* (?:rozpoczecie|zakonczenie)_roku`],
+  ['work', `work working works office meeting* zoom conference* webinar* clients? customers? boss presentation* deadline* interview* shifts? overtime payroll stand_?up offsite onsite coworker* colleague* workshop* performance_review* conference_call* job jobs invoice*
+    arbeit arbeiten arbeits* *arbeit buro* buero homeoffice home_office besprechung* kunden? kunden* chefin *schicht schicht* dienst (?:nacht|spat|fruh|bereitschafts|wochenend)dienst* bereitschaft prasentation* vortrag* schulung* fortbildung* weiterbildung* seminar* tagung* konferenz* kongress* bewerbung* betriebs* firmen* firma mitarbeiter* *sitzung telko telefonkonferenz* uberstunden* gehalts*
+    prac[aye] pracuj* pracown* biur[aoz]* firm[aye] firmie firmow* szef* klient* prezentacj* konferencj* szkoleni* delegacj* sluzbow* dyzur* nocka nocna_zmiana nadgodzin* faktur* narad[aey] telekonferencj*`],
+  ['trips', `trips? travel* flights? fly_(?:to|home|back|out) flying airport* hotel* vacation* on_holiday passport* suitcase* packing pack_(?:the_|our_|my_)?(?:bags|car) road_?trip* cruise* camping campsite* train_to drive_to rental_car car_rental boarding layover beach ski skiing national_park* cabin mountains weekend_(?:in|at)
+    reise* *reise *reisen urlaub* *urlaub ferien* *ferien flug* abflug ruckflug hinflug fliegen koffer* (?:zug|bahn|fahrt|bus)_nach abfahrt heimfahrt hinfahrt ruckfahrt busfahrt zugfahrt autofahrt kreuzfahrt* zelten *ausflug ausflug* strand* skifahren mietwagen* wochenende_(?:in|an|auf) gebirge
+    podroz* wycieczk* wyjazd* wyjezdz* lot_(?:do|z|na|powrotny) samolot* lotnisk* wakacj* urlop* ferie ferii paszport* walizk* pociag* nad_morz* w_gor(?:y|ach) narty kemping* biwak* pakowanie spakowa*`],
+  ['fun', `party parties (?:dinner|lunch|breakfast|coffee|drinks|bbq)_(?:with|at) drinks brunch* movies? cinema concert* theater* theatre* museum* musical opera* ballet* festival* games? match football soccer basketball baseball hockey tennis golf* gym yoga pilates running jogging (?:for_a|morning|fun|park)_run marathon* race (?:bike|bicycle)_ride* biking cycling hik(?:e|es|ing) swim* pool_party bowling climbing barbecue* bbq cookout* picnic* potluck* wedding* reunion* friends? visit* com(?:es|e|ing)_over sleepover* super_?bowl restaurant* reservations? book_club choir* practice training spa karaoke trivia poker happy_hour fireworks parade* lessons? christening baptism nails (?:ice_|roller_)?skating sled* ice_cream manicure* pedicure*
+    party* *party feier(?!abend)* *feier fest *fest grill* kino* konzert* *konzert museum* oper ausstellung* zirkus (?:essen|abendessen|mittagessen|fruhstuck|kaffee)_(?:mit|bei|und_kuchen) hochzeit* taufe* kommunion* konfirmation* treffen treff verabredung* freunde* freundin besuch* besuchen *besuch sport* fussball* handball* *training turnen fitness* joggen lauftreff* schwimm* hallenbad freibad sauna* wander* radtour* fahrradtour* radfahren kletter* kegeln spiele?abend* madelsabend* stammtisch* chor chorprobe* *probe verein* *verein weihnachtsmarkt* flohmarkt* karneval* fasching* silvester* spiel stadion* lesung* tanz* kosmetik* rodel* schlitt* eislauf* eisdiele
+    imprez* kin[oa] koncert* teatr* muzeum restauracj* (?:kolacja|obiad|kawa|lunch|sniadanie)_(?:ze?|u) ognisko wesel* slub* chrzciny chrzest komuni* znajom* przyjaci* odwiedz* goscie gosci mecz* trening* silowni* basen* jog[aię] bieg(?:i|u|ani[ea])? rower* spacer* festiwal* jarmark* sylwest* andrzejki wystaw* kregle plywani* pilk[aięi] tanc* choru prob[ay] randk* przyjeci[ea] lyzw* sanki kulig lodowisk* na_lody`],
+  ['home', `trash garbage recycl* bins compost laundry clean cleaning cleaners? cleanup vacuum* mop mopping dust dusting dishes dishwasher windows ironing iron mow* lawn garden* yard rake raking shovel* snow_(?:removal|tires|blower) plants water_(?:the|plants) weeds weeding hedge* plumb* electrician* handyman contractor* furnace boiler heating hvac filters? gutter* chimney* paint painting painter* smoke_detector* (?:light_)?bulbs? battery batteries oil_change car car_wash inspection registration tires? dmv mechanic garage grocer* shopping errands? chores? costco ikea aldi lidl trader_joe* whole_foods packages? parcels? mail post_office usps fedex bank banks bank_* tax taxes bills (?:electric|water|gas|phone|card|internet|hospital|the)_bill pay pay_* insurance order buy donat* declutter* organize tidy basement attic closet* kitchen bathroom bedsheets sheets beds towels cook cooking bake baking meal_prep defrost fridge freezer haircut* hair hairdresser* barber* salon delivery appliance* exterminator pest_control dry_clean* firewood
+    mull* muell* altpapier *mull *tonne tonnen? gelber?_sacke? altglas recyclinghof* wertstoffhof* putz* *putzen fenster* staubsaug* saugen wischen wasche waschen waschmaschine* *wasche bugeln* bugelwasche aufraum* ausmisten entrumpel* rasen* mahen garten* unkraut* hecken? laub schnee_* schneeschippen kehren blumen* giessen pflanzen* spulmaschine* geschirr* kuche keller* dachboden* handwerker* klempner* installateur* elektriker* maler heizung* *ableser* *ablesen ablesung schornsteinfeger* kaminkehrer* tuv reifen* *reifen werkstatt* olwechsel* auto autowasche waschanlage tanken einkauf* *einkauf paket* packchen post bank(?:termin|konto|karte)* uberweis* steuer* *steuer rechnung* bezahlen versicherung* *versicherung miete nebenkosten* bestellen besorgen* kaufen friseur* frisor* haare haarschnitt* lieferung* baumarkt* burgeramt* amt behorde* ummelden kundigen kundigung* backen kochen vorkochen betten *beziehen baum_fallen brennholz* feuerholz
+    smiec* segregac* recykling* makulatur* pranie prania wyprac prasowa* wyprasowa* sprzat* posprzat* wysprzat* odkurz* zmywa* zmywark* naczyn* okna okien mycie umyc podlog* ogrod* trawnik* traw[ae] s?kosic chwast* zywoplot* grabi* odsniez* kwiat* podla* podlew* roslin* hydraulik* elektryk* kominiarz* malowani* pomalowa* kaloryfer* ogrzewani* przeglad* opon* mechanik* warsztat* samochod* auta myjni* tankowa* zakup* kup kupic paczk* poczt[aey] przelew* rachun* podat* pit_?\\d* czynsz* ubezpieczen* zaplac* oplat* fryzjer* urzad urzed* upiec gotowa* ugotowa* wymian* wymien* porzadk* piwnic* posciel* lodowk*`],
+  /* These could be many things. They only count if nothing else fits */
+  ['health', `appointment* appts? wizyt[aęey]`],
+  ['work', `spotkani* zebrani* call_with`],
+  ['home', `pick_?up drop_off return renew cancel abholen wegbringen zuruckbringen umtauschen odebrac oddac zwrocic zamowic`]
+];
+const topicRules = TOPIC_WORDS.map(([topic, words]) => [topic, new RegExp(`(?:^| )(?:${words.trim().split(/\s+/).map(w => w.replace(/_/g, ' ').replace(/\*/g, '[a-z0-9]*')).join('|')})(?= |$)`)]);
+/* The same words are asked for again and again: every box of the month, every time something changes. So both answers are kept */
+const topicKeys = new Map(), topicSeen = new Map();
+const topicKey = text => { if (!topicKeys.has(text)) topicKeys.set(text, flat(text).replace(/[^a-z0-9]+/g, ' ').trim()); return topicKeys.get(text); };
+function guessTopic(text) {
+  const s = topicKey(text); if (!topicSeen.has(s)) topicSeen.set(s, (topicRules.find(([, r]) => r.test(s)) || [''])[0]);
+  return topicSeen.get(s);
+}
+/* What the words say, or what somebody has said about these words before */
+const autoTopic = x => isParty(x) ? 'party' : data.settings.get('topics')?.own?.[topicKey(x.text)] ?? guessTopic(x.text);
+/* The category of an entry: one of TOPICS, or nothing. "none" was chosen by hand */
+function topicOf(x) { const topic = x.topic || autoTopic(x); return TOPICS[topic] ? topic : ''; }
+/* Without anybody's help. "none" if the words don't say */
+const plainTopic = x => isParty(x) ? 'party' : guessTopic(x.text) || 'none';
+/* Corrected by hand: the next entry with the same words gets it right, too. The last two hundred are remembered */
+function topicLesson(x) {
+  const key = topicKey(x.text), own = data.settings.get('topics')?.own || {}, topic = x.topic || plainTopic(x); if (!key || (own[key] ?? plainTopic(x)) === topic) return [];
+  const {[key]: old, ...rest} = own; return [['settings/topics', {own: Object.fromEntries([...Object.entries(rest).slice(-199), ...(topic === plainTopic(x) ? [] : [[key, topic]])])}]];
+}
+
+/* ====== ON SCREEN ====== */
+const topicStyle = topic => topic ? `style="--k:${TOPICS[topic]}"` : '', topicName = topic => t(topic ? 'topic_' + topic : 'topicNone');
+/* In an entry: the category the words gave it. A tap shows them all */
+function topicRow(x, id) {
+  const now = topicOf(x);
+  return ui.topics !== id ? `<button type="button" class="topic" data-a="topics" id="tf-topicnow" aria-expanded="false" aria-label="${t('topicT')}: ${topicName(now)}"><i ${topicStyle(now)}></i><span>${topicName(now)}</span>${icon('below')}</button>`
+    : `<fieldset><legend>${t('topicT')}</legend><div class="picks">${[...Object.keys(TOPICS), ''].map(v => `<button type="button" class="pill topicpill" data-a="settask" data-k="topic" data-v="${v || 'none'}" id="tp-topic-${v || 'none'}" aria-pressed="${now === v}"><i ${topicStyle(v)}></i>${topicName(v)}</button>`).join('')}</div></fieldset>`;
+}
+/* While somebody is typing: the category follows the words, unless it was chosen by hand */
+function topicTyped() {
+  const {id} = $('#taskform').dataset, x = taskOf(id), box = $('#tf-topic'); if (!x || !box) return;
+  const html = topicRow({...x, text: $('#tf-text').value}, id); if (box._html !== html) { box.innerHTML = html; box._html = html; }
+}
+/* Under the month: what the colors mean. Only those that are there */
+const topicLegend = list => { const there = new Set(list); return Object.keys(TOPICS).filter(k => there.has(k)).map(k => `<li><i ${topicStyle(k)}></i>${topicName(k)}</li>`).join(''); };
+
 /* ============================================================
    THE WHOLE MONTH
    The calendar has two views. "Week" is today's page and the days
@@ -3978,22 +4109,23 @@ function monthDays(first) {
 
 /* ====== ON SCREEN ====== */
 function entryBit(e, i, n) {                               /* a phone has room for two of them, a wide screen for three. If there are more, the last line says how many */
-  const p = personOf(e.x.who), small = i < (n > 2 ? 1 : 2), wide = i < (n > 3 ? 2 : 3);
-  return `<i class="ebit ${e.party ? 'feast' : e.x.every && !/m$/.test(e.x.every) ? 'again' : ''} ${e.done ? 'did' : ''} ${small ? '' : 's0'} ${wide ? '' : 'w0'}" ${p ? `style="--k:${whoColor(p)}"` : ''}>${e.x.at ? `<b>${clockText(e.x.at)}</b> ` : ''}${e.party && partyShort(e.x.text) !== e.x.text ? `<span class="s0">${esc(e.x.text)}</span><span class="w0">${esc(partyShort(e.x.text))}</span>` : esc(e.x.text)}</i>`;
+  const topic = topicOf(e.x), small = i < (n > 2 ? 1 : 2), wide = i < (n > 3 ? 2 : 3);
+  return `<i class="ebit ${e.party || topic === 'party' ? 'feast' : e.x.every && !/m$/.test(e.x.every) ? 'again' : ''} ${e.done ? 'did' : ''} ${small ? '' : 's0'} ${wide ? '' : 'w0'}" ${topicStyle(topic)}>${e.x.at ? `<b>${clockText(e.x.at)}</b> ` : ''}${e.party && partyShort(e.x.text) !== e.x.text ? `<span class="s0">${esc(e.x.text)}</span><span class="w0">${esc(partyShort(e.x.text))}</span>` : esc(e.x.text)}</i>`;
 }
 function monthBox(k, first, on, today, now, all) {
-  const list = inBox(k, now, all), n = list.length, d = dishes(k)[0], says = [cap(dayName(k, {weekday: 'long', month: 'long', day: 'numeric'})), ...list.map(e => e.x.text), d && labelOf(d)].filter(Boolean).join(', ');
-  return `<button data-a="mday" data-date="${k}" id="mc-${k}" class="mbox ${firstOf(k) === first ? '' : 'far'} ${k === today ? 'now' : ''} ${n === 1 ? 'solo' : ''}" aria-pressed="${k === on}" aria-label="${esc(says)}"><span class="mtop"><b class="${isRed(k) ? 'red' : ''}">${toDate(k).getDate()}</b>${d ? data.recipes.has(d.recipe) ? picture(view(recipe(d.recipe)), 'plate') : `<span class="plate drawn">${sayPlate(d)}</span>` : ''}</span>${list.slice(0, 3).map((e, i) => entryBit(e, i, n)).join('')}${n > 2 ? `<em class="w0">+${n - 1}</em>` : ''}${n > 3 ? `<em class="s0">+${n - 2}</em>` : ''}</button>`;
+  const list = inBox(k, now, all), n = list.length, d = dishes(k)[0], says = [cap(dayName(k, {weekday: 'long', month: 'long', day: 'numeric'})), ...list.map(e => e.x.text), d && labelOf(d)].filter(Boolean).join(', '), add = k === on && k >= today;      /* a tap on the day that is chosen already: write something down there */
+  return `<button data-a="mday" data-date="${k}" id="mc-${k}" class="mbox ${firstOf(k) === first ? '' : 'far'} ${k === today ? 'now' : ''} ${n === 1 ? 'solo' : ''}" aria-pressed="${k === on}" aria-label="${esc(add ? `${says}. ${t('tapAgain')}` : says)}"><span class="mtop"><b class="${isRed(k) ? 'red' : ''}">${toDate(k).getDate()}</b>${d ? data.recipes.has(d.recipe) ? picture(view(recipe(d.recipe)), 'plate') : `<span class="plate drawn">${sayPlate(d)}</span>` : ''}</span>${list.slice(0, 3).map((e, i) => entryBit(e, i, n)).join('')}${n > 2 ? `<em class="w0">+${n - 1}</em>` : ''}${n > 3 ? `<em class="s0">+${n - 2}</em>` : ''}${add ? `<span class="addhere">${icon('plus')}</span>` : ''}</button>`;
 }
 /* The switch at the top. It is there in both views, and with it the way back, if today is out of sight */
 const farOff = () => inMonths() ? firstOf(pageDay()) !== firstOf(todayKey()) : ui.tweek !== 0;
-const calSwitch = () => `<div class="seg" role="group" aria-label="${esc(t('calView'))}">${['week', 'month'].map(v => `<button data-a="calview" data-v="${v}" id="cv-${v}" aria-pressed="${(inMonths() ? 'month' : 'week') === v}">${t(v === 'week' ? 'calWeek' : 'calMonth')}</button>`).join('')}</div>${farOff() ? `<button class="btn clear" data-a="totoday" id="cv-now">${cap(t('today'))}</button>` : ''}${inMonths() && canRemind() ? `<button class="btn go" data-a="newtask">${icon('plus')}${t('remindQ')}</button>` : ''}`;
+const calSwitch = () => `<div class="seg" role="group" aria-label="${esc(t('calView'))}">${['week', 'month'].map(v => `<button data-a="calview" data-v="${v}" id="cv-${v}" aria-pressed="${(inMonths() ? 'month' : 'week') === v}">${t(v === 'week' ? 'calWeek' : 'calMonth')}</button>`).join('')}</div>${farOff() ? `<button class="btn clear" data-a="totoday" id="cv-now">${cap(t('today'))}</button>` : ''}${inMonths() && (canRemind() || pickedDay()) ? `<button class="btn go" data-a="newtask" id="cv-new">${icon('plus')}${newLabel()}</button>` : ''}`;
 function paintMonth() {
   $('#month').hidden = !inMonths(); if (!inMonths()) return;
   const on = pageDay(), first = firstOf(on), days = monthDays(first), grid = $('#monthgrid'), now = new Date(), all = taskList();
   fill($('#monthbar'), `<button class="icon" data-a="turnmonth" data-by="-1" id="mn-back" aria-label="${t('monthBack')}">${icon('back')}</button><h2><button data-a="months" data-y="${first.slice(0, 4)}" id="mn-pick" aria-label="${esc(t('monthPick'))}: ${cap(dayName(first, {month: 'long', year: 'numeric'}))}">${cap(dayName(first, {month: 'long'}))} <span>${first.slice(0, 4)}</span>${icon('below')}</button></h2><button class="icon" data-a="turnmonth" data-by="1" id="mn-next" aria-label="${t('monthNext')}">${icon('next')}</button>`);
   fill($('#monthweek'), t('days7').split(',').map((d, i) => `<span class="${i > 5 ? 'red' : ''}">${d}</span>`).join(''));
   grid.style.setProperty('--weeks', days.length / 7); rows(grid, days.map(k => [k, monthBox(k, first, on, todayKey(), now, all)]));
+  fill($('#monthkey'), topicLegend(days.flatMap(k => inBox(k, now, all)).map(e => topicOf(e.x))));
   if (ui.flip && !calm()) grid.animate([{transform: `translateX(${ui.flip * 26}px)`, opacity: .2}, {transform: 'none', opacity: 1}], {duration: 170, easing: 'ease-out'});
   ui.flip = 0;
 }
@@ -4026,7 +4158,10 @@ const monthActs = {
   },
   totoday() { if (inMonths()) return showMonth(firstOf(todayKey()), pageDay() < todayKey() ? 1 : -1); ui.tweek = 0; $('#main').scrollTop = 0; draw(); },
   turnmonth({by}) { turnMonth(+by); }, months({y}) { popMonths(+y); }, tomonth({date}) { shut(); const first = firstOf(date), was = firstOf(pageDay()); showMonth(first, first > was ? 1 : first < was ? -1 : 0); },
-  mday({date}) { const was = firstOf(pageDay()); ui.mday = date === todayKey() ? '' : date; ui.flip = firstOf(date) > was ? 1 : firstOf(date) < was ? -1 : 0; draw(); requestAnimationFrame(() => requestAnimationFrame(() => showPage(date))); }
+  mday({date}) {
+    if (date === pageDay() && date >= todayKey()) return act.newtask({date});
+    const was = firstOf(pageDay()); ui.mday = date === todayKey() ? '' : date; ui.flip = firstOf(date) > was ? 1 : firstOf(date) < was ? -1 : 0; draw(); requestAnimationFrame(() => requestAnimationFrame(() => showPage(date)));
+  }
 };
 </script>
 <script type="text/plain" id="daily">
@@ -4483,6 +4618,8 @@ wet|śmigus-dyngus|der Ostermontag|Easter Monday|W śmigus-dyngus wszyscy polewa
    Whoever learns Polish sees it from one side, whoever learns
    German from the other. So you both have the same word and can
    talk about it over dinner. On Sundays there is a saying.
+   All of them so far are on a page of their own ("words"). They don't have to be saved for that: the date alone says which one it
+   was. So whoever adds words to the list one day puts them at the end and starts them on a later date, otherwise the past changes.
    The list is in this file, further up ("daily"). One line each:
      words      Polish | German | English | a sentence in each
      sayings    Polish | German | English | what the Polish one says
@@ -4491,7 +4628,7 @@ wet|śmigus-dyngus|der Ostermontag|Easter Monday|W śmigus-dyngus wszyscy polewa
      days       a day of the year first, or fat (Fat Thursday),
                 easter, wet (Easter Monday), then like the words
    ============================================================ */
-const TONGUES = ['pl', 'de', 'en'];
+const TONGUES = ['pl', 'de', 'en'], WORDS_FROM = '2026-11-30';      /* the first day that had a word. A Monday */
 let dailyRead = null;
 function readDaily(text) {
   const out = {words: [], sayings: [], days: {}}; let part = '';
@@ -4507,9 +4644,11 @@ const daily = () => dailyRead ||= readDaily(document.querySelector('#daily').tex
 /* Which one is it that day? It only depends on the date, so all phones come to the same result. Nothing comes twice before all have been out */
 function wordOn(day) {
   const list = daily(), easter = easterOf(+day.slice(0, 4)), special = list.days[day === easter ? 'easter' : day === addDays(easter, 1) ? 'wet' : day === addDays(easter, -52) ? 'fat' : day.slice(5)]; if (special) return special;
-  const n = daysBetween('2026-11-30', day), weeks = Math.floor(n / 7), nth = n - weeks * 7, sunday = nth === 6, pool = sunday ? list.sayings : list.words, i = sunday ? weeks : weeks * 6 + nth, round = Math.floor(i / pool.length);
-  return inBag(pool, `word ${round}`)[i - round * pool.length];
+  const n = daysBetween(WORDS_FROM, day), weeks = Math.floor(n / 7), nth = n - weeks * 7, sunday = nth === 6, pool = sunday ? list.sayings : list.words, i = sunday ? weeks : weeks * 6 + nth, round = Math.floor(i / pool.length);
+  const bag = `${sunday} ${round}`; return (wordOn.bags ||= {})[bag] ||= inBag(pool, `word ${round}`), wordOn.bags[bag][i - round * pool.length];      /* mixing them takes a moment, so every bag is only mixed once */
 }
+/* Every day so far, the latest first */
+const wordDays = (today = todayKey()) => Array.from({length: daysBetween(WORDS_FROM, today) + 1}, (_, i) => addDays(today, -i));
 /* What it means: in the language of the app, and in the other one of the two */
 const meansIn = l => [...new Set([lang, 'de', 'pl'])].filter(x => x !== l);
 const wordMeans = (w, l) => w.say ? meansIn(l).map(x => w[x]).join(', ') : w[meansIn(l)[0]];
@@ -4521,7 +4660,7 @@ const wordBell = (w, l) => [w[l], `${wordMeans(w, l)}\n${wordSays(w, l)}`.trim()
    The language this device learns. Nothing chosen here? Then the one from its notifications. null: nobody has been asked yet */
 const learnHere = () => recall('learn', null) ?? (myBell()?.word || null);
 const otherTongue = l => l === 'pl' ? 'de' : 'pl';
-const tongue = l => t('tongue_' + l);
+const tongue = l => t('tongue_' + l), tongueLow = l => lang === 'pl' ? tongue(l).toLowerCase() : tongue(l);
 
 /* ---- Reading aloud. The phone brings the voices along ---- */
 function readAloud(text, l, quiet) {
@@ -4544,18 +4683,35 @@ function wordStrip() {
   const w = wordOn(todayKey());
   return `<div class="aword ${w.say ? '' : 'saying'}"><button data-a="word"><b lang="${l}">${esc(w[l])}</b><small>${esc(wordMeans(w, l))}</small></button>${hear(w[l], l)}</div>`;
 }
-function popWord() {
-  const l = learnHere() || otherTongue(lang), w = wordOn(todayKey()), rest = [otherTongue(l), 'en'].filter((x, i, all) => x !== l && all.indexOf(x) === i), bell = myBell(), rings = bellHere(), theirsToo = theirs().filter(d => d.word && d.word !== l && w[d.word]);
+function popWord(day = todayKey()) {
+  const l = learnHere() || otherTongue(lang), w = wordOn(day), now = day === todayKey(), all = wordDays().length, rest = [otherTongue(l), 'en'].filter((x, i, all) => x !== l && all.indexOf(x) === i), theirsToo = theirs().filter(d => d.word && d.word !== l && w[d.word]);
   const line = (text, x, look = '') => `<div class="heard ${look}"><span lang="${x}">${esc(text)}</span>${hear(text, x)}</div>`;
   const more = x => w.say ? w.say[x] : w.lit[x] && x !== lang ? wordSays(w, x) : '';      /* nobody needs a saying from their own language explained */
-  pop(`<div class="wordtop"><button class="icon" data-a="shut" aria-label="${t('close')}">${icon('x')}</button><p>${t(w.say ? 'wordT' : 'wordSunday')}</p><h2 lang="${l}" class="${w[l].length > 22 ? 'long' : ''}">${esc(w[l])}</h2>${hear(w[l], l, 'big')}${w.say ? line(w.say[l], l) : `<p class="lit">${esc(wordSays(w, l))}</p>`}</div>
+  pop(`<div class="wordtop"><button class="icon" data-a="shut" aria-label="${t('close')}">${icon('x')}</button><p>${now ? t(w.say ? 'wordT' : 'wordSunday') : cap(dayName(day, {weekday: 'long', month: 'long', day: 'numeric'}))}</p><h2 lang="${l}" class="${w[l].length > 22 ? 'long' : ''}">${esc(w[l])}</h2>${hear(w[l], l, 'big')}${w.say ? line(w.say[l], l) : `<p class="lit">${esc(wordSays(w, l))}</p>`}</div>
     <div class="sheet" id="word"><p id="wd-note" class="bad" role="status"></p>
     <dl class="means">${rest.map(x => `<div><dt>${tongue(x)}</dt><dd>${line(w[x], x, 'strong')}${more(x) ? (w.say ? line(more(x), x) : `<p class="dim">${esc(more(x))}</p>`) : ''}</dd></div>`).join('')}</dl>
     ${theirsToo.map(d => `<p class="dim">${esc(t('wordToo', {x: nameFor(d), w: w[d.word]}))}</p>`).join('')}
-    <fieldset><legend>${t('wordBefore')}</legend><div class="opts before">${[1, 2, 3, 4, 5, 6].map(n => addDays(todayKey(), -n)).map(k => { const b = wordOn(k); return `<div><time>${dayName(k, {weekday: 'short'})}</time><span><b lang="${l}">${esc(b[l])}</b><small>${esc(wordMeans(b, l))}</small></span>${hear(b[l], l)}</div>`; }).join('')}</div></fieldset>
-    <fieldset><legend>${t('wordLearn')}</legend><div class="picks">${[...TONGUES, ''].map(x => `<button type="button" class="pill" data-a="learn" data-l="${x}" data-again="1" id="wl-${x || 'none'}" aria-pressed="${(learnHere() || '') === x}">${x ? tongue(x) : t('wordNone')}</button>`).join('')}</div>
-      ${rings && learnHere() ? `<div class="withtime" style="margin-top:10px"><label class="tick" style="margin:0"><input type="checkbox" id="wl-bell" ${bell.word ? 'checked' : ''}><span>${t('wordRing')}</span></label>${bell.word ? `<input class="field" type="time" data-bell="wordAt" data-id="${recall('device', '')}" id="wl-at" value="${bell.wordAt || '08:00'}" aria-label="${t('timeL')}">` : ''}</div>` : ''}</fieldset></div>`);
+    ${learnHere() === null ? `<fieldset><legend>${t('wordLearn')}</legend>${learnPills()}</fieldset>` : ''}
+    ${now ? `<fieldset><legend>${t('wordBefore')}</legend><div class="opts before">${[1, 2, 3].map(n => addDays(day, -n)).map(k => wordRow(k, l)).join('')}</div><a class="btn" href="#words" data-a="shut" id="wd-all">${icon('week')}${t('wordsAll', {n: all})}</a></fieldset>` : `<div class="row"><button type="button" class="btn go" data-a="shut">${t('done')}</button></div>`}</div>`);
   fitWord();
+}
+const learnPills = () => `<div class="picks">${[...TONGUES, ''].map(x => `<button type="button" class="pill" data-a="learn" data-l="${x}" data-again="1" id="wl-${x || 'none'}" aria-pressed="${learnHere() === x}">${x ? tongue(x) : t('wordNone')}</button>`).join('')}</div>`;
+const wordRow = (k, l) => { const w = wordOn(k); return `<div><button type="button" class="plain" data-a="oneword" data-day="${k}" id="wr-${k}"><time datetime="${k}">${dayName(k, {weekday: 'short'})}<b>${toDate(k).getDate()}</b></time><span><b lang="${l}">${esc(w[l])}</b><small>${esc(wordMeans(w, l))}</small></span></button>${hear(w[l], l)}</div>`; };
+/* What to learn, and when it rings. Asked once at the bottom of the calendar page, after that it is in the menu, with all the words */
+function popLearn() {
+  const bell = myBell(), rings = bellHere(), l = learnHere();
+  pop(`<div class="sheet" id="learn">${sheetHead(t('wordLearn'))}${learnPills()}
+    ${rings && l ? `<div class="withtime"><label class="tick" style="margin:0"><input type="checkbox" id="wl-bell" ${bell.word ? 'checked' : ''}><span>${t('wordRing')}</span></label>${bell.word ? `<input class="field" type="time" data-bell="wordAt" data-id="${recall('device', '')}" id="wl-at" value="${bell.wordAt || '08:00'}" aria-label="${t('timeL')}">` : ''}</div>` : ''}<div class="row"><button type="button" class="btn go" data-a="shut">${t('done')}</button></div></div>`);
+}
+/* ---- All of them so far, month by month ---- */
+function paintWords() {
+  const l = learnHere() || otherTongue(lang), days = wordDays(), find = plain(ui.wfind || ''), kind = ui.wkind || '', fits = k => { const w = wordOn(k); return (!kind || (kind === 'say') === !w.say) && (!find || plain([w.pl, w.de, w.en, ...Object.values(w.say || {})].join(' ')).includes(find)); }, hits = days.filter(fits);
+  $('#wo-lead').textContent = t('wordsLead', {d: dayName(WORDS_FROM, {month: 'long', day: 'numeric', year: 'numeric'})});
+  fill($('#wo-set'), `<button class="btn" data-a="tolearn" id="wo-learn">${icon('words')}<span>${learnHere() ? t('wordsMine', {x: tongueLow(l)}) : t('wordLearn')}</span></button>`);
+  fill($('#wo-kinds'), ['', 'word', 'say'].map(v => `<button class="pill" data-a="wkind" data-v="${v}" id="wo-k-${v || 'all'}" aria-pressed="${kind === v}">${t(v ? v === 'say' ? 'wordsSay' : 'wordsWord' : 'wordsBoth')}</button>`).join(''));
+  const months = new Map(); for (const k of hits) { const m = k.slice(0, 7); if (!months.has(m)) months.set(m, []); months.get(m).push(k); }
+  rows($('#wo-list'), [...months].map(([m, list]) => [m, `<section><h2>${cap(dayName(m + '-01', {month: 'long', year: 'numeric'}))}</h2><div class="opts before">${list.map(k => wordRow(k, l)).join('')}</div></section>`]));
+  $('#wo-none').hidden = hits.length > 0;
 }
 /* The word is as large as the screen allows: the longest part of it has to fit into one line */
 let ruler = null;
@@ -4565,9 +4721,9 @@ function fitWord() {
   h.style.fontSize = `${Math.min(h.classList.contains('long') ? 34 : 52, Math.floor(h.clientWidth / Math.max(...h.textContent.split(/[\s-]/).map(x => ruler.measureText(x).width)) * 99))}px`;
 }
 addEventListener('resize', () => { if (typeof paint === 'function') fitWord(); });      /* not before the last piece of the app is there */
-const againWord = () => { if (!sheet.open || !$('#word')) return; const y = sheet.scrollTop, on = document.activeElement?.id; popWord(); sheet.scrollTop = y; if (on) document.getElementById(on)?.focus({preventScroll: true}); };
+const againWord = () => { if (!sheet.open || !$('#word,#learn')) return; const y = sheet.scrollTop, on = document.activeElement?.id; $('#learn') ? popLearn() : popWord(); sheet.scrollTop = y; if (on) document.getElementById(on)?.focus({preventScroll: true}); };
 const wordActs = {
-  word: popWord,
+  word() { popWord(); }, oneword({day}) { popWord(day); }, tolearn() { popLearn(); }, wkind({v}) { ui.wkind = v; draw(); },
   hear({l, x}) { readAloud(x, l); },
   learn({l, again}) { remember('learn', l); const d = myBell(); if (d?.word) saveBell(recall('device', ''), {word: l}); draw(); if (again) againWord(); else if (l) popWord(); }
 };
@@ -6014,7 +6170,7 @@ const readers = () => { const me = whoAmI(); return me ? theirs().filter(d => vo
 const thisPhone = () => ({...myBell(), who: whoAmI(), lang}), writerHere = () => whoAmI() && voiceOf(thisPhone()) || null, tongueHere = () => writerHere() ? tongueOf(thisPhone()) : lang;
 const tv = (key, fill) => writerHere() && SAY[key + 'I'] ? speaking(tongueHere(), () => t(key + 'I', fill)) : SAY[key] ? t(key, fill) : '';
 /* Is this the phone somebody writes to? Then it keeps quiet about all of this */
-const isReader = () => !!writerHere() || (whoAmI() ? whoAmI() === kindFor() : cheerHere());
+const isReader = () => !!writerHere() || (whoAmI() ? whoAmI() === kindFor() : perhapsTheirs());
 
 /* ---- What goes to that phone, day by day: what is planned, what you have written, and what has already been sent.
    "meant": the words in the language of this phone, if the other one speaks another ---- */
@@ -6564,7 +6720,7 @@ const bellActs = {
       if (answer.state === 'ok' && !await helperReady()) ui.bell = {...ui.bell, state: 'bad', text: t('bellHelper')};
       if (ui.bell.state === 'ok') {
         const sub = await subscribe(), id = myDevice(), old = bells().filter(d => d.id !== id && (d.sub === sub.endpoint || isGone(answer.said[d.id])));
-        await saveBell(id, {remind: true, morning: true, kind: !!cheers() && cheerHere(), ...bellOf(id), device: deviceKind(), sub: sub.endpoint, lang, zone: zoneHere()});
+        await saveBell(id, {remind: true, morning: true, kind: !!cheers() && perhapsTheirs(), ...bellOf(id), device: deviceKind(), sub: sub.endpoint, lang, zone: zoneHere()});
         if (old.length) await change(old.map(d => ['settings/bell-' + d.id, null]));      /* the same phone from before the app was deleted and added again */
         await bellPasses(); planBells(); await store.sync();
       }
@@ -6601,7 +6757,7 @@ function saveBellName(f) {
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-27.1';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-27.2';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
 
@@ -7049,22 +7205,28 @@ const homeActs = {
 /* ============================================================
    A KIND WORD AT THE START
    When the app opens, the blue header can open up and say
-   something nice: one line out of many, and none of them twice
-   until all have been shown.
+   something nice. Every day has a few lines, three at most, and
+   they are the same on all phones: one when the app opens for the
+   first time that day, one the next time, and one more after
+   that. Then it is quiet until tomorrow.
    The lines are not in this file. They are personal, so they are
    kept with your recipes in your own Google Sheet.
+
+   Which line comes up on which day is in "settings/greets", one
+   field for each day: {"2026-12-28": [line, line, line]}. A "-"
+   is a place that somebody has left empty.
 
    What has been decided about them is in "settings/cheer":
      for      whose they are, if the name in the collection is not
               one of yours
-     show     how often one comes up: always, some (a few times a
-              day), day (once a day), or off
-     queue    what comes next: [{k: the line, at: when it was
-              put there}]
+     many     how many a day: 3, 2, 1 or 0. ("show" is what an
+              older version of the app understands)
+     queue    what comes before everything else, the next time:
+              [{k: the line, at: when it was put there}]
      edits    lines in other words: {number of the line: text}
      crossed  the numbers of those that never come up
      own      what you wrote yourselves: {id, text}. With a "day"
-              it is only for that day, with "pot" it is in no hurry
+              it is only for that day
      groups   which groups are on
    What has come up is noted in "settings/greeted", by the phone
    that showed it: [[moment, line], ...]
@@ -7073,7 +7235,10 @@ const cheers = () => data.settings.get('cheers');                            /* 
 const cheerOwn = () => data.settings.get('cheer') || {};                     /* what has been decided about it */
 /* Does this device show them? The phone of the one they are for goes by what is in the sheet, so it can be decided on the other phone, too */
 const theirPhone = () => !!whoAmI() && whoAmI() === kindFor(), forHere = () => theirPhone() || !whoAmI() || !kindFor();
-const cheerHere = () => theirPhone() ? (cheerOwn().show || (recall('cheerhere', true) ? 'always' : 'off')) !== 'off' : recall('cheerhere', forHere() && /iPhone|iPad|iPod/.test(navigator.userAgent));
+const greetMany = () => cheerOwn().many ?? {off: 0, day: 1}[cheerOwn().show] ?? 3;
+const cheerHere = () => greetMany() > 0 && ((theirPhone() && (cheerOwn().many ?? cheerOwn().show) != null) || recall('cheerhere', true));
+/* Is this the phone the kind words are meant for? Without a name nobody knows, but an iPhone is more likely */
+const perhapsTheirs = () => whoAmI() && kindFor() ? theirPhone() : recall('cheerhere', isApple);
 const groupOn = id => cheerOwn().groups?.[id] ?? !!cheers()?.groups?.find(g => g.id === id)?.on;
 
 /* ---- Which lines suit this moment? ---- */
@@ -7096,59 +7261,105 @@ function cheerWords(x, now = new Date(), name = '') {
 }
 
 /* What was crossed out in the list never comes up again, neither as a greeting nor as a notification */
-const lineId = x => hash(x.en || x[0]), crossed = x => !!cheerOwn().crossed?.includes(lineId(x));
+const lineId = x => hash(x.en || x[0] || x.text), crossed = x => !x.id && !!cheerOwn().crossed?.includes(lineId(x));
 /* Every line has a key: "o" and its id for what you wrote yourselves, "l" and its number for the others */
-const lineKey = x => x.id ? 'o' + x.id : 'l' + lineId(x), lineBy = k => k[0] === 'o' ? cheerOwn().own?.find(x => 'o' + x.id === k) : [cheers()?.first, ...(cheers()?.lines || [])].find(x => x && lineKey(x) === k);
+const lineKey = x => x.id ? 'o' + x.id : 'l' + lineId(x);
+let lineIndex = null, indexOf = null;                                       /* all lines of the collection by their number. Looked up often, so it is only made once */
+function lineBy(k) {
+  if (k[0] === 'o') return cheerOwn().own?.find(x => 'o' + x.id === k);
+  if (indexOf !== cheers()) { indexOf = cheers(); lineIndex = new Map([...(indexOf?.lines || []), indexOf?.first].filter(Boolean).map(x => [lineKey(x), x])); }
+  return lineIndex?.get(k);
+}
 /* What was chosen for the next times, without what has come up since */
 const greeted = () => data.settings.get('greeted')?.list || [];
 const queued = () => (cheerOwn().queue || []).filter(q => lineBy(q.k) && !greeted().some(([at, k]) => k === q.k && at > q.at));
 
-/* ---- Drawing the next line, like from a bag: what is out stays out until the bag is empty ---- */
-let cheerKey = '';                                                          /* which one it was */
-function nextCheer(now = new Date(), random = Math.random) {
-  const all = (cheers()?.lines || []).filter(x => !crossed(x)), own = cheerOwn().own || [], done = recall('cheered', {}), today = dateKey(now), keep = more => remember('cheered', {...done, ...more}), say = x => { cheerKey = lineKey(x); return cheerWords(x, now); };
-  const seenOwn = id => [...(done.own || []).filter(i => i !== id && own.some(x => x.id === i)), id], next = forHere() && queued()[0], dated = own.find(x => x.day === today && !done.own?.includes(x.id));
-  if (next) { if (next.k[0] === 'o') keep({own: seenOwn(next.k.slice(1))}); return say(lineBy(next.k)); }      /* chosen for this time */
-  const fresh = dated || own.find(x => !x.day && !x.pot && !done.own?.includes(x.id));                      /* written for today, or just written: that goes first */
-  if (fresh) { keep({own: seenOwn(fresh.id)}); return say(fresh); }
-  if (cheers()?.first && !crossed(cheers().first) && !(+done.hello >= (cheers().v || 1))) { keep({hello: cheers().v || 1}); return say(cheers().first); }      /* new lines introduce themselves again */
-  const special = all.find(x => oneDay(x.when) && suitsNow(x, now));
-  if (special && done.day !== today) { keep({day: today}); return say(special); }
-  const pool = new Map([...all.filter(x => !oneDay(x.when)).map(x => ['l' + hash(x.en), x]), ...own.filter(x => !x.day).map(x => ['o' + x.id, x])]), fits = id => pool.has(id) && suitsNow(pool.get(id), now);
-  const shuffled = () => { const ids = [...pool.keys()].filter(id => id !== done.last); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } return ids; };
-  let bag = done.bag || shuffled(), able = bag.filter(fits);
-  if (!able.length) { bag = shuffled(); able = bag.filter(fits); }
-  if (!able.length) return '';
-  const timely = able.filter(id => pool.get(id).when), id = timely.length && random() < .35 ? timely[0] : able[0];
-  keep({bag: bag.filter(x => x !== id), last: id});
-  return say(pool.get(id));
+/* ---- What comes up on which day ----
+   The days are dealt a week ahead, so whoever writes can read them before they come up, and change them. The first phone that opens the
+   app deals what is still missing. With the same sheet, every phone would deal the same. No line comes back before all have been out */
+const GREET_AHEAD = 7;
+const greetDays = () => data.settings.get('greets') || {}, isDay = k => /^\d{4}-\d\d-\d\d$/.test(k);
+const usable = k => { const x = k !== '-' && lineBy(k); return !!x && !crossed(x) && (!x.group || groupOn(x.group)); };
+const dayLine = (x, day) => x.when === 'easter' ? day === easterOf(+day.slice(0, 4)) : x.when === 'mothers' ? day === mothersDay(+day.slice(0, 4)) : day.endsWith('-' + x.when);      /* is this line made for that day of the year? */
+const hourly = x => ['am', 'pm', 'dish', 'nodish'].includes(x.when);      /* only fits at some hours, or with a dinner planned */
+/* Fills up one day. "list": what is there already */
+function dealDay(day, many, list = [], days = greetDays()) {
+  const out = [...list], seen = new Map(), own = cheerOwn().own || [], lines = (cheers()?.lines || []).filter(x => usable(lineKey(x))), wd = ['sun', 'mon', '', '', '', 'fri', ''][weekday(day)], luck = (what, chance) => hash(`${day} ${what}`) % 100 < chance;
+  for (const [ms, k] of greeted()) seen.set(k, tickedOn(ms));
+  for (const [d, keys] of Object.entries(days)) if (isDay(d) && d !== day) for (const k of keys || []) if (!(seen.get(k) > d)) seen.set(k, d);
+  /* the one that hasn't been out for the longest time. Among equals, the day decides */
+  const first = some => some.map(x => [lineKey(x), x]).filter(([k]) => !out.includes(k)).map(([k]) => [seen.get(k) || '', hash(`${day} ${k}`), k]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1])[0]?.[2];
+  const room = () => out.length < many, put = (k, where = out.length) => { if (k && !out.includes(k) && room()) out.splice(where, 0, k); };
+  if (!list.length) {
+    for (const x of own) if (x.day === day && out.length < 6) out.push('o' + x.id);      /* written for this day: that always comes, even if there are more of them */
+    put(first(lines.filter(x => oneDay(x.when) && dayLine(x, day))));
+    if (!out.length && many > 1 && luck('morning', 40)) put(first(lines.filter(x => x.when === 'am')));
+  }
+  if (wd && luck('week', 50)) put(first(lines.filter(x => x.when === wd)));
+  put(first(own.filter(x => !x.day && !seen.has('o' + x.id))));                  /* something of your own that hasn't been out yet */
+  if (many > 1 && out.length < many - 1 && dishes(day).some(d => data.recipes.has(d.recipe)) && luck('dish', 25)) put(first(lines.filter(x => x.when === 'dish')));
+  const pm = !list.length && many > 2 && room() && luck('evening', 35) && first(lines.filter(x => x.when === 'pm')), any = [...lines.filter(x => !x.when), ...own.filter(x => !x.day)];
+  while (out.length < many - (pm ? 1 : 0)) { const k = first(any); if (!k) break; out.push(k); }
+  if (pm) put(pm); return out;
 }
-/* Is it time for one? Whatever was chosen for the next time doesn't wait */
-function cheerDue(now = Date.now()) {
-  const how = theirPhone() ? cheerOwn().show : '', last = recall('cheeredat', 0); if (forHere() && queued().length) return true;
-  return how === 'some' ? now - last > 4 * 36e5 : how === 'day' ? dateKey(new Date(last)) !== dateKey(new Date(now)) : true;
+/* The days ahead, with everything in place. What can't come up any more, because it was crossed out or the lines are new ones, makes room for others */
+function dealtDays(days = greetDays(), today = todayKey()) {
+  const many = greetMany(), next = {}, hello = cheers()?.first, v = cheers()?.v || 1, old = addDays(today, -150);
+  for (const [k, x] of Object.entries(days)) if (!isDay(k) || k >= old) next[k] = x;
+  if (!many || !(cheers()?.lines?.length || cheerOwn().own?.length)) return next;
+  for (let n = 0; n < GREET_AHEAD; n++) {
+    const day = addDays(today, n), list = (next[day] || []).filter(k => k === '-' || usable(k));
+    if (cheers()?.mine && hello && usable(lineKey(hello)) && !(next.hello >= v)) { next.hello = v; if (!list.includes(lineKey(hello))) { list.unshift(lineKey(hello)); if (list.length > many) list.pop(); } }      /* new lines introduce themselves */
+    next[day] = list.length < many ? dealDay(day, many, list, next) : list;
+  }
+  return next;
+}
+/* Without news from the sheet, only if there is nothing for today: the other phone may have dealt already */
+function dealGreets() { if (!store.ready || (store.google && !store.heard && greetsToday().length)) return; const next = dealtDays(); if (steady(next) !== steady(greetDays())) store.save('settings/greets', next); }
+
+/* What comes up on one day, the way it looks from here: what the other phone has shown already, then what was put first, then the rest.
+   {k: the line, at: when it was shown, next: it was put first} */
+const shownThere = () => greeted().filter(([ms, k]) => tickedOn(ms) === todayKey() && lineBy(k));
+function greetList(day) {
+  const now = day === todayKey(), seen = now ? shownThere() : [], queue = now ? queued().filter(q => !seen.some(([, k]) => k === q.k)) : [], plan = (greetDays()[day] || []).filter(k => k === '-' || usable(k));
+  const rest = plan.filter(k => k === '-' || (!seen.some(s => s[1] === k) && !queue.some(q => q.k === k)));
+  return [...seen.map(([at, k]) => ({k, at})), ...queue.map(q => ({k: q.k, next: true})), ...(now ? rest.slice(0, Math.max(0, greetMany() - seen.length - queue.length)) : rest).map(k => ({k}))];
+}
+/* What was chosen for the next time, for this phone. On the phone they are for, the sheet knows what has come up. Has nobody said whose phone is
+   whose, each phone remembers that for itself */
+const queueHere = () => forHere() ? queued().filter(q => theirPhone() || !(recall('queuehere', {})[q.k] > q.at)) : [];
+/* The next one for this phone. Each phone counts for itself */
+const shownHere = () => { const g = recall('greets', {}); return g.day === todayKey() ? g.shown : []; };
+function nextGreet(now = new Date()) {
+  const shown = shownHere(), next = queueHere()[0]; if (next) return next.k;
+  const seen = theirPhone() ? [...new Set([...shown, ...shownThere().map(([, k]) => k)])] : shown; if (seen.length >= Math.max(greetMany(), (cheerOwn().own || []).filter(x => x.day === dateKey(now)).length)) return '';
+  return (greetDays()[dateKey(now)] || []).find(k => usable(k) && !seen.includes(k) && (!hourly(lineBy(k)) || suitsNow(lineBy(k), now))) || '';
 }
 
 /* ---- Showing it. The rest of the app can be used meanwhile, and a tap sends it away ---- */
 let cheerTimer, cheerWait, cheered = false, openedAt = Date.now(), leftAt = 0;
 function greet() {                                                           /* the next line, and a note that it has come up */
-  cheerKey = ''; const words = speaking(tongueHere(), () => nextCheer()); if (!words) return;
-  cheer(words); remember('cheeredat', Date.now()); if (theirPhone() && cheerKey) store.save('settings/greeted', {list: [...greeted().slice(-11), [Date.now(), cheerKey]]});
+  const k = nextGreet(), x = k && lineBy(k), words = x && speaking(tongueHere(), () => cheerWords(x)); if (!words) return;
+  remember('greets', {day: todayKey(), shown: [...shownHere(), k]}); if (theirPhone()) store.save('settings/greeted', {list: [...greeted().slice(-59), [Date.now(), k]]}); else if (queued().some(q => q.k === k)) remember('queuehere', {...recall('queuehere', {}), [k]: Date.now()});
+  cheer(words, greetTop());
 }
+const greetsToday = () => (greetDays()[todayKey()] || []).filter(usable);
+/* On your own phone, it says whose line it is */
+const greetTop = () => { const p = !forHere() && personOf(kindFor()); return p ? {from: t('adminT', {x: p.name})} : null; };
 function cheer(words, letter = null) {      /* "letter": what the other one wrote. Then it also says from whom, and has a heart to tap */
   if (!words) return;
-  const box = $('#cheer'); box.querySelector('p').textContent = words; $('#cheer-from').textContent = letter?.from || ''; $('#cheer-like').innerHTML = letter ? likeButton(letter.target, 'btn white') : ''; box.classList.toggle('long', words.length > 95); box.hidden = false;
+  const box = $('#cheer'); box.querySelector('p').textContent = words; $('#cheer-from').textContent = letter?.from || ''; $('#cheer-like').innerHTML = letter?.target ? likeButton(letter.target, 'btn white') : ''; box.classList.toggle('long', words.length > 95); box.hidden = false;
   box.getBoundingClientRect(); box.classList.add('open');                    /* asking for its size first makes it slide instead of jump */
-  clearTimeout(cheerTimer); cheerTimer = setTimeout(hushCheer, letter ? 20000 : 3500 + words.length * 65);
+  clearTimeout(cheerTimer); cheerTimer = setTimeout(hushCheer, letter?.target ? 20000 : 3500 + words.length * 65);
 }
 function hushCheer() { const box = $('#cheer'); clearTimeout(cheerTimer); box.classList.remove('open'); cheerTimer = setTimeout(() => { box.hidden = true; }, 600); }
 /* Once per visit, as soon as the lines are there. Not long after you started. It waits a moment for the latest news from the sheet, because
    the other phone may have chosen something for this time. If that arrives a little later, it comes up all the same */
 function cheerSoon() {
-  const open = Date.now() - openedAt, next = forHere() && !!queued().length; if (!store.ready || !cheerHere() || sheet.open || document.hidden || whoWaits() || !(cheers() || cheerOwn().own?.length)) return;
+  const open = Date.now() - openedAt, next = !!queueHere().length; if (!store.ready || !cheerHere() || sheet.open || document.hidden || whoWaits() || !(cheers() || cheerOwn().own?.length)) return;
   if (cheered ? cheered !== true || !next || open > 3e4 || isField(document.activeElement) || (slate.on && (slate.tool || slate.act)) : open > 2e4) return;
   if (!next && store.google && !((store.heard || 0) >= openedAt) && open < 2500) { clearTimeout(cheerWait); cheerWait = setTimeout(cheerSoon, 2550 - open); return; }
-  if (!cheered && !cheerDue()) return void (cheered = true); cheered = next ? 'next' : true; greet();
+  cheered = next ? 'next' : true; dealGreets(); greet();
 }
 /* Coming back after a while counts as opening the app */
 document.addEventListener('visibilitychange', () => {
@@ -7176,7 +7387,7 @@ function popCheers() {
 }
 /* ---- All of them, to read and to cross out. Only for the one who writes: on the phone they are meant for, there is no such list.
    They are shown the way they arrive, and below that what they mean, if this phone speaks another language ---- */
-const poolLines = () => cheers()?.mine && !isReader() ? [cheers().first, ...cheers().lines].filter(x => x && (!x.group || groupOn(x.group))) : [], poolCount = () => poolLines().filter(x => !crossed(x)).length;
+const poolLines = () => cheers()?.lines && !isReader() ? [cheers().first, ...cheers().lines].filter(x => x && (!x.group || groupOn(x.group))) : [], poolCount = () => poolLines().filter(x => !crossed(x)).length;
 function poolBox() {
   const all = poolLines(), d = readers()[0], tongue = d ? tongueOf(d) : lang, any = recipes()[0]; if (!all.length) return '';
   const say = (x, l) => speaking(l, () => esc(cheerWords((x[l] || x.en).replaceAll('{dish}', any ? view(any).title : '…'))));
@@ -7185,17 +7396,18 @@ function poolBox() {
 }
 const watchPool = () => $('#ch-pool')?.addEventListener('toggle', e => { ui.pool = e.target.open; });
 function drawPool() { const el = $('#ch-pool'), on = document.activeElement?.id; if (!el) return; el.outerHTML = poolBox(); watchPool(); if (on) document.getElementById(on)?.focus({preventScroll: true}); }
+const howMany = n => ({many: n, show: ['off', 'day', 'some', 'some'][n]});      /* and the same for a phone that still has the version before */
 const saveCheer = more => change([['settings/cheer', {...cheerOwn(), ...more}]]);
-function tickCheer(el) { if (el.dataset.cheer === 'here') { if (theirPhone()) saveCheer({show: el.checked ? 'always' : 'off'}); else remember('cheerhere', el.checked); } else { saveCheer({groups: {...cheerOwn().groups, [el.value]: el.checked}}); drawPool(); } }
+function tickCheer(el) { if (el.dataset.cheer === 'here') { if (theirPhone()) saveCheer(howMany(el.checked ? 3 : 0)); else remember('cheerhere', el.checked); } else { saveCheer({groups: {...cheerOwn().groups, [el.value]: el.checked}}); drawPool(); } }
 function writeCheer() {
   const el = $('#ch-text'), text = el.value.trim(); if (!text) return el.focus();
-  saveCheer({own: [{id: newId(), text, added: Date.now()}, ...(cheerOwn().own || [])]}); popCheers(); $('#ch-text').focus();
+  const id = newId(); saveCheer({own: [{id, text, added: Date.now()}, ...(cheerOwn().own || [])], queue: queueFirst('o' + id)}); if (!theirPhone()) remember('queuehere', {...recall('queuehere', {}), ['o' + id]: Date.now() + 1}); popCheers(); $('#ch-text').focus();      /* whoever wrote it knows it already */
 }
 const cheerActs = {
   cheers() { ui.pool = false; popCheers(); }, hushcheer: hushCheer,
   pool() { if (canAdmin()) { shut(); ui.adpool = true; go('admin'); return void requestAnimationFrame(() => requestAnimationFrame(() => $('#ad-linesT').scrollIntoView({block: 'start'}))); } ui.pool = true; popCheers(); $('#ch-pool')?.scrollIntoView({block: 'start'}); },
   cross({id}) { const now = cheerOwn().crossed || []; saveCheer({crossed: now.includes(+id) ? now.filter(x => x !== +id) : [...now, +id]}); drawPool(); },
-  cheernow() { shut(); greet(); },
+  cheernow() { shut(); const list = greetsToday(), k = nextGreet() || list[Math.floor(Math.random() * list.length)]; if (k) cheer(speaking(tongueHere(), () => cheerWords(lineBy(k))), greetTop()); },      /* just to look at, it doesn't count */
   uncheer({id}) { saveCheer({own: cheerOwn().own.filter(x => x.id !== id)}); popCheers(); }
 };
 </script>
@@ -7204,45 +7416,70 @@ const cheerActs = {
    THE PAGE FOR THE OTHER ONE
    Everything the app says to the other person, in one place, on
    the phone of the one who says it: what comes up when the app
-   opens over there, which notifications go out and when, and all
-   the lines, to change, to cross out, or to have next.
+   opens over there, for every day of the coming week, which
+   notifications go out and when, and all the lines, to change, to
+   cross out, or to have next.
    The phone it is about has no such page: that would give it away.
    Where all of it is kept: see the top of "A kind word at the
    start" and "Notifications".
    ============================================================ */
-const SHOWS = ['always', 'some', 'day', 'off'];
 /* Who is it about? The one the kind words are for. If that is nobody's name, the only other one. Never the one who is holding the phone */
 const adminFor = () => { const me = whoAmI(), who = kindFor(), others = crew().filter(p => p.id !== me); return !me ? null : who ? (who !== me && personOf(who)) || null : others.length === 1 ? others[0] : null; };
 const canAdmin = () => !!store.google && !!adminFor();
 /* The phones of that person. None that rings yet? Then something that stands in for one, so the language and the name are clear */
 const adPhones = () => { const p = adminFor(); return p ? bells().filter(d => d.sub && d.who === p.id) : []; };
 const adPhone = () => adPhones()[0] || {id: '', who: adminFor()?.id, voice: whoAmI(), lang, zone: ''};
-const saveAdmin = (more, text) => change([['settings/cheer', {...cheerOwn(), ...(!kindFor() && adminFor() && {for: adminFor().id}), ...more}]], text);
+/* "days": what comes up on which day, if that has changed, too */
+const saveAdmin = (more, text, days) => change([['settings/cheer', {...cheerOwn(), ...(!kindFor() && adminFor() && {for: adminFor().id}), ...more}], ...(days ? [['settings/greets', days]] : [])], text);
 
 /* ---- A line the way it arrives, and what it means, if the other phone speaks another language ---- */
 const sampleDish = () => { const r = recipes()[0]; return r ? view(r).title : '…'; };
 const lineSays = (x, l) => speaking(l, () => cheerWords(lineWords(x).replaceAll('{dish}', sampleDish())));
 const lineOwn = x => !!x.id || !!cheerOwn().edits?.[lineId(x)], lineMeans = (x, l) => l === lang || lineOwn(x) ? '' : speaking(lang, () => cheerWords(lineWords(x).replaceAll('{dish}', sampleDish())));
 /* Those that fit any time, for the dice */
-const anyTime = () => poolLines().filter(x => !x.when && !crossed(x));
+const anyTime = () => [...poolLines().filter(x => !x.when && !crossed(x)), ...(cheerOwn().own || []).filter(x => !x.day)];
 /* Something new comes first, and what was next comes after that */
 const queueFirst = (k, rest = queued()) => [{k, at: Date.now()}, ...rest.filter(q => q.k !== k)].slice(0, 12);
+
+/* ---- Changing what is dealt. Every one of these gives back the days ahead, changed ---- */
+const daysAhead = edit => { const next = {...dealtDays()}; for (const k of Object.keys(next)) if (isDay(k) && k >= todayKey()) next[k] = edit([...next[k]], k); return next; };
+/* Another line in this place: one that isn't planned already, and hasn't been out for long */
+function otherLine(k) {
+  const taken = new Set([k, ...Object.entries(dealtDays()).flatMap(([d, list]) => isDay(d) && d >= addDays(todayKey(), -20) ? list : []), ...queued().map(q => q.k), ...greeted().slice(-20).map(([, k]) => k)]), all = anyTime().map(lineKey), fresh = all.filter(x => !taken.has(x)), list = fresh.length ? fresh : all.filter(x => x !== k);
+  return list[Math.floor(Math.random() * list.length)] || '-';
+}
+/* Fewer a day: the last ones go. What was written for that day stays */
+const fewer = (list, day, n) => { const own = list.filter(k => k[0] === 'o' && lineBy(k)?.day === day); return n ? list.filter((k, i) => own.includes(k) || i < n).slice(0, Math.max(n, own.length)) : []; };
+/* A line gets a place of its own: next, or on a certain day. Wherever it was before, others move up */
+function placed(k, when, day) {
+  const today = todayKey(), next = when === 'next' || (when === 'day' && day === today), days = daysAhead((list, d) => when === 'day' && d === day && !next ? [k, ...list.filter(x => x !== k)].slice(0, Math.max(greetMany(), 1)) : list.filter(x => x !== k));
+  return {queue: next ? queueFirst(k) : queued().filter(q => q.k !== k), days};
+}
 
 /* ====== ON SCREEN ====== */
 function paintAdmin() {
   const p = adminFor(); if (!canAdmin()) { if (store.ready) go('tasks', true); return; }
-  const l = tongueOf(adPhone()), x = p.name, show = cheerOwn().show || 'always', list = queued(), next = list[0] && lineBy(list[0].k), today = todayKey(), own = cheerOwn().own || [], dated = own.filter(o => o.day >= today).sort((a, b) => a.day < b.day ? -1 : 1);
+  const l = tongueOf(adPhone()), x = p.name, today = todayKey(), own = cheerOwn().own || [];
   $('#ad-title').textContent = t('adminT', {x}); $('#ad-lead').textContent = t('adLead', {x});
-  /* 1. When the app opens over there */
+  /* 1. When the app opens over there: the lines of one day, and the days to choose from */
+  dealGreets();
   const both = o => `<span lang="${l}">${esc(lineSays(o, l))}${lineMeans(o, l) ? `<small lang="${lang}">${esc(lineMeans(o, l))}</small>` : ''}`, row = (o, more, end = '') => `<div><button type="button" class="plain" data-a="adline" data-k="${lineKey(o)}" id="al-${lineKey(o)}${end}">${both(o)}${more ? `<small class="fate">${more}</small>` : ''}</span></button>`;
-  const seen = greeted().slice(-3).reverse().map(([at, k]) => [at, lineBy(k)]).filter(([, o]) => o);
-  fill($('#ad-start'), `<h2>${esc(t('adStart', {x}))}</h2><div class="picks" role="group" aria-label="${esc(t('adStart', {x}))}">${SHOWS.map(v => `<button type="button" class="pill" data-a="adshow" data-v="${v}" id="ad-show-${v}" aria-pressed="${show === v}">${t('show_' + v)}</button>`).join('')}</div>
-    ${show === 'off' ? '' : `<div class="hello"><small>${t('adNext')}</small>${next ? `<p lang="${l}">${esc(lineSays(next, l))}</p>${lineMeans(next, l) ? `<p class="dim" lang="${lang}">${esc(lineMeans(next, l))}</p>` : ''}` : `<p class="chance">${t('adChance')}</p>`}
-      <div class="row">${anyTime().length > 1 ? `<button type="button" class="btn white" data-a="addeal" id="ad-deal">${icon('dice')}${t(next ? 'another' : 'adPick')}</button>` : ''}${next ? `<button type="button" class="btn clear" data-a="adline" data-k="${list[0].k}" id="ad-change">${icon('edit')}${t('slEdit')}</button><button type="button" class="btn clear" data-a="adfree" id="ad-free">${t('adFree')}</button>` : ''}</div></div>
-    <div class="row"><button type="button" class="btn go" data-a="adline" data-k="" id="ad-new">${icon('plus')}${t('cheerWrite')}</button><button type="button" class="btn text" data-a="adlook">${t('adLook')}</button></div>
-    ${list.length > 1 ? `<h3>${t('adThen')}</h3><div class="opts">${list.slice(1).map(q => `${row(lineBy(q.k), '', '-q')}<button type="button" class="icon" data-a="adout" data-k="${q.k}" id="ao-${q.k}" aria-label="${esc(t('takeOut', {t: lineSays(lineBy(q.k), l)}))}">${icon('x')}</button></div>`).join('')}</div>` : ''}`}
-    ${dated.length ? `<h3>${t('adDays')}</h3><div class="opts">${dated.map(o => `${row(o, esc(cap(whichDay(o.day))))}<button type="button" class="icon" data-a="addrop" data-id="${o.id}" id="ax-${o.id}" aria-label="${t('delete')}">${icon('bin')}</button></div>`).join('')}</div>` : ''}
-    ${seen.length ? `<h3>${t('adSeen')}</h3><ul class="seen">${seen.map(([at, o]) => `<li>${icon('check')}<span lang="${l}">${esc(lineSays(o, l))}<small lang="${lang}">${esc(cap(whichDay(dateKey(new Date(at)))))}</small></span></li>`).join('')}</ul>` : ''}`);
+  const many = greetMany(), week = nextDays(GREET_AHEAD), day = week.includes(ui.adday) ? ui.adday : today, places = many ? greetList(day) : [], told = greeted().filter(([, k]) => lineBy(k)).slice(-60).reverse(), later = own.filter(o => o.day > week.at(-1)).sort((a, b) => a.day < b.day ? -1 : 1);
+  const dayPill = (k, n) => `<button type="button" class="pill" data-a="adday" data-day="${k}" id="ad-d-${n}" aria-pressed="${k === day}">${n === 0 ? cap(t('today')) : n === 1 ? t('tomorrowCap') : `${t('days7').split(',')[(weekday(k) + 6) % 7]} ${toDate(k).getDate()}`}</button>`;
+  const place = (e, i) => {
+    if (e.k === '-') return `<li class="empty"><i>${i + 1}</i><span>${t('adEmpty')}</span><button type="button" class="icon" data-a="addeal" data-day="${day}" data-n="${i}" id="ap-deal-${i}" aria-label="${t('adPick')}" title="${t('adPick')}">${icon('dice')}</button></li>`;
+    const o = lineBy(e.k), fate = e.at ? t('adSeenAt', {t: clockText(timeAt({zone: ''}, e.at))}) : [e.next && t('adNextUp'), o.id && t('adOwn'), !o.id && lineOwn(o) && t('noteOwn'), o.when === 'am' && t('adMorning'), o.when === 'pm' && t('adEvening')].filter(Boolean).join(' · ');
+    return `<li class="${e.at ? 'was' : ''}"><i>${e.at ? icon('check') : i + 1}</i><button type="button" class="plain" ${e.at ? `data-a="adline"` : `data-a="adplace" data-day="${day}"`} data-k="${e.k}" id="ap-${i}">${both(o)}${fate ? `<small class="fate">${fate}</small>` : ''}</span></button>${e.at ? '' : `<button type="button" class="icon" data-a="addeal" data-day="${day}" data-k="${e.k}" id="ap-deal-${i}" aria-label="${t('another')}" title="${t('another')}">${icon('dice')}</button>`}</li>`;
+  };
+  fill($('#ad-start'), `<h2>${esc(t('adStart', {x}))}</h2><p class="dim">${esc(t(cheerHere() || !many ? 'adStartX' : 'adStartX1', {x}))}</p>
+    <div class="picks" role="group" aria-label="${esc(t('adStart', {x}))}">${[3, 2, 1, 0].map(v => `<button type="button" class="pill" data-a="adshow" data-v="${v}" id="ad-show-${v}" aria-pressed="${many === v}">${t(v ? 'adMany' : 'show_off', {n: v})}</button>`).join('')}</div>
+    ${!many ? '' : `<div class="hello"><div class="days7" role="group" aria-label="${t('adWhichDay')}">${week.map(dayPill).join('')}</div>${places.length ? `<ol>${places.map(place).join('')}</ol>` : `<p class="chance">${t('adNoLines')}</p>`}
+      <div class="row"><button type="button" class="btn white" data-a="adwrite" data-day="${day}" id="ad-new">${icon('plus')}${t('cheerWrite')}</button>${places.some(e => e.k !== '-') ? `<button type="button" class="btn clear" data-a="adlook" data-day="${day}" id="ad-look">${t('adLook')}</button>` : ''}</div></div>`}
+    <label class="tick" ${many ? '' : 'hidden'}><input type="checkbox" data-cheer="here" id="ad-here" ${cheerHere() ? 'checked' : ''}><span>${t('adHere')}</span></label>
+    ${cheers()?.lines && !cheers().mine ? `<p class="hintbox">${t('adOld')}</p>` : ''}
+    ${later.length ? `<h3>${t('adDays')}</h3><div class="opts">${later.map(o => `${row(o, esc(cap(whichDay(o.day))))}<button type="button" class="icon" data-a="addrop" data-id="${o.id}" id="ax-${o.id}" aria-label="${t('delete')}">${icon('bin')}</button></div>`).join('')}</div>` : ''}
+    ${told.length ? `<button type="button" class="btn text" data-a="adtold" id="ad-told" aria-expanded="${!!ui.adtold}">${esc(t('adSeen', {n: told.length}))}<i class="turn">${icon('below')}</i></button>${ui.adtold ? `<ul class="seen">${told.map(([at, k]) => { const o = lineBy(k); return `<li>${icon('check')}<span lang="${l}">${esc(lineSays(o, l))}${lineMeans(o, l) ? `<small lang="${lang}">${esc(lineMeans(o, l))}</small>` : ''}<small lang="${lang}">${esc(`${cap(whichDay(dateKey(new Date(at))))}, ${clockText(timeAt({zone: ''}, at))}`)}</small></span></li>`; }).join('')}</ul>` : ''}` : ''}`);
+  const strip = $('#ad-start .days7'), on = strip?.querySelector('[aria-pressed=true]'); if (on) strip.scrollLeft = Math.max(0, on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);      /* the chosen day stays in sight */
   /* 2. What rings */
   const phones = adPhones(), box = $('#ad-bells'), busy = box.contains(document.activeElement) && document.activeElement.type === 'time';      /* somebody is just typing a time? Then this part waits until they are done */
   if (!busy) fill(box, `<h2>${t('bellT')}</h2>${phones.length ? phones.map(d => {
@@ -7258,52 +7495,65 @@ function paintAdmin() {
   fill($('#ad-linesT'), `<h2>${t('adLines')}</h2><p class="dim">${t('adLinesX')}</p>${groups.map(g => `<label class="tick"><input type="checkbox" data-cheer="group" value="${g.id}" id="ag-${g.id}" ${groupOn(g.id) ? 'checked' : ''}><span>${esc(g.title[lang] || g.title.en)}</span></label>`).join('')}
     ${loose.length ? `<div class="opts">${loose.map(o => `${row(o, o.day ? esc(cap(whichDay(o.day))) : t('adOwn'))}<button type="button" class="icon" data-a="addrop" data-id="${o.id}" id="ax-${o.id}" aria-label="${t('delete')}">${icon('bin')}</button></div>`).join('')}</div>` : ''}
     ${pool.length ? `<button type="button" class="btn" data-a="adpool" id="ad-pool" aria-expanded="${open}">${esc(t('poolT', {n: poolCount()}))}<i class="turn">${icon('below')}</i></button>` : ''}`);
-  fill($('#ad-lines'), `${pool.length && open ? `<div class="opts">${hits.map(o => { const off = crossed(o), name = t(off ? 'uncross' : 'cross'); return `${row(o, off ? t('adOff') : lineOwn(o) ? t('noteOwn') : '').replace('<div>', `<div class="${off ? 'off' : ''}">`)}<button type="button" class="icon" data-a="cross" data-id="${lineId(o)}" id="ac-${lineId(o)}" aria-label="${name}" title="${name}">${icon(off ? 'again' : 'x')}</button></div>`; }).join('')}</div>${hits.length ? '' : `<p class="dim">${t('adNone')}</p>`}` : ''}
-    <label class="tick"><input type="checkbox" data-cheer="here" id="ad-here" ${cheerHere() ? 'checked' : ''}><span>${t('adHere')}</span></label>`);
+  fill($('#ad-lines'), `${pool.length && open ? `<div class="opts">${hits.map(o => { const off = crossed(o), name = t(off ? 'uncross' : 'cross'); return `${row(o, off ? t('adOff') : lineOwn(o) ? t('noteOwn') : '').replace('<div>', `<div class="${off ? 'off' : ''}">`)}<button type="button" class="icon" data-a="cross" data-id="${lineId(o)}" id="ac-${lineId(o)}" aria-label="${name}" title="${name}">${icon(off ? 'again' : 'x')}</button></div>`; }).join('')}</div>${hits.length ? '' : `<p class="dim">${t('adNone')}</p>`}` : ''}`);
 }
 
 /* ---- One line: change it, or write a new one. What fills itself in, tonight's dinner, stands in square brackets ---- */
 const dishMark = () => `[${t('adDish')}]`, unMark = s => s.replace(new RegExp(`\\[(?:${SAY.adDish.join('|')})\\]`, 'gi'), '{dish}');
 const lineRaw = (x, l) => speaking(l, () => lineWords(x).replaceAll('{name}', cheerName()).replaceAll('{dish}', dishMark()));
-function popLine(k = '') {
+function popLine(k = '', from = '') {                       /* "from": the day it was tapped on */
   const x = k && lineBy(k); if (k && !x) return shut();
-  const l = tongueOf(adPhone()), own = !k || !!x.id, edited = k && !own && !!cheerOwn().edits?.[lineId(x)], fresh = !ui.line || ui.line.k !== k || !ui.line.typed;
-  if (fresh) ui.line = {k, text: k ? lineRaw(x, l) : '', meant: k ? lineMeans(x, l) : '', when: !k ? 'next' : x.day ? 'day' : queued().some(q => q.k === k) ? 'next' : '', day: x?.day || addDays(todayKey(), 1)};
+  const l = tongueOf(adPhone()), today = todayKey(), own = !k || !!x.id, edited = k && !own && !!cheerOwn().edits?.[lineId(x)], fresh = !ui.line || ui.line.k !== k || ui.line.from !== from || !ui.line.typed;
+  if (fresh) {
+    const when = !k ? (from > today ? 'day' : 'next') : queued().some(q => q.k === k) ? 'next' : from || x.day ? 'day' : '', day = from || x?.day || addDays(today, 1);
+    ui.line = {k, from, text: k ? lineRaw(x, l) : '', meant: k ? lineMeans(x, l) : '', when, day, was: k ? when + day : ''};
+  }
   const m = ui.line, pill = v => `<button type="button" class="pill" data-a="adwhen" data-v="${v}" id="ln-w-${v || 'any'}" aria-pressed="${m.when === v}">${t('adWhen_' + (v || 'any'))}</button>`; m.words0 = k ? lineRaw(x, l) : '';
+  const out = k && from ? `<button type="button" class="btn" data-a="adout" data-k="${k}" data-day="${from}">${t('adOut')}</button>` : '';
   pop(`<form class="sheet" id="lineform" autocomplete="off">${sheetHead(t(k ? 'adEdit' : 'cheerWrite'), l === lang ? '' : t('adTongue', {l: tongue(l), x: adminFor()?.name || ''}))}
     ${own ? moodBar() : ''}<div><textarea class="field" id="ln-text" rows="3" maxlength="220" lang="${l}" placeholder="${esc(k ? '' : t('cheerPh'))}" aria-label="${t('noteYours')}">${esc(m.text)}</textarea><div class="under">${underWords(m)}</div>${/\{dish\}/.test(k ? lineWords(x) : '') ? `<p class="dim">${esc(t('adDishX', {x: speaking(l, dishMark)}))}</p>` : ''}</div>
-    <fieldset><legend>${t('taskWhen')}</legend><div class="picks">${pill('next')}${own ? pill('day') : ''}${pill('')}</div>${m.when === 'day' ? `<input class="field" type="date" id="ln-day" min="${todayKey()}" value="${m.day}" aria-label="${t('taskWhen')}">` : ''}</fieldset>
-    <div class="row stick"><button class="btn go">${t('save')}</button>${!k ? '' : own ? `<button type="button" class="btn" data-a="addrop" data-id="${x.id}">${icon('bin')}${t('delete')}</button>` : `<button type="button" class="btn" data-a="adcross" data-id="${lineId(x)}">${t(crossed(x) ? 'uncross' : 'cross')}</button>`}</div>
+    <fieldset><legend>${t('taskWhen')}</legend><div class="picks">${pill('next')}${pill('day')}${pill('')}</div>${m.when === 'day' ? `<input class="field" type="date" id="ln-day" min="${today}" ${own ? '' : `max="${addDays(today, GREET_AHEAD - 1)}"`} value="${m.day}" aria-label="${t('taskWhen')}">` : ''}</fieldset>
+    <div class="row stick"><button class="btn go">${t('save')}</button>${out}${!k ? '' : own ? `<button type="button" class="btn" data-a="addrop" data-id="${x.id}">${icon('bin')}${t('delete')}</button>` : `<button type="button" class="btn" data-a="adcross" data-id="${lineId(x)}">${t(crossed(x) ? 'uncross' : 'adNever')}</button>`}</div>
     ${edited ? `<div class="row links"><button type="button" class="link" data-a="adback">${t('noteBack')}</button></div>` : ''}</form>`);
   growWords();
 }
 const keepLine = () => { if (!$('#lineform') || !ui.line) return; ui.line.text = $('#ln-text').value; if ($('#ln-day')) ui.line.day = $('#ln-day').value; };
-const againLine = () => { const y = sheet.scrollTop, on = document.activeElement?.id, typed = ui.line.typed; ui.line.typed = true; popLine(ui.line.k); ui.line.typed = typed; sheet.scrollTop = y; if (on) document.getElementById(on)?.focus({preventScroll: true}); };
+const againLine = () => { const y = sheet.scrollTop, on = document.activeElement?.id, typed = ui.line.typed; ui.line.typed = true; popLine(ui.line.k, ui.line.from); ui.line.typed = typed; sheet.scrollTop = y; if (on) document.getElementById(on)?.focus({preventScroll: true}); };
 function saveLine() {
-  keepLine(); const m = ui.line, {k} = m, text = unMark(m.text.trim()), own = cheerOwn().own || [], now = Date.now(), more = {}; let key = k; if (!text) return $('#ln-text').focus();
-  if (m.when === 'day' && !(m.day >= todayKey())) return $('#ln-day').focus();
-  const when = m.when === 'day' ? {day: m.day} : m.when ? {} : {pot: true};
-  if (!k) { const id = newId(); key = 'o' + id; more.own = [{id, text, added: now, ...when}, ...own]; }
-  else if (k[0] === 'o') more.own = own.map(o => 'o' + o.id === k ? {id: o.id, text, added: o.added, ...when} : o);
+  keepLine(); const m = ui.line, {k} = m, text = unMark(m.text.trim()), own = cheerOwn().own || [], more = {}; let key = k, days = null; if (!text) return $('#ln-text').focus();
+  if (m.when === 'day' && !(m.day >= todayKey() && $('#ln-day').validity.valid)) return $('#ln-day').focus();
+  const moved = m.when + (m.when === 'day' ? m.day : '') !== (m.was.startsWith('day') ? m.was : m.was.replace(/\d{4}-.*/, '')), when = m.when === 'day' ? {day: m.day} : m.when ? {} : {pot: true};
+  if (!k) { const id = newId(); key = 'o' + id; more.own = [{id, text, added: Date.now(), ...when}, ...own]; }
+  else if (k[0] === 'o') more.own = own.map(o => 'o' + o.id !== k ? o : moved ? {id: o.id, text, added: o.added, ...when} : {...o, text});
   else if (text !== unMark(m.words0)) { const x = lineBy(k), edits = {...cheerOwn().edits}, was = speaking(tongueOf(adPhone()), () => unMark((x[lang] || x.en).replaceAll('{name}', cheerName()).replaceAll('{dish}', dishMark()))); if (text === was) delete edits[lineId(x)]; else edits[lineId(x)] = text; more.edits = edits; }
-  if (m.when === 'next') { more.queue = queueFirst(key); if (key[0] === 'l') more.crossed = (cheerOwn().crossed || []).filter(n => 'l' + n !== key); } else more.queue = queued().filter(q => q.k !== key);
-  saidLine(text); ui.line = null; shut(); saveAdmin(more, t(m.when === 'next' ? 'adNextOk' : 'noteSaved', {x: adminFor()?.name || ''}));
+  if (moved) { const to = placed(key, m.when, m.day); more.queue = to.queue; days = to.days; if (m.when && key[0] === 'l') more.crossed = (cheerOwn().crossed || []).filter(n => 'l' + n !== key); }      /* a line you want to be seen is no longer crossed out */
+  if (m.when === 'day') ui.adday = m.day;
+  saidLine(text); ui.line = null; shut(); saveAdmin(more, t(m.when === 'next' && moved ? 'adNextOk' : 'noteSaved', {x: adminFor()?.name || ''}), days);
 }
 document.addEventListener('focusout', e => { if (route === 'admin' && e.target.type === 'time') draw(); });
 const adminActs = {
   adpool() { ui.adpool = !ui.adpool; ui.adfind = $('#ad-find').value = ''; draw(); },
-  adshow({v}) { saveAdmin({show: v}); },
-  addeal() {
-    const all = anyTime(), late = new Set([...greeted().slice(-8).map(([, k]) => k), ...queued().map(q => q.k)]), some = all.filter(x => !late.has(lineKey(x))), list = some.length ? some : all, x = list[Math.floor(Math.random() * list.length)];
-    if (x) saveAdmin({queue: queueFirst(lineKey(x), queued().slice(1))});
+  adshow({v}) { saveAdmin(howMany(+v), '', daysAhead((list, day) => fewer(list, day, +v))); },
+  adday({day}) { ui.adday = day; draw(); }, adtold() { ui.adtold = !ui.adtold; draw(); },
+  /* The dice: another line in this place. An empty place gets one, too */
+  addeal({day, k, n}) {
+    const other = otherLine(k || '-'); if (queued().some(q => q.k === k)) return saveAdmin({queue: queued().map(q => q.k === k ? {k: other, at: Date.now()} : q)});
+    let nth = greetList(day).slice(0, +n || 0).filter(e => e.k === '-').length;
+    saveAdmin({}, '', daysAhead((list, d) => d !== day ? list : list.map(x => k ? (x === k ? other : x) : x === '-' && !nth-- ? other : x)));
   },
-  adfree() { saveAdmin({queue: queued().slice(1)}); }, adout({k}) { saveAdmin({queue: queued().filter(q => q.k !== k)}); },
+  adout({k, day}) { ui.line = null; shut(); if (queued().some(q => q.k === k)) saveAdmin({queue: queued().filter(q => q.k !== k)}, t('noteSaved')); else saveAdmin({}, t('noteSaved'), daysAhead((list, d) => d === day ? list.map(x => x === k ? '-' : x) : list)); },
+  adplace({day, k}) { popLine(k, day); }, adwrite({day}) { popLine('', day); },
   adline({k}) { popLine(k); }, adwhen({v}) { keepLine(); ui.line.when = v; againLine(); },
   adback() { const x = lineBy(ui.line.k), edits = {...cheerOwn().edits}; delete edits[lineId(x)]; ui.line = null; shut(); saveAdmin({edits}, t('noteSaved')); },
-  adcross({id}) { ui.line = null; shut(); act.cross({id}); },
-  addrop({id}) { ui.line = null; shut(); saveAdmin({own: (cheerOwn().own || []).filter(x => x.id !== id), queue: queued().filter(q => q.k !== 'o' + id)}, t('slGone')); },
+  adcross({id}) {                                          /* never again: where it was planned, another one takes its place */
+    ui.line = null; shut(); const k = 'l' + id, now = cheerOwn().crossed || [], off = now.includes(+id);
+    saveAdmin({crossed: off ? now.filter(x => x !== +id) : [...now, +id], queue: queued().filter(q => q.k !== k)}, '', off ? null : daysAhead(list => list.map(x => x === k ? otherLine(k) : x)));
+  },
+  addrop({id}) { ui.line = null; shut(); saveAdmin({own: (cheerOwn().own || []).filter(x => x.id !== id), queue: queued().filter(q => q.k !== 'o' + id)}, t('slGone'), daysAhead(list => list.map(k => k === 'o' + id ? otherLine(k) : k))); },
   /* The way it looks over there, but here, and without using it up */
-  adlook() { const q = queued()[0], all = anyTime(), x = q ? lineBy(q.k) : all[Math.floor(Math.random() * all.length)]; if (x) { $('#main').scrollTop = 0; cheer(lineSays(x, tongueOf(adPhone()))); } }
+  adlook({day}) {
+    const list = greetList(day).filter(e => e.k !== '-'), e = list.find(e => !e.at) || list[0]; if (e) cheer(lineSays(lineBy(e.k), tongueOf(adPhone())));
+  }
 };
 </script>
 <script>
@@ -7947,7 +8197,7 @@ function popMore() {
       ${readers().length && !canAdmin() ? `<button data-a="postlist">${icon('mail')}<span>${esc(t('msgList', {x: readerName(readers()[0])}))}<small>${t('msgListX')}</small></span></button>` : ''}
       ${hosted && store.google ? `<button data-a="bells">${icon('bell')}<span>${t('bellT')}<small>${t(bellHere() ? 'bellOn' : 'bellOff')}</small></span></button>` : ''}
       <a href="#vouchers" data-a="shut">${icon('gift')}<span>${t('vouchers')}<small>${openFor(surelyMe()).length ? t('vouchN', {n: openFor(surelyMe()).length}) : t('vouchSub')}</small></span></a>
-      <button data-a="word">${icon('talk')}<span>${t('wordT')}<small>${learnHere() ? tongue(learnHere()) : t('wordOff')}</small></span></button>
+      <a href="#words" data-a="shut" id="mo-words">${icon('talk')}<span>${t('wordsT')}<small>${learnHere() ? t('wordsSub', {n: wordDays().length}) : t('wordOff')}</small></span></a>
       <button data-a="langs">${icon('words')}<span>${t('language')}<small>${LANGS[lang]}</small></span></button>
       <button data-a="backup">${icon('down')}<span>${t('backup')}<small>${t('backupSub')}</small></span></button>
       <label>${icon('up')}<span>${t('restore')}<small>${t('restoreSub')}</small></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>${writerHere() ? `<p class="madeby">${esc(speaking(tongueHere(), () => t('madeBy', {x: writerHere().name})))}</p>` : ''}</div>`);
@@ -8120,6 +8370,8 @@ document.addEventListener('input', e => {
   else if (el.id === 'im-text') { ui.importAs = null; paintImport(); }
   else if (el.matches('#ms-text,#nt-text,#ln-text')) typedWords(el);
   else if (el.id === 'ad-find') { ui.adfind = el.value; draw(); }
+  else if (el.id === 'wo-find') { ui.wfind = el.value; draw(); }
+  else if (el.id === 'tf-text') topicTyped();
   else if (el.closest('#voiceform')) voiceTyped();
   else if (el.closest('#form')) { if (el.id === 'f-ingredients') { paintPreview(); paintFormGuess(); } if (el.id === 'f-tags') paintTagPicks(); if (el.id === 'f-title') $('#f-title-bad').hidden = true; saveDraft(); }
 });
@@ -8215,7 +8467,7 @@ if (trail) trail.setChangeHandler(e => { route = e?.state?.to || 'recipes'; pain
 else if (!fromLink) addEventListener('hashchange', () => { const h = routeOf(location.hash); if (h !== route) { route = h; paint(); } });
 function where() {
   const m = route.match(/^(r|edit)-(\w+)$/);
-  return m ? {screen: {r: 'recipe', edit: 'form'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: route === 'word' ? 'tasks' : ['week', 'groceries', 'tasks', 'board', 'import', 'google', 'fridge', 'vouchers', 'admin'].includes(route) ? route : 'recipes'};
+  return m ? {screen: {r: 'recipe', edit: 'form'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: route === 'word' ? 'tasks' : ['week', 'groceries', 'tasks', 'board', 'import', 'google', 'fridge', 'vouchers', 'admin', 'words'].includes(route) ? route : 'recipes'};
 }
 /* Puts every fixed word on the page into the chosen language */
 function speak(l) {
@@ -8243,14 +8495,14 @@ function paint() {
   }
   if (at.screen === 'form' && (!form || key !== here) && !openForm(at.id) && store.ready) return go('recipes', true);
   document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'v-' + at.screen || (at.screen === 'form' && !form));
-  const tab = ['vouchers', 'admin'].includes(at.screen) ? 'tasks' : ['week', 'groceries', 'tasks', 'board'].includes(at.screen) ? at.screen : 'recipes';
+  const tab = ['vouchers', 'admin', 'words'].includes(at.screen) ? 'tasks' : ['week', 'groceries', 'tasks', 'board'].includes(at.screen) ? at.screen : 'recipes';
   document.querySelectorAll('#tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.documentElement.classList.toggle('slateon', at.screen === 'board');
   for (const [id, n] of [['#count', toGet()], ['#todo', openToday()], ['#fresh', at.screen === 'board' ? 0 : boardFresh().length]]) { $(id).textContent = n; $(id).hidden = !n; }
   $('#cloud').dataset.s = store.google ? store.state : 'local'; $('#cloud').title = stateText();
-  $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; $('#fabtask').hidden = at.screen !== 'tasks' || !canRemind(); if (at.screen !== 'fridge') $('#to-hits').hidden = true;
+  $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; if (at.screen !== 'tasks') $('#fabtask').hidden = true; if (at.screen !== 'fridge') $('#to-hits').hidden = true;
   $('#notice').hidden = !store.broken && !inPreview && !(store.stuck && (store.ready || at.screen !== 'recipes')); $('#notice').textContent = t(inPreview ? 'gPreview' : store.stuck ? 'stuckText' : 'notSaved');
-  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, board: paintSlate, vouchers: paintVouchers, admin: paintAdmin, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
+  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, board: paintSlate, vouchers: paintVouchers, admin: paintAdmin, words: paintWords, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
   if (key !== here) { here = key; main.scrollTop = ui.scroll[key] && at.screen !== 'form' ? ui.scroll[key] : 0; if (['recipes', 'week', 'groceries', 'tasks', 'board'].includes(at.screen)) remember('tab', at.screen); }
   whoSoon(); letterSoon(); cheerSoon(); bellSoon();
 }
