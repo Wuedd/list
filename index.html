@@ -96,6 +96,9 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.500 6h17v12.500h-17zM3.500 6.500 12 13l8.500-6.500"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.700 2H4.300zM10 21.200h4M12 5V3.200"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12.500 5v14l-5-4.500H4zM16 9a4.200 4.200 0 0 1 0 6M18.700 6.300a8 8 0 0 1 0 11.400"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3.500 11.500 12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-6h4v6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.500" r="4"/><path d="m11 12.700 8.500-8.200M16.500 7.400l2.600 2.700M13.800 10l1.900 2"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20.500v-17h9v17M3.500 20.500h12M12 12v.5M18 9l3 3-3 3M21 12h-5"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.500 11.500h15V20h-15zM3.500 7.500h17v4h-17zM12 7.500V20M12 7.500C9 7.500 7 6.300 7 4.900 7 3.900 7.800 3.300 8.700 3.300c1.700 0 2.900 1.700 3.300 4.200.4-2.500 1.600-4.200 3.300-4.200.9 0 1.700.6 1.700 1.600 0 1.400-2 2.600-5 2.600z"/></symbol>
 <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.500 12.500V5.700a1.600 1.600 0 0 1 3.200 0V11l5.300 1.100c1.300.3 2 1.200 1.800 2.500l-.8 4.200c-.3 1.400-1.200 2.200-2.600 2.200h-4c-1 0-1.800-.4-2.400-1.200L5.500 15.500c-.8-1.200.6-2.600 1.800-1.800zM6 8.500a4.600 4.600 0 1 1 8.300 0"/></symbol>
 <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5.500h16v11h-8.500L7 20.500v-4H4zM8 9.500h8M8 12.700h5"/></symbol>
@@ -319,7 +322,7 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 @media(min-width:760px){.board{padding-block:18px 44px}.page{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}.leafhead{padding:22px 24px 15px;gap:24px}.leaf .task label,.anynote .task label,.leaf .line .i,.anynote .line .i{width:56px}}
 /* An empty day: pick a dinner, or eat up what is left */
 .nosupper{flex:1 1 200px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}#leafsupper .nosupper .supper{flex:0 1 auto}.none{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px dashed var(--rule);border-radius:50%;color:var(--blue)}.none .i{width:16px;height:16px}.eatup{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;margin-block:3px;padding:2px 12px 2px 8px;color:var(--blue);font-weight:700}.eatup .i{width:19px;height:19px}.lefts{margin-block:-6px -4px}
-.party .cake{flex:none;display:grid;place-items:center;width:44px;height:48px}.leaf .cake{width:50px}.task .cake .i{width:24px;height:24px;color:var(--red)}
+.party .cake,.house .cake{flex:none;display:grid;place-items:center;width:44px;height:48px}.leaf .cake{width:50px}.task .cake .i{width:24px;height:24px;color:var(--red)}
 /* The whole month */
 #monthbar{display:flex;align-items:center;padding:5px 6px 0}#monthbar .icon{color:var(--blue)}#monthbar h2{margin:0;font-size:25px}#monthbar h2 button{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 5px;border:0;background:none;color:inherit;font:inherit;white-space:nowrap}#monthbar h2 span{color:var(--dim);font-weight:700}#monthbar h2 .i{width:18px;height:18px;color:var(--blue)}
 #monthweek,#monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}#monthweek{padding-bottom:4px;color:var(--dim);font-size:14px;text-align:center}#monthweek .red{color:var(--red)}#monthgrid{touch-action:pan-y;overflow:hidden}
@@ -408,6 +411,22 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
   <section><div id="ad-linesT"></div><div id="ad-findbox"><input type="search" class="field" id="ad-find" data-ph="adFind" data-al="adFind" autocomplete="off" enterkeyhint="search"></div><div id="ad-lines"></div></section>
 </div></section>
 
+<!-- ========== THE HOUSES ========== -->
+<style>
+/* In the calendar: a line for each check-in and check-out, and for the cleaner. In the month: a bar from the first day to the last */
+.house .cake .i{color:var(--k)}.house label input{accent-color:var(--k)}.house.alert span{font-weight:700}.ebit.clean{color:var(--i);font-weight:700}.ebit.clean.set{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.500px var(--k)}.ebit.clean.off{background:var(--tomato);color:#fff;text-decoration:line-through}
+.staybar{position:absolute;left:-1px;right:-1px;bottom:calc(2px + var(--n)*6px);height:4px;background:var(--k);pointer-events:none}.staybar.in{left:58%;border-radius:4px 0 0 4px}.staybar.out{right:58%;border-radius:0 4px 4px 0}.mbox:has(.staybar){padding-bottom:8px}.mbox:has(.staybar) .addhere{bottom:15px}#monthkey .bar i{width:18px;height:5px;border-radius:3px}
+#v-houses .wrap{display:grid;gap:26px;max-width:780px}#v-houses .back{margin-bottom:-12px;justify-self:start}#v-houses header p{margin-top:8px;max-width:56ch;color:var(--dim)}#hs-list{display:grid;gap:34px}#hs-list:empty{display:none}#hs-ask:empty,#hs-set:empty{display:none}#hs-set{display:grid;gap:16px}#hs-set fieldset{border:0;margin:0;padding:0}#hs-set legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}
+.home .head{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:4px solid var(--k)}.home h2{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}.home ul{margin:0;padding:0;list-style:none}.home li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;padding:10px 0;border-bottom:2px solid var(--rule)}.home li b{font:700 19px/1.250 var(--head)}.home li small{display:block;color:var(--dim);font-size:16px}.home li .tick{margin:0;min-height:44px}.home li .tick input{accent-color:var(--k)}.home li.gone b{text-decoration:line-through}.home>.dim{margin-top:10px}.home .state{font-size:16px}.dots.homes{justify-content:flex-start}
+</style>
+<section id="v-houses" class="view" hidden><div class="wrap">
+  <a class="back" href="#tasks"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="tasks"></span></a>
+  <header><h1 data-t="hsT"></h1><p data-t="hsLead"></p></header>
+  <div id="hs-ask"></div><p id="hs-first" data-t="hsFirst"></p><div id="hs-list"></div>
+  <div class="row"><button class="btn go" data-a="addhome" id="hs-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="hsAdd"></span></button><button class="btn" data-a="lookhomes" id="hs-look"><svg class="i" aria-hidden="true"><use href="#i-again"/></svg><span></span></button></div>
+  <div id="hs-set"></div>
+</div></section>
+
 <!-- ========== THE WORD OF THE DAY, THE KIDS' PICK, AND "NOT TODAY" ========== -->
 <style>
 /* The bottom strip of the calendar page */
@@ -454,18 +473,19 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 
 <!-- ========== GOOGLE DRIVE ========== -->
 <style>
-#g-join{margin-top:26px;padding:20px 22px 24px;border-radius:16px;background:var(--soft);max-width:760px}#g-join p{margin:8px 0 16px;max-width:60ch}#g-bell{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}#g-bell>p{margin-top:8px}#gb-msg{min-height:1.5em;margin:12px 0 0!important;font-weight:700}#g-first{margin-top:44px;max-width:28em}.addr{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}.addr p{margin:8px 0 16px;max-width:62ch}#a-form{display:grid;gap:12px;justify-items:start;max-width:520px}#a-form label{display:block;width:100%}#a-form b{display:block;margin-bottom:5px}.link{padding:4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}#g-bad ul{display:grid;gap:8px;margin:10px 0 18px;padding-left:20px;color:var(--ink);font-weight:400}.how{list-style:none;margin:28px 0 0;padding:0;counter-reset:h;max-width:760px}.how>li{counter-increment:h;display:grid;grid-template-columns:64px minmax(0,1fr);padding:18px 0 22px;border-top:2px solid var(--rule)}.how>li::before{content:counter(h);font:800 46px/1 var(--head);color:var(--blue)}.how h2{font-size:23px}.how p{margin:8px 0 14px;max-width:62ch}.how .field{margin-bottom:10px}
+#g-join{margin-top:26px;padding:20px 22px 24px;border-radius:16px;background:var(--soft);max-width:760px}#g-join p{margin:8px 0 16px;max-width:60ch}#g-bell{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}#g-bell>p{margin-top:8px}#gb-msg{min-height:1.5em;margin:12px 0 0!important;font-weight:700}#g-first{margin-top:44px;max-width:28em}#g-seen h2{margin-top:22px;font-size:22px}#g-seen ul{list-style:none;margin:8px 0 0;padding:0;max-width:34em}#g-seen li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:9px 0;border-top:2px solid var(--rule)}#g-seen span{color:var(--dim)}.addr{margin-top:44px;padding-top:26px;border-top:2px solid var(--rule);max-width:760px}.addr p{margin:8px 0 16px;max-width:62ch}#a-form{display:grid;gap:12px;justify-items:start;max-width:520px}#a-form label{display:block;width:100%}#a-form b{display:block;margin-bottom:5px}.link{padding:4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}#g-bad ul{display:grid;gap:8px;margin:10px 0 18px;padding-left:20px;color:var(--ink);font-weight:400}.how{list-style:none;margin:28px 0 0;padding:0;counter-reset:h;max-width:760px}.how>li{counter-increment:h;display:grid;grid-template-columns:64px minmax(0,1fr);padding:18px 0 22px;border-top:2px solid var(--rule)}.how>li::before{content:counter(h);font:800 46px/1 var(--head);color:var(--blue)}.how h2{font-size:23px}.how p{margin:8px 0 14px;max-width:62ch}.how .field{margin-bottom:10px}
 .linked{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(20px,4vw,48px);align-items:start;margin-top:26px;max-width:860px}.qr{width:min(260px,64vw);padding:6px;border:3px solid var(--blue);border-radius:16px;background:#fff}.linked h2{margin-bottom:8px}.linked p{max-width:52ch;margin-bottom:14px}@media(max-width:700px){.linked{grid-template-columns:minmax(0,1fr)}.how>li{grid-template-columns:44px minmax(0,1fr)}.how>li::before{font-size:36px}}
 </style>
 <section id="v-google" class="view" hidden><div class="wrap">
   <a class="back" href="#recipes"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="recipes"></span></a>
-  <h1 data-t="google"></h1><p id="g-state" role="status" style="margin-top:10px;max-width:64ch"></p>
+  <h1 data-t="google"></h1><p id="g-state" role="status" style="margin-top:10px;max-width:64ch"></p><div id="g-seen"></div>
+  <div id="g-new" class="ask" hidden><p data-t="gbNew"></p><button class="btn go" data-a="bellhow" data-t="bellHow"></button></div>
   <div id="g-linked" hidden></div>
   <section id="g-join" hidden><h2 data-t="joinTitle"></h2><p data-t="joinText"></p><div id="g-join-box"></div></section>
   <section id="g-bell" hidden><h2 data-t="gbT"></h2><p data-t="gbLead"></p><ol class="how" style="margin-top:18px">
     <li><div><h2 data-t="gb1"></h2><p></p><button class="btn" data-a="copyscript"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="g2b"></span></button></div></li>
     <li><div><h2 data-t="gb2"></h2><p data-h="gb2t"></p><a class="btn" id="gb-sheet" target="_blank" rel="noopener" data-t="gOpen"></a></div></li>
-    <li><div><h2 data-t="gb3"></h2><p data-h="gb3t"></p></div></li>
+    <li id="gb-clock"><div><h2 data-t="gb3"></h2><p data-h="gb3t"></p></div></li>
     <li><div><h2 data-t="gb4"></h2><p data-h="gb4t"></p></div></li>
     <li><div><h2 data-t="gb5"></h2><p></p><button class="btn go" id="gb-go" data-a="bellready" data-t="gb5b"></button><p id="gb-msg" role="status"></p></div></li></ol></section>
   <h2 id="g-first" data-t="firstTime" hidden></h2>
@@ -506,19 +526,21 @@ dialog.photo{width:auto;max-width:96%;max-height:96%;background:#0a1233}dialog.p
  *
  * WUERDINGER'S LIST, the part that lives in your Google Sheet
  *
- * What it does: keeps your dishes, plan, groceries, notes and photos in this
- * one spreadsheet, and hands changes back and forth between your devices.
+ * What it does: keeps your dishes, dinners, calendar, groceries, notes and photos
+ * in this one spreadsheet, and hands changes back and forth between your devices.
  * It only answers requests that know the password below.
  *
  * It also looks at the clock every five minutes. When something is due, it knocks
  * at the notification service of your phone (Google's or Apple's). A knock is empty:
  * the phone then comes here to ask what it is about, so nobody else gets to read it.
  *
+ * If you rent out a house, it reads its booking calendar once an hour, from the link you
+ * have entered in the app.
+ *
  * What it can't do: open anything else in your Google Drive. The line at the
  * very top tells Google to allow it this one spreadsheet and nothing more.
  */
 const KEY = '%KEY%';
-const TABS = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const memory = PropertiesService.getScriptProperties();
 
 /* ---- Run this once: choose "start" at the top of this window and click "Run". It winds up the clock ---- */
@@ -529,11 +551,34 @@ function start() {
 }
 function wind() {
   if (!rings()) ScriptApp.newTrigger('ring').timeBased().everyMinutes(5).create();
-  const s = book().getSheetByName('settings'), keep = {};
-  if (s) s.getDataRange().getValues().forEach(function (r) { if (String(r[0]).indexOf('bell-') === 0) { const doc = r[5] && read(r[5]); keep['bell ' + r[0].slice(5)] = JSON.stringify(doc && doc.sub ? ringTimes(doc) : []); } });
+  const keep = {};
+  phones().forEach(function (p) { keep['bell ' + p.id] = JSON.stringify(p.doc && p.doc.sub ? ringTimes(p.doc) : []); });
   memory.setProperties(keep);
 }
 function rings() { return ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'ring'; }); }
+
+/* ---- Which tab does something belong to? ----
+   The phones know five boxes, and most of what they keep is in the box "settings". In here, everything has a tab of its own. The phones don't have to
+   know about that: to them an event stays "settings/task-...", so an older version of the app gets along with it, too.
+   Every row begins with six columns, and only these count: its id, two columns to read, when it was changed, the number of that change, and the data
+   itself. Three more columns are only there to be read, and the last one says in which order the rows come. What nobody needs to see is hidden */
+const TABS = {
+  recipes: {head: ['dish', 'ingredients, steps, notes', 'kind', 'minutes']},
+  plan: {head: ['day', 'dinner'], sort: true},
+  calendar: {box: 'settings', holds: /^task-/, head: ['what', 'when', 'who', 'repeats', 'done'], sort: true},
+  bookings: {box: 'settings', holds: /^stay-/, head: ['house', 'from, to', 'nights', 'cleaner'], sort: true},
+  groceries: {head: ['what', 'to get?', 'note']},
+  notes: {head: ['note']},
+  board: {box: 'settings', holds: /^b-/, head: ['what it says', 'what it is', 'who']},
+  vouchers: {box: 'settings', holds: /^voucher-/, head: ['voucher', 'from, for', 'redeemed']},
+  settings: {head: ['what', 'more']},
+  phones: {box: 'settings', holds: /^bell/, head: ['phone', 'what rings'], hidden: true},
+  deleted: {box: '', head: ['', ''], hidden: true}
+};
+const NAMES = Object.keys(TABS), WIDE = 10;
+function idIn(path) { return path.slice(path.indexOf('/') + 1); }
+function tabOf(path) { const box = path.slice(0, path.indexOf('/')), id = idIn(path); return NAMES.find(function (n) { return TABS[n].box === box && TABS[n].holds.test(id); }) || box; }
+function pathOf(name, id) { return name === 'deleted' ? id : (TABS[name].box || name) + '/' + id; }
 
 /* ---- Someone opens the link in a browser: show the app, already filled ---- */
 function doGet(e) {
@@ -559,7 +604,7 @@ function api(text) {
   let ask;
   try { ask = JSON.parse(text); } catch (err) { return JSON.stringify({error: 'unreadable'}); }
   if (ask.key !== KEY) return JSON.stringify({error: 'key'});
-  const jobs = {hello: hello, sync: sync, install: install, photosMissing: photosMissing, photoIn: photoIn, photosOut: photosOut, photosGone: photosGone, page: page, translate: translate, bell: bell, ring: ringNow, soon: soon, due: due};
+  const jobs = {hello: hello, sync: sync, install: install, photosMissing: photosMissing, photoIn: photoIn, photosOut: photosOut, photosGone: photosGone, page: page, translate: translate, bell: bell, ring: ringNow, soon: soon, due: due, houses: houses};
   if (!jobs[ask.job]) return JSON.stringify({error: 'This script is older than the app. Copy the script again.'});
   try { return JSON.stringify(jobs[ask.job](ask)); } catch (err) { return JSON.stringify({error: String((err && err.message) || err)}); }
 }
@@ -577,19 +622,24 @@ function book() {
   return b;
 }
 function tab(name) {                                         /* opens one of our tabs, or makes it the first time */
-  const b = book(), there = b.getSheetByName(name);
+  const b = book(), there = b.getSheetByName(name), ours = TABS[name];
   if (there) return there;
-  const first = b.getSheets()[0], s = name === 'recipes' && !first.getLastRow() ? first.setName(name) : b.insertSheet(name, b.getSheets().length);
+  const first = b.getSheets()[0], before = ours ? NAMES.slice(0, NAMES.indexOf(name)).filter(function (n) { return b.getSheetByName(n); }).length : b.getSheets().length;
+  const s = name === 'recipes' && !first.getLastRow() ? first.setName(name) : b.insertSheet(name, before);
   if (name === 'reader') return s.hideSheet();
   s.getRange('A:Z').setNumberFormat('@');                    /* plain text, so Google doesn't turn 2026-12-24 into a date */
-  if (TABS.indexOf(name) >= 0) {
-    s.getRange(1, 1, 1, 6).setValues([['id', 'name', 'details', 'changed', 'no.', 'data (only the app should change this)']]).setFontWeight('bold');
-    s.setFrozenRows(1);
-    s.setColumnWidth(2, 230);
-    s.setColumnWidth(3, 460);
-  } else s.hideSheet();
+  if (ours) dress(s, name);
+  if (!ours || ours.hidden) s.hideSheet();
   s.protect().setWarningOnly(true);                          /* asks "are you sure?" before someone types in it by hand */
   return s;
+}
+/* The top row, and only the columns that say something */
+function dress(s, name) {
+  const head = TABS[name].head, more = head.slice(2);
+  s.getRange(1, 1, 1, WIDE).setValues([['id', head[0], head[1] || '', 'changed', 'no.', 'data (only the app should change this)', more[0] || '', more[1] || '', more[2] || '', 'order']]).setFontWeight('bold').setBackground('#1d41b5').setFontColor('#ffffff');
+  s.setFrozenRows(1);
+  s.setColumnWidth(2, name === 'recipes' || name === 'calendar' ? 260 : 230); s.setColumnWidth(3, name === 'recipes' ? 520 : 260);
+  s.hideColumns(1); s.hideColumns(4, 3); s.hideColumns(7 + more.length, 4 - more.length); if (!head[1]) s.hideColumns(3);
 }
 function room(s, rows) {                                     /* a new tab has 1,000 rows, this adds more when they are used up */
   const max = s.getMaxRows();
@@ -606,75 +656,183 @@ function hello() {
   return alone(function () {
     const b = book();
     if (/^(Untitled spreadsheet|Unbenannte Tabelle|Arkusz kalkulacyjny bez nazwy)/i.test(b.getName())) b.rename("Wuerdinger's List");
-    return {ok: true, app: b.getSheetByName('app') ? memory.getProperty('appVersion') || '' : '', sheet: b.getUrl()};
+    const seen = {}, m = memory.getProperties(); Object.keys(m).forEach(function (k) { if (k.indexOf('seen ') === 0) seen[k.slice(5)] = Number(m[k]); });
+    return {ok: true, script: 2, seen: seen, app: b.getSheetByName('app') ? memory.getProperty('appVersion') || '' : '', sheet: b.getUrl()};
   });
 }
 
 /* ---- Changes go in, news comes out ----
-   Every change gets the next number. A device says which number it saw
-   last and gets everything after that. */
+   Every change gets the next number. A device says which number it saw last and gets everything after that.
+   What is deleted leaves its tab, and only its id is kept, in the hidden tab "deleted", until every device has heard about it.
+   Every device also numbers its own parcels of changes ("line" is the device, "parcel" the number), because a phone that is put away in the middle of it
+   never hears whether they arrived. So it sends them again and says in which parcels they were before, and which parts of it have been changed since each of them
+   ("off"). Has one of those arrived? Then only what came after it counts. So nothing gets lost, and nothing is done twice: what the other one has crossed
+   off meanwhile doesn't come back. A parcel that comes in after a later one is left alone ("old") */
+function parcels(text) { return String(text || '').split(',').filter(Boolean).map(Number); }
+function stillNew(got) {
+  return function (x) {
+    const last = Object.keys(x.off || {}).map(Number).filter(function (n) { return got.indexOf(n) >= 0; }).sort(function (a, b) { return b - a; })[0];
+    if (!last) return x;
+    const set = {}; x.off[last].forEach(function (k) { set[k] = x.set[k]; }); return x.off[last].length ? {id: x.id, set: set} : null;
+  };
+}
 function sync(ask) {
-  const edits = ask.edits || [], now = memory.getProperties();
-  if (!edits.length && now.epoch && ask.epoch === now.epoch && Number(ask.since) === Number(now.count || 0)) return {count: Number(ask.since), epoch: now.epoch, docs: [], refused: []};
+  const now = memory.getProperties(), mine = 'got ' + ask.line;
+  if (ask.device && Date.now() - Number(now['seen ' + ask.device] || 0) > 60000) memory.setProperty('seen ' + ask.device, String(Date.now()));
+  if (!(ask.edits || []).length && now.tidy === '1' && now.epoch && ask.epoch === now.epoch && Number(ask.since) === Number(now.count || 0)) return {count: Number(ask.since), epoch: now.epoch, docs: [], refused: [], got: parcels(now[mine])};
   return alone(function () {
-    const b = book(), m = memory.getProperties(), docs = [], refused = [], stamp = Utilities.formatDate(new Date(), b.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm');
+    known = {};
+    const b = book(); if (memory.getProperty('tidy') !== '1') tidy(b);
+    const m = memory.getProperties(), got = parcels(m[mine]), old = !!ask.parcel && got.some(function (n) { return n > ask.parcel; }), edits = old ? [] : (ask.edits || []).map(stillNew(got)).filter(Boolean);
+    const docs = [], refused = [], gone = [], back = [], stamp = Utilities.formatDate(new Date(), b.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm');
     let count = Number(m.count || 0), epoch = m.epoch;
-    if (!epoch || TABS.some(function (name) { return !b.getSheetByName(name); })) {      /* the first time, or someone deleted a tab: every device sends what is missing */
-      TABS.forEach(tab);
+    if (!epoch || NAMES.some(function (name) { return !b.getSheetByName(name); })) {      /* the first time, or someone deleted a tab: every device sends what is missing */
+      NAMES.forEach(tab);
       epoch = String(Date.now());
     }
-    const all = ask.epoch !== epoch || Number(ask.since || 0) < Number(m.floor || 0), since = all ? 0 : Number(ask.since || 0), keep = {epoch: epoch};
-    TABS.forEach(function (name) {
-      const mine = edits.filter(function (x) { return x.id.indexOf(name + '/') === 0; });
-      if (!mine.length && !all && Number(m['last ' + name] || 0) <= since) return;        /* nothing new here */
+    const all = ask.epoch !== epoch || Number(ask.since || 0) < Number(m.floor || 0), since = all ? 0 : Number(ask.since || 0), keep = {epoch: epoch}, stale = [];
+    edits.forEach(function (x) {                                /* names first: the other tabs show them */
+      if (!x.set || !x.set.list || (x.id !== 'settings/names' && x.id !== 'settings/homes')) return;
+      Object.assign(keep, noteNames(idIn(x.id), x.set)); stale.push.apply(stale, x.id === 'settings/names' ? ['calendar', 'vouchers'] : ['bookings']);
+    });
+    NAMES.forEach(function (name) {
+      if (name === 'deleted') return;
+      const mine = edits.filter(function (x) { return tabOf(x.id) === name; });
+      if (!mine.length && !all && stale.indexOf(name) < 0 && Number(m['last ' + name] || 0) <= since) return;        /* nothing new here */
       const s = tab(name), last = s.getLastRow(), where = new Map(), touched = [];
-      let rows = last > 1 ? s.getRange(2, 1, last - 1, 6).getValues() : [];
+      const rows = last > 1 ? s.getRange(2, 1, last - 1, 6).getValues() : [];
       rows.forEach(function (r, i) { if (r[0]) where.set(String(r[0]), i); });
       mine.forEach(function (x) {
-        const id = x.id.slice(name.length + 1), i = where.has(id) ? where.get(id) : rows.length, text = rows[i] ? rows[i][5] : '', old = text ? read(text) : null;
+        const id = idIn(x.id), i = where.has(id) ? where.get(id) : rows.length, text = rows[i] ? rows[i][5] : '', old = text ? read(text) : null;
         if (text && !old && !x.whole && !x.gone) return;                                  /* someone typed over this row by hand: leave it */
-        if (!old && !x.whole && !x.gone) { if (ask.epoch === epoch) docs.push([x.id, null]); return; }      /* deleted on another device meanwhile: it stays deleted */
-        const doc = x.gone ? null : Object.assign(x.whole ? {} : old, x.set), json = doc ? JSON.stringify(doc) : '';
+        if (x.gone) { if (!where.has(id)) return; count += 1; rows[i] = null; where.delete(id); gone.push([x.id, count]); return; }
+        if (!old && !x.whole) { if (ask.epoch === epoch) docs.push([x.id, null]); return; }      /* deleted on another device meanwhile: it stays deleted */
+        const doc = Object.assign(x.whole && !(old && Number(rows[i][4]) > since) ? {} : old, x.set), json = JSON.stringify(doc);      /* new on both phones at the same time? Then it becomes one */
         if (json.length > 49000) { refused.push(x.id); return; }
         count += 1;
         where.set(id, i);
-        rows[i] = [id].concat(readable(name, id, doc), [stamp, String(count), json]);
-        if (name === 'settings' && id.indexOf('bell-') === 0) keep['bell ' + id.slice(5)] = JSON.stringify(doc && doc.sub ? ringTimes(doc) : []);
+        rows[i] = [id, text ? rows[i][1] : '', '', stamp, String(count), json];
+        if (x.whole) back.push(x.id);
+        if (name === 'phones' && id.indexOf('bell-') === 0) keep['bell ' + id.slice(5)] = JSON.stringify(doc.sub ? ringTimes(doc) : []);
         if (touched.indexOf(i) < 0) touched.push(i);
       });
       rows.forEach(function (r) {
-        const doc = r[5] ? read(r[5]) : null;
-        if (r[0] && Number(r[4]) > since && (doc || !r[5])) docs.push([name + '/' + r[0], doc]);
+        const doc = r && r[5] ? read(r[5]) : null;
+        if (doc && r[0] && Number(r[4]) > since) docs.push([pathOf(name, String(r[0])), doc]);
       });
-      if (!touched.length) return;
-      keep['last ' + name] = String(count);
-      const dead = rows.filter(function (r) { return !r[5]; });
-      if (dead.length > 300) {                                                             /* spring cleaning: forget things deleted long ago */
-        keep.floor = String(dead.reduce(function (n, r) { return Math.max(n, Number(r[4]) || 0); }, Number(keep.floor || m.floor || 0)));
-        rows = rows.filter(function (r) { return r[5]; });
-        s.getRange(2, 1, s.getMaxRows() - 1, 6).clearContent();
-        if (rows.length) s.getRange(2, 1, rows.length, 6).setValues(rows);
-        return;
-      }
-      room(s, rows.length + 1);
-      if (touched.length > 5) s.getRange(2, 1, rows.length, 6).setValues(rows);
-      else touched.forEach(function (i) { s.getRange(i + 2, 1, 1, 6).setValues([rows[i]]); });
+      const dead = rows.map(function (r, i) { return r ? -1 : i; }).filter(function (i) { return i >= 0; });
+      if (touched.length || dead.length) keep['last ' + name] = String(count);
+      if (touched.length || dead.length || stale.indexOf(name) >= 0) writeRows(s, name, rows, touched.filter(function (i) { return rows[i]; }), dead, last - 1, stale.indexOf(name) >= 0);
     });
-    keep.count = String(count);
+    if (gone.length || back.length || all || Number(m['last deleted'] || 0) > since) {
+      const s = tab('deleted'), last = s.getLastRow(), old = (last > 1 ? s.getRange(2, 1, last - 1, 6).getValues() : []).filter(function (r) { return r[0]; }), again = back.concat(gone.map(function (g) { return g[0]; }));
+      let rows = old.filter(function (r) { return again.indexOf(String(r[0])) < 0; }).concat(gone.map(function (g) { return [g[0], '', '', stamp, String(g[1]), '']; }));
+      rows.forEach(function (r) { if (Number(r[4]) > since) docs.push([String(r[0]), null]); });
+      if (gone.length || rows.length < old.length) {
+        if (rows.length > 300) {                                                             /* spring cleaning: forget what was deleted long ago */
+          rows.sort(function (x, y) { return Number(x[4]) - Number(y[4]); });
+          keep.floor = String(rows[rows.length - 151][4]); rows = rows.slice(-150);
+        }
+        writeAll(s, 'deleted', rows, last - 1); if (gone.length) keep['last deleted'] = String(count);
+      }
+    }
+    keep.count = String(count); if (ask.parcel && !old && (ask.edits || []).length) { got.push(ask.parcel); keep[mine] = got.slice(-12).join(); }
     memory.setProperties(keep);
-    return {count: count, epoch: epoch, docs: docs, refused: refused, all: all};
+    return {count: count, epoch: epoch, docs: docs, refused: refused, all: all, got: got, old: old};
   });
 }
 function read(text) { try { return JSON.parse(text); } catch (err) { return null; } }
-/* Two columns for people who open the spreadsheet to have a look */
-function readable(name, id, x) {
-  const safe = function (v) { return String(v || '').replace(/^[=+\-@']/, ' $&').slice(0, 4000); };
-  if (!x) return ['', '(deleted)'];
-  if (name === 'recipes') return [safe(x.title), safe((x.ingredients || []).concat(x.steps || [], x.notes || []).join(', '))];
-  if (name === 'plan') return [id, safe((x.dishes || []).map(function (d) { return d.title; }).join(', '))];
-  if (name === 'groceries') return [safe(x.name), x.done ? 'in the cart' : 'to get'];
-  if (name === 'notes') return [safe(x.text), ''];
-  return [id, ''];
+
+/* ---- Putting rows into a tab ---- */
+function writeRows(s, name, rows, touched, dead, had, afresh) {
+  const left = rows.filter(function (r) { return r && r[0]; }), size = left.reduce(function (n, r) { return n + String(r[5]).length; }, 0);
+  if (afresh || (touched.length + dead.length > 5 && size < 300000)) writeAll(s, name, left, had);
+  else {                                                     /* only a few, or a lot of data: then row by row */
+    room(s, rows.length + 5);
+    touched.forEach(function (i) { s.getRange(i + 2, 1, 1, WIDE).setValues([toRead(name, rows[i])]); });
+    dead.slice().reverse().forEach(function (i) { s.deleteRow(i + 2); });
+  }
+  if (TABS[name].sort && left.length > 1) s.getRange(2, 1, left.length, WIDE).sort(WIDE);
+}
+function writeAll(s, name, rows, had) {
+  room(s, rows.length + 5);
+  if (rows.length) s.getRange(2, 1, rows.length, WIDE).setValues(rows.map(function (r) { return toRead(name, r); }));
+  if (had > rows.length) s.getRange(rows.length + 2, 1, had - rows.length, WIDE).clearContent();
+}
+
+/* ---- Tidying up, once ----
+   Until the end of 2026, most things were in the tab "settings", and what was deleted stayed there as an empty line. Now everything goes to the tab it
+   belongs to. First it is copied there, and only then taken out of the old place. If Google stops in the middle, it simply starts over the next time.
+   The way it was before is kept in the hidden tab "before tidying", just in case. You can delete that one whenever you like.
+   Only a request from the app may start this: then it is certain that the new script is the one that answers the phones */
+function tidy(b) {
+  const m = memory.getProperties(), keep = {tidy: '1'}, home = {}, had = {}, old = NAMES.filter(function (n) { return TABS[n].box == null; });
+  if (!m.epoch) { memory.setProperties(keep); return; }                                      /* a new spreadsheet: there is nothing to tidy up */
+  NAMES.forEach(function (n) { const s = TABS[n].box != null && b.getSheetByName(n); if (s && s.getLastRow() && s.getRange(1, 1, 1, 1).getValues()[0][0] !== 'id') s.setName(n + ' (yours)'); });      /* a tab of your own that happens to have the same name */
+  if (m.saved !== '1') {
+    const all = [], s = tab('before tidying');
+    old.forEach(function (name) { const t = b.getSheetByName(name), last = t ? t.getLastRow() : 0; (last > 1 ? t.getRange(2, 1, last - 1, 6).getValues() : []).forEach(function (r) { if (r[0]) all.push([name].concat(r.map(String))); }); });
+    s.clearContents(); room(s, all.length + 5); if (all.length) s.getRange(1, 1, all.length, 7).setValues(all);
+    SpreadsheetApp.flush(); memory.setProperty('saved', '1');
+  }
+  NAMES.forEach(function (n) { home[n] = new Map(); });
+  NAMES.forEach(function (name) {
+    const s = b.getSheetByName(name), last = s ? s.getLastRow() : 0; had[name] = Math.max(0, last - 1);
+    (last > 1 ? s.getRange(2, 1, last - 1, 6).getValues() : []).forEach(function (r) {
+      if (!r[0]) return;
+      const path = pathOf(name, String(r[0])), to = r[5] ? tabOf(path) : 'deleted', id = to === 'deleted' ? path : idIn(path), there = home[to].get(id);
+      if (!there || Number(there[4]) < Number(r[4])) home[to].set(id, [id].concat(r.slice(1)));
+    });
+  });
+  home.deleted.forEach(function (r, path) {                                                  /* there and deleted at the same time: what came later counts */
+    const place = home[tabOf(path)], id = idIn(path), alive = place && place.get(id); if (!alive) return;
+    if (Number(alive[4]) > Number(r[4])) home.deleted.delete(path); else place.delete(id);
+  });
+  ['names', 'homes'].forEach(function (id) { const r = home.settings.get(id), doc = r && read(r[5]); if (doc) Object.assign(keep, noteNames(id, doc)); });
+  const put = function (name) {
+    const s = tab(name), rows = Array.from(home[name].values()); dress(s, name); writeAll(s, name, rows, had[name]);
+    if (TABS[name].sort && rows.length > 1) s.getRange(2, 1, rows.length, WIDE).sort(WIDE);
+    keep['last ' + name] = String(rows.reduce(function (n, r) { return Math.max(n, Number(r[4]) || 0); }, 0));
+  };
+  NAMES.filter(function (n) { return old.indexOf(n) < 0; }).forEach(put);
+  SpreadsheetApp.flush();
+  old.forEach(put);
+  SpreadsheetApp.flush();
+  memory.setProperties(keep);
+}
+
+/* ---- What people see when they open the spreadsheet ---- */
+let known = {};                                              /* names and houses by their id, and today's date. Looked up once per visit */
+function noteNames(id, doc) { const list = {}; (doc.list || []).forEach(function (x) { list[x.id] = x.name || ''; }); known[id] = list; const keep = {}; keep[id] = JSON.stringify(list); if (id === 'homes') keep.houses = (doc.list || []).length ? '1' : '0'; return keep; }
+function called(what, id) { known[what] = known[what] || read(memory.getProperty(what) || '') || {}; return id ? known[what][id] || '' : ''; }
+function today() { return known.today = known.today || Utilities.formatDate(new Date(), book().getSpreadsheetTimeZone(), 'yyyy-MM-dd').slice(0, 10); }
+function dated(k) { return k + ' ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(k + 'T12:00:00Z').getUTCDay()]; }
+function soonFirst(k) { return k >= today() ? '1 ' + k : '4 ' + (99999999 - Number(k.replace(/-/g, ''))); }      /* what is to come in order, and below it what is over, the latest first */
+function often(x) {
+  if (!x.every) return ''; if (x.every === 'w') return 'every ' + ((x.days && x.days.length) || !x.day ? (x.days || []).map(function (d) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]; }).join(', ') || 'week' : dated(x.day).slice(11));
+  const n = parseInt(x.every, 10), day = /d$/.test(x.every), size = day ? (n % 7 ? 1 : 7) : (n % 12 ? 1 : 12), unit = day ? (size === 7 ? 'week' : 'day') : (size === 12 ? 'year' : 'month'); return n === size ? 'every ' + unit : 'every ' + n / size + ' ' + unit + 's';
+}
+const SETTINGS = {app: 'about the app', names: 'your names', likes: 'hearts', stock: 'what you always have at home', aisles: 'where things are in the store', rest: 'who has called it a day', board: 'the size of the board', cheers: 'the lines for the greeting', cheer: 'what you have changed about the greeting', greets: 'which lines come up on which day', greeted: 'which lines have come up', topics: 'categories you have corrected', homes: 'your houses and their calendar links'};
+const LOOK = {
+  recipes: function (id, x) { return [x.title, (x.ingredients || []).concat(x.steps || [], x.notes || []).join(', '), x.kind, x.minutes]; },
+  plan: function (id, x) { return {row: [dated(id), (x.dishes || []).map(function (d) { return d.title; }).join(', ')], sort: soonFirst(id)}; },
+  calendar: function (id, x) {
+    const done = !x.every && x.done, day = x.day || '';
+    return {row: [x.text, (day ? dated(day) : 'any day') + (x.at ? ' ' + x.at : ''), called('names', x.who), often(x), done ? 'done' : ''], sort: (done || (day && day < today() && x.stay && !x.every) ? '4 ' + (day ? 99999999 - Number(day.replace(/-/g, '')) : 0) : x.every ? '2 ' + day : day ? '1 ' + day : '3 ') + ' ' + (x.at || '')};
+  },
+  bookings: function (id, x) { return {row: [called('homes', x.home), dated(x.from) + ' to ' + dated(x.to), Math.round((new Date(x.to) - new Date(x.from)) / 864e5), x.gone ? 'canceled' : x.cleaner && x.cleanerFor === x.to ? 'booked' : x.to >= today() ? 'not booked yet' : ''], sort: soonFirst(x.to)}; },
+  groceries: function (id, x) { return [x.name, x.done ? 'in the cart' : 'to get', x.text]; },
+  notes: function (id, x) { return [x.text]; },
+  board: function (id, x) { return [x.text, {note: 'note', photo: 'photo', words: 'written with chalk', heart: 'heart', ink: 'drawn with chalk'}[x.board] || x.board, called('names', x.by)]; },
+  vouchers: function (id, x) { return [x.seen || x.used ? x.text || x.idea : 'still wrapped', called('names', x.from) + ', for ' + called('names', x.to), x.used ? x.day || 'yes' : '']; },
+  settings: function (id, x) { return [SETTINGS[id] || (id.indexOf('store-') === 0 ? 'the way through the store' : id), id === 'names' || id === 'homes' ? (x.list || []).map(function (p) { return p.name; }).join(', ') : x.name && id.indexOf('store-') === 0 ? x.name : '']; },
+  phones: function (id, x) { return id === 'bell' ? ['the key for notifications'] : [[called('names', x.who), x.device].filter(Boolean).join(', '), x.sub ? (x.list || []).length + ' planned' : 'switched off']; }
+};
+function toRead(name, r) {                                   /* one row, the way it goes into the tab */
+  const x = r[5] ? read(r[5]) : null; let row = [], sort = '';
+  try { const y = x && LOOK[name] ? LOOK[name](String(r[0]), x) : [r[1], r[2]]; row = y.row || y; sort = y.sort || ''; } catch (err) { row = [r[1], '']; }      /* something odd in there? Then at least the data is safe */
+  const cell = function (v) { return String(v == null || v === false ? '' : v).replace(/^[=+\-@']/, ' $&').slice(0, 4000); };      /* nothing may look like a formula */
+  return [String(r[0]), cell(row[0]), cell(row[1]), String(r[3]), String(r[4]), String(r[5]), cell(row[2]), cell(row[3]), cell(row[4]), sort];
 }
 
 /* ---- Photos: one row each, the pieces side by side ---- */
@@ -693,13 +851,14 @@ function photoIn(ask) {
     return {ok: true};
   });
 }
-function photosOut(ask) {
-  const s = tab('photos'), have = photoIds(s), photos = {};
+function photosOut(ask) {                                    /* "from": only three pieces, from this one on. "next" says where to go on */
+  const s = tab('photos'), have = photoIds(s), photos = {}, from = Number(ask.from || 0); let next = 0;
   ask.ids.slice(0, 8).forEach(function (id) {
-    const i = have.indexOf(id);
-    if (i >= 0) photos[id] = unpack(s.getRange(i + 1, 3, 1, 24).getValues()[0].filter(String));
+    const i = have.indexOf(id); if (i < 0) return;
+    const cells = s.getRange(i + 1, 3, 1, 24).getValues()[0].filter(String), some = ask.from == null ? cells : cells.slice(from, from + 3);
+    photos[id] = unpack(some); if (from + some.length < cells.length) next = from + some.length;
   });
-  return {photos: photos};
+  return {photos: photos, next: next};
 }
 function photosGone(ask) {
   return alone(function () {
@@ -752,9 +911,14 @@ function page(ask) {
    The app plans what should ring when, for each phone, and keeps the plan in the tab "settings" ("bell-...").
    For each phone, the times alone are also noted in the memory of this script. So the clock can look every
    five minutes without opening the spreadsheet. If something is due before its next look, it waits for that moment. */
+/* What is known about each phone, and the key they share ("bell") */
+function rowsIn(name) { const s = book().getSheetByName(name), last = s ? s.getLastRow() : 0; return (last > 1 ? s.getRange(2, 1, last - 1, 6).getValues() : []).filter(function (r) { return r[0] && r[5]; }).map(function (r) { return {id: String(r[0]), doc: read(r[5])}; }); }
+function bellRows() { return rowsIn('phones').concat(memory.getProperty('tidy') === '1' ? [] : rowsIn('settings')); }
+function phones() { return bellRows().filter(function (r) { return r.id.indexOf('bell-') === 0; }).map(function (r) { return {id: r.id.slice(5), doc: r.doc}; }); }
 function ringTimes(doc) { return (doc.list || []).concat(doc.extra || []).map(function (x) { return x[0]; }).filter(function (t) { return t > Date.now() - 3600000; }).sort().slice(0, 400); }
 function ring(ask) {                                         /* the clock calls this. So does the app, if something is due before the clock looks again */
   const end = Date.now() + 290000, tried = {};
+  try { lookAtHouses(); } catch (err) { console.log('The houses, not this time: ' + err); }
   try {
     for (let next = firstDue(tried); next && next < end; next = firstDue(tried)) {
       const wait = Math.max(0, next - Date.now()), exact = !wait || (ask && ask.soon) || mayWait(wait);
@@ -788,7 +952,7 @@ function knockAll(only, ahead) {
     const m = memory.getProperties(), next = {};
     (only ? [only] : phonesIn(m)).forEach(function (id) { const times = timesDue(m, id, Date.now() + ahead); if (only || times.length) next[id] = Math.max.apply(null, times.concat(Number(m['rang ' + id] || 0))); });
     if (!Object.keys(next).length) return;
-    const rows = book().getSheetByName('settings').getDataRange().getValues(), doc = function (id) { const row = rows.find(function (r) { return r[0] === id; }); return row && row[5] ? read(row[5]) : null; };
+    const rows = bellRows(), doc = function (id) { const row = rows.find(function (r) { return r.id === id; }); return row ? row.doc : null; };
     Object.keys(next).forEach(function (id) { about['upto ' + id] = String(next[id]); });
     memory.setProperties(about);                                                            /* first note what the knock is about, because the phone asks at once */
     Object.keys(next).forEach(function (id) {
@@ -820,9 +984,110 @@ function bell(ask) {                                         /* is the clock run
   return {on: rings(), said: said};
 }
 function due(ask) {                                          /* the phone asks what the knock was about */
-  const row = book().getSheetByName('settings').getDataRange().getValues().find(function (r) { return r[0] === 'bell-' + ask.device; }), doc = (row && row[5] && read(row[5])) || {}, upto = Number(memory.getProperty('upto ' + ask.device) || 0);
+  const row = bellRows().find(function (r) { return r.id === 'bell-' + ask.device; }), doc = (row && row.doc) || {}, upto = Number(memory.getProperty('upto ' + ask.device) || 0);
   const plan = (doc.list || []).concat(doc.extra || []).filter(function (x) { return x[0] > Date.now() - 10800000; }).sort(function (a, b) { return a[0] - b[0]; });
   return {list: plan.filter(function (x) { return x[0] <= upto; }), plan: plan.slice(0, 60)};      /* and what comes next, for a moment without internet */
+}
+
+/* ---- The booking calendars of your houses ----
+   Airbnb gives every host a link to the calendar of a house. It says from when to when somebody is there, and that is all that is read here: nothing
+   about who it is. The clock looks once an hour. A booking is one row in the tab "bookings"; a new one, a changed one and a canceled one also make the
+   phones ring. The links work like keys, so they are in this spreadsheet and nowhere else. In "settings/homes":
+     list    the houses: {id, name, link}
+     words   what the phones say, in each language
+   In "settings/stay-...": home, from, to, and who has booked the cleaner for which day (cleaner, cleanerFor). "gone": canceled, but the cleaner is booked */
+const HOUR = 3600000;
+function houses(ask) {                                       /* the app asks how it is going. "look": and please look right now */
+  if (ask.look) readHouses(20000);
+  const m = memory.getProperties(), said = {};
+  Object.keys(m).forEach(function (k) { if (k.indexOf('house ') === 0) { const x = read(m[k]) || {}; said[k.slice(6)] = {at: x.at, n: x.n, bad: x.bad}; } });
+  return {said: said};
+}
+function lookAtHouses() { const next = Number(memory.getProperty('houses') || 0); if (next && Date.now() >= next) readHouses(1000); }
+function readHouses(patience) {
+  const lock = LockService.getUserLock(); if (!lock.tryLock(patience)) return;
+  try {
+    known = {}; memory.setProperty('houses', String(Date.now() + HOUR - 120000));          /* first of all, so a slow answer doesn't bring the next look right after this one */
+    const row = rowsIn('settings').find(function (r) { return r.id === 'homes'; }), homes = (row && row.doc) || {}, list = homes.list || [], m = memory.getProperties(), keep = {}, edits = [], news = [];
+    if (!list.length) { memory.setProperty('houses', '0'); return; }
+    const stays = rowsIn('bookings').map(function (r) { return {path: 'settings/' + r.id, x: r.doc || {}}; });
+    list.forEach(function (home) {
+      const was = read(m['house ' + home.id] || '') || {}, tail = String(home.link).slice(-40), mine = stays.filter(function (s) { return s.x.home === home.id; }), got = bookings(home.link), note = function (more) { keep['house ' + home.id] = JSON.stringify(Object.assign({at: was.link === tail ? was.at || 0 : 0, n: was.n || 0, link: tail}, more)); };
+      if (got.bad) return note({bad: got.bad});
+      if (!got.days.length && !was.empty && mine.some(function (s) { return s.x.from > today() && !s.x.gone; })) return note({empty: true});      /* suddenly nothing at all? Only if it is still like that in an hour */
+      note({at: Date.now(), n: got.days.filter(function (d) { return d.to >= today(); }).length}); compare(home, got.days, mine, !was.at || was.link !== tail, edits, news);
+    });
+    if (news.length) tellPhones(news, homes.words || {}, edits);
+    if (edits.length) sync({since: Number(m.count || 0), epoch: m.epoch, edits: edits});
+    memory.setProperties(keep);
+  } finally { lock.releaseLock(); }
+}
+/* What is in the calendar now, and what was in it an hour ago. "quiet": it is the first look at this house, so nothing in it is news */
+function compare(home, days, mine, quiet, edits, news) {
+  const left = mine.slice(), take = function (test) { const i = left.findIndex(test); return i < 0 ? null : left.splice(i, 1)[0]; }, add = [];
+  const pairs = days.map(function (d) { return [d, take(function (s) { return s.x.from === d.from && s.x.to === d.to; })]; });
+  pairs.forEach(function (p) { if (!p[1]) p[1] = take(function (s) { return s.x.uid && s.x.uid === p[0].uid; }); });
+  pairs.forEach(function (p) {
+    const d = p[0], s = p[1], dates = {from: d.from, to: d.to, uid: d.uid};
+    if (!s) { const e = {id: 'settings/stay-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), whole: true, set: Object.assign({home: home.id, added: Date.now()}, dates)}; edits.push(e); add.push(e.set); if (!quiet && d.to >= today()) news.push(['new', home, d]); }
+    else if (s.x.from !== d.from || s.x.to !== d.to || s.x.gone) { edits.push({id: s.path, set: Object.assign({gone: null}, dates)}); if (!quiet && d.to >= today()) news.push([s.x.gone ? 'new' : 'moved', home, d]); }
+  });
+  left.forEach(function (s) {                                /* not in the calendar any more */
+    const x = s.x, other = days.some(function (d) { return d.from < x.to && x.from < d.to; });
+    if (x.to < today() && x.to.slice(0, 4) < String(Number(today().slice(0, 4)) - 1)) return edits.push({id: s.path, gone: true});      /* older than last year */
+    if (x.gone || (x.from <= today() && !other)) return;      /* has begun, or is over: that is when Airbnb takes it out */
+    const booked = x.cleaner && x.cleanerFor >= today(), heir = booked && add.find(function (n) { return n.to === x.cleanerFor; });
+    if (heir) { heir.cleaner = x.cleaner; heir.cleanerFor = x.cleanerFor; }
+    edits.push(booked && !heir ? {id: s.path, set: {gone: Date.now()}} : {id: s.path, gone: true}); if (!quiet && !other) news.push(['gone', home, x]);
+  });
+}
+/* Reads one link. Gives back the days, or what went wrong. Days that a host has blocked are no bookings */
+function bookings(link) {
+  let text = '', code = '';
+  try {
+    const r = UrlFetchApp.fetch(String(link), {muteHttpExceptions: true, headers: {Accept: 'text/calendar', 'User-Agent': 'Mozilla/5.0 (compatible; WuerdingersList; reads the calendar of its owner)'}});
+    code = String(r.getResponseCode()); text = r.getContentText();
+  } catch (err) { code = 'error ' + String((err && err.message) || err).replace(/https?:\S+/g, '…').slice(0, 100); }
+  const whole = function (x) { return x.indexOf('BEGIN:VCALENDAR') >= 0 && x.indexOf('END:VCALENDAR') > 0; };
+  if (/^4(?!04|10)/.test(code)) { const other = byFormula(link); if (other === 'allow') return {bad: 'allow'}; if (whole(other)) text = other; }
+  if (!whole(text)) return {bad: code === '200' ? 'other' : code};
+  const seen = {}, days = text.replace(/\r/g, '').replace(/\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1).map(function (e) {
+    const get = function (k) { const f = e.match(new RegExp('\\n' + k + '(?:;[^:\\n]*)?:([^\\n]*)')); return f ? f[1].trim() : ''; }, day = function (k) { const f = get(k).match(/^(\d{4})(\d\d)(\d\d)/); return f ? f[1] + '-' + f[2] + '-' + f[3] : ''; };
+    return {from: day('DTSTART'), to: day('DTEND'), uid: get('UID').slice(0, 80), what: get('SUMMARY') + get('STATUS')};
+  }).filter(function (d) { const key = d.from + d.to; if (!d.from || !(d.to > d.from) || seen[key] || /not available|unavailable|blocked|closed|cancel/i.test(d.what)) return false; seen[key] = true; return true; });
+  return {days: days.sort(function (x, y) { return x.from < y.from ? -1 : 1; })};
+}
+/* A web address that turns a script away often still answers a spreadsheet. So the formula IMPORTDATA has a try, too */
+function byFormula(link) {
+  const s = tab('reader'), cell = s.getRange('A1'); let text = '';
+  if (s.getMaxRows() < 4000) s.insertRowsAfter(s.getMaxRows(), 4000 - s.getMaxRows());
+  cell.setFormula('=IMPORTDATA("' + String(link).replace(/"/g, '%22') + '")');
+  for (let i = 0; i < 12; i++) {
+    SpreadsheetApp.flush();
+    const seen = s.getRange(1, 1, 4000, 4).getDisplayValues().map(function (r) { return r.filter(String).join(','); });
+    if (seen[0].indexOf('BEGIN:VCALENDAR') === 0) { text = seen.join('\n').trim(); break; }
+    if (seen[0] === '#REF!') { s.showSheet(); return 'allow'; }                              /* Google wants one click in the spreadsheet first, so leave the formula there */
+    if (seen[0][0] === '#') break;
+    Utilities.sleep(800);
+  }
+  cell.clearContent(); s.hideSheet();
+  return text;
+}
+/* Puts the news into the plan of each phone that wants to hear about it, in its own language. At night it waits until eight in the morning */
+function tellPhones(news, words, edits) {
+  phones().forEach(function (p) {
+    const d = p.doc, w = d && (words[d.lang] || words.en); if (!d || !d.sub || d.houses === false || !w) return;
+    const hour = function (at) { try { return Number(Utilities.formatDate(new Date(at), d.zone || book().getSpreadsheetTimeZone(), 'H')); } catch (err) { return 12; } };
+    const day = function (k) { return w.date.replace('{w}', w.days.split(',')[new Date(k + 'T12:00:00Z').getUTCDay()]).replace('{m}', w.months.split(',')[Number(k.slice(5, 7)) - 1]).replace('{d}', String(Number(k.slice(8)))); };
+    let at = Date.now(); if (hour(at) >= 21 || hour(at) < 8) { at = Math.floor(at / HOUR) * HOUR + HOUR; while (hour(at) !== 8) at += HOUR; }
+    const extra = (d.extra || []).filter(function (x) { return x[0] > Date.now() - 86400000; });
+    news.slice(0, 8).forEach(function (n) {
+      const fill = function (text) { return text.replace('{h}', n[1].name).replace('{a}', day(n[2].from)).replace(/\{b\}/g, day(n[2].to)); };
+      while (extra.concat(d.list || []).some(function (x) { return x[0] === at; })) at += 1000;
+      extra.push([at, fill(w[n[0]][0]), fill(w[n[0]][1]), 'houses']);
+    });
+    edits.push({id: 'settings/bell-' + p.id, set: {extra: extra.sort(function (x, y) { return x[0] - y[0]; })}});
+  });
 }
 
 /* ---- Google's translator ---- */
@@ -1430,7 +1695,7 @@ const SAY = {
   voiceMore: ['Name, nickname and language', 'Absender, Kosename und Sprache', 'Podpis, zdrobnienie i język'],
   voiceSet: ['How it sounds', 'Wie es klingt', 'Jak to brzmi'],
   madeBy: ['Made for you by {x}\u00a0💙', 'Für dich gemacht von {x}\u00a0💙', 'Dla Ciebie od: {x}\u00a0💙'],
-  gbT: ['Notifications: update the script once', 'Benachrichtigungen: einmal das Skript erneuern', 'Powiadomienia: jednorazowa aktualizacja skryptu'],
+  gbT: ['Update the script in your Google Sheet', 'Das Skript in eurer Google-Tabelle erneuern', 'Zaktualizuj skrypt w arkuszu Google'],
   gbLead: ['Do this on a computer. Your recipes and lists stay where they are, and your link stays the same.', 'Mach das an einem Computer. Eure Rezepte und Listen bleiben, wo sie sind, und euer Link bleibt gleich.', 'Zrób to na komputerze. Przepisy i listy zostają tam, gdzie są, a link się nie zmienia.'],
   gb1: ['Copy the new script', 'Das neue Skript kopieren', 'Skopiuj nowy skrypt'],
   gb2: ['Paste it over the old one', 'Über das alte einfügen', 'Wklej go w miejsce starego'],
@@ -1442,8 +1707,8 @@ const SAY = {
   gb5: ['Check it', 'Prüfen', 'Sprawdź'],
   gb5b: ['Is it ready?', 'Ist es so weit?', 'Czy już działa?'],
   gbOk: ['It’s ready! Now open the app on each phone, tap the three dots, then Notifications.', 'Es ist so weit! Öffnet jetzt die App auf jedem Handy und tippt auf die drei Punkte, dann auf Benachrichtigungen.', 'Gotowe! Teraz otwórzcie aplikację na każdym telefonie, stuknijcie trzy kropki, a potem Powiadomienia.'],
-  gbOld: ['Google still answers with the old version. Look at step 4 again: the pencil, then “New version”.', 'Google antwortet noch mit der alten Version. Schau noch einmal bei Schritt 4: der Stift, dann „Neue Version“.', 'Google nadal odpowiada starą wersją. Sprawdź jeszcze raz krok 4: ołówek, potem „Nowa wersja”.'],
-  gbPerm: ['The new script is live, but a permission is still missing. Do step 3 once more, and tick all the boxes.', 'Das neue Skript ist live, aber es fehlt noch eine Erlaubnis. Mach Schritt 3 noch einmal und hake alle Kästchen an.', 'Nowy skrypt już działa, ale brakuje jeszcze zgody. Powtórz krok 3 i zaznacz wszystkie pola.'],
+  gbOld: ['Google still answers with the old version. Look at “Put it live” once more: the pencil, then “New version”.', 'Google antwortet noch mit der alten Version. Schau noch einmal bei „Live schalten“: der Stift, dann „Neue Version“.', 'Google nadal odpowiada starą wersją. Sprawdź jeszcze raz „Opublikuj”: ołówek, potem „Nowa wersja”.'],
+  gbPerm: ['The new script is live, but a permission is still missing. Do “Wind up the clock” once more, and tick all the boxes.', 'Das neue Skript ist live, aber es fehlt noch eine Erlaubnis. Mach „Die Uhr aufziehen“ noch einmal und hake alle Kästchen an.', 'Nowy skrypt już działa, ale brakuje jeszcze zgody. Powtórz „Nakręć zegar” i zaznacz wszystkie pola.'],
 
   /* settings, backup */
   planFor: ['Plan dinners for', 'Kochen für', 'Gotujemy dla'],
@@ -1535,6 +1800,10 @@ const SAY = {
   gOpen: ['Open the Google Sheet', 'Google-Tabelle öffnen', 'Otwórz Arkusz Google'],
   sOk: ['Everything is saved in your Google Drive.', 'Alles ist in eurem Google Drive gespeichert.', 'Wszystko jest zapisane na Dysku Google.'],
   sBusy: ['Saving to Google Drive', 'Speichert in Google Drive', 'Zapisuję na Dysku Google'],
+  sLate: ['1 change hasn’t reached the other phone yet. The app keeps trying.|{n} changes haven’t reached the other phone yet. The app keeps trying.', '1 Änderung ist noch nicht auf dem anderen Handy angekommen. Die App versucht es weiter.|{n} Änderungen sind noch nicht auf dem anderen Handy angekommen. Die App versucht es weiter.', '{n} zmiana nie dotarła jeszcze na drugi telefon. Aplikacja próbuje dalej.|{n} zmiany nie dotarły jeszcze na drugi telefon. Aplikacja próbuje dalej.|{n} zmian nie dotarło jeszcze na drugi telefon. Aplikacja próbuje dalej.'],
+  sFound: ['Something was only on this phone. Now the other one gets it, too.|{n} things were only on this phone. Now the other one gets them, too.', 'Etwas war nur auf diesem Handy. Jetzt bekommt es auch das andere.|{n} Dinge waren nur auf diesem Handy. Jetzt bekommt sie auch das andere.', 'Coś było tylko na tym telefonie. Teraz trafi też na drugi.|{n} rzeczy były tylko na tym telefonie. Teraz trafią też na drugi.|{n} rzeczy było tylko na tym telefonie. Teraz trafi też na drugi.'],
+  gSeen: ['Last synced', 'Zuletzt abgeglichen', 'Ostatnia synchronizacja'],
+  gJustNow: ['just now', 'gerade eben', 'przed chwilą'],
   sWait: ['{n} change is waiting for a connection.|{n} changes are waiting for a connection.', '{n} Änderung wartet auf eine Verbindung.|{n} Änderungen warten auf eine Verbindung.', '{n} zmiana czeka na połączenie.|{n} zmiany czekają na połączenie.|{n} zmian czeka na połączenie.'],
   sOff: ['No connection right now. The app keeps working and catches up later.', 'Gerade keine Verbindung. Die App läuft weiter und gleicht später ab.', 'Brak połączenia. Aplikacja działa dalej i nadrobi to później.'],
   appUpdated: ['The version on your phones is up to date too.', 'Die Version auf euren Handys ist jetzt auch aktuell.', 'Wersja na telefonach też jest już aktualna.'],
@@ -1567,6 +1836,64 @@ const SAY = {
   literally: ['Literally: {x}', 'Wörtlich: {x}', 'Dosłownie: {x}'],
   hear: ['Read aloud', 'Vorlesen', 'Przeczytaj na głos'],
   noVoice: ['This device doesn’t have a voice for this language yet: {x}.', 'Dieses Gerät hat noch keine Stimme für diese Sprache: {x}.', 'To urządzenie nie ma jeszcze głosu dla tego języka: {x}.'],
+
+  /* the houses */
+  hsT: ['Airbnb', 'Airbnb', 'Airbnb'],
+  hsSub: ['Check-ins, check-outs and the cleaner', 'Check-ins, Check-outs und die Reinigung', 'Zameldowania, wymeldowania i sprzątanie'],
+  hsLead: ['Your bookings, straight from the calendar of each house. New ones show up by themselves.', 'Eure Buchungen, direkt aus dem Kalender jedes Hauses. Neue tauchen von selbst auf.', 'Wasze rezerwacje prosto z kalendarza każdego domu. Nowe pojawiają się same.'],
+  hsIn: ['Check-in: {h}', 'Check-in: {h}', 'Zameldowanie: {h}'],
+  hsOut: ['Check-out: {h}', 'Check-out: {h}', 'Wymeldowanie: {h}'],
+  hsBook: ['Book the cleaner: {h}', 'Reinigung buchen: {h}', 'Zamów sprzątanie: {h}'],
+  hsBooked: ['Cleaner is booked: {h}', 'Reinigung ist gebucht: {h}', 'Sprzątanie zamówione: {h}'],
+  hsOff: ['Cancel the cleaner: {h}', 'Reinigung absagen: {h}', 'Odwołaj sprzątanie: {h}'],
+  hsGone: ['The booking was canceled.', 'Die Buchung wurde storniert.', 'Rezerwacja została odwołana.'],
+  hsMoved: ['The check-out is now on {d}.', 'Der Check-out ist jetzt am {d}.', 'Wymeldowanie jest teraz {d}.'],
+  hsUntil: ['Until {d}', 'Bis {d}', 'Do {d}'],
+  hsNights: ['1 night|{n} nights', '1 Nacht|{n} Nächte', '1 noc|{n} noce|{n} nocy'],
+  hsFor: ['For the check-out on {d}.', 'Für den Check-out am {d}.', 'Na wymeldowanie {d}.'],
+  hsSame: ['New guests arrive the same day!', 'Am selben Tag kommen schon neue Gäste!', 'Tego samego dnia przyjeżdżają nowi goście!'],
+  hsNext: ['Next guests: {d}', 'Nächste Gäste: {d}', 'Następni goście: {d}'],
+  hsChip: ['Cleaner', 'Putzen', 'Sprzątanie'],
+  hsAdd: ['Add a house', 'Haus hinzufügen', 'Dodaj dom'],
+  hsEdit: ['Change this house', 'Haus ändern', 'Zmień dom'],
+  hsName: ['Name of the house', 'Name des Hauses', 'Nazwa domu'],
+  hsLink: ['Link to its calendar', 'Link zum Kalender', 'Link do kalendarza'],
+  hsLinkX: ['In Airbnb: Calendar, pick the house, Availability, then “Connect calendars” and “Airbnb calendar export”. Copy the link there. It ends in .ics.', 'Bei Airbnb: Kalender, das Haus auswählen, Verfügbarkeit, dann „Kalender verbinden“ und „Airbnb-Kalender exportieren“. Dort den Link kopieren. Er endet auf .ics.', 'W Airbnb: Kalendarz, wybierz dom, Dostępność, potem „Połącz kalendarze” i „Eksport kalendarza Airbnb”. Skopiuj stamtąd link. Kończy się na .ics.'],
+  hsKeep: ['This link works like a key: it shows when the house is empty. It is only stored in your Google Sheet.', 'Der Link ist wie ein Schlüssel: Er verrät, wann das Haus leer steht. Er wird nur in eurer Google-Tabelle gespeichert.', 'Ten link działa jak klucz: pokazuje, kiedy dom stoi pusty. Jest zapisany tylko w waszym arkuszu Google.'],
+  hsBadLink: ['That isn’t a calendar link. It starts with https and ends in .ics.', 'Das ist kein Kalender-Link. Er beginnt mit https und endet auf .ics.', 'To nie jest link do kalendarza. Zaczyna się od https i kończy na .ics.'],
+  hsColor: ['Color', 'Farbe', 'Kolor'],
+  hsLook: ['Look for new bookings now', 'Jetzt nach Buchungen schauen', 'Sprawdź rezerwacje teraz'],
+  hsLooking: ['Reading the calendars …', 'Die Kalender werden gelesen …', 'Odczytuję kalendarze …'],
+  hsNone: ['No bookings ahead.', 'Keine Buchungen in Sicht.', 'Brak nadchodzących rezerwacji.'],
+  hsRead: ['Last read: {w}', 'Zuletzt gelesen: {w}', 'Ostatnio odczytano: {w}'],
+  hsNever: ['Not read yet.', 'Noch nicht gelesen.', 'Jeszcze nie odczytano.'],
+  hsBad404: ['This link doesn’t work any more. Copy it from Airbnb again.', 'Dieser Link funktioniert nicht mehr. Kopiere ihn noch einmal bei Airbnb.', 'Ten link już nie działa. Skopiuj go ponownie z Airbnb.'],
+  hsBadOther: ['There is no calendar behind this link. Is it the one that ends in .ics?', 'Hinter diesem Link steckt kein Kalender. Ist es der, der auf .ics endet?', 'Pod tym linkiem nie ma kalendarza. Czy to ten, który kończy się na .ics?'],
+  hsBadAllow: ['Google wants one click from you first: open your Google Sheet, go to the tab “reader”, and click “Allow access”. Then look again here.', 'Google möchte erst einen Klick von dir: Öffne eure Google-Tabelle, geh zum Tab „reader“ und klicke auf „Zugriff erlauben“. Dann schau hier noch einmal nach.', 'Google potrzebuje najpierw jednego kliknięcia: otwórz arkusz Google, przejdź do karty „reader” i kliknij „Zezwól na dostęp”. Potem sprawdź tu ponownie.'],
+  hsBadWait: ['Airbnb didn’t answer this time ({e}). The next try is in an hour.', 'Airbnb hat gerade nicht geantwortet ({e}). Der nächste Versuch ist in einer Stunde.', 'Airbnb tym razem nie odpowiedziało ({e}). Następna próba za godzinę.'],
+  hsHere: ['Guests are there now', 'Gerade sind Gäste da', 'Teraz są goście'],
+  hsClean: ['Book the cleaner for {d}', 'Reinigung für {d} buchen', 'Zamów sprzątanie na {d}'],
+  hsCleanOk: ['Cleaner is booked for {d}', 'Reinigung ist gebucht für {d}', 'Sprzątanie zamówione na {d}'],
+  hsAhead: ['Remind us if nobody has booked the cleaner', 'Erinnern, wenn noch keine Reinigung gebucht ist', 'Przypomnij, jeśli nikt nie zamówił sprzątania'],
+  hsDays: ['1 day before|{n} days before', '1 Tag vorher|{n} Tage vorher', '1 dzień wcześniej|{n} dni wcześniej|{n} dni wcześniej'],
+  hsRing: ['Ring on this device when a booking comes in or changes', 'Auf diesem Gerät klingeln, wenn eine Buchung kommt oder sich ändert', 'Powiadamiaj na tym urządzeniu o nowych rezerwacjach i zmianach'],
+  hsFirst: ['Add your houses, and their bookings appear in the calendar.', 'Füge eure Häuser hinzu, dann erscheinen ihre Buchungen im Kalender.', 'Dodaj wasze domy, a ich rezerwacje pojawią się w kalendarzu.'],
+  hsScript: ['The script in your Google Sheet needs its new version first. It then reads the bookings, and it also tidies up your Sheet. That takes a few clicks on a computer, once.', 'Das Skript in eurer Google-Tabelle braucht erst seine neue Version. Dann liest es die Buchungen und räumt nebenbei eure Tabelle auf. Das sind ein paar Klicks am Computer, einmalig.', 'Skrypt w waszym arkuszu Google potrzebuje najpierw nowej wersji. Potem będzie czytać rezerwacje, a przy okazji uporządkuje arkusz. To kilka kliknięć na komputerze, jeden raz.'],
+  hsGoogle: ['This needs your Google Sheet: it reads the calendars for you.', 'Dafür braucht es eure Google-Tabelle: Sie liest die Kalender für euch.', 'Do tego potrzebny jest wasz arkusz Google: to on czyta kalendarze.'],
+  hsDrop: ['Remove this house', 'Haus entfernen', 'Usuń ten dom'],
+  hsDropped: ['{h} is removed.', '{h} ist entfernt.', 'Usunięto: {h}.'],
+  hsNewT: ['New booking: {h}', 'Neue Buchung: {h}', 'Nowa rezerwacja: {h}'],
+  hsNewX: ['{a} to {b}. Time to book the cleaner for {b}.', '{a} bis {b}. Zeit, die Reinigung für {b} zu buchen.', 'Od {a} do {b}. Pora zamówić sprzątanie na {b}.'],
+  hsMovedT: ['Booking changed: {h}', 'Buchung geändert: {h}', 'Zmiana rezerwacji: {h}'],
+  hsMovedX: ['Now {a} to {b}. The cleaner has to come on {b}.', 'Jetzt {a} bis {b}. Die Reinigung muss am {b} kommen.', 'Teraz od {a} do {b}. Sprzątanie musi być {b}.'],
+  hsGoneT: ['Booking canceled: {h}', 'Buchung storniert: {h}', 'Rezerwacja odwołana: {h}'],
+  hsGoneX: ['{a} to {b}. No cleaner needed.', '{a} bis {b}. Keine Reinigung nötig.', 'Od {a} do {b}. Sprzątanie nie jest potrzebne.'],
+  hsDate: ['{w}, {m} {d}', '{w}, {d}. {m}', '{w} {d} {m}'],
+  topic_rent: ['Rentals', 'Vermietung', 'Wynajem'],
+  hsOffOk: ['Good, no cleaner on that day.', 'Gut, an dem Tag kommt keine Reinigung.', 'Dobrze, tego dnia nie będzie sprzątania.'],
+  hsOffDay: ['Cancel the cleaner for {d}', 'Reinigung am {d} absagen', 'Odwołaj sprzątanie {d}'],
+  gbNew: ['There is a new version of the script in your Google Sheet. It tidies up the Sheet, with a tab of its own for the calendar, and it can read the bookings of your houses.', 'Für das Skript in eurer Google-Tabelle gibt es eine neue Version. Sie räumt die Tabelle auf, mit einem eigenen Tab für den Kalender, und kann die Buchungen eurer Häuser lesen.', 'Jest nowa wersja skryptu w waszym arkuszu Google. Porządkuje arkusz, z osobną kartą na kalendarz, i potrafi czytać rezerwacje waszych domów.'],
+  gbOk2: ['It’s ready! Your Google Sheet has just been tidied up.', 'Es ist so weit! Eure Google-Tabelle ist gerade aufgeräumt worden.', 'Gotowe! Wasz arkusz Google właśnie został uporządkowany.'],
 
   /* vouchers */
   vouchers: ['Vouchers', 'Gutscheine', 'Bony'],
@@ -1709,6 +2036,9 @@ const SAY = {
   slBelowPh: ['The two of us at the lake', 'Wir zwei am See', 'We dwoje nad jeziorem'],
   slStick: ['Stick it on', 'Ankleben', 'Przyklej'],
   slWrite: ['Write it', 'Anschreiben', 'Napisz'],
+  slSending: ['Sending a photo. Keep the app open for a moment.|Sending {n} photos. Keep the app open for a moment.', 'Ein Foto wird verschickt. Lass die App noch kurz offen.|{n} Fotos werden verschickt. Lass die App noch kurz offen.', 'Zdjęcie jest wysyłane. Nie zamykaj jeszcze aplikacji.|{n} zdjęcia są wysyłane. Nie zamykaj jeszcze aplikacji.|{n} zdjęć jest wysyłanych. Nie zamykaj jeszcze aplikacji.'],
+  slOnWay: ['on its way …', 'ist unterwegs …', 'w drodze …'],
+  sPhotos: ['One photo hasn’t been sent yet. The app keeps trying.|{n} photos haven’t been sent yet. The app keeps trying.', 'Ein Foto ist noch nicht verschickt. Die App versucht es weiter.|{n} Fotos sind noch nicht verschickt. Die App versucht es weiter.', 'Jedno zdjęcie nie zostało jeszcze wysłane. Aplikacja będzie próbować dalej.|{n} zdjęcia nie zostały jeszcze wysłane. Aplikacja będzie próbować dalej.|{n} zdjęć nie zostało jeszcze wysłanych. Aplikacja będzie próbować dalej.'],
   slPhoto: ['your photo on our board', 'dein Foto an unserer Tafel', 'Twoje zdjęcie na naszej tablicy'],
   slHeart: ['your heart on our board', 'dein Herz an unserer Tafel', 'Twoje serduszko na naszej tablicy'],
   slTip: ['Hold on to it to move it. A second finger turns it.', 'Halt es kurz fest, dann kannst du es verschieben. Ein zweiter Finger dreht es.', 'Przytrzymaj, żeby przesunąć. Drugi palec obraca.'],
@@ -3565,7 +3895,8 @@ const isParty = x => x.every === '12m' && !!x.day && !x.at && partyText(x.text);
 const partyName = (x, k) => x.text.replace(/\s*\((1[89]\d\d|20\d\d)\)/, (_, year) => +k.slice(0, 4) > +year ? ` (${k.slice(0, 4) - year})` : '');
 
 /* Everything to show on one day.  on: the day it was meant for,  since: it was meant for an earlier day and is still open,
-   over: something with a time, and that time has passed,  party: a birthday or the like */
+   over: something with a time, and that time has passed,  party: a birthday or the like,  stay: it is about a house you rent out (houses.js),
+   fact: it just happens, like a check-in */
 function tasksOn(date, now = new Date(), all = taskList()) {      /* "all": whoever asks for a whole month has the list already */
   const today = dateKey(now), out = [], add = (x, on, more = {}) => out.push({x, id: x.id, on, done: 0, since: '', over: false, ...more});
   const open = (x, on) => add(x, on, {over: !!x.stay && (date < today || (date === today && !!x.at && now - new Date(`${date}T${x.at}`) > 36e5))});
@@ -3581,7 +3912,7 @@ function tasksOn(date, now = new Date(), all = taskList()) {      /* "all": whoe
     else if (x.day === date && (date >= today || x.stay)) open(x, date);
     else if (x.day && x.day < today && date === today && !x.stay) add(x, x.day, {since: x.day});
   }
-  return inOrder(out);
+  return inOrder([...out, ...staysOn(date, today)]);
 }
 /* First what has a time, then what is still open from before, then the rest as you wrote it down */
 const inOrder = list => { const place = e => [e.x.at || '~', e.since || '~', String(e.x.added || 0).padStart(15, '0'), e.id].join(' '); return list.sort((a, b) => place(a) < place(b) ? -1 : 1); };
@@ -3596,7 +3927,7 @@ function anyDay(now = new Date()) {
   const today = dateKey(now);
   return inOrder(taskList().filter(x => !x.day).map(x => { const on = x.every ? turnOf(x, today) : ''; return {x, id: x.id, on, done: (x.every ? x[on] : x.done) || 0, since: '', over: false}; }).filter(e => !e.done || (e.done > 0 && tickedOn(e.done) === today)));
 }
-const isOpen = e => !e.done && !e.over && !e.party;           /* there is still something to do */
+const isOpen = e => !e.done && !e.over && !e.party && !e.fact;           /* there is still something to do */
 const openToday = () => tasksOn(todayKey()).filter(isOpen).length;
 
 /* Ticking off. Days long gone are forgotten along the way */
@@ -3783,6 +4114,7 @@ function oftenText(x) {
 }
 
 function taskRow(e) {
+  if (e.stay) return stayRow(e);
   const topic = topicOf(e.x), tint = topic && e.on ? topicStyle(topic) : '';
   if (e.party) return `<li class="task party" ${tint}><i class="cake">${icon('cake')}</i><button data-a="task" data-id="${e.id}" data-on="${e.on}" id="tb-${e.id}-${e.on}"><span>${esc(e.x.text)}</span>${likeBadge(`task:${e.id}:${e.on}`)}</button></li>`;
   const {x, id, on} = e, p = crew().find(p => p.id === x.who), at = `data-id="${id}" data-on="${on}"`, target = `task:${id}:${on}`, thanks = e.done > 0 && x.who !== whoAmI() && tickedOn(e.done) === todayKey() && !recall('ticked', []).includes(`${id}:${on}`);      /* the other one has done it today: time for a heart */
@@ -3807,7 +4139,7 @@ function paintTasks() {
   if (first) {
     const list = tasksOn(page), left = list.filter(isOpen).length, note = anyDay(), short = ui.allAny ? note : note.slice(0, 5);
     const mine = now && iRest(), others = now ? othersRest() : [], all = now && !left && list.some(e => e.done), hint = now ? voiceHint() : '', write = readers()[0];
-    const title = !store.ready ? '&nbsp;' : !now ? t(list.length ? 'nEntries' : gone ? 'dayEmpty' : 'dayFree', {n: list.length}) : mine ? t('restT') : left ? t('nToDo', {n: left}) : list.some(e => !e.party) ? t('taskAllDone') : t('taskNone');
+    const title = !store.ready ? '&nbsp;' : !now ? t(list.length ? 'nEntries' : gone ? 'dayEmpty' : 'dayFree', {n: list.length}) : mine ? t('restT') : left ? t('nToDo', {n: left}) : list.some(e => !e.party && !e.fact) ? t('taskAllDone') : t('taskNone');
     fill($('#leafhead'), leafHead(page, title) + (now ? bigHeart() : '')); fill($('#leafgot'), now ? letterBox() : '');
     $('#leaf').classList.toggle('clear', !mine && all); $('#leaf').classList.toggle('rest', mine);
     fill($('#leafrest'), mine ? esc(restLine()) : others.length ? `${others.map(id => esc(t('restBy', {x: personName(id)}))).join('<br>')}${theirs().length ? ` <button class="link" data-a="message" data-mood="hug">${t('restHug')}</button>` : ''}` : all ? tv('done_' + hash(today) % 5) : '');
@@ -4006,7 +4338,7 @@ function tickTask(el) {
    The first list that fits decides, so the order matters. English,
    German and Polish all count, whatever language the app speaks.
    ============================================================ */
-const TOPICS = {party: '#d4361e', work: '#93c0fa', home: '#a7d36c', health: '#66d3c6', kids: '#ffd24f', trips: '#c6b3f8', fun: '#f8a9c3'};
+const TOPICS = {party: '#d4361e', work: '#93c0fa', home: '#a7d36c', health: '#66d3c6', kids: '#ffd24f', trips: '#c6b3f8', fun: '#f8a9c3', rent: '#ffb066'};
 const TOPIC_WORDS = [
   /* What would be taken for something else further down */
   ['home', `gartenarbeit* hausarbeit* hauptuntersuchung housework yard_work yardwork work_(?:in|on)_the_(?:garden|yard|house) prace_domowe post_office repair* fix fixing napraw* reparier* *reparatur*`],
@@ -4038,7 +4370,11 @@ const TOPIC_WORDS = [
   ['work', `spotkani* zebrani* call_with`],
   ['home', `pick_?up drop_off return renew cancel abholen wegbringen zuruckbringen umtauschen odebrac oddac zwrocic zamowic`]
 ];
-const topicRules = TOPIC_WORDS.map(([topic, words]) => [topic, new RegExp(`(?:^| )(?:${words.trim().split(/\s+/).map(w => w.replace(/_/g, ' ').replace(/\*/g, '[a-z0-9]*')).join('|')})(?= |$)`)]);
+/* Only for people who rent out a house: then the cleaner, the guests and the name of the house belong to it */
+const RENT_WORDS = `airbnb* vrbo cleaners? cleaning_(?:lady|crew|service) putzfrau* putzhilfe* putzkraft reinigungskraft reinigung* sprzataczk* ekip[aey]_sprzatajac* check_?ins? check_?outs? guests? gaste? goscie gosci listing* superhost* turnover* key_?box* schlusselbox*`;
+const wordRule = words => new RegExp(`(?:^| )(?:${words.trim().split(/\s+/).map(w => w.replace(/_/g, ' ').replace(/\*/g, '[a-z0-9]*')).join('|')})(?= |$)`);
+const topicRules = TOPIC_WORDS.map(([topic, words]) => [topic, wordRule(words)]), rentRule = wordRule(RENT_WORDS);
+const isRent = text => homes().length > 0 && (rentRule.test(topicKey(text)) || homes().some(h => topicKey(h.name) && ` ${topicKey(text)} `.includes(` ${topicKey(h.name)} `)));
 /* The same words are asked for again and again: every box of the month, every time something changes. So both answers are kept */
 const topicKeys = new Map(), topicSeen = new Map();
 const topicKey = text => { if (!topicKeys.has(text)) topicKeys.set(text, flat(text).replace(/[^a-z0-9]+/g, ' ').trim()); return topicKeys.get(text); };
@@ -4047,11 +4383,12 @@ function guessTopic(text) {
   return topicSeen.get(s);
 }
 /* What the words say, or what somebody has said about these words before */
-const autoTopic = x => isParty(x) ? 'party' : data.settings.get('topics')?.own?.[topicKey(x.text)] ?? guessTopic(x.text);
+const autoTopic = x => isParty(x) ? 'party' : data.settings.get('topics')?.own?.[topicKey(x.text)] ?? (isRent(x.text) ? 'rent' : guessTopic(x.text));
 /* The category of an entry: one of TOPICS, or nothing. "none" was chosen by hand */
 function topicOf(x) { const topic = x.topic || autoTopic(x); return TOPICS[topic] ? topic : ''; }
 /* Without anybody's help. "none" if the words don't say */
-const plainTopic = x => isParty(x) ? 'party' : guessTopic(x.text) || 'none';
+const plainTopic = x => isParty(x) ? 'party' : isRent(x.text) ? 'rent' : guessTopic(x.text) || 'none';
+const topicChoice = () => Object.keys(TOPICS).filter(k => k !== 'rent' || homes().length);
 /* Corrected by hand: the next entry with the same words gets it right, too. The last two hundred are remembered */
 function topicLesson(x) {
   const key = topicKey(x.text), own = data.settings.get('topics')?.own || {}, topic = x.topic || plainTopic(x); if (!key || (own[key] ?? plainTopic(x)) === topic) return [];
@@ -4064,7 +4401,7 @@ const topicStyle = topic => topic ? `style="--k:${TOPICS[topic]}"` : '', topicNa
 function topicRow(x, id) {
   const now = topicOf(x);
   return ui.topics !== id ? `<button type="button" class="topic" data-a="topics" id="tf-topicnow" aria-expanded="false" aria-label="${t('topicT')}: ${topicName(now)}"><i ${topicStyle(now)}></i><span>${topicName(now)}</span>${icon('below')}</button>`
-    : `<fieldset><legend>${t('topicT')}</legend><div class="picks">${[...Object.keys(TOPICS), ''].map(v => `<button type="button" class="pill topicpill" data-a="settask" data-k="topic" data-v="${v || 'none'}" id="tp-topic-${v || 'none'}" aria-pressed="${now === v}"><i ${topicStyle(v)}></i>${topicName(v)}</button>`).join('')}</div></fieldset>`;
+    : `<fieldset><legend>${t('topicT')}</legend><div class="picks">${[...topicChoice(), ''].map(v => `<button type="button" class="pill topicpill" data-a="settask" data-k="topic" data-v="${v || 'none'}" id="tp-topic-${v || 'none'}" aria-pressed="${now === v}"><i ${topicStyle(v)}></i>${topicName(v)}</button>`).join('')}</div></fieldset>`;
 }
 /* While somebody is typing: the category follows the words, unless it was chosen by hand */
 function topicTyped() {
@@ -4091,7 +4428,7 @@ const isRoutine = x => x.every === 'w' ? (x.days?.length || 1) > 2 : /d$/.test(x
 /* What is in one box. Birthdays first, then what happens once, then what comes back every week */
 function inBox(k, now = new Date(), all = taskList()) {
   const place = e => e.party ? 0 : !e.x.every || /m$/.test(e.x.every) ? 1 : 2;
-  return tasksOn(k, now, all).filter(e => !isRoutine(e.x)).sort((a, b) => place(a) - place(b));
+  return tasksOn(k, now, all).filter(e => !isRoutine(e.x) && !e.fact && !e.ahead).sort((a, b) => place(a) - place(b));
 }
 /* The box on a phone only has room for the name: "Grandma’s birthday (75)" becomes "Grandma (75)" */
 function partyShort(text) {
@@ -4109,12 +4446,12 @@ function monthDays(first) {
 
 /* ====== ON SCREEN ====== */
 function entryBit(e, i, n) {                               /* a phone has room for two of them, a wide screen for three. If there are more, the last line says how many */
-  const topic = topicOf(e.x), small = i < (n > 2 ? 1 : 2), wide = i < (n > 3 ? 2 : 3);
-  return `<i class="ebit ${e.party || topic === 'party' ? 'feast' : e.x.every && !/m$/.test(e.x.every) ? 'again' : ''} ${e.done ? 'did' : ''} ${small ? '' : 's0'} ${wide ? '' : 'w0'}" ${topicStyle(topic)}>${e.x.at ? `<b>${clockText(e.x.at)}</b> ` : ''}${e.party && partyShort(e.x.text) !== e.x.text ? `<span class="s0">${esc(e.x.text)}</span><span class="w0">${esc(partyShort(e.x.text))}</span>` : esc(e.x.text)}</i>`;
+  const topic = topicOf(e.x), text = e.stay ? t('hsChip') : e.x.text, small = i < (n > 2 ? 1 : 2), wide = i < (n > 3 ? 2 : 3);
+  return `<i class="ebit ${e.stay ? 'clean' : e.party || topic === 'party' ? 'feast' : e.x.every && !/m$/.test(e.x.every) ? 'again' : ''} ${e.done && !e.stay ? 'did' : ''} ${small ? '' : 's0'} ${wide ? '' : 'w0'} ${e.stay ? e.done ? 'set' : e.what : ''}" ${e.stay ? homeStyle(homeOf(e.stay.home)) : topicStyle(topic)}>${e.x.at ? `<b>${clockText(e.x.at)}</b> ` : ''}${e.party && partyShort(e.x.text) !== e.x.text ? `<span class="s0">${esc(e.x.text)}</span><span class="w0">${esc(partyShort(e.x.text))}</span>` : e.stay && e.done ? `<span class="s0">✓ </span>${esc(t('hsChip'))}` : esc(text)}</i>`;
 }
 function monthBox(k, first, on, today, now, all) {
-  const list = inBox(k, now, all), n = list.length, d = dishes(k)[0], says = [cap(dayName(k, {weekday: 'long', month: 'long', day: 'numeric'})), ...list.map(e => e.x.text), d && labelOf(d)].filter(Boolean).join(', '), add = k === on && k >= today;      /* a tap on the day that is chosen already: write something down there */
-  return `<button data-a="mday" data-date="${k}" id="mc-${k}" class="mbox ${firstOf(k) === first ? '' : 'far'} ${k === today ? 'now' : ''} ${n === 1 ? 'solo' : ''}" aria-pressed="${k === on}" aria-label="${esc(add ? `${says}. ${t('tapAgain')}` : says)}"><span class="mtop"><b class="${isRed(k) ? 'red' : ''}">${toDate(k).getDate()}</b>${d ? data.recipes.has(d.recipe) ? picture(view(recipe(d.recipe)), 'plate') : `<span class="plate drawn">${sayPlate(d)}</span>` : ''}</span>${list.slice(0, 3).map((e, i) => entryBit(e, i, n)).join('')}${n > 2 ? `<em class="w0">+${n - 1}</em>` : ''}${n > 3 ? `<em class="s0">+${n - 2}</em>` : ''}${add ? `<span class="addhere">${icon('plus')}</span>` : ''}</button>`;
+  const list = inBox(k, now, all), n = list.length, d = dishes(k)[0], says = [cap(dayName(k, {weekday: 'long', month: 'long', day: 'numeric'})), ...list.map(e => e.x.text), ...staysOn(k, today).filter(e => e.fact).map(e => e.x.text), d && labelOf(d)].filter(Boolean).join(', '), add = k === on && k >= today;      /* a tap on the day that is chosen already: write something down there */
+  return `<button data-a="mday" data-date="${k}" id="mc-${k}" class="mbox ${firstOf(k) === first ? '' : 'far'} ${k === today ? 'now' : ''} ${n === 1 ? 'solo' : ''}" aria-pressed="${k === on}" aria-label="${esc(add ? `${says}. ${t('tapAgain')}` : says)}"><span class="mtop"><b class="${isRed(k) ? 'red' : ''}">${toDate(k).getDate()}</b>${d ? data.recipes.has(d.recipe) ? picture(view(recipe(d.recipe)), 'plate') : `<span class="plate drawn">${sayPlate(d)}</span>` : ''}</span>${list.slice(0, 3).map((e, i) => entryBit(e, i, n)).join('')}${n > 2 ? `<em class="w0">+${n - 1}</em>` : ''}${n > 3 ? `<em class="s0">+${n - 2}</em>` : ''}${stayBars(k)}${add ? `<span class="addhere">${icon('plus')}</span>` : ''}</button>`;
 }
 /* The switch at the top. It is there in both views, and with it the way back, if today is out of sight */
 const farOff = () => inMonths() ? firstOf(pageDay()) !== firstOf(todayKey()) : ui.tweek !== 0;
@@ -4125,7 +4462,7 @@ function paintMonth() {
   fill($('#monthbar'), `<button class="icon" data-a="turnmonth" data-by="-1" id="mn-back" aria-label="${t('monthBack')}">${icon('back')}</button><h2><button data-a="months" data-y="${first.slice(0, 4)}" id="mn-pick" aria-label="${esc(t('monthPick'))}: ${cap(dayName(first, {month: 'long', year: 'numeric'}))}">${cap(dayName(first, {month: 'long'}))} <span>${first.slice(0, 4)}</span>${icon('below')}</button></h2><button class="icon" data-a="turnmonth" data-by="1" id="mn-next" aria-label="${t('monthNext')}">${icon('next')}</button>`);
   fill($('#monthweek'), t('days7').split(',').map((d, i) => `<span class="${i > 5 ? 'red' : ''}">${d}</span>`).join(''));
   grid.style.setProperty('--weeks', days.length / 7); rows(grid, days.map(k => [k, monthBox(k, first, on, todayKey(), now, all)]));
-  fill($('#monthkey'), topicLegend(days.flatMap(k => inBox(k, now, all)).map(e => topicOf(e.x))));
+  fill($('#monthkey'), topicLegend(days.flatMap(k => inBox(k, now, all)).filter(e => !e.stay).map(e => topicOf(e.x))) + stayKey(days));
   if (ui.flip && !calm()) grid.animate([{transform: `translateX(${ui.flip * 26}px)`, opacity: .2}, {transform: 'none', opacity: 1}], {duration: 170, easing: 'ease-out'});
   ui.flip = 0;
 }
@@ -4163,6 +4500,156 @@ const monthActs = {
     const was = firstOf(pageDay()); ui.mday = date === todayKey() ? '' : date; ui.flip = firstOf(date) > was ? 1 : firstOf(date) < was ? -1 : 0; draw(); requestAnimationFrame(() => requestAnimationFrame(() => showPage(date)));
   }
 };
+/* ============================================================
+   THE HOUSES YOU RENT OUT
+   Airbnb gives every host a link to the booking calendar of a
+   house. A web page isn't allowed to read it, but the script in
+   your Google Sheet is. It looks once an hour and puts every
+   booking into the sheet, one row each ("settings/stay-..."):
+     home        which house
+     from, to    the day of the check-in and of the check-out
+     cleaner     when somebody has ticked that the cleaner is booked,
+     cleanerFor  and for which day. If the guests change their
+                 dates, it has to be done again
+     gone        canceled, but the cleaner is still booked
+   Here they become part of the calendar: check-in, check-out, and
+   on the day of the check-out the cleaner, to tick off.
+   In "settings/homes":
+     list        the houses: {id, name, link, c: its color}
+     ahead       so many days before the check-out, the phones
+                 remind you if nobody has booked the cleaner
+     words       what the script says to the phones, in all three
+                 languages, because it doesn't know any
+   The links work like keys: whoever has one can see when a house
+   is empty. They are not in this file, only in your sheet, and
+   they are left out of a backup.
+   ============================================================ */
+const homesDoc = () => data.settings.get('homes') || {}, homes = () => homesDoc().list || [], homeOf = id => homes().find(h => h.id === id);
+const cleanerAhead = () => homesDoc().ahead ?? 3;
+/* Made once for each change, because the month asks for every one of its days */
+let staysNow = null, staysFrom = '';
+function stayList() {
+  const all = [...data.settings].filter(([k, x]) => k.startsWith('stay-') && x?.from && x.to), key = JSON.stringify([homes().map(h => [h.id, h.name]), all]); if (key === staysFrom) return staysNow;
+  staysFrom = key; return staysNow = all.filter(([, x]) => homeOf(x.home)).map(([k, x]) => ({...x, id: k})).sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : a.id < b.id ? -1 : 1);
+}
+const cleanerSet = s => !!s.cleaner && s.cleanerFor === s.to;
+/* The guests after these ones */
+const nextStay = s => stayList().find(x => x.home === s.home && !x.gone && x.id !== s.id && x.from >= s.to);
+const stayText = (s, what) => t({in: 'hsIn', out: 'hsOut', off: 'hsOff'}[what] || (cleanerSet(s) ? 'hsBooked' : 'hsBook'), {h: homeOf(s.home).name});
+/* What a day has to do with the houses, as entries of the calendar. "what":
+     out, in   somebody leaves or arrives. A fact, nothing to tick off
+     clean     the cleaner, on the day of the check-out. A few days ahead it is also on today's page, as long as nobody has booked one
+     off       the cleaner is booked, but there is no check-out on that day any more */
+function staysOn(date, today = todayKey()) {
+  const out = [], add = (s, what, on, more = {}, x = {}) => out.push({id: `${s.id}:${what}`, on, stay: s, what, done: 0, since: '', over: false, ...more, x: {text: stayText(s, what), day: on, stay: true, remind: [], topic: 'rent', added: {off: 0, out: 1, clean: 2, in: 3}[what], ...x}});
+  for (const s of stayList()) {
+    if (s.cleaner && s.cleanerFor === date && (s.gone || s.cleanerFor !== s.to)) add(s, 'off', date, {over: date < today});
+    if (s.gone) continue;
+    if (s.to === date) { add(s, 'out', date, {fact: true}); add(s, 'clean', date, {done: cleanerSet(s) ? s.cleaner : 0, over: date < today}, {remind: cleanerAhead() ? [`${cleanerAhead()} 09:00`] : []}); }
+    if (s.from === date) add(s, 'in', date, {fact: true});
+    if (date === today && s.to > today && !cleanerSet(s) && cleanerAhead() && daysBetween(today, s.to) <= cleanerAhead()) add(s, 'clean', s.to, {ahead: true});
+  }
+  return out;
+}
+/* Booked, or not after all. An "off" that is ticked: the cleaner knows, so nothing is booked any more */
+function tickCleaner(id, what, on) {
+  const s = data.settings.get(id), {cleaner, cleanerFor, by, ...rest} = s || {}; if (!s) return;
+  if (what === 'off') return change([['settings/' + id, s.gone ? null : rest]], t('hsOffOk'));
+  change([['settings/' + id, on ? {...rest, cleaner: Date.now(), cleanerFor: s.to, by: whoAmI()} : rest]]);
+}
+/* What the script tells the phones. "{h}" is the house, "{a}" and "{b}" the days */
+function scriptWords() {
+  const month = i => dayName(`2026-${pad(i + 1)}-15`, {month: 'short'}).replace('.', ''), gaps = Object.fromEntries(['h', 'a', 'b', 'w', 'm', 'd'].map(k => [k, `{${k}}`])), pair = k => [t(k + 'T', gaps), t(k + 'X', gaps)];
+  return Object.fromEntries(Object.keys(LANGS).map(l => [l, speaking(l, () => { const d = t('days7').split(','); return {new: pair('hsNew'), moved: pair('hsMoved'), gone: pair('hsGone'), days: [d[6], ...d.slice(0, 6)].join(), months: Array.from({length: 12}, (_, i) => month(i)).join(), date: t('hsDate', gaps)}; })]));
+}
+const saveHomes = (more, text) => change([['settings/homes', {...homesDoc(), ...more, words: scriptWords()}]], text);
+
+/* ====== ON SCREEN ====== */
+const HOME_COLORS = ['#ff9f43', '#2f6fe4', '#2c8f6d', '#d9486b', '#8a5cd6', '#7a6a58'];
+/* A house with a color in its name gets that one. The others get the next one that is free, but blue is left for one that says so */
+const NAMED_COLORS = [[/\b(?:blue|blau\w*|niebiesk\w*)\b/, 1], [/\b(?:green|grun\w*|zielon\w*)\b/, 2], [/\b(?:red|rot\w*|czerwon\w*|pink|rosa)\b/, 3], [/\b(?:purple|violet|lila|fioletow\w*)\b/, 4], [/\b(?:brown|braun\w*|brazow\w*|wood\w*|holz\w*)\b/, 5], [/\b(?:orange|yellow|gelb\w*|zolt\w*|sun\w*)\b/, 0]];
+const freeColor = (name, but = '') => { const said = NAMED_COLORS.find(([r]) => r.test(flat(name)))?.[1], used = homes().filter(h => h.id !== but).map(h => h.c); return said ?? Math.max(0, HOME_COLORS.findIndex((_, i) => i !== 1 && !used.includes(i))); };
+const homeColor = h => HOME_COLORS[(h.c ?? 0) % HOME_COLORS.length], homeStyle = h => `style="--k:${homeColor(h)};--i:${(h.c ?? 0) % HOME_COLORS.length ? '#fff' : '#101b46'}"`;
+const nightsOf = s => t('hsNights', {n: daysBetween(s.from, s.to)});
+
+/* One line on the page of a day */
+function stayRow(e) {
+  const {stay: s, what} = e, h = homeOf(s.home), next = nextStay(s), key = `${s.id}-${what}${e.ahead ? '-a' : ''}`;
+  const small = what === 'in' ? `${t('hsUntil', {d: dayTag(s.to)})}, ${nightsOf(s)}` : what === 'off' ? t(s.gone ? 'hsGone' : 'hsMoved', {d: dayTag(s.to)}) : what === 'out' ? '' : [e.ahead && t('hsFor', {d: dayTag(s.to)}), next && t(next.from === s.to ? 'hsSame' : 'hsNext', {d: dayTag(next.from)})].filter(Boolean).join(' ');
+  const start = e.fact ? `<i class="cake">${icon(what === 'in' ? 'key' : 'door')}</i>` : `<label><input type="checkbox" id="hc-${key}" data-clean="${s.id}" data-what="${what}" ${e.done ? 'checked' : ''} aria-label="${esc(e.x.text)}"></label>`;
+  return `<li class="task house ${e.over && !e.done ? 'over' : ''} ${what === 'off' ? 'alert' : ''}" ${homeStyle(h)}>${start}<button data-a="tohouses" id="hb-${key}"><span>${esc(e.x.text)}${small ? `<small>${small}</small>` : ''}</span></button></li>`;
+}
+/* In the month: a bar for every house, from the check-in to the check-out */
+function stayBars(k) {
+  return homes().map((h, i) => {
+    const mine = stayList().filter(s => s.home === h.id && !s.gone && s.from <= k && s.to >= k); if (!mine.length) return '';
+    return mine.map(s => `<i class="staybar ${s.from === k ? 'in' : ''} ${s.to === k ? 'out' : ''}" style="--k:${homeColor(h)};--n:${i}"></i>`).join('');
+  }).join('');
+}
+const stayKey = days => homes().filter(h => stayList().some(s => s.home === h.id && !s.gone && s.from <= days.at(-1) && s.to >= days[0])).map(h => `<li class="bar"><i ${homeStyle(h)}></i>${esc(h.name)}</li>`).join('');
+
+/* ---- The page: every house with what is coming up ---- */
+function homeState(h) {                                    /* what came of the last look at its calendar */
+  const s = ui.houses?.said?.[h.id]; if (!s) return ui.houses?.busy ? t('hsLooking') : '';
+  if (s.bad) return `<span class="bad">${/^(404|410)/.test(s.bad) ? t('hsBad404') : s.bad === 'other' ? t('hsBadOther') : s.bad === 'allow' ? t('hsBadAllow') : t('hsBadWait', {e: esc(s.bad)})}</span>`;
+  return s.at ? t('hsRead', {w: momentText(s.at)}) : t('hsNever');
+}
+function paintHouses() {
+  const today = todayKey(), state = ui.houses?.state, ready = !!store.google && state !== 'old';
+  fill($('#hs-ask'), !store.google ? `<div class="ask"><p>${t('hsGoogle')}</p><a class="btn go" href="#google">${t('google')}</a></div>` : state === 'old' ? `<div class="ask"><p>${t('hsScript')}</p><button class="btn go" data-a="housescript">${t('bellHow')}</button></div>` : state === 'bad' ? `<p class="bad">${esc(ui.houses.text)}</p>` : '');
+  rows($('#hs-list'), homes().map(h => {
+    const ahead = stayList().filter(s => s.home === h.id && (s.gone ? s.cleanerFor >= today : s.to >= today));
+    return [h.id, `<section class="home" ${homeStyle(h)}><div class="head"><h2>${esc(h.name)}</h2><button class="icon" data-a="edithome" data-id="${h.id}" id="he-${h.id}" aria-label="${t('hsEdit')}" title="${t('hsEdit')}">${icon('edit')}</button></div>
+      ${ahead.length ? `<ul>${ahead.map(s => {
+        const next = nextStay(s), what = s.gone || (s.cleaner && s.cleanerFor !== s.to) ? 'off' : 'clean';
+        return `<li class="${s.gone ? 'gone' : s.from <= today ? 'here' : ''}"><div><b>${dayTag(s.from)} – ${dayTag(s.to)}</b><small>${s.gone ? t('hsGone') : [s.from <= today ? t('hsHere') : nightsOf(s), next?.from === s.to && t('hsSame')].filter(Boolean).join('. ')}</small></div>
+          <label class="tick"><input type="checkbox" data-clean="${s.id}" data-what="${what}" id="hp-${s.id}" ${what === 'clean' && cleanerSet(s) ? 'checked' : ''}><span>${what === 'off' ? t('hsOffDay', {d: dayTag(s.cleanerFor)}) : t(cleanerSet(s) ? 'hsCleanOk' : 'hsClean', {d: dayTag(s.to)})}</span></label></li>`;
+      }).join('')}</ul>` : `<p class="dim">${ui.houses?.busy ? '' : t('hsNone')}</p>`}
+      <p class="dim state">${homeState(h)}</p></section>`];
+  }));
+  $('#hs-first').hidden = !!homes().length; $('#hs-look').hidden = !homes().length || !ready; $('#hs-look').disabled = !!ui.houses?.busy; $('#hs-look span').textContent = t(ui.houses?.busy ? 'hsLooking' : 'hsLook');
+  const me = myBell();
+  fill($('#hs-set'), !homes().length ? '' : `<fieldset><legend>${t('hsAhead')}</legend><div class="picks">${[1, 2, 3, 7, 0].map(n => `<button type="button" class="pill" data-a="homesahead" data-v="${n}" id="hs-ahead-${n}" aria-pressed="${cleanerAhead() === n}">${n ? t('hsDays', {n}) : t('remindNone')}</button>`).join('')}</div></fieldset>
+    ${bellHere() ? `<label class="tick"><input type="checkbox" id="hs-ring" ${me.houses === false ? '' : 'checked'}><span>${t('hsRing')}</span></label>` : ''}`);
+  if (store.ready && store.google && ui.houses?.asked !== here + route) { ui.houses = {...ui.houses, asked: here + route}; askHouses(); }
+}
+/* What does the script say? "look": it reads the calendars right now */
+async function askHouses(look) {
+  ui.houses = {...ui.houses, busy: !!look}; if (look) draw();
+  try {
+    if (look) { await store.sync(); }
+    const a = await call('houses', look ? {look: true} : {}); ui.houses = {...ui.houses, said: a.said, state: 'ok', text: '', busy: false}; if (look) await store.sync();
+  } catch (e) { ui.houses = {...ui.houses, busy: false, state: /older than the app/.test(e?.message) ? 'old' : e?.code === 'net' ? ui.houses.state : 'bad', text: noAnswer(e)}; if (look && e?.code === 'net') toast(noAnswer(e)); }
+  if (route === 'houses') draw();
+}
+/* ---- One house ---- */
+function popHome(id = '') {
+  const h = homeOf(id), c = h?.c ?? freeColor('');
+  pop(`<form class="sheet" id="homeform" data-id="${id}" autocomplete="off">${sheetHead(t(id ? 'hsEdit' : 'hsAdd'))}
+    <label><b>${t('hsName')}</b><input class="field" id="hf-name" maxlength="40" value="${esc(h?.name || '')}" enterkeyhint="next"></label>
+    <label><b>${t('hsLink')}</b><input class="field" id="hf-link" value="${esc(h?.link || '')}" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https:…ics"></label><p class="bad" id="hf-bad" role="alert" hidden></p>
+    <p class="dim">${t('hsLinkX')}</p><p class="dim">${t('hsKeep')}</p>
+    <fieldset><legend>${t('hsColor')}</legend><div class="dots homes">${HOME_COLORS.map((k, i) => `<button type="button" data-a="homecolor" data-v="${i}" style="--c:${k}" aria-pressed="${c === i}" aria-label="${t('hsColor')} ${i + 1}"></button>`).join('')}</div></fieldset>
+    <div class="row stick"><button class="btn go">${t('save')}</button>${id ? `<button type="button" class="btn" data-a="drophome" data-id="${id}">${icon('bin')}${t('hsDrop')}</button>` : ''}</div></form>`);
+  ui.homeColor = h?.c;
+}
+/* While the name is typed: a "Red Barn" gets the red one, unless somebody has picked a color */
+const homeTyped = () => { if (ui.homeColor != null) return; const c = freeColor($('#hf-name').value, $('#homeform').dataset.id); document.querySelectorAll('.dots.homes button').forEach((b, i) => b.setAttribute('aria-pressed', i === c)); };
+/* Whatever was copied along with the link, only the link counts */
+const linkIn = text => { const m = String(text).trim().replace(/^webcal:/i, 'https:').match(/https:[/][/][^\s<>"]+\.ics[^\s<>"]*/i); return m ? m[0] : ''; };
+function saveHome(f) {
+  const id = f.dataset.id, name = $('#hf-name').value.trim(), link = linkIn($('#hf-link').value), bad = $('#hf-bad'); if (!name) return $('#hf-name').focus();
+  bad.hidden = !!link; bad.textContent = t('hsBadLink'); if (!link) return $('#hf-link').focus();
+  const old = homeOf(id), home = {id: id || newId().slice(0, 6), name, link, c: ui.homeColor ?? old?.c ?? freeColor(name, id)};
+  shut(); saveHomes({list: id ? homes().map(h => h.id === id ? home : h) : [...homes(), home]}); if (!old || old.link !== link) askHouses(true);
+}
+const houseActs = {
+  tohouses() { go('houses'); }, addhome() { popHome(); }, edithome({id}) { popHome(id); }, lookhomes() { askHouses(true); },
+  homecolor({v}) { ui.homeColor = +v; document.querySelectorAll('.dots.homes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); },
+  homesahead({v}) { saveHomes({ahead: +v}); }, housescript() { act.bellhow(); },
+  drophome({id}) { const h = homeOf(id); shut(); change([['settings/homes', {...homesDoc(), list: homes().filter(x => x.id !== id)}], ...stayList().filter(s => s.home === id).map(s => ['settings/' + s.id, null])], t('hsDropped', {h: h.name})); }
+};
+
 </script>
 <script type="text/plain" id="daily">
 # words
@@ -4937,7 +5424,7 @@ function putRight(was, id) {
 /* What is on the board with that name on it can be from either of you. So: which ones are yours? What this phone has put up last is ticked already */
 function popMine(was, id) {
   const last = (recall('boardtold', null)?.list || []).map(x => x.id), list = boardRows().filter(([, x]) => x.board !== 'ink' && x.by === was).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 24); if (!list.length) return false;
-  pop(`<form class="sheet" id="mineform" data-id="${id}">${sheetHead(t('mineT'), t('mineX', {x: personName(was)}))}<div class="opts">${list.map(([key, x]) => `<label class="mine"><input type="checkbox" value="${key}" id="mi-${key}" ${last.includes(key) ? 'checked' : ''}><i class="bit ${x.board}" ${x.board === 'note' ? `style="--c:${PAPERS[x.c || 0]}"` : ''}>${x.board === 'photo' && x.photo?.small ? imgTag(x.photo.small) : x.board === 'heart' ? icon('heart') : 'Aa'}</i><span>${esc(x.text || t(x.board === 'photo' ? 'slPin' : 'slHeartB'))}<small>${esc(cap(momentText(x.at || Date.now())))}</small></span></label>`).join('')}</div>
+  pop(`<form class="sheet" id="mineform" data-id="${id}">${sheetHead(t('mineT'), t('mineX', {x: personName(was)}))}<div class="opts">${list.map(([key, x]) => `<label class="mine"><input type="checkbox" value="${key}" id="mi-${key}" ${last.includes(key) ? 'checked' : ''}><i class="bit ${x.board}" ${x.board === 'note' ? `style="--c:${PAPERS[x.c || 0]}"` : ''}>${x.board === 'photo' && x.photo?.small ? x.photo.mini ? `<img src="data:image/jpeg;base64,${esc(x.photo.mini)}" alt="">` : imgTag(x.photo.small) : x.board === 'heart' ? icon('heart') : 'Aa'}</i><span>${esc(x.text || t(x.board === 'photo' ? 'slPin' : 'slHeartB'))}<small>${esc(cap(momentText(x.at || Date.now())))}</small></span></label>`).join('')}</div>
     <div class="row stick"><button class="btn go">${t('done')}</button></div></form>`);
   return true;
 }
@@ -5033,7 +5520,7 @@ const iRest = () => resting().some(id => !id || !whoAmI() || id === whoAmI());
 const othersRest = () => resting().filter(id => id && id !== whoAmI());
 
 /* ---- What can wait? Everything without a time, unless it is the other one's job ---- */
-const leftToday = () => tasksOn(todayKey()).filter(isOpen);
+const leftToday = () => tasksOn(todayKey()).filter(e => isOpen(e) && !e.stay);
 const canWait = e => !e.x.at && (!e.x.who || !whoAmI() || e.x.who === whoAmI() || !crew().some(p => p.id === e.x.who));
 /* Something that comes back is left out this time. If it isn't on tomorrow's list anyway, tomorrow gets it once */
 function waitEdits(list) {
@@ -5257,7 +5744,8 @@ const likeActs = {
      z       what lies on top of what
      c       its color, by number
      text    the words. For a photo, what is written below it
-     photo   {id, small, w, h}
+     photo   {id, small, w, h, mini}: two photos in the sheet, its
+             size, and a tiny copy that is right here in the row
      by, at  who put it there, and when
    How big the board is, is in "settings/board": a size and a shape.
    ============================================================ */
@@ -5474,6 +5962,7 @@ function drawPhoto(g, x) {
   const f = shades.photo ||= (() => { const s = g.createLinearGradient(-60, -240, 60, 240); s.addColorStop(0, '#f3f1ea'); s.addColorStop(.4, '#fffefa'); s.addColorStop(1, '#ebe7dc'); return s; })();
   g.fillStyle = '#b9b4a6'; g.fillRect(l + 1.5, top + 1.5, w, h); g.fillStyle = f; g.fillRect(l, top, w, h);
   g.fillStyle = '#26304f'; g.fillRect(l + 17, top + 17, iw, ih); if (pic) g.drawImage(pic, l + 17, top + 17, iw, ih);
+  else if (slate.tries?.[x.photo?.small || x.photo?.id]) { g.fillStyle = '#b3c0ea'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `400 38px ${HAND}`; g.fillText(t('slOnWay'), 0, top + 17 + ih / 2, iw - 20); }
   g.lineWidth = 1.5; g.strokeStyle = '#0000002e'; g.strokeRect(l + 17, top + 17, iw, ih);
   if (x.text) { const t1 = layOut(x), size = Math.min(34, 34 * (w - 40) / t1.width); g.fillStyle = '#1b2352'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = `400 ${Math.max(17, size)}px ${HAND}`; g.fillText(t1.lines.join(' '), 0, h / 2 - 27, w - 24); }
 }
@@ -5493,9 +5982,34 @@ function fetchPicture(want) {
 }
 function pictureOf(x) {
   const p = x.photo; if (!p) return null; if (p.busy) return p.busy;
-  const near = 380 * slate.cam.k * (x.s || 1) * slate.view.dpr > 560, want = near && p.id ? p.id : p.small || p.id, got = slate.pics.get(want);
-  if (!got && want) fetchPicture(want);
-  return got?.img || slate.pics.get(p.small)?.img || slate.pics.get(p.id)?.img || null;
+  const near = 380 * slate.cam.k * (x.s || 1) * slate.view.dpr > 560, want = near && p.id ? p.id : p.small || p.id, pic = id => slate.pics.get(id)?.img;
+  if (want && !slate.pics.has(want)) fetchPicture(want);
+  if (near && p.small && !pic(want) && !slate.pics.has(p.small)) fetchPicture(p.small);
+  return pic(want) || pic(p.small) || pic(p.id) || (p.mini ? tinyPicture(p) : null);
+}
+/* ---- A photo in very small ----
+   The photo itself goes to the sheet on its own, and that takes a while. If the phone is put away before that, the other one would look at an
+   empty frame. So every photo on the board carries a tiny copy ("mini") inside its own row. It is there as soon as the frame is */
+function tinyPicture(p) {
+  const key = 'mini ' + p.id; if (!slate.pics.has(key)) { const img = new Image(); slate.pics.set(key, {}); img.onload = () => { slate.pics.set(key, {img}); dirty(); }; img.src = 'data:image/jpeg;base64,' + p.mini; }
+  return slate.pics.get(key).img || null;
+}
+async function tinyCopy(p) {
+  const file = await disk.get('photos', p.small) || await disk.get('photos', p.id); if (!file) return '';
+  const img = await openImage(new Blob([file.buf], {type: file.type})), c = document.createElement('canvas'), g = c.getContext('2d'); let out = '';
+  for (const [max, quality] of [[280, .6], [240, .52], [200, .46], [150, .4]]) {
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', quality).split(',')[1] || ''; if (out.length < 14000) break;
+  }
+  return out;
+}
+/* Photos from before December 27, 2026 don't have one yet. The phone they were pinned up with adds it, so they show up on the other one as well */
+async function addTinyCopies() {
+  for (const [id, x] of boardRows()) {
+    if (!x.photo?.id || x.photo.mini) continue;
+    const mini = await tinyCopy(x.photo).catch(() => ''), now = data.settings.get(id);
+    if (mini && now?.photo && !now.photo.mini) await store.save('settings/' + id, {...now, photo: {...now.photo, mini}});
+  }
 }
 
 /* ---- The lines. They are painted once onto a sheet of their own, as large as what you see and a bit more. While you move,
@@ -5825,7 +6339,7 @@ function trayNow() {
   const html = x ? `<p>${esc([cap([personOf(x.by)?.name, momentText(x.at || Date.now())].filter(Boolean).join(', ')), boardMine(x) && likeSays('board:' + x.id)].filter(Boolean).join('. '))}</p><div class="hold">${boardMine(x) ? '' : likeButton('board:' + x.id, 'btn')}${x.board === 'heart' ? '' : `<button type="button" class="btn" data-a="sledit" id="sl-edit">${icon('edit')}<span>${t('slEdit')}</span></button>`}<button type="button" class="btn" data-a="sldrop" id="sl-drop" aria-label="${t('slDown')}" title="${t('slDown')}">${icon('bin')}</button><button type="button" class="btn go" data-a="slback" id="sl-back">${t('done')}</button></div>`
     : tool === 'chalk' || tool === 'sponge' ? `<div class="draw"><div class="box">${CHALKS.map((c, i) => `<button type="button" class="crayon" data-a="slcolor" data-c="${i}" id="sl-c${i}" aria-pressed="${tool === 'chalk' && slate.color === i}" aria-label="${t('slC' + i)}" title="${t('slC' + i)}">${stick(i)}</button>`).join('')}<button type="button" class="wipe" data-a="slsponge" id="sl-sponge" aria-pressed="${tool === 'sponge'}" aria-label="${t('slSponge')}" title="${t('slSponge')}">${TRAY_ART.sponge}</button></div><div class="ends"><button type="button" class="icon" data-a="slundo" id="sl-undo" aria-label="${t('undo')}" title="${t('undo')}" ${slate.undo.length ? '' : 'disabled'}>${icon('undo')}</button><button type="button" class="icon ok" data-a="sldone" id="sl-done" aria-label="${t('done')}" title="${t('done')}">${icon('check')}</button></div></div>`
     : `<div class="things">${thing('slchalk', 'chalk', 'slDraw')}${thing('slnote', 'note', 'slNote')}${thing('slphoto', 'photo', 'slPin')}${thing('slwords', 'words', 'slWords')}${thing('slheart', 'heart', 'slHeartB', tool === 'heart')}</div>`;
-  fill($('#sl-tray'), html); $('#sl-tray').dataset.is = x ? 'thing' : tool || 'rest'; $('#sl-hint').textContent = tool === 'heart' ? t('slHeartX') : ''; $('#sl-hint').hidden = tool !== 'heart'; $('#sl-all').hidden = tool !== 'sponge' || !slate.lines.size;
+  fill($('#sl-tray'), html); $('#sl-tray').dataset.is = x ? 'thing' : tool || 'rest'; const hint = tool === 'heart' ? t('slHeartX') : store.left && store.state === 'busy' && !x && !tool ? t('slSending', {n: store.left}) : ''; $('#sl-hint').textContent = hint; $('#sl-hint').hidden = !hint; $('#sl-all').hidden = tool !== 'sponge' || !slate.lines.size;
   const near = slate.cam.k > slate.view.fit * 1.04, rest = !near && !x && !tool; for (const [id, on] of [['#sl-fit', near], ['#sl-size', rest]]) { $(id).classList.toggle('off', !on); $(id).disabled = !on; }      /* the same place: back to the whole board, or, if you see all of it, its size */
 }
 /* The same things as a list, for a screen reader and for the keyboard */
@@ -5863,8 +6377,8 @@ function popSize() {
 async function pinPhotos(files) {
   for (const file of [...files].slice(0, 6)) {
     try {
-      const img = await openImage(file), w = img.naturalWidth, h = img.naturalHeight, small = await store.addPhoto(file); slate.pics.set(small.id, {img}); slate.pics.set(small.small, {img});
-      putUp('photo', {photo: {...small, w, h}});
+      const img = await openImage(file), w = img.naturalWidth, h = img.naturalHeight, small = await store.addPhoto(file), mini = await tinyCopy(small).catch(() => ''); slate.pics.set(small.id, {img}); slate.pics.set(small.small, {img});
+      putUp('photo', {photo: {...small, w, h, ...(mini && {mini})}});
     } catch (e) { toast(t(e?.code === 'photo' ? 'badPhoto' : 'notSaved')); }
   }
 }
@@ -6410,7 +6924,7 @@ function notesFor(d, now = new Date()) {
       add(key, 'time', moment, 'tasks', e.x.text, me ? factOf(e.x.text, when) : when, me ? remindWords(d, e.x, e.id, r, {from, day, moment, start}, said.get(from)) : '', {id: e.id, on: e.on, start, about: e.x.text});
     }
     if (d.morning && list.length) {
-      const time = d.morningAt || '07:30', before = time >= '15:00', meal = dishes(day).map(labelOf).join(', '), todo = list.filter(e => !e.party), feasts = list.filter(e => e.party).map(e => `🎂 ${e.x.text}`), x = todo.length ? t('nToDo', {n: todo.length}) : feasts.join(', '), head = t(before ? 'bellTomorrow' : 'bellToday', {x}), lines = todo.slice(0, 6).map(e => `${e.x.at ? clockText(e.x.at) + ' ' : ''}${e.x.text}`);
+      const time = d.morningAt || '07:30', before = time >= '15:00', meal = dishes(day).map(labelOf).join(', '), todo = list.filter(e => !e.party && !e.fact), feasts = [...list.filter(e => e.party).map(e => `🎂 ${e.x.text}`), ...list.filter(e => e.fact).map(e => `🏠 ${e.x.text}`)], x = todo.length ? t('nToDo', {n: todo.length}) : feasts.join(', '), head = t(before ? 'bellTomorrow' : 'bellToday', {x}), lines = todo.slice(0, 6).map(e => `${e.x.at ? clockText(e.x.at) + ' ' : ''}${e.x.text}`);
       if (todo.length) lines.unshift(...feasts); if (todo.length > 6) lines.push(`+${todo.length - 6}`);
       if (meal) lines.push(t('bellMeal', {x: meal}));
       add('d:' + day, 'day', at(before ? addDays(day, -1) : day, time), 'tasks', !before && time < '11:00' && name ? t('bellHi', {name, x}) : head, [...(me ? [head] : []), ...lines].join('\n'), me ? dayWords(d, day, time, before) : '', {first: true});
@@ -6455,7 +6969,7 @@ const steady = x => Array.isArray(x) ? `[${x.map(steady)}]` : x && typeof x === 
 function bellSign(d, now = new Date()) {
   const first = dayThere(d.zone, now), last = addDays(first, DAYS_AHEAD + 1), {id, who, lang: l, zone, remind, morning, morningAt, kind, kindAt, word, wordAt, signed, pet, tongue, edits} = d;
   const meals = [...data.plan].filter(([k]) => k >= first && k <= last).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, p]) => [k, (p.dishes || []).map(x => [x.recipe, x.say, x.title, x.left, data.recipes.get(x.recipe)?.title, data.recipes.get(x.recipe)?.tr?.[l]?.title])]);
-  return hash(steady([BELL_PLAN, first, {id, who, l, zone, remind, morning, morningAt, kind, kindAt, word, wordAt, signed, pet, tongue, edits}, voiceOf(d)?.id, parcelsFor(d).map(g => [g.id, g.opens, g.note, personName(g.from)]), taskList().sort((a, b) => a.id < b.id ? -1 : 1), crew().map(p => [p.id, p.name]), cheers()?.name, meals, kind && [cheers()?.v, cheers()?.mine, cheerOwn().own, cheerOwn().crossed, cheerOwn().edits]]));
+  return hash(steady([BELL_PLAN, first, {id, who, l, zone, remind, morning, morningAt, kind, kindAt, word, wordAt, signed, pet, tongue, edits}, voiceOf(d)?.id, parcelsFor(d).map(g => [g.id, g.opens, g.note, personName(g.from)]), taskList().sort((a, b) => a.id < b.id ? -1 : 1), ...(homes().length ? [homes().map(h => [h.id, h.name]), cleanerAhead(), stayList().map(s => [s.id, s.home, s.from, s.to, s.cleaner, s.cleanerFor, s.gone])] : []), crew().map(p => [p.id, p.name]), cheers()?.name, meals, kind && [cheers()?.v, cheers()?.mine, cheerOwn().own, cheerOwn().crossed, cheerOwn().edits]]));
 }
 
 /* ====== SCREEN: SETTING IT UP ======
@@ -6500,7 +7014,7 @@ async function bellPasses() {
 let bellTimer, bellNoted = '';
 const bellSoon = () => { clearTimeout(bellTimer); bellTimer = setTimeout(planBells, 250); };      /* quicker than the app sends things to the sheet, so both go together */
 /* Leaving the app right after writing something down: first plan it, then send it */
-document.addEventListener('visibilitychange', () => { if (document.hidden && store.ready && store.google) { clearTimeout(bellTimer); planBells(); if (store.waiting()) store.sync(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && store.ready && store.google) { clearTimeout(bellTimer); planBells(); } });      /* store.js then sends what isn't sent yet */
 function planBells() {
   if (!store.ready || !store.google) return;
   whoKeep(); let news = false;
@@ -6738,11 +7252,12 @@ const bellActs = {
   msgto({v}) { keepMessage(); ui.msg.to = v; againMessage(); },
   msglater({v}) { keepMessage(); Object.assign(ui.msg, {later: !!v, day: ui.msg.day || addDays(todayKey(), 1), at: ui.msg.at || '08:00'}); againMessage(); },
   msgdrop({id, v}) { keepMessage(); saveBell(id, {extra: (bellOf(id).extra || []).filter(x => x[0] !== +v)}); againMessage(); },
-  bellhow() { ui.bellHow = true; shut(); go('google'); requestAnimationFrame(() => $('#g-bell').scrollIntoView({block: 'start'})); },
+  bellhow() { ui.bellHow = true; shut(); go('google'); askBell().then(a => { ui.bell = {...ui.bell, ...a}; draw(); }); requestAnimationFrame(() => $('#g-bell').scrollIntoView({block: 'start'})); },
   async bellready() {
-    const msg = $('#gb-msg'), b = $('#gb-go'); b.disabled = true; msg.textContent = t('gTrying');
-    const a = await askBell({on: true}); b.disabled = false; ui.bell = {...ui.bell, ...a};
-    msg.textContent = a.state === 'ok' ? t('gbOk') : a.state === 'old' ? t('gbOld') : a.state === 'perm' ? t('gbPerm') : a.text;
+    const msg = $('#gb-msg'), b = $('#gb-go'), before = bells().some(d => d.sub); b.disabled = true; msg.textContent = t('gTrying');
+    const a = await askBell({on: true}); if (a.state === 'ok') { store.script = await call('hello').then(h => h.script || 1).catch(() => 0); if (store.script && store.script < SCRIPT) a.state = 'old'; else await store.sync(); }
+    b.disabled = false; ui.bell = {...ui.bell, ...a}; if (a.state === 'ok') ui.houses = null;
+    msg.textContent = a.state === 'ok' ? t(before ? 'gbOk2' : 'gbOk') : a.state === 'old' ? t('gbOld') : a.state === 'perm' ? t('gbPerm') : a.text;
   }
 };
 function saveBellName(f) {
@@ -6757,7 +7272,8 @@ function saveBellName(f) {
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-27.2';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-27.3';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const SCRIPT = 2;                    /* the script in the Google Sheet that this version would like to have. The older one works, too, but it can't read the houses */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
 
@@ -6796,36 +7312,55 @@ const disk = {
   put: async (shelf, key, value) => disk.db ? disk.ask(shelf, 'readwrite', s => s.put(value, key)) : void disk.spare[shelf].set(key, value),
   drop: async (shelf, key) => disk.db ? disk.ask(shelf, 'readwrite', s => s.delete(key)) : void disk.spare[shelf].delete(key),
   keys: async shelf => disk.db ? disk.ask(shelf, 'readonly', s => s.getAllKeys()) : [...disk.spare[shelf].keys()],
-  all: async shelf => { const keys = await disk.keys(shelf); const values = disk.db ? await disk.ask(shelf, 'readonly', s => s.getAll()) : [...disk.spare[shelf].values()]; return keys.map((k, i) => [k, values[i]]); }
+  all: async shelf => disk.db ? disk.ask(shelf, 'readonly', s => { const keys = s.getAllKeys(), values = s.getAll(); return {get result() { return keys.result.map((k, i) => [k, values.result[i]]); }}; }) : [...disk.spare[shelf]]      /* both in one turn, so no other window can get in between and mix them up */
 };
+/* For the talks with Google: storage that doesn't answer mustn't hold them up */
+const soft = (job, ms = 5000) => Promise.race([job, new Promise((_, no) => setTimeout(no, ms, 'slow'))]);
 
 /* ---- Talking to the script in your Google Sheet ----
    There are two ways. A page opened from the family link can ask directly, but Google
    refuses that on phones signed in to two accounts. Then the web address is used. */
 const ways = {
-  direct: ask => new Promise((yes, no) => { setTimeout(no, 90000); google.script.run.withSuccessHandler(yes).withFailureHandler(no).api(ask); }),
-  address: async ask => (await fetch(store.google.link, {method: 'POST', body: ask, signal: AbortSignal.timeout?.(90000), keepalive: document.hidden && ask.length < 25000})).text()      /* keepalive: it still arrives if you put the phone away right now */
+  direct: (ask, cut) => new Promise((yes, no) => { cut.addEventListener('abort', no); google.script.run.withSuccessHandler(yes).withFailureHandler(no).api(ask); }),
+  address: async (ask, cut) => (await fetch(store.google.link, {method: 'POST', body: ask, signal: cut, keepalive: document.hidden && ask.length < 25000})).text()      /* keepalive: it still arrives if you put the phone away right now */
 };
 const fromLink = !!window.google?.script?.run;
+const PATIENCE = {sync: 30, photosOut: 60, photoIn: 90, houses: 90, install: 120, page: 60};      /* how many seconds an answer may take. For everything else it is 45 */
 let way = fromLink ? 'direct' : 'address';
 async function call(job, extra = {}) {
-  const ask = JSON.stringify({job, key: store.google.key, ...extra});
-  let r;
-  try { r = JSON.parse(await ways[way](ask)); } catch {                                 /* no connection, or a login page instead of an answer */
-    if (!fromLink) throw {code: 'net'};
+  const ask = JSON.stringify({job, key: store.google.key, ...extra}), cut = new AbortController(), mine = {job, cut}, timer = setTimeout(() => cut.abort(), (PATIENCE[job] || 45) * 1000);
+  let r; store.calls.add(mine);
+  try { r = JSON.parse(await ways[way](ask, cut.signal)); } catch {                     /* no connection, or a login page instead of an answer */
+    if (!fromLink || cut.signal.aborted) throw {code: 'net', dropped: mine.dropped};
     const other = way === 'direct' ? 'address' : 'direct';
-    try { r = JSON.parse(await ways[other](ask)); way = other; } catch { throw {code: 'net'}; }
-  }
+    try { r = JSON.parse(await ways[other](ask, cut.signal)); way = other; } catch { throw {code: 'net'}; }
+  } finally { clearTimeout(timer); store.calls.delete(mine); }
   if (r.error) throw {code: ['key', 'nosheet'].includes(r.error) ? r.error : 'script', message: r.error};
   return r;
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* ---- Did it arrive? ----
+   A phone gets put away in the middle of a talk, and then no answer comes. The changes may have arrived or not. So every change notes in which parcels it
+   went out, and which parts of it have been changed since each of them ("off"). It is sent again with these notes, and Google leaves alone what it has already got.
+   Without that, a thing the other one has crossed off meanwhile would come back.
+   A script from before December 27, 2026 doesn't know about parcels. Then the app first asks for news and goes by that: "value" is how Google has it now,
+   and "was" remembers how it was here before. For something with an id of its own, being there at all is enough, and so it is after a last call */
+const mark = v => hash(JSON.stringify(v ?? null)), only = (set, keys) => Object.fromEntries(keys.map(k => [k, set[k]]));
+const OWN_ID = /^(?:groceries|notes|recipes)[/]|^settings[/](?:task|b|voucher)-/;
+function cameIn(path, p, value) {
+  if (p.gone) return !value; if (p.whole && OWN_ID.test(path)) return true; if (!value) return !p.whole;
+  const {late = {}} = p; return Object.keys(p.set).filter(k => !(k in late)).every(k => same(value[k] ?? null, p.set[k] ?? null) || (!p.whole && !!p.was?.[k] && !p.was[k].includes(mark(value[k]))));      /* neither ours nor what it was before? Then ours arrived, and somebody has changed it again since */
+}
 const store = {
   ready: false, broken: false, stuck: false,
   google: null,                    /* {link, key, sheet} once connected */
   pending: {},                     /* changes Google hasn't confirmed yet */
   since: 0, epoch: '',             /* the last change number we have seen, and from which spreadsheet */
+  safe: {since: 0, epoch: ''},     /* the same, but only as far as everything up to it is written down here, too */
+  calls: new Set(), through: [],   /* requests without an answer yet, and who is waiting for the next "done" */
+  from: 0, awake: Date.now(), misses: 0,      /* since when something hasn't been sent, when this window was last awake, and failures in a row */
+  flying: {}, lastOff: 0,          /* the parcel that is on its way, and when the last one went out without anybody waiting for the answer */
   state: 'local', problem: null,
   changed: () => {},
 
@@ -6840,14 +7375,16 @@ const store = {
     if (store.google) store.state = 'busy';
     changed();
     store.listen();
-    if (store.google) { await store.sync(); store.update().catch(() => {}); }
+    if (store.google) { await store.sync(); Promise.resolve(store.running).then(() => store.update()).catch(() => {}); }
   },
   async load() {
     await store.reread();
     const saved = await disk.get('meta', 'google') || {}, pending = await disk.get('meta', 'pending') || {};
-    Object.assign(store, {google: saved.google || recall('family', null), since: saved.since || 0, epoch: saved.epoch || '', pending, kept: Object.keys(pending).length});
+    Object.assign(store, {google: saved.google || recall('family', null), since: saved.since || 0, epoch: saved.epoch || '', safe: {since: saved.since || 0, epoch: saved.epoch || ''}, pending, kept: Object.keys(pending).length});
+    if (store.waiting()) store.waitsNow();
   },
   async reread() {
+    if (store.leaky) return;
     const all = new Map(await disk.all('docs'));
     for (const box of BOXES) for (const id of [...data[box].keys()]) if (!all.has(`${box}/${id}`)) data[box].delete(id);
     for (const [path, value] of all) { const [box, id] = path.split('/'); data[box]?.set(id, value); }
@@ -6870,77 +7407,126 @@ const store = {
     const [box, id] = path.split('/'), before = data[box].get(id);
     if (next) data[box].set(id, next); else data[box].delete(id);
     if (store.google) {                                     /* only what changed is sent, so two people editing different parts don't overwrite each other */
-      const old = store.pending[path], base = old?.gone ? null : before, set = old && !old.gone ? {...old.set} : {};
+      const old = store.pending[path], base = old?.gone ? null : before, set = old && !old.gone ? {...old.set} : {}, was = old && !old.gone ? {...old.was} : {}, fresh = {};
+      const put = (k, v) => { set[k] = fresh[k] = v; was[k] = [...(was[k] || []), mark(base?.[k])].slice(-5); };
       if (next) {
-        for (const k in next) if (!base || !same(next[k], base[k])) set[k] = next[k];
-        for (const k in base || {}) if (!(k in next)) set[k] = null;
+        for (const k in next) if (!base || !same(next[k], base[k])) put(k, next[k]);
+        for (const k in base || {}) if (!(k in next)) put(k, null);
       }
-      store.pending = {...store.pending, [path]: !next ? {gone: true} : !base || old?.whole ? {set, whole: true} : {set}};
-      store.kept = 1; disk.put('meta', 'pending', store.pending).catch(() => {});
-      clearTimeout(store.soon); store.soon = setTimeout(store.sync, 400);
-      store.tell('busy');
+      const more = old?.off && !old.gone ? {off: Object.fromEntries(Object.entries(old.off).map(([n, keys]) => [n, [...new Set([...keys, ...Object.keys(fresh)])]]))} : {};
+      if (!next || !base || Object.keys(fresh).length) store.pending = {...store.pending, [path]: !next ? {gone: true} : !base || old?.whole ? {set, whole: true, ...more} : {set, was, ...more}};
+      store.kept = 1; disk.put('meta', 'pending', store.pending).catch(() => {}); store.waitsNow();
+      clearTimeout(store.soon); store.soon = setTimeout(store.sync, 400); if (!store.misses) store.tell('busy');
     }
     store.channel?.postMessage(path);
     return next ? disk.put('docs', path, next) : disk.drop('docs', path);
   },
   tell(state, problem = null) { if (state !== store.state || problem) { store.state = state; store.problem = problem; store.changed(); } },
   waiting: () => Object.keys(store.pending).length,
+  /* Still not sent after twenty seconds? Then the screen says so */
+  waitsNow(anew) { if (store.from && !anew) return; store.from = store.waiting() ? Date.now() : 0; if (store.from) { clearTimeout(store.tick); store.tick = setTimeout(() => store.changed(), 20500); } },
+  late: () => !!store.google && !!store.waiting() && !!store.from && Date.now() - store.from > 20000,
 
-  /* Sends what is waiting and fetches what is new */
+  /* This phone's name for the script, and a number for each parcel. It only ever goes up, even if somebody sets the clock back */
+  line() { let id = recall('line', ''); if (!id) remember('line', id = newId()); return id; },
+  number(least = 0) { const n = Math.max(Date.now(), recall('parcel', 0) + 1, least); remember('parcel', n); return n; },
+
+  /* Changes go into a parcel. They get its number, and stay here until Google has confirmed it */
+  pack(list, call) {
+    const parcel = store.number(), all = {...store.pending};
+    for (const [path, p] of list) all[path] = {...p, ...(call && {call}), off: Object.fromEntries([...Object.entries(p.off || {}).slice(-5), [parcel, []]])};
+    store.pending = all; store.kept = 1; disk.put('meta', 'pending', all).catch(() => {});
+    return {line: store.line(), parcel, edits: list.map(([id, {was, call, ...p}]) => ({id, ...p}))};
+  },
+
+  /* Sends what is waiting and fetches what is new. Photos come last and take their time, so whoever waits for this doesn't have to wait for them */
   sync() {
     if (!store.google || store.joining) return Promise.resolve();
-    if (store.running) { store.again = true; return store.running; }
+    const done = new Promise(yes => store.through.push(yes)), over = () => store.through.splice(0).forEach(yes => yes());
+    if (store.running) { store.again = true; return done; }
     store.running = (async () => {
+      let compare = false;                                  /* once a day: see "digest" */
       try {
         do {
           store.again = false;
-          const sent = Object.entries(store.pending).slice(0, 40);
-          if (sent.length) store.tell('busy');
-          const r = await call('sync', {since: store.since, epoch: store.epoch, edits: sent.map(([id, p]) => ({id, ...p}))});
+          const exact = recall('exact', false), fresh = 1600 - (Date.now() - store.lastOff), list = Object.entries(store.pending).filter(([, p]) => !p.off || (exact && fresh <= 0)).slice(0, 40);
+          if (!list.length && store.waiting() && fresh > 0) { await new Promise(yes => setTimeout(yes, Math.min(fresh, 1600))); if (!store.google) return; if (store.again) continue; }      /* something has just gone out in a last call: give it a moment to arrive */
+          if (list.length && !store.misses) store.tell('busy');                    /* no connection? Then it stays that way on screen until something gets through */
+          const from = Date.now(), mine = list.length ? store.pack(list) : {line: store.line(), edits: []}, all = compare && !store.waiting(); store.flying = {from, parcel: mine.parcel}; compare = false;
+          const r = await call('sync', {since: all ? 0 : store.since, epoch: store.epoch, device: recall('device', ''), ...mine});
           if (!store.google) return;
-          await store.digest(r, sent);
+          await store.digest(r, mine.parcel, from - store.lastOff > 1500, all); store.misses = 0;
+          if (!all && !store.waiting() && Date.now() - recall('compared', 0) > 72e6) { compare = store.again = true; remember('compared', Date.now()); }
           if (r.refused?.length) store.tell('error', {code: 'script', message: `${r.refused[0]} is too long for a spreadsheet cell`});
+          if (!store.again && !store.waiting()) { store.heard = Date.now(); if (!r.refused?.length) store.tell('ok'); over(); await store.sendPhotos(); }
         } while (store.again || store.waiting());
-        store.heard = Date.now(); await store.sendPhotos();
-        store.tell('ok');
-      } catch (e) { store.heard = Date.now(); store.tell(e?.code === 'net' ? 'off' : 'error', e?.code ? e : {code: 'script', message: String(e?.message || e)}); }
-      finally { store.running = null; }
+        store.heard = Date.now(); store.tell('ok');
+      } catch (e) {
+        if (store.hungUp) return;
+        store.heard = Date.now(); store.tell(e?.code === 'net' ? 'off' : 'error', e?.code ? e : {code: 'script', message: String(e?.message || e)});
+        clearTimeout(store.retry); store.retry = setTimeout(() => { if (!document.hidden) store.sync(); }, Math.min(30, 2 ** ++store.misses) * 1000);
+      } finally { store.running = null; store.flying = {}; if (store.hungUp) { store.hungUp = false; store.sync(); } else over(); }
     })();
-    return store.running;
+    return done;
   },
-  /* Works an answer from Google into what we have */
-  async digest(r, sent = []) {
-    const told = new Set(r.docs.map(([path]) => path)), known = store.epoch === r.epoch, left = {...store.pending};
-    for (const [path, p] of sent) if (left[path] === p) delete left[path];
+  /* The app is put away: what hasn't arrived for sure goes out right now, in a request that lives on without the app. The browser only takes small ones */
+  lastCall() {
+    if (!store.google || fromLink || store.joining) return;
+    const {flying: {from, parcel}, google: {key, link}, since, epoch} = store, again = p => !p.off || (recall('exact', false) && Date.now() - store.lastOff > 3000) || (Date.now() - from < 3000 && parcel in p.off), list = []; let room = 24000;
+    for (const [n, x] of Object.entries(store.pending).filter(([, p]) => again(p)).map(x => [JSON.stringify(x).length, x]).sort((a, b) => a[0] - b[0])) if ((room -= n) > 0) list.push(x);
+    if (list.length) try { fetch(link, {method: 'POST', body: JSON.stringify({job: 'sync', key, since, epoch, ...store.pack(list, true)}), keepalive: true}).catch(() => {}); store.lastOff = Date.now(); } catch {}
+  },
+  /* Whatever was on its way when the phone fell asleep may never be answered. So nobody waits for it any longer, and the app asks again */
+  hangUp() {
+    const old = [...store.calls].filter(c => ['sync', 'photosMissing', 'photoIn', 'photosOut'].includes(c.job)); if (!old.length) return;
+    if (store.running) store.hungUp = true; old.forEach(c => { c.dropped = true; c.cut.abort(); });
+  },
+  /* Works an answer from Google into what we have. "parcel": the one this is the answer to. "settled": no other one can be on its way any more.
+     "all": once a day the app asks for everything and compares. What this phone has missed is there then. And what the sheet has never heard of, although
+     nothing is waiting here any more, is sent. Normally there is nothing like that, but if there is, nobody would ever notice */
+  async digest(r, parcel = 0, settled = true, all = false) {
+    const news = new Map(r.docs), known = store.epoch === r.epoch, left = {...store.pending}, there = n => (n === parcel && !r.old) || !!r.got?.includes(n), latest = off => Math.max(...Object.keys(off));
+    if (!!r.got !== recall('exact', false)) remember('exact', !!r.got); if (r.old) store.number(Math.max(...r.got) + 1);
+    for (const [path, p] of Object.entries(left)) if (p.off) {
+      const {off, ...rest} = p, came = Math.max(0, ...Object.keys(off).map(Number).filter(there)), late = only(p.set || {}, off[came || latest(off)]);      /* the last parcel that arrived, and what is new since */
+      if (came || (!r.got && settled && news.has(path) && ((p.call && !p.gone) || cameIn(path, {...p, late}, news.get(path))))) { if (Object.keys(late).length) left[path] = {set: late, was: p.was || {}}; else delete left[path]; }
+      else if (!r.got && settled) left[path] = rest;
+    }
     store.pending = left;
-    if (store.epoch && !known) await store.sendAll(told);   /* a new spreadsheet, or someone deleted a tab in it: send what is missing */
-    let news = 0;
-    for (const [path, value] of r.docs) news += await store.take(path, value);
-    if (r.all && known) for (const box of BOXES) for (const id of [...data[box].keys()]) if (!told.has(`${box}/${id}`) && !store.pending[`${box}/${id}`]) news += await store.take(`${box}/${id}`, null);
-    store.since = r.count; store.epoch = r.epoch;
-    await store.keep();
-    if (news) { store.changed(); store.settle(); }
+    if (store.epoch && !known) await store.sendAll(news);   /* a new spreadsheet, or someone deleted a tab in it: send what is missing */
+    store.waitsNow(true);
+    let n = 0;
+    for (const [path, value] of r.docs) n += await store.take(path, value);
+    const unknown = known && (all || r.all) ? BOXES.flatMap(box => [...data[box].keys()].map(id => `${box}/${id}`)).filter(path => !news.has(path) && !store.pending[path]) : [];
+    if (!all) for (const path of unknown) n += await store.take(path, null);
+    else if (unknown.length) { store.pending = {...store.pending, ...Object.fromEntries(unknown.map(path => { const [box, id] = path.split('/'); return [path, {set: data[box].get(id), whole: true}]; }))}; store.found(unknown.filter(path => OWN_ID.test(path)).length); }
+    store.since = r.count; store.epoch = r.epoch; if (!store.leaky) store.safe = {since: r.count, epoch: r.epoch};
+    if (store.leaky) store.keep().catch(() => {}); else await soft(store.keep()).catch(() => { store.leaky = true; });
+    if (n) { store.changed(); store.settle(); }
   },
   settle: () => {},                                         /* the app tidies up here after news arrived */
+  found: () => {},                                          /* and says so here, if something was only on this phone */
   async take(path, value) {                                 /* something new from Google; our own unsent changes stay on top */
     const [box, id] = path.split('/'), mine = store.pending[path];
     if (!data[box] || mine?.gone || (value && box === 'recipes' && !value.title)) return 0;
-    if (mine && value) value = {...value, ...mine.set};
+    if (mine && value) { value = {...value, ...mine.set}; if (mine.whole) { const {whole, ...rest} = mine; store.pending = {...store.pending, [path]: {was: {}, ...rest}}; } }      /* both of you have started it at the same time: then only what is ours is added */
     if (mine && !value) { if (mine.whole) return 0; const {[path]: _, ...rest} = store.pending; store.pending = rest; }      /* deleted on another device */
     if (value ? same(value, data[box].get(id)) : !data[box].has(id)) return 0;
-    if (value) { data[box].set(id, value); await disk.put('docs', path, value); } else { data[box].delete(id); await disk.drop('docs', path); }
+    if (value) data[box].set(id, value); else data[box].delete(id);
+    const write = value ? disk.put('docs', path, value) : disk.drop('docs', path);
+    if (store.leaky) write.catch(() => {}); else await soft(write).catch(() => { store.leaky = true; });      /* storage doesn't answer or is full? Then this is fetched again after the next start */
     return 1;
   },
   async sendAll(except) {
     const all = {...store.pending};
     for (const box of BOXES) for (const [id, value] of data[box]) if (!except.has(`${box}/${id}`)) all[`${box}/${id}`] = {set: value, whole: true};
-    store.pending = all; store.again = true;
+    store.pending = all; store.again = true; store.done.clear();
     for (const id of await disk.keys('photos')) { const p = await disk.get('photos', id); if (p?.sent) await disk.put('photos', id, {...p, sent: false}); }
   },
   keep() {
     const n = store.waiting(), both = n || store.kept; store.kept = n;       /* nothing waiting, before or now? Then leave alone what another window may have noted there */
     remember('family', store.google);                                       /* a second note of the connection, in case the storage gets lost */
-    return Promise.all([disk.put('meta', 'google', {google: store.google, since: store.since, epoch: store.epoch}), both && disk.put('meta', 'pending', store.pending)]).catch(() => {});
+    return Promise.all([disk.put('meta', 'google', {google: store.google, ...store.safe}), both && disk.put('meta', 'pending', store.pending)]);
   },
 
   /* First time: what is already in Google wins, what only this device has is sent there */
@@ -6952,33 +7538,38 @@ const store = {
       store.pending = {};
       for (const [path, value] of r.docs) await store.take(path, value);
       await store.sendAll(new Set(r.docs.map(([path]) => path)));
-      store.since = r.count; store.epoch = r.epoch; store.joining = false;
-      await store.keep();
-      await store.sync();
+      store.since = r.count; store.epoch = r.epoch; store.safe = {since: r.count, epoch: r.epoch}; store.joining = false;
+      await store.keep().catch(() => {});
+      await store.sync(); await store.running;
       if (store.state !== 'ok') throw store.problem || {code: 'net'};
       await store.update(hi).catch(e => { if (!hi.app) throw e; });
     } catch (e) { if (!store.epoch) { store.google = null; store.pending = {}; } throw e; }
     finally { store.joining = false; }
   },
-  async disconnect() { Object.assign(store, {google: null, pending: {}, since: 0, epoch: '', state: 'local', problem: null}); await store.keep(); store.changed(); },
+  async disconnect() { Object.assign(store, {google: null, pending: {}, since: 0, epoch: '', safe: {since: 0, epoch: ''}, from: 0, state: 'local', problem: null}); await store.keep().catch(() => {}); store.changed(); },
   /* Puts this version of the app into the Google Sheet, so the phones get it too */
   async update(hi) {
-    if (!store.google || fromLink || store.state !== 'ok' || store.updated) return;
+    if (!store.google || fromLink || (store.state !== 'ok' && !store.left) || store.updated) return;
     store.updated = true;
     try {
       const first = hi && !hi.app;
-      hi ||= await call('hello');
+      hi ||= await call('hello'); store.script = hi.script || 1; store.seen = hi.seen; store.changed();
       if (VERSION > hi.app) { await call('install', {html: toBase64(new TextEncoder().encode(SOURCE)), version: VERSION, link: store.google.link}); if (!first && !address()) toast(t('appUpdated')); }
     } catch (e) { store.updated = false; if (hi) throw e; }
   },
   familyLink: () => familyLink(),
 
   listen() {
-    const look = () => { if (store.google && (!document.hidden || store.waiting())) store.sync(); };      /* leaving the app: send what is waiting right away */
-    addEventListener('online', look); addEventListener('focus', look);
-    document.addEventListener('visibilitychange', look);
-    let beat = 0;
-    setInterval(() => { beat++; if (['groceries', 'tasks'].includes(route) || beat % 3 === 0) look(); }, 8000);       /* the grocery list and the tasks check more often */
+    const look = () => { if (store.google && (!document.hidden || store.waiting())) store.sync(); };
+    const rest = () => { store.awake = Date.now(); store.lastCall(); look(); };                            /* put away */
+    const back = (ms = 4000) => { const slept = Date.now() - store.awake > ms; store.awake = Date.now(); if (slept) store.hangUp(); look(); };      /* taken out again */
+    addEventListener('online', look); addEventListener('focus', look); addEventListener('pageshow', e => { if (e.persisted) back(); }); addEventListener('pagehide', rest);
+    document.addEventListener('visibilitychange', () => document.hidden ? rest() : back());
+    let beat = 0; store.awake = Date.now();
+    setInterval(() => {                                                                              /* the grocery list and the calendar check more often */
+      beat++; if (document.hidden) return look(); if (Date.now() - store.awake > 25000) return back(0);      /* no beat for that long? Then the phone has slept without saying so */
+      store.awake = Date.now(); if (['groceries', 'tasks'].includes(route) || beat % 3 === 0) look();
+    }, 8000);
     try {                                                                                            /* two windows on the same device tell each other what changed */
       let missed = false;
       store.channel = new BroadcastChannel('wuerdingers-list-2');
@@ -7002,6 +7593,7 @@ const store = {
     return out;
   },
   urls: new Map(), wanted: new Map(),
+  done: new Set(), left: 0, trouble: new Map(),             /* photos that are in the sheet for sure, how many still have to go there, and which ones didn't get through */
   async photo(id) {                                         /* from this browser if it is here, otherwise from Google */
     if (store.urls.has(id)) return store.urls.get(id);
     let p = await disk.get('photos', id);
@@ -7012,33 +7604,62 @@ const store = {
     return url;
   },
   async fetchPhotos() {
-    const ids = [...store.wanted.keys()].slice(0, 6), askers = ids.map(id => store.wanted.get(id));
+    const ids = [...store.wanted.keys()].slice(0, store.few ? 1 : 6), askers = ids.map(id => store.wanted.get(id));
     if (!ids.length) return;
     ids.forEach(id => store.wanted.delete(id));
     let got = {};
-    try { got = (await call('photosOut', {ids})).photos; } catch {}
+    try { got = (await call('photosOut', {ids})).photos; } catch (e) {
+      if (e?.dropped || (ids.length > 1 && navigator.onLine !== false)) {      /* too much for one answer? Then one by one */
+        store.few ||= !e?.dropped; ids.forEach((id, i) => store.wanted.set(id, [...askers[i], ...(store.wanted.get(id) || [])]));
+        return store.fetchPhotos();
+      }
+      got = await store.inPieces(ids[0]).catch(() => { store.few = false; return {}; });
+    }
     for (const [i, id] of ids.entries()) {
       const p = got[id] ? {...fromBase64(got[id]), sent: true} : null;
-      if (p) await disk.put('photos', id, p).catch(() => {});
+      if (p) { await disk.put('photos', id, p).catch(() => {}); store.done.add(id); }
       askers[i].forEach(yes => yes(p));
     }
     if (store.wanted.size) store.fetchPhotos();
   },
-  async sendPhotos() {
-    const names = new Map([...[...data.recipes.values()].flatMap(r => (r.photos || []).map(p => [p, r.title])), ...boardRows().filter(([, x]) => x.photo).map(([, x]) => [x.photo, x.text || 'board'])].flatMap(([p, name]) => [p.id, p.small].map(id => [id, name]))), todo = [];
-    for (const id of await disk.keys('photos')) if (names.has(id) && !(await disk.get('photos', id))?.sent) todo.push(id);
-    if (!todo.length) return;
-    store.tell('busy');
-    const {missing} = await call('photosMissing', {ids: todo});
-    for (const id of todo) {
-      const p = await disk.get('photos', id);
-      if (p && missing.includes(id)) await call('photoIn', {id, name: names.get(id), data: toBase64(p.buf)});
-      if (p) await disk.put('photos', id, {...p, sent: true});
+  /* One photo in pieces, if an answer with all of it doesn't get through. An older script sends it whole */
+  async inPieces(id) {
+    let text = '', from = 0;
+    do { const r = await call('photosOut', {ids: [id], from}); text += r.photos[id] || ''; from = r.next || 0; } while (from);
+    return text ? {[id]: text} : {};
+  },
+  /* Which photos of this phone are in use, but not in the sheet yet? The small copies come first, because the other phone shows those first */
+  async photosToSend() {
+    const uses = new Map(), left = [], add = (p, name) => { if (p?.small) uses.set(p.small, {name, of: p, big: 0}); if (p?.id) uses.set(p.id, {name, of: p, big: 1}); }, last = x => store.trouble.get(x.id) || 0;
+    for (const r of data.recipes.values()) for (const p of r.photos || []) add(p, r.title);
+    for (const [, x] of boardRows()) add(x.photo, x.text || 'board');
+    for (const id of await disk.keys('photos')) {
+      if (!uses.has(id) || store.done.has(id)) continue;
+      const p = await disk.get('photos', id); if (p?.sent) store.done.add(id); else if (p) left.push({id, ...uses.get(id)});
     }
+    return left.sort((a, b) => last(a) - last(b) || a.big - b.big);
+  },
+  /* They go out one by one. Has something else come up in between, or is it time to ask for news? That goes first, and "sync" comes back here afterwards.
+     One that doesn't get through doesn't hold up the others */
+  async sendPhotos() {
+    const all = await soft(store.photosToSend(), 15000).catch(() => []), left = new Set(all), count = () => { store.left = new Set([...left].map(x => x.of)).size; store.changed(); }; let sent = 0, bad = null, misses = 0;
+    if (!all.length) { if (store.left) count(); return; }
+    store.tell('busy'); count();
+    const {missing} = await call('photosMissing', {ids: all.map(x => x.id)});
+    for (const x of all) {
+      if (sent && (store.again || store.waiting())) return;
+      const p = await disk.get('photos', x.id);
+      if (p) try {
+        if (missing.includes(x.id)) { await call('photoIn', {id: x.id, name: x.name, data: toBase64(p.buf)}); sent++; }
+        await disk.put('photos', x.id, {...p, sent: true}); store.done.add(x.id); store.trouble.delete(x.id); misses = 0;
+      } catch (e) { if (store.hungUp) throw e; bad = e; store.trouble.set(x.id, (store.trouble.get(x.id) || 0) + 1); if (++misses > 1) break; continue; }
+      left.delete(x); count();
+    }
+    if (bad) throw bad;
   },
   async dropPhotos(list) {
     const ids = list.flatMap(p => [p.id, p.small]).filter(Boolean);
-    for (const id of ids) await disk.drop('photos', id).catch(() => {});
+    for (const id of ids) { store.done.delete(id); await disk.drop('photos', id).catch(() => {}); }
     if (store.google && ids.length) call('photosGone', {ids}).catch(() => {});
   }
 };
@@ -7694,9 +8315,18 @@ function picture(r, look = 'pic', p = coverOf(r)) {
 const seen = new IntersectionObserver(list => list.forEach(async e => {
   if (!e.isIntersecting) return;
   seen.unobserve(e.target);
-  const img = e.target, url = await store.photo(img.dataset.photo).catch(() => null);
-  if (url) img.src = url; else if (img.dataset.look && img.parentElement) img.parentElement.outerHTML = picture({...(recipe(img.dataset.r) || {id: img.dataset.r}), photos: []}, img.dataset.look);
+  const img = e.target, {photo: id, look, r} = img.dataset, url = await store.photo(id).catch(() => null), box = img.parentElement;
+  if (url) return void (img.src = url); if (!look || !box) return;
+  box.insertAdjacentHTML('afterend', picture({...(recipe(r) || {id: r}), photos: []}, look)); const plate = box.nextElementSibling; box.remove(); photoSoon(id, plate, r, look);
 }), {rootMargin: '300px'});
+/* The other phone may still be sending it. So the app asks again a little later, and then the plate gives way to the photo */
+function photoSoon(id, plate, r, look, n = 1) {
+  if (!store.google || n > 12) return;
+  setTimeout(async () => {
+    if (!plate.isConnected) return; const url = await store.photo(id).catch(() => null), dish = recipe(r), p = dish?.photos?.find(p => p.id === id || p.small === id); if (!url) return photoSoon(id, plate, r, look, n + 1);
+    if (p && plate.isConnected) plate.outerHTML = picture(dish, look, p);
+  }, Math.min(6e4, 4000 * n));
+}
 new MutationObserver(() => document.querySelectorAll('img[data-photo]:not([data-on])').forEach(i => { i.dataset.on = 1; seen.observe(i); })).observe(document.body, {childList: true, subtree: true});
 
 /* Eating out or sandwiches: no recipe, but a plate */
@@ -8047,6 +8677,7 @@ function toList(list) {
 }
 /* You both added milk before your phones could compare notes? Then it becomes one item again.
    Both phones do this the same way, so it doesn't matter which one is first. */
+store.found = n => { if (n) toast(t('sFound', {n})); };
 store.settle = () => {
   const first = new Map(), changed = new Map();
   for (const g of items().filter(g => !g.done).sort((a, b) => a.added - b.added || (a.id < b.id ? -1 : 1))) {
@@ -8091,13 +8722,20 @@ const googleProblem = e => e?.code === 'key' ? t('gBadKey') : e?.code === 'noshe
 function stateText() {
   if (!store.google) return t('gOff');
   if (store.state === 'error') return googleProblem(store.problem);
-  if (store.state === 'off') return store.waiting() ? t('sWait', {n: store.waiting()}) : t('sOff');
-  return store.state === 'ok' ? t('sOk') : t('sBusy');
+  if (store.state === 'off') return store.waiting() ? t('sWait', {n: store.waiting()}) : store.left ? t('sPhotos', {n: store.left}) : t('sOff');
+  return store.state === 'ok' ? t('sOk') : store.left ? t('slSending', {n: store.left}) : t('sBusy');
+}
+/* When did each phone last talk to Google? The script notes it, so you can see whether both keep up */
+function paintSeen() {
+  const list = store.google ? bells().filter(d => store.seen?.[d.id]).sort((a, b) => store.seen[b.id] - store.seen[a.id]) : [];
+  fill($('#g-seen'), list.length ? `<h2>${t('gSeen')}</h2><ul>${list.map(d => `<li><b>${esc(deviceName(d) || t('bellThis'))}</b><span>${Date.now() - store.seen[d.id] < 100000 ? t('gJustNow') : esc(cap(momentText(store.seen[d.id])))}</span></li>`).join('')}</ul>` : '');
 }
 function paintGoogle() {
   const on = !!store.google && !!store.epoch;
-  $('#g-state').textContent = on ? stateText() : t('gLead');
-  $('#g-bell').hidden = !on || !hosted || !ui.bellHow; $('#gb-sheet').href = store.google?.sheet || 'https://sheets.google.com';
+  $('#g-state').textContent = on ? stateText() : t('gLead'); paintSeen();
+  if (on && store.script > 1 && ui.seenAsked !== here + route) { ui.seenAsked = here + route; call('hello').then(h => { store.seen = h.seen; if (route === 'google') paintSeen(); }).catch(() => {}); }
+  const old = on && store.script && store.script < SCRIPT; $('#g-new').hidden = !old || ui.bellHow; $('#gb-clock').hidden = ui.bell?.state === 'ok';      /* the clock is running already? Then it doesn't have to be wound up again */
+  $('#g-bell').hidden = !on || !ui.bellHow; $('#gb-sheet').href = store.google?.sheet || 'https://sheets.google.com';
   $('#g-how').hidden = on || inPreview; $('#g-first').hidden = on || !hosted;
   $('#g-join').hidden = on || !hosted; if (!on && hosted) { $('#g-join-box').append($('#j-form')); $('#j-form').hidden = false; } $('#g-linked').hidden = !on;
   if (on) fill($('#g-linked'), `<div class="linked"><div class="qr">${qrCode(store.familyLink())}</div><div><h2>${t('gPhones')}</h2><p>${t(address() ? 'gPhonesH' : 'gPhonesT')}</p><p class="dim">${t('gSecret')}</p>
@@ -8197,6 +8835,7 @@ function popMore() {
       ${readers().length && !canAdmin() ? `<button data-a="postlist">${icon('mail')}<span>${esc(t('msgList', {x: readerName(readers()[0])}))}<small>${t('msgListX')}</small></span></button>` : ''}
       ${hosted && store.google ? `<button data-a="bells">${icon('bell')}<span>${t('bellT')}<small>${t(bellHere() ? 'bellOn' : 'bellOff')}</small></span></button>` : ''}
       <a href="#vouchers" data-a="shut">${icon('gift')}<span>${t('vouchers')}<small>${openFor(surelyMe()).length ? t('vouchN', {n: openFor(surelyMe()).length}) : t('vouchSub')}</small></span></a>
+      <a href="#houses" data-a="shut" id="mo-houses">${icon('house')}<span>${t('hsT')}<small>${homes().length ? homes().map(h => esc(h.name)).join(', ') : t('hsSub')}</small></span></a>
       <a href="#words" data-a="shut" id="mo-words">${icon('talk')}<span>${t('wordsT')}<small>${learnHere() ? t('wordsSub', {n: wordDays().length}) : t('wordOff')}</small></span></a>
       <button data-a="langs">${icon('words')}<span>${t('language')}<small>${LANGS[lang]}</small></span></button>
       <button data-a="backup">${icon('down')}<span>${t('backup')}<small>${t('backupSub')}</small></span></button>
@@ -8216,7 +8855,7 @@ async function backup() {
     const p = await disk.get('photos', id);
     if (p) photos[id] = toBase64(p.buf);
   }
-  const file = {app: "Wuerdinger's List", version: 2, saved: new Date().toISOString(), ...Object.fromEntries(BOXES.map(k => [k, Object.fromEntries([...data[k]].filter(([id]) => k !== 'settings' || !/^bell(-|$)/.test(id)))])), photos};      /* which phones ring is nothing for a backup */
+  const file = {app: "Wuerdinger's List", version: 2, saved: new Date().toISOString(), ...Object.fromEntries(BOXES.map(k => [k, Object.fromEntries([...data[k]].filter(([id]) => k !== 'settings' || !/^(?:bell(?:-|$)|homes$)/.test(id)))])), photos};      /* which phones ring is nothing for a backup, and the links to the houses are like keys */
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(file)], {type: 'application/json'}));
   a.download = `Wuerdingers List ${todayKey()}.json`;
@@ -8228,7 +8867,7 @@ async function restore(file) {
   let b; try { b = JSON.parse(await file.text()); } catch {}
   shut();
   if (!b?.recipes || typeof b.recipes !== 'object') return toast(t('notBackup'));
-  const edits = BOXES.flatMap(box => Object.entries(b[box] || {}).filter(([id, v]) => /^[\w-]+$/.test(id) && !(box === 'settings' && /^bell(-|$)/.test(id)) && v && typeof v === 'object' && !data[box].has(id)).map(([id, v]) => [`${box}/${id}`, v]));
+  const edits = BOXES.flatMap(box => Object.entries(b[box] || {}).filter(([id, v]) => /^[\w-]+$/.test(id) && !(box === 'settings' && /^(?:bell(?:-|$)|homes$)/.test(id)) && v && typeof v === 'object' && !data[box].has(id)).map(([id, v]) => [`${box}/${id}`, v]));
   for (const [id, bytes] of Object.entries(b.photos || {})) if (/^\w+$/.test(id) && !await disk.get('photos', id)) try { await disk.put('photos', id, {...fromBase64(bytes), sent: false}); } catch {}
   if (!edits.length) return toast(t('nothingMissing'));
   await change(edits).catch(() => {});
@@ -8293,7 +8932,7 @@ const act = {
     change([trimmed(r, i => !(shown.guess?.includes(shown.ingredients[i]) && toBuy(shown.ingredients[i]).some(x => x.key === g.key))), ['groceries/' + id, parts.length ? {...g, parts} : null]], t('tookOff', {t: shownName(g)}));
   },
   clearguess() { $('#f-ingredients').value = ''; paintPreview(); paintFormGuess(); saveDraft(); $('#f-ingredients').focus(); },
-  ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...adminActs, ...leftActs, ...wayActs, ...taskActs, ...monthActs, ...bellActs, ...wordActs, ...voucherActs, ...whoActs, ...kidsActs, ...restActs, ...voiceActs, ...likeActs, ...slateActs,
+  ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...adminActs, ...leftActs, ...wayActs, ...taskActs, ...monthActs, ...houseActs, ...bellActs, ...wordActs, ...voucherActs, ...whoActs, ...kidsActs, ...restActs, ...voiceActs, ...likeActs, ...slateActs,
   need({date, id}) { popNeed(date, id); },
   neednone({date, id}) { shut(); change([editDish(date, id, d => { d.listed = true; d.keep = true; })]); },
   item({id}) { popItem(id); },
@@ -8361,6 +9000,8 @@ document.addEventListener('change', e => {
   else if (el.id === 'f-shuffle') saveDraft();
   else if (el.dataset.tune) saveTune(el);
   else if (el.dataset.cheer) tickCheer(el);
+  else if (el.dataset.clean) tickCleaner(el.dataset.clean, el.dataset.what, el.checked);
+  else if (el.id === 'hs-ring') saveBell(recall('device', ''), {houses: el.checked});
 });
 document.addEventListener('input', e => {
   const el = e.target; if (onPhone) requestAnimationFrame(keepInSight);
@@ -8372,6 +9013,7 @@ document.addEventListener('input', e => {
   else if (el.id === 'ad-find') { ui.adfind = el.value; draw(); }
   else if (el.id === 'wo-find') { ui.wfind = el.value; draw(); }
   else if (el.id === 'tf-text') topicTyped();
+  else if (el.id === 'hf-name') homeTyped();
   else if (el.closest('#voiceform')) voiceTyped();
   else if (el.closest('#form')) { if (el.id === 'f-ingredients') { paintPreview(); paintFormGuess(); } if (el.id === 'f-tags') paintTagPicks(); if (el.id === 'f-title') $('#f-title-bad').hidden = true; saveDraft(); }
 });
@@ -8407,6 +9049,7 @@ document.addEventListener('submit', e => {
   if (f.id === 'giftform') document.activeElement?.id === 'gf-own' ? giftOwn() : giveVouchers();
   if (f.id === 'redeemform') redeem(f);
   if (f.id === 'whoform') saveWho(f);
+  if (f.id === 'homeform') saveHome(f);
   if (f.id === 'mineform') saveMine(f);
   if (f.id === 'kidform') saveKid(f);
   if (f.id === 'restform') callItADay();
@@ -8467,7 +9110,7 @@ if (trail) trail.setChangeHandler(e => { route = e?.state?.to || 'recipes'; pain
 else if (!fromLink) addEventListener('hashchange', () => { const h = routeOf(location.hash); if (h !== route) { route = h; paint(); } });
 function where() {
   const m = route.match(/^(r|edit)-(\w+)$/);
-  return m ? {screen: {r: 'recipe', edit: 'form'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: route === 'word' ? 'tasks' : ['week', 'groceries', 'tasks', 'board', 'import', 'google', 'fridge', 'vouchers', 'admin', 'words'].includes(route) ? route : 'recipes'};
+  return m ? {screen: {r: 'recipe', edit: 'form'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: route === 'word' ? 'tasks' : ['week', 'groceries', 'tasks', 'board', 'import', 'google', 'fridge', 'vouchers', 'admin', 'words', 'houses'].includes(route) ? route : 'recipes'};
 }
 /* Puts every fixed word on the page into the chosen language */
 function speak(l) {
@@ -8495,14 +9138,15 @@ function paint() {
   }
   if (at.screen === 'form' && (!form || key !== here) && !openForm(at.id) && store.ready) return go('recipes', true);
   document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'v-' + at.screen || (at.screen === 'form' && !form));
-  const tab = ['vouchers', 'admin', 'words'].includes(at.screen) ? 'tasks' : ['week', 'groceries', 'tasks', 'board'].includes(at.screen) ? at.screen : 'recipes';
+  const tab = ['vouchers', 'admin', 'words', 'houses'].includes(at.screen) ? 'tasks' : ['week', 'groceries', 'tasks', 'board'].includes(at.screen) ? at.screen : 'recipes';
   document.querySelectorAll('#tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.documentElement.classList.toggle('slateon', at.screen === 'board');
   for (const [id, n] of [['#count', toGet()], ['#todo', openToday()], ['#fresh', at.screen === 'board' ? 0 : boardFresh().length]]) { $(id).textContent = n; $(id).hidden = !n; }
   $('#cloud').dataset.s = store.google ? store.state : 'local'; $('#cloud').title = stateText();
   $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; if (at.screen !== 'tasks') $('#fabtask').hidden = true; if (at.screen !== 'fridge') $('#to-hits').hidden = true;
-  $('#notice').hidden = !store.broken && !inPreview && !(store.stuck && (store.ready || at.screen !== 'recipes')); $('#notice').textContent = t(inPreview ? 'gPreview' : store.stuck ? 'stuckText' : 'notSaved');
-  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, board: paintSlate, vouchers: paintVouchers, admin: paintAdmin, words: paintWords, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
+  const late = store.late();
+  $('#notice').hidden = !store.broken && !inPreview && !late && !(store.stuck && (store.ready || at.screen !== 'recipes')); $('#notice').textContent = inPreview ? t('gPreview') : store.stuck ? t('stuckText') : store.broken ? t('notSaved') : late ? t('sLate', {n: store.waiting()}) : '';
+  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, board: paintSlate, vouchers: paintVouchers, admin: paintAdmin, words: paintWords, houses: paintHouses, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
   if (key !== here) { here = key; main.scrollTop = ui.scroll[key] && at.screen !== 'form' ? ui.scroll[key] : 0; if (['recipes', 'week', 'groceries', 'tasks', 'board'].includes(at.screen)) remember('tab', at.screen); }
   whoSoon(); letterSoon(); cheerSoon(); bellSoon();
 }
@@ -8513,7 +9157,7 @@ route = (!fromLink && routeOf(location.hash)) || recall('tab', 'recipes');
 if (trail) try { trail.replace({to: route}, null, null); } catch {}
 tooShort(); roomForKeys(); paint();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { oldTrip(); draw(); } });      /* back again: a new day may have started, and the last trip to the store is over */
-store.open(draw).then(bringLines).then(oldTrip).then(() => oldTasks().forEach(([path]) => store.save(path, null))).then(draw).then(joinFamily).then(bellCheck);
+store.open(draw).then(bringLines).then(oldTrip).then(() => oldTasks().forEach(([path]) => store.save(path, null))).then(draw).then(joinFamily).then(() => addTinyCopies().catch(() => {})).then(bellCheck);
 let day = todayKey(); setInterval(() => { if (day !== todayKey()) { day = todayKey(); draw(); } lookForParcels(); }, 30000);      /* still open at midnight? Then the day changes on screen, too */
 ['cook', 'timers'].forEach(k => remember(k, null));      /* left behind by the cooking view that the app had until December 2026 */
 $('#main').addEventListener('scroll', () => { if (route === 'fridge') hitsBelow(); }, {passive: true});
