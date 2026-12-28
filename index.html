@@ -551,6 +551,7 @@ dialog{width:min(520px,calc(100% - 24px));max-height:88%;margin:auto;padding:0;b
 .opts{display:grid;gap:0}.opts>*{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 2px;border:0;border-top:2px solid var(--rule);background:none;color:inherit;text-align:left;text-decoration:none}.opts .plate{width:46px;flex:none;font-size:10px}.opts span:not(.plate){flex:1;line-height:1.250}.opts small{display:block;color:var(--dim);font-size:15px}.opts .i{color:var(--blue)}.deal{background:linear-gradient(0deg,var(--cobalt) 30%,#1d41b500 46%),var(--stamps) var(--cobalt);color:#fff;padding:26px 22px;text-align:center}.deal .plate{width:min(300px,76%);margin:0 auto 16px;font-size:40px}.deal h2{font-size:32px}.deal .facts{justify-content:center;color:#fff}.spin .plate{animation:spin .650s cubic-bezier(.2,.7,.2,1)}@keyframes spin{from{transform:rotate(-540deg) scale(.55)}}
 .sheet fieldset{border:0;margin:0;padding:0}.sheet legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}.picks{display:flex;flex-wrap:wrap;gap:8px}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:7px;min-height:42px;padding:4px 14px 4px 10px;border:2px dashed var(--dim);border-radius:22px;color:var(--dim);text-decoration:line-through;line-height:1.200}.pick .i{width:19px;height:19px;visibility:hidden}.pick input:checked+span{border-color:var(--blue);background:var(--soft);color:var(--ink);text-decoration:none}.pick input:checked+span .i{visibility:visible;color:var(--blue)}.pick input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:2px}.need .pick span{border-style:solid;border-color:var(--rule);color:var(--ink);text-decoration:none;padding-left:14px}.need .pick .i{display:none}.need .pick input:checked+span{padding-left:10px}.need .pick input:checked+span .i{display:block}.pill .who{min-width:24px;height:24px;margin:0 7px 0 -7px;font-size:13px}.pill.dash{border-style:dashed;color:var(--blue)}#taskform{gap:14px}#tf-moves[hidden]{display:none!important}#taskform .pair{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}#taskform .pair .field{padding-inline:11px;font-size:17px}#taskform .stick{flex-wrap:nowrap}#taskform .stick .btn{flex:none;padding-inline:clamp(10px,3.700vw,15px)}#taskform .stick .btn[data-a=skiptask]{flex:0 1 auto}#taskform .likeit .who{position:absolute;right:-6px;top:-6px}@media(max-width:350px){#taskform .stick{flex-wrap:wrap}}#taskform header .icon{margin:0 -8px 0 -4px}#taskform .dim{display:block;margin-bottom:3px;font-size:16px}#taskform fieldset legend{margin-bottom:8px}input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;text-align:left}::-webkit-date-and-time-value{text-align:left}.week7{display:flex;gap:6px}.week7 button{flex:1;min-height:46px;padding:0;font-size:16px;border:2px solid var(--rule);border-radius:10px;background:none;font-weight:600}.week7 button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}#rules fieldset>p{margin-top:8px;font-size:16px;line-height:1.400}#rules h3{margin:18px 0 9px;font-size:18px}.pill.maybe{border-style:dashed;border-color:var(--dim)}.pill small{margin-left:7px;color:var(--dim);font-size:14.500px}.btn.maybe{box-shadow:none;outline:2px dashed var(--dim);outline-offset:-2px}#tune legend{margin-bottom:8px}#tune header+.tick{margin:-8px 0 0}#cheers header+div{margin-top:-14px}#bells section{display:grid;gap:10px}#bells h3{font-size:19px}.bell{display:grid;gap:10px}.bell .tick{margin:0}.bell .tick small{font-size:15px;line-height:1.300}.withtime{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.withtime .field{width:142px;padding-inline:10px;font-size:16px}.bell>b{margin-bottom:-4px}#bells h2{font-size:min(26px,7.200vw)}#bells .good,#msgform .good{font-weight:600;color:var(--blue)}.bell .quick{margin:0}.belldev{border-top:2px solid var(--rule)}.belldev summary{padding:13px 0;font-weight:700;color:var(--blue)}.belldev[open]{padding-bottom:8px}#bells form+details{margin-top:2px}.pick.to span{padding-left:14px;text-decoration:none}.pick.to .i{display:none}#tf-remind:empty{display:none}.ownring{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ownring .field{flex:1 1 140px;min-width:0;font-size:17px;padding-inline:10px}#tf-rings{margin-top:8px;color:var(--dim)}#tf-rings.bad{color:var(--red)}#tf-rings:empty{display:none}#fabtask.away{visibility:hidden}#taskbar .btn{display:none}@media(min-width:980px){#taskbar .btn{display:inline-flex;flex:none}}#msgform .link{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:2px 0 -10px -4px}#msgform .pair .field{padding-inline:11px;font-size:17px}#msgform textarea.field{min-height:92px}#msgform .opts span{overflow-wrap:anywhere}#tune .kinds span{padding:9px 15px}
 .stick{position:sticky;bottom:0;margin:0 -22px -24px;padding:14px 22px 24px;background:var(--bg);border-top:2px solid var(--rule)}
+.finding>.lefts,.finding>.row{display:none}.sheet.finding{align-content:start;min-height:min(520px,calc(var(--seen,100dvh) - 20px))}
 dialog.photo{width:auto;max-width:96%;max-height:96%;background:#0a1233}dialog.photo img{max-width:100%;margin:auto}dialog.photo .icon{position:fixed;right:18px;top:calc(18px + env(safe-area-inset-top,0px) + var(--lift));background:#fff;color:#101b46;border-radius:50%}
 #toast{position:fixed;left:50%;bottom:92px;z-index:9;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 32px);padding:6px 8px 6px 18px;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;line-height:1.300}#toast span:last-child{padding-right:10px}#toast span{flex:1 1 auto}#toast button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(min-width:760px){#toast{bottom:28px}}
 @media(max-width:600px){dialog:not(.photo){width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}.short dialog:not(.photo){width:calc(100% - 20px);margin:auto auto 10px;border-radius:20px}.sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)*var(--low))}.stick{margin-bottom:calc(-24px - env(safe-area-inset-bottom,0px)*var(--low));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)*var(--low))}}
@@ -1580,7 +1581,10 @@ const SAY = {
   whichDay: ['Which day?', 'An welchem Tag?', 'Na który dzień?'],
   plannedToast: ['Planned for {d}.', 'Eingeplant für {d}.', 'Zaplanowano: {d}.'],
   pickDish: ['Pick a dish', 'Gericht aussuchen', 'Wybierz danie'],
-  searchDishes: ['Search your dishes', 'Gerichte suchen', 'Szukaj dań'],
+  searchDishes: ['Search, or type a new dish', 'Suchen oder Neues eintippen', 'Szukaj lub wpisz nowe danie'],
+  newDishT: ['Add “{t}”', '„{t}“ hinzufügen', 'Dodaj „{t}”'],
+  newDishSub: ['New. It goes into your recipes, too.', 'Neu. Kommt auch in eure Rezepte.', 'Nowe. Trafi też do Waszych przepisów.'],
+  newDishDone: ['“{t}” is planned, and it’s in your recipes now.', '„{t}“ ist eingeplant und steht jetzt in euren Rezepten.', '„{t}” jest w planie i w Waszych przepisach.'],
   leftovers: ['Leftovers', 'Reste', 'Resztki'],
   leftOn: ['Leftovers for {d}', 'Reste für {d}', 'Resztki na {d}'],
   leftFrom: ['Leftovers: {t}', 'Reste: {t}', 'Resztki: {t}'],
@@ -1596,7 +1600,7 @@ const SAY = {
   bigTick: ['Enough for two days', 'Reicht für zwei Tage', 'Starcza na dwa dni'],
   bigHint: ['The next day is then planned as leftovers.', 'Am nächsten Tag stehen dann Reste im Plan.', 'Następnego dnia w planie będą wtedy resztki.'],
   eatingOut: ['Eating out', 'Auswärts essen', 'Jemy na mieście'],
-  noDish: ['No dish matches that.', 'Kein Gericht passt dazu.', 'Żadne danie nie pasuje.'],
+  noDish: ['No recipes yet. Just type the name of a dish.', 'Noch keine Rezepte. Tippt einfach den Namen eines Gerichts ein.', 'Nie ma jeszcze przepisów. Wystarczy wpisać nazwę dania.'],
   noOther: ['There is no other dish of that kind yet.', 'Es gibt noch kein anderes Gericht dieser Art.', 'Nie ma jeszcze innego dania tego rodzaju.'],
   another: ['Deal another', 'Noch eins ziehen', 'Losuj jeszcze raz'],
   pickedFrom: ['Picked from {n} dish|Picked from {n} dishes', 'Gezogen aus {n} Gericht|Gezogen aus {n} Gerichten', 'Wylosowano z {n} dania|Wylosowano z {n} dań|Wylosowano z {n} dań'],
@@ -2813,6 +2817,17 @@ Water,boiling water,hot water,cold water,warm water,lukewarm water,tap water,pas
    reading a pasted recipe, sorting, and picking a random dinner.
    ============================================================ */
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+/* Nearly the same words: "schnitzels" for the schnitzel, or a letter that slipped. Short words have to be right */
+const slips = (a, b) => {                                 /* how many letters are different, missing, too many, or have changed places */
+  let row = Array.from({length: b.length + 1}, (_, j) => j), above = [];
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) { next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], above[j - 2] + 1); }
+    above = row; row = next;
+  }
+  return row[b.length];
+};
+const soundsLike = (words, name) => words.length > 0 && words.every(w => name.split(/[^a-z0-9]+/).some(n => { const may = Math.min(w.length, n.length) < 4 ? 0 : Math.max(w.length, n.length) < 8 ? 1 : 2; return Math.abs(w.length - n.length) <= may && slips(w, n) <= may; }));
 const plain = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/ß/g, 'ss');
 
 /* ---- Numbers: "1 1/2", "½", "2-3", "1,5" and friends ---- */
@@ -3396,7 +3411,7 @@ const TYPICAL = [
   [new RegExp(`${POULTRY}.*fet[ay]|fet[ay].*${POULTRY}`), 'Chicken breast, Feta, Cherry tomatoes, Garlic, Olives, Oregano, Olive oil'],
   [/meatloaf|hackbraten|falscher hase|pieczen rzymsk/, 'Ground meat, Onions, Eggs, Breadcrumbs, Mustard, Ketchup', 'slow'],
   [/meatball|frikadelle|bulette|fleischpflanz|klopse|kotlet\w* mielon|mielone|pulpet/, 'Ground meat, Onions, Eggs, Breadcrumbs, Mustard, Potatoes'],
-  [/schnitzel|schabow|cutlet|kotlet|cordon/, 'Pork, Eggs, Breadcrumbs, Flour, Lemons, Potatoes'],
+  [/schnitzel|sznyc|schabow|cutlet|kotlet|cordon/, 'Pork, Eggs, Breadcrumbs, Flour, Lemons, Potatoes'],
   [/roulade|rolad|zraz/, 'Beef, Bacon, Pickles, Onions, Mustard, Stock', 'slow'],
   [/golabk|kohlroulade|krautwickel|cabbage roll/, 'Cabbage, Ground meat, Rice, Onions, Tomato puree', 'slow'],
   [/steak/, 'Steaks, Potatoes, Butter, Garlic, Rosemary, Salad greens'],
@@ -3513,7 +3528,7 @@ const FOOD_WORDS = [
   ['lasagna', /lasagn|cannelloni|moussaka|musaka/], ['squashpasta', /(?:squash|pumpkin|kürbis|dyni).*(?:pasta|nudel|spaghetti|makaron)|(?:pasta|nudel|makaron).*(?:squash|pumpkin|kürbis|dyni)/],
   ['pierogi', /pierog|pierożk|piroge|pirogg|maultasch|gyoza|\bdumplings?\b|\buszka\b|kołdun/],
   ['pasta', /pasta|spaghetti|noodle|nudel|makaron|penne|mac and|carbonara|bolognese|spätzle|linguine|gnocchi|rigatoni|tagliatelle|orzo|łazanki/], ['friedrice', /fried rice|gebratener reis|smażony ryż|nasi goreng/], ['rice', /risotto|rice|\breis|ryż|paella|biryani|pilaf|bowl/],
-  ['fish', /salmon|fish|fisch|cod\b|tuna|shrimp|prawn|trout|halibut|seafood|lachs|łosoś|ryba|dorsz|krewetk/], ['cutlet', /schnitzel|cutlet|kotlet|schabow|katsu|parmigiana|fried chicken|nugget|cordon/], ['meatloaf', /meatloaf|hackbraten|falscher hase|klops|pieczeń rzymska/],
+  ['fish', /salmon|fish|fisch|cod\b|tuna|shrimp|prawn|trout|halibut|seafood|lachs|łosoś|ryba|dorsz|krewetk/], ['cutlet', /schnitzel|sznyc|cutlet|kotlet|schabow|katsu|parmigiana|fried chicken|nugget|cordon/], ['meatloaf', /meatloaf|hackbraten|falscher hase|klops|pieczeń rzymska/],
   ['chickenfeta', /(?:chicken|hähnchen|huhn|kurczak).*(?:feta|fet[ąy])/], ['chickensalad', /(?:chicken|hähnchen|huhn|kurczak).*(?:potato|kartoffel|ziemniacz)/], ['steak', /steak|beef|roulade|sauerbraten|brisket|ribs|żeberk|rolad/], ['roast', /chicken|turkey|pork|lamb|duck|sausage|meatball|\bham\b|bratwurst|braten|hähnchen|huhn|\bente\b|kurczak|indyk|kaczk|kiełbas|pieczeń|pulpet|frikadelle/],
   ['partysalad', /(?:christmas|potato|\begg|macaroni|party|weihnachts|kartoffel|nudel|eier).*sala[dt]|sałatka (?:świąteczn|jarzynow|warzywn|ziemniacz)/], ['salad', /salad|slaw|salat|sałat|surówk/], ['eggs', /\begg|omelet|omlet|frittata|breakfast|scramble|quiche|granola|oatmeal|rührei|jajeczn|jajk/],
   ['bread', /bread|loaf|roll|bagel|focaccia|baguette|brot|semmel|brez|pretzel|chleb|bułk/], ['drink', /drink|smoothie|cocktail|punch|juice|lemonade|glühwein|mulled|\btea\b|coffee|shake|spritz|koktajl|napój|grzaniec/], ['veg', /veg|gemüse|warzyw|broccoli|potato|kartoffel|ziemniak|carrot|bean|cabbage|knödel|dumpling|pierogi|kopytka|mushroom|squash/]
@@ -8074,7 +8089,7 @@ const widgetActs = {
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-27.4';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-28.1';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const SCRIPT = 2;                    /* the script in the Google Sheet that this version would like to have. The older one works, too, but it can't read the houses */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
@@ -9586,14 +9601,29 @@ function popPlan(id) {                                    /* which day should th
   pop(`<div class="sheet">${sheetHead(t('planT', {t: view(recipe(id)).title}), t('whichDay'))}<div class="opts">${nextDays(14).map(d => { const now = dishes(d); return `<button data-a="puton" data-date="${d}" data-id="${id}"><span>${dayLabel(d)}${now.length ? `<small>${esc(now.map(labelOf).join(', '))}</small>` : ''}</span>${icon('plus')}</button>`; }).join('')}</div></div>`);
 }
 function popChoose(date, swap = '') {                     /* pick a dish for one day */
-  pop(`<div class="sheet">${sheetHead(t('pickDish'), dayLabel(date))}<input id="pick-q" class="field" type="search" placeholder="${t('searchDishes')}" aria-label="${t('searchDishes')}" autocomplete="off" data-date="${date}" data-swap="${swap}">
+  pop(`<div class="sheet">${sheetHead(t('pickDish'), dayLabel(date))}<form id="pickform" autocomplete="off"><input id="pick-q" class="field" type="search" placeholder="${t('searchDishes')}" aria-label="${t('searchDishes')}" maxlength="140" autocapitalize="sentences" enterkeyhint="done" data-date="${date}" data-swap="${swap}"></form>
     ${maybeLeft(date).length ? `<div class="opts lefts">${leftPicks(date, swap)}</div>` : ''}<div class="row">${['leftovers', 'eatingOut'].map(k => `<button class="pill" data-a="putnote" data-date="${date}" data-swap="${swap}" data-say="${k}">${t(k)}</button>`).join('')}<button class="pill" data-a="fridgefor" data-date="${date}" data-swap="${swap}">${t('fridge')}</button>${kidsCan() ? `<button class="pill" data-a="kids" data-date="${date}" data-swap="${swap}">${esc(kidB())}</button>` : ''}</div><div class="opts" id="pick-list"></div></div>`);
   paintPicks();
 }
+/* A title nobody has yet can go on the day right away, and it is a recipe from then on. It comes after the dishes with that name, or a similar one,
+   so that nothing ends up twice, and before those that only have the word somewhere in their ingredients */
 function paintPicks() {
-  const q = $('#pick-q'), words = plain(q.value).split(/\s+/).filter(Boolean), {date, swap} = q.dataset;
-  const list = recipes().filter(r => words.every(w => searchable(r).includes(w))).map(r => view(r)).sort((a, b) => (b.kind === 'Main') - (a.kind === 'Main') || a.title.localeCompare(b.title, lang));
-  $('#pick-list').innerHTML = list.map(r => `<button data-a="pick" data-id="${r.id}" data-date="${date}" data-swap="${swap}">${picture(r, 'plate')}<span>${esc(r.title)}<small>${[t('one_' + r.kind), r.minutes && minutesText(r.minutes)].filter(Boolean).join(', ')}</small></span></button>`).join('') || `<p class="dim" style="border:0">${t('noDish')}</p>`;
+  const q = $('#pick-q'), typed = typedDish(), words = plain(typed).split(' ').filter(Boolean), {date, swap} = q.dataset, at = `data-date="${date}" data-swap="${swap}"`;
+  const all = recipes(), found = all.filter(r => words.every(w => searchable(r).includes(w))), called = words.length ? found.filter(r => namesOf(r).some(n => words.every(w => n.includes(w)))) : found;
+  const close = called.length ? [] : all.filter(r => namesOf(r).some(n => soundsLike(words, n))), first = new Set([...called, ...close]), rest = found.filter(r => !first.has(r));
+  const row = r => `<button data-a="pick" data-id="${r.id}" ${at}>${picture(r, 'plate')}<span>${esc(r.title)}<small>${[t('one_' + r.kind), r.minutes && minutesText(r.minutes)].filter(Boolean).join(', ')}</small></span></button>`;
+  const list = l => l.map(r => view(r)).sort((a, b) => (b.kind === 'Main') - (a.kind === 'Main') || a.title.localeCompare(b.title, lang)).map(row).join('');
+  const fresh = typed && !dishCalled(typed) ? `<button data-a="picknew" id="pick-new" ${at}>${picture(view(withGuess(bareDish(typed))), 'plate')}<span>${esc(t('newDishT', {t: typed}))}<small>${t('newDishSub')}</small></span>${icon('plus')}</button>` : '';
+  $('#pick-list').innerHTML = list([...first]) + fresh + list(rest) || `<p class="dim" style="border:0">${t('noDish')}</p>`;
+  q.closest('.sheet').classList.toggle('finding', !!typed);
+}
+/* What is typed there, written like a title */
+const typedDish = () => { const s = $('#pick-q').value.trim().replace(/\s+/g, ' '); return s && s[0].toLocaleUpperCase(lang) + s.slice(1); };
+const dishCalled = title => { const n = plain(title); return recipes().find(r => namesOf(r).includes(n)); };
+/* Enter: takes the dish with exactly that name, or adds it if there is nothing else to choose from. Otherwise the keyboard goes away, and you can see the list */
+function pickTyped() {
+  const q = $('#pick-q'), typed = typedDish(), there = typed && dishCalled(typed), list = $('#pick-list').children;
+  if (there) act.pick({id: there.id, ...q.dataset}); else if (typed && list.length === 1) list[0].click(); else q.blur();
 }
 function popDish(date, id) {                              /* everything you can do with one planned dish */
   const d = dishes(date).find(x => x.id === id); if (!d) return shut();
@@ -9717,6 +9747,7 @@ const act = {
   puton({id, date, swap}) { shut(); ui.target = null; const d = newDish(recipe(id), true); if (ui.serves[id]) d.serves = ui.serves[id]; if (fromFridge(id)?.used.length) return planWithFridge(date, d, swap); change(putOn(date, d, swap), t('plannedToast', {d: nearDay(date)})); },
   choose({date, swap}) { popChoose(date, swap); },
   pick({id, date, swap}) { shut(); change(putOn(date, newDish(recipe(id), true), swap)); },
+  picknew({date, swap}) { const title = typedDish(); if (!title) return; const id = newId(), r = bareDish(title); shut(); change([['recipes/' + id, r], ...putOn(date, newDish({...r, id}, true), swap)], t('newDishDone', {t: title})); },
   putnote({say, date, swap}) { shut(); change(putOn(date, {id: newId(), recipe: null, title: SAY[say][0], say, serves: null, keep: true, listed: null}, swap)); },
   dealday({date}) { const pool = recipes().filter(inShuffle), r = dealFor(date, pool.length ? pool : recipes()); r ? change(putOn(date, newDish(r, false))) : toast(t('noShuffle')); },
   redeal({date, id}) { const old = dishes(date).find(d => d.id === id), kind = recipe(old?.recipe)?.kind || 'Main', r = dealFor(date, recipes().filter(r => r.kind === kind && r.id !== old?.recipe && (kind !== 'Main' || inShuffle(r))), old?.recipe || '-'); if (!r) return toast(t('noOther')); const d = newDish(r, false); change(putOn(date, d, id)); popDish(date, d.id); },
@@ -9876,6 +9907,7 @@ document.addEventListener('submit', e => {
     shut(); listDishes(list, ids.map(id => trimmed(id, i => on.has(`${id} ${i}`))));
   }
   if (f.dataset.quick) { const el = f.querySelector('.field'), text = el.value; el.value = ''; quickAdd(f.dataset.id, f.dataset.quick, text); requestAnimationFrame(() => document.getElementById('quick-' + f.dataset.quick)?.focus()); }
+  if (f.id === 'pickform') pickTyped();
   if (f.id === 'addname') {
     const el = $('#an-title'), title = el.value.trim(); if (!title) return el.focus();
     const id = newId(); shut(); change([['recipes/' + id, bareDish(title)]], t('saved', {t: title})); go('r-' + id);
