@@ -99,6 +99,8 @@ button,input,select,textarea{font:inherit;color:inherit}button,select,label,summ
 <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.500 11.500 12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-6h4v6"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.500" r="4"/><path d="m11 12.700 8.500-8.200M16.500 7.400l2.600 2.700M13.800 10l1.900 2"/></symbol>
 <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20.500v-17h9v17M3.500 20.500h12M12 12v.5M18 9l3 3-3 3M21 12h-5"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><path d="M3.500 8h17v11.500h-17zM8.500 8V4.500h7V8M7.500 8v11.500M16.500 8v11.500"/></symbol>
+<symbol id="i-widget" viewBox="0 0 24 24"><path d="M4 4h16v7.500H4zM4 15h4.500v5H4zM11.800 15h.4M15.500 15H20v5h-4.500zM11.800 20h.4M7 7.700h6"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.500 11.500h15V20h-15zM3.500 7.500h17v4h-17zM12 7.500V20M12 7.500C9 7.500 7 6.300 7 4.900 7 3.900 7.800 3.300 8.700 3.300c1.700 0 2.900 1.700 3.300 4.200.4-2.500 1.600-4.200 3.300-4.200.9 0 1.700.6 1.700 1.600 0 1.400-2 2.600-5 2.600z"/></symbol>
 <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.500 12.500V5.700a1.600 1.600 0 0 1 3.200 0V11l5.300 1.100c1.300.3 2 1.200 1.800 2.500l-.8 4.200c-.3 1.400-1.200 2.200-2.600 2.200h-4c-1 0-1.800-.4-2.400-1.200L5.500 15.500c-.8-1.200.6-2.600 1.800-1.800zM6 8.500a4.600 4.600 0 1 1 8.300 0"/></symbol>
 <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5.500h16v11h-8.500L7 20.500v-4H4zM8 9.500h8M8 12.700h5"/></symbol>
@@ -326,23 +328,27 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 /* The whole month */
 #monthbar{display:flex;align-items:center;padding:5px 6px 0}#monthbar .icon{color:var(--blue)}#monthbar h2{margin:0;font-size:25px}#monthbar h2 button{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 5px;border:0;background:none;color:inherit;font:inherit;white-space:nowrap}#monthbar h2 span{color:var(--dim);font-weight:700}#monthbar h2 .i{width:18px;height:18px;color:var(--blue)}
 #monthweek,#monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}#monthweek{padding-bottom:4px;color:var(--dim);font-size:14px;text-align:center}#monthweek .red{color:var(--red)}#monthgrid{touch-action:pan-y;overflow:hidden}
-.mbox{height:clamp(58px,calc((var(--tall,100dvh) - 446px)/var(--weeks)),104px);padding:3px 2px 2px;border:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule);background:none;color:inherit;text-align:left;overflow:hidden;display:flex;flex-direction:column}.mbox:nth-child(7n+1){border-left:0}.mbox .mtop{display:flex;align-items:center;justify-content:space-between;height:21px;padding-left:2px}.mbox .mtop b{flex:none;font:700 16px/21px var(--head);color:var(--blue);white-space:nowrap}.mbox .mtop .red{color:var(--red)}.mbox .plate{flex:none;width:19px;font-size:4px}.mbox .plate.drawn{box-shadow:none}
-.mbox.now .mtop b{min-width:22px;margin-left:-1px;padding:0 4px;border-radius:11px;background:var(--tomato);color:#fff;text-align:center}.mbox[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--blue)}.mbox.far>*{opacity:.4}.mbox:focus-visible{outline-offset:-3px}
-.ebit{flex:none;display:block;margin-top:2px;padding:0 3px;border-radius:3px;background:var(--rule);color:var(--ink);font:400 11.500px/15px Lato,sans-serif;white-space:nowrap;overflow:hidden}.ebit[style]{background:var(--k);color:#101b46}.ebit b{display:none}.ebit.feast{padding-inline:2px;background:var(--tomato);color:#fff;font-size:11px;letter-spacing:-.01em}.ebit.again{background:none;color:var(--dim);padding-left:2px}.ebit.did{opacity:.55;text-decoration:line-through}.solo .ebit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-height:13.500px;padding-block:1px;white-space:normal;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:5 2 2}.mbox em{padding-left:3px;color:var(--dim);font:700 12px/16px Lato,sans-serif}
+.mbox{height:clamp(var(--least,58px),calc((var(--tall,100dvh) - 446px)/var(--weeks)),104px);--pl:3px;--pr:2px;padding:4px var(--pr) 2px var(--pl);border:0;box-shadow:inset 1px 1px 0 var(--rule);background:none;color:inherit;text-align:left;overflow:hidden;display:flex;flex-direction:column}.mbox:nth-child(7n+1){box-shadow:inset 0 1px 0 var(--rule)}.mbox .mtop{display:flex;align-items:center;justify-content:space-between;height:21px;padding-left:2px}.mbox .mtop b{flex:none;font:700 16px/21px var(--head);color:var(--blue);white-space:nowrap}.mbox .mtop .red{color:var(--red)}.mbox .plate{flex:none;width:19px;font-size:4px}.mbox .plate.drawn{box-shadow:none}
+.mbox.now .mtop b{min-width:22px;margin-left:-1px;padding:0 4px;border-radius:11px;background:var(--tomato);color:#fff;text-align:center}.mbox[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--blue)!important}.mbox.far>*{opacity:.4}.mbox:focus-visible{outline-offset:-3px}
+.ebit{flex:none;display:block;margin-top:2px;padding:0 3px;border-radius:3px;background:var(--rule);color:var(--ink);font:400 11.500px/15px Lato,sans-serif;white-space:nowrap;overflow:hidden}.ebit[style]{background:var(--k);color:#101b46}.ebit b{display:none}.ebit.feast{padding-inline:2px;background:var(--tomato);color:#fff;font-size:11px;letter-spacing:-.01em}.ebit.again{background:none;color:var(--dim);padding-left:2px}.ebit.did{opacity:.55;text-decoration:line-through}.solo .ebit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-height:13.500px;padding-block:1px;white-space:normal;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:5 2 2}.mbox .mtop em{margin:0 auto 0 2px;padding:0;font-size:11px;line-height:21px;letter-spacing:-.04em;white-space:nowrap}.mbox em{padding-left:3px;color:var(--dim);font:700 12px/16px Lato,sans-serif}
+/* Several days: one bar, made of a piece in each box */
+.lbar{flex:none;position:relative;display:block;height:15px;margin:2px calc(var(--pr)*-1) 0 calc(var(--pl)*-1);overflow:hidden;background:var(--k,var(--rule));color:var(--ink);font:700 11.500px/15px Lato,sans-serif;white-space:nowrap}.lbar[style]{color:#101b46}.lbar.gap{background:none}.lbar b{position:absolute;top:0;left:calc(var(--at)*(-100% - var(--cut,0px)) + var(--say,6px));font-weight:700}.lbar.in{margin-left:calc(2px - var(--pl));border-radius:4px 0 0 4px}.lbar.in b{left:calc(var(--say,6px) - 2px)}.lbar.out{--cut:2px;margin-right:calc(2px - var(--pr));border-radius:0 4px 4px 0}.mbox.far .lbar{opacity:1}.mbox.far .lbar b{opacity:.7}
+.long .cake{flex:none;display:grid;place-items:center;width:44px;height:48px}.long .cake .i{color:var(--ink);width:22px;height:22px}.lastday{display:grid;grid-template-columns:minmax(0,190px) auto auto;justify-content:start;gap:0 6px;align-items:end;margin-top:12px}.lastday #tf-days{align-self:center;padding-top:22px}.lastday .icon{margin-bottom:1px;color:var(--dim)}#tf-long .pill{margin-top:12px}
 /* Categories: the color in the month, the stripe on a line, and what the colors mean */
 .ebit.again[style]{padding-left:6px;border-radius:0;box-shadow:inset 3px 0 var(--k)}.leaf .task[style],.tday .task[style]{box-shadow:inset 5px 0 var(--k)}#monthkey{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;padding:8px 14px 10px;border-top:1px solid var(--rule);color:var(--dim);font-size:15px;list-style:none}#monthkey:empty{display:none}#monthkey li,.topic{display:flex;align-items:center;gap:7px}#monthkey i,.topic i,.topicpill i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--k,none)}.topic i,.topicpill i{width:15px;height:15px}.topic i:not([style]),.topicpill i:not([style]){box-shadow:inset 0 0 0 2px var(--dim)}
 .topic{min-height:44px;margin:-10px 0 -14px;padding:0 6px 0 2px;border:0;background:none;color:var(--dim);font-size:17px}.topic .i{width:16px;height:16px}.topicpill{display:inline-flex;align-items:center;gap:8px}.mbox{position:relative}.addhere{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--blue);color:var(--bg)}.addhere .i{width:13px;height:13px;stroke-width:3}
-@media(max-width:759px) and (max-height:770px){.mbox{padding-bottom:0}.mbox .mtop{height:20px}.ebit{margin-top:1px}.solo .ebit{-webkit-line-clamp:2}}@media(max-width:759px){.s0{display:none!important}.inmonth .page{gap:0;margin-inline:-9px}.inmonth #boardgift:not(:empty){margin-bottom:20px}.inmonth .side{margin-top:24px}#month{border-radius:5px 5px 0 0;box-shadow:none}.inmonth #leaf{border-radius:0 0 2px 2px;border-top:2px solid var(--rule)}.inmonth #leaf::before{display:none}.inmonth .num{font-size:clamp(52px,15vw,76px)}.inmonth .leafhead{padding-top:14px}}
+@media(max-width:759px) and (max-height:770px){.mbox{padding-bottom:0}.mbox .mtop{height:20px}.ebit{margin-top:1px}.solo .ebit{-webkit-line-clamp:2}}@media(max-width:759px){.solo:has(.staybar) .ebit{-webkit-line-clamp:2}.s0{display:none!important}.inmonth .page{gap:0;margin-inline:-9px}.inmonth #boardgift:not(:empty){margin-bottom:20px}.inmonth .side{margin-top:24px}#month{border-radius:5px 5px 0 0;box-shadow:none}.inmonth #leaf{border-radius:0 0 2px 2px;border-top:2px solid var(--rule)}.inmonth #leaf::before{display:none}.inmonth .num{font-size:clamp(52px,15vw,76px)}.inmonth .leafhead{padding-top:14px}}
 @media(max-width:374px){.solo .ebit{-webkit-line-clamp:2}.ebit{font-size:11px}#monthbar h2{font-size:22px}#monthbar h2 .i{display:none}.seg button{padding-inline:15px}}@media(max-width:339px){#monthbar{padding-inline:0}#monthbar h2{font-size:20px}.mbox .plate{width:17px}.mbox.now .mtop b{min-width:20px;padding:0 2px}}
-@media(min-width:760px){.w0{display:none!important}.inmonth .page{grid-template-rows:auto 1fr}.inmonth .page:has(#boardgift:not(:empty)){grid-template-rows:auto auto 1fr}.inmonth #boardgift{grid-row:1}.inmonth #month{grid-area:2/1/4/2}.inmonth #leaf{grid-area:2/2}.inmonth .side{grid-area:3/2}.inmonth #boardgift:empty~#month{grid-row:1/3}.inmonth #boardgift:empty~#leaf{grid-row:1}.inmonth #boardgift:empty~.side{grid-row:2}#monthbar{padding:10px 12px 4px}#monthbar h2{font-size:31px}#monthweek{font-size:16px}.mbox{height:clamp(84px,calc((var(--tall,100dvh) - 330px)/var(--weeks)),134px);padding:5px 5px 3px}.mbox .mtop{height:27px}.mbox .mtop b{font-size:20px;line-height:26px}.mbox.now .mtop b{min-width:28px;border-radius:14px}.mbox .plate{width:27px;font-size:6px}.ebit{margin-top:3px;padding:0 6px;font-size:14px;line-height:19px;border-radius:4px}.solo .ebit b{display:inline}.ebit.feast{padding-inline:6px;font-size:14px;font-weight:700;letter-spacing:0}.solo .ebit{line-height:18px}.inmonth .leafhead{padding:14px 18px 12px;gap:16px}.inmonth .num{font-size:64px}.inmonth .leafhead h1{font-size:27px}}
-@media(min-width:760px) and (max-width:1099px){.solo .ebit b,.ebit .s0{display:none!important}.ebit .w0{display:inline!important}.mbox{padding:4px 3px 2px}.mbox .mtop b{font-size:17px}.mbox.now .mtop b{min-width:24px;padding:0 3px}.mbox .plate{width:21px;font-size:5px}.ebit{padding:0 4px;font-size:12.500px;line-height:17px}.ebit.feast{padding-inline:4px;font-size:12.500px;font-weight:400}#monthbar h2{font-size:26px}}
+@media(max-width:759px){.mtop:has(em) .plate{display:none}}
+@media(min-width:760px){.w0{display:none!important}.inmonth .page{grid-template-rows:auto 1fr}.inmonth .page:has(#boardgift:not(:empty)){grid-template-rows:auto auto 1fr}.inmonth #boardgift{grid-row:1}.inmonth #month{grid-area:2/1/4/2}.inmonth #leaf{grid-area:2/2}.inmonth .side{grid-area:3/2}.inmonth #boardgift:empty~#month{grid-row:1/3}.inmonth #boardgift:empty~#leaf{grid-row:1}.inmonth #boardgift:empty~.side{grid-row:2}#monthbar{padding:10px 12px 4px}#monthbar h2{font-size:31px}#monthweek{font-size:16px}.mbox{height:clamp(var(--least2,84px),calc((var(--tall,100dvh) - 330px)/var(--weeks)),134px);--pl:6px;--pr:5px;padding:6px var(--pr) 3px var(--pl)}.lbar{--say:9px;height:20px;margin-top:3px;font-size:14px;line-height:19px}.mbox .mtop{height:27px}.mbox .mtop b{font-size:20px;line-height:26px}.mbox.now .mtop b{min-width:28px;border-radius:14px}.mbox .plate{width:27px;font-size:6px}.ebit{margin-top:3px;padding:0 6px;font-size:14px;line-height:19px;border-radius:4px}.solo .ebit b{display:inline}.ebit.feast{padding-inline:6px;font-size:14px;font-weight:700;letter-spacing:0}.solo .ebit{line-height:18px}.inmonth .leafhead{padding:14px 18px 12px;gap:16px}.inmonth .num{font-size:64px}.inmonth .leafhead h1{font-size:27px}}
+@media(min-width:760px) and (max-width:1099px){.solo .ebit b,.ebit .s0{display:none!important}.ebit .w0{display:inline!important}.mbox{--pl:4px;--pr:3px;padding:5px var(--pr) 2px var(--pl)}.lbar{--say:7px;height:17px;font-size:12.500px;line-height:17px}.mbox .mtop b{font-size:17px}.mbox.now .mtop b{min-width:24px;padding:0 3px}.mbox .plate{width:21px;font-size:5px}.ebit{padding:0 4px;font-size:12.500px;line-height:17px}.ebit.feast{padding-inline:4px;font-size:12.500px;font-weight:400}#monthbar h2{font-size:26px}}
 .yearbar{display:flex;align-items:center;justify-content:center;gap:18px}.yearbar b{font:900 32px/1 var(--head)}.yearbar .icon{color:var(--blue)}.twelve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.twelve .btn{min-height:54px;padding-inline:4px;font-size:18px}.twelve .now{box-shadow:inset 0 0 0 2px var(--tomato)}.twelve [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <section id="v-tasks" class="view" hidden>
   <div class="board" id="board"><div class="calbar" id="calbar"></div><div class="page" id="page">
     <div id="boardgift"></div>
     <div class="leaf" id="month" hidden><div id="monthbar"></div><div id="monthweek" aria-hidden="true"></div><div id="monthgrid"></div><ul id="monthkey"></ul></div>
-    <div class="leaf" id="leaf"><div class="leafhead" id="leafhead"></div><p id="leafrest"></p><div id="leafgot"></div><div id="leafsupper"></div><ul class="todo" id="td-today"></ul><div id="leafline"></div><p id="leaftip"></p><div id="leafpost"></div><div id="leafword"></div></div>
+    <div class="leaf" id="leaf"><div class="leafhead" id="leafhead"></div><p id="leafrest"></p><div id="leafgot"></div><div id="leafsupper"></div><ul class="todo" id="td-today"></ul><div id="leafline"></div><p id="leaftip"></p><div id="leafpost"></div><div id="leafword"></div><div id="leafquiz"></div></div>
     <div class="side"><section class="anynote" id="anynote"><h2 id="anytitle"></h2><ul class="todo" id="td-any"></ul><div id="anyline"></div></section><div id="teaser"></div></div>
   </div></div>
   <div class="wrap" id="nextdays"><div class="weekbar" id="taskbar"></div><div class="days" id="taskdays"></div><p class="quiet" id="nothingdone" data-t="nothingDone" hidden></p></div>
@@ -418,6 +424,10 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
 .staybar{position:absolute;left:-1px;right:-1px;bottom:calc(2px + var(--n)*6px);height:4px;background:var(--k);pointer-events:none}.staybar.in{left:58%;border-radius:4px 0 0 4px}.staybar.out{right:58%;border-radius:0 4px 4px 0}.mbox:has(.staybar){padding-bottom:8px}.mbox:has(.staybar) .addhere{bottom:15px}#monthkey .bar i{width:18px;height:5px;border-radius:3px}
 #v-houses .wrap{display:grid;gap:26px;max-width:780px}#v-houses .back{margin-bottom:-12px;justify-self:start}#v-houses header p{margin-top:8px;max-width:56ch;color:var(--dim)}#hs-list{display:grid;gap:34px}#hs-list:empty{display:none}#hs-ask:empty,#hs-set:empty{display:none}#hs-set{display:grid;gap:16px}#hs-set fieldset{border:0;margin:0;padding:0}#hs-set legend{padding:0;margin-bottom:10px;font:700 21px/1.200 var(--head)}
 .home .head{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:4px solid var(--k)}.home h2{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}.home ul{margin:0;padding:0;list-style:none}.home li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;padding:10px 0;border-bottom:2px solid var(--rule)}.home li b{font:700 19px/1.250 var(--head)}.home li small{display:block;color:var(--dim);font-size:16px}.home li .tick{margin:0;min-height:44px}.home li .tick input{accent-color:var(--k)}.home li.gone b{text-decoration:line-through}.home>.dim{margin-top:10px}.home .state{font-size:16px}.dots.homes{justify-content:flex-start}
+/* The cleaner: the button next to a line, what is still open, and the message */
+.task>.texther{flex:none;align-self:center;width:46px;height:48px;color:var(--blue)}.task>.texther .i{width:23px;height:23px;color:inherit}.ebit.clean.ask{background:repeating-linear-gradient(-45deg,var(--k) 0 5px,color-mix(in srgb,var(--k) 72%,#fff) 5px 10px)}:lang(en) .ebit.clean,:lang(de) .ebit.clean{white-space:nowrap;letter-spacing:-.02em}
+.who4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.home li .who4 .tick{margin:0}.pill.texther{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-color:var(--blue);color:var(--blue);font-weight:700}.pill.texther .i{width:20px;height:20px}#hs-set fieldset p{margin:-2px 0 12px}
+#cl-text{line-height:1.400}#cleanmsg{gap:18px}#cleanmsg .under .dim{font-size:16px}#cleanmsg fieldset .tick{margin-top:2px}#cleanmsg .stick .go{flex:1}#cl-who{justify-self:start;margin:-14px 0 -8px -4px;min-height:44px}.hours>div+div{margin-top:12px}.hours b{display:block;margin-bottom:4px}.hours .dim{font-size:16px}.hours>.dim{margin-top:10px}
 </style>
 <section id="v-houses" class="view" hidden><div class="wrap">
   <a class="back" href="#tasks"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="tasks"></span></a>
@@ -453,6 +463,38 @@ main::after{content:"";display:block;height:var(--below,0px)}.typing .sheet>head
   <header><h1 data-t="wordsT"></h1><p id="wo-lead"></p><div id="wo-set"></div></header>
   <div class="sift"><div class="find"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg><input type="search" class="field" id="wo-find" data-ph="wordsFind" data-al="wordsFind" autocomplete="off" enterkeyhint="search"></div><div class="picks" id="wo-kinds" role="group"></div></div>
   <div id="wo-list"></div><p id="wo-none" class="dim" data-t="wordsNone" hidden></p>
+</div></section>
+
+<!-- ========== GAMES ========== -->
+<style>
+/* Beer mats on the table, with the score in tally marks. They are cardboard, so they look the same in the dark */
+#gm-mats{display:flex;gap:34px;padding:30px max(22px,6vw) 40px;overflow:auto hidden;scrollbar-width:none;background:var(--stamps) var(--cobalt)}.mat{flex:none;display:grid;grid-template-rows:auto 1fr;width:min(288px,72vw);aspect-ratio:1;overflow:hidden;border-radius:30px;background:radial-gradient(#0000000a 1px,#0000 1.500px) 0 0/7px 7px,radial-gradient(#ffffff80 1px,#0000 1.500px) 3px 4px/9px 9px,#efe3cb;color:#1d41b5;box-shadow:0 2px 0 #b9a77f,0 3px 0 #9d8c67,0 20px 26px -14px #0a1440a8;transform:rotate(-3deg)}
+.mat h2{padding:20px 16px 38px;background:var(--rimstamps) 50% calc(100% - 9px) repeat-x,#1d41b5;color:#fff;font:900 29px/1.050 var(--head);letter-spacing:-.01em;text-align:center}.scores{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;padding:15px 18px}.scores b{display:block;overflow:hidden;font:400 25px/1.150 Kalam,cursive;color:#2c3a6b;text-align:center;text-overflow:ellipsis;white-space:nowrap}.scores span{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 7px;margin-top:6px}.scores svg{width:min(42px,8.700vw);height:auto;aspect-ratio:42/34;fill:none;stroke:#2c3a6b;stroke-width:2.600;stroke-linecap:round}.scores .many{gap:2px 4px}.scores .many svg{width:min(27px,5.600vw);stroke-width:3.200}.scores .lots{font:400 54px/1 Kalam,cursive;color:#2c3a6b}.scores>div+div{border-left:2px solid #1d41b533}
+.mat.blank{grid-template-rows:1fr;place-items:center;transform:rotate(4deg) translateY(10px)}.mat.blank p{display:grid;place-items:center;width:76%;height:76%;border:2.500px dashed #2c3a6b8c;border-radius:20px;color:#2c3a6b;font:400 27px/1.200 Kalam,cursive;text-align:center;text-wrap:balance}
+#v-games .back{margin:14px 0 8px calc(max(16px,4vw,54vw - 620px) - 6px)}#v-games>h1{padding:0 max(16px,4vw) 16px}#gm-page{max-width:calc(700px + 8vw);margin:0 0 0;padding-top:28px}.game{display:grid;gap:16px}.game>p{max-width:58ch}.game .fate,.quizpage .fate{font:700 23px/1.200 var(--head)}.game .fate{color:var(--blue)}.game>.tick{margin-top:0}.rounds h3{margin:8px 0 4px;font-size:22px}.rounds ul{margin:0;padding:0;list-style:none}.rounds li{display:flex;gap:16px;padding:10px 0;border-top:2px solid var(--rule)}.rounds time{flex:none;width:64px;color:var(--dim)}.rounds li>span{display:flex;flex-wrap:wrap;gap:2px 20px}.rounds small{color:var(--dim)}.rounds .won{font-weight:700;color:var(--blue)}
+/* On Sundays, below the saying */
+.quizstrip{display:flex;align-items:center;gap:8px;padding:11px 14px 12px 18px;border-top:2px solid var(--rule);background:var(--soft)}.quizstrip>button:first-child{flex:1;display:flex;align-items:center;gap:13px;padding:0;border:0;background:none;text-align:left}.quizstrip b{display:block;font:700 19px/1.200 var(--head)}.quizstrip small{display:block;margin-top:2px;color:var(--dim);font-size:16px;line-height:1.250}.matlet{flex:none;width:38px;height:38px;border-radius:9px;background:linear-gradient(#1d41b5 42%,#efe3cb 42%);box-shadow:0 1px 0 #b9a77f;transform:rotate(-5deg)}.matlet::after{content:"";display:block;width:20px;height:12px;margin:20px 0 0 9px;background:repeating-linear-gradient(90deg,#2c3a6b 0 2px,#0000 2px 5px)}
+/* One question fills the screen */
+.quizpage{position:relative;display:flex;flex-direction:column;min-height:100%;max-width:720px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px) + var(--lift)) 16px calc(18px + env(safe-area-inset-bottom,0px)*var(--low))}.steps{display:flex;gap:7px;padding-right:8px}.steps i{width:12px;height:12px;border:2px solid #fff;border-radius:50%}.steps .now{background:#fff6}.steps .yes{background:#fff}.steps .no{border-color:#ff9681;background:#ff9681}
+.quizask{flex:1;display:grid;align-content:center;justify-items:center;gap:8px;padding:14px 6px 20px;text-align:center}.quizask p{font-weight:700}.quizask h2{font:900 min(48px,12vw)/1.080 var(--head);letter-spacing:-.012em;overflow-wrap:anywhere;text-wrap:balance}.quizask h2.long{font-size:min(33px,8.200vw);line-height:1.180}.quizask h2.longer{font-size:min(28px,7vw);line-height:1.200}.quizask .lit{font-weight:400}.quizask .icon{color:#fff}.blank{display:inline-block;min-width:3.200em;border-bottom:3px solid #fff;font-style:normal}.blank b{visibility:hidden}.blank.full b{visibility:visible;color:var(--butter)}
+.answers{display:grid;gap:10px}.answers button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:9px 46px;border:0;border-radius:14px;background:#fff;color:#101b46;font:700 21px/1.200 var(--head);overflow-wrap:anywhere;transition:background .15s}.answers.wide button{font-size:18.500px}.answers button:active{background:#dfe7ff}.answers .yes{background:#a7e08b}.answers .no{background:#ffb3a3}.answers .off{opacity:.45}.answers .i{position:absolute;right:14px;width:24px;height:24px;padding:0;border-radius:0;background:none;color:inherit;stroke-width:3}.quizafter{display:grid;place-items:center;height:70px;padding-top:12px}.quizafter .btn{min-width:180px}
+.ended{align-items:center;gap:4px;text-align:center}.ended .kidbar{align-self:stretch}.ended>h2{margin-top:8vh;font:900 min(84px,21vw)/1 var(--head);letter-spacing:-.02em}.ended .fate{margin:14px 0 6px}.ended>*{position:relative}.missed{align-self:stretch;margin:18px 0 4px;padding:14px 8px 8px 18px;border-radius:16px;background:#101b4680;text-align:left}.missed h3{margin-bottom:6px}.missed>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #ffffff40}.missed b{font:700 20px/1.200 var(--head)}.missed small{display:block;font-size:16px}.ended .row{justify-content:center;margin-top:16px}
+@media(min-width:760px){.answers:not(.wide){grid-template-columns:1fr 1fr}#v-games>h1,#gm-page{margin-left:auto;margin-right:auto;max-width:1240px}#gm-mats{justify-content:flex-start;padding-inline:max(5vw,54vw - 620px)}}@media(max-height:740px){.ended>h2{margin-top:0}.quizask{gap:4px;padding:2px 6px 12px}.quizask h2{font-size:min(38px,10vw)}.quizask h2.long{font-size:min(27px,7.200vw)}.quizask h2.longer{font-size:min(23px,6.200vw)}.quizask .lit{font-size:17px}.answers{gap:8px}.answers button{min-height:50px;padding-block:6px;font-size:19px}.answers.wide button{font-size:17px}.quizafter{height:58px;padding-top:8px}}
+@media(max-height:480px) and (orientation:landscape){.quizpage:not(.ended){display:grid;grid-template:"bar bar" auto "ask ans" minmax(0,1fr) "next ans" auto/minmax(0,1fr) minmax(0,1.100fr);gap:0 20px;max-width:900px}.quizpage .kidbar{grid-area:bar}.quizask{grid-area:ask}.quizpage .answers{grid-area:ans;grid-template-columns:minmax(0,1fr);align-content:center;gap:7px}.answers button{min-height:46px}.quizafter{grid-area:next;height:54px;padding:0}}
+</style>
+<section id="v-games" class="view" hidden>
+  <a class="back" href="#tasks"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="tasks"></span></a><h1 data-t="gmT"></h1>
+  <div id="gm-mats"></div><div class="wrap" id="gm-page"></div>
+</section>
+
+<!-- ========== ON THE HOME SCREEN ========== -->
+<style>
+#v-widget .wrap{display:grid;gap:22px;max-width:780px}#v-widget .back{margin-bottom:-8px;justify-self:start}#v-widget header p{margin-top:10px;max-width:58ch}#wg-ask:empty{display:none}#wg-body{display:grid;gap:16px}#wg-body>p{max-width:60ch}#wg-body .how{margin-top:4px}#wg-body fieldset{border:0;margin:4px 0 0;padding:0}#wg-body legend{padding:0;font:700 21px/1.200 var(--head)}#wg-body .how li p:only-of-type:last-child{margin-bottom:0}
+</style>
+<section id="v-widget" class="view" hidden><div class="wrap">
+  <a class="back" href="#tasks"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span data-t="tasks"></span></a>
+  <header><h1 data-t="wgT"></h1><p data-t="wgLead"></p></header>
+  <div id="wg-ask"></div><div id="wg-body"></div>
 </div></section>
 
 <!-- ========== IN YOUR OWN WORDS ========== -->
@@ -812,15 +854,15 @@ function often(x) {
   if (!x.every) return ''; if (x.every === 'w') return 'every ' + ((x.days && x.days.length) || !x.day ? (x.days || []).map(function (d) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]; }).join(', ') || 'week' : dated(x.day).slice(11));
   const n = parseInt(x.every, 10), day = /d$/.test(x.every), size = day ? (n % 7 ? 1 : 7) : (n % 12 ? 1 : 12), unit = day ? (size === 7 ? 'week' : 'day') : (size === 12 ? 'year' : 'month'); return n === size ? 'every ' + unit : 'every ' + n / size + ' ' + unit + 's';
 }
-const SETTINGS = {app: 'about the app', names: 'your names', likes: 'hearts', stock: 'what you always have at home', aisles: 'where things are in the store', rest: 'who has called it a day', board: 'the size of the board', cheers: 'the lines for the greeting', cheer: 'what you have changed about the greeting', greets: 'which lines come up on which day', greeted: 'which lines have come up', topics: 'categories you have corrected', homes: 'your houses and their calendar links'};
+const SETTINGS = {cleaner: 'the cleaner, for the messages', quiz: 'the Sunday quiz', widget: 'what the widgets show', ahead: 'the next weeks, for the widgets', app: 'about the app', names: 'your names', likes: 'hearts', stock: 'what you always have at home', aisles: 'where things are in the store', rest: 'who has called it a day', board: 'the size of the board', cheers: 'the lines for the greeting', cheer: 'what you have changed about the greeting', greets: 'which lines come up on which day', greeted: 'which lines have come up', topics: 'categories you have corrected', homes: 'your houses and their calendar links'};
 const LOOK = {
   recipes: function (id, x) { return [x.title, (x.ingredients || []).concat(x.steps || [], x.notes || []).join(', '), x.kind, x.minutes]; },
   plan: function (id, x) { return {row: [dated(id), (x.dishes || []).map(function (d) { return d.title; }).join(', ')], sort: soonFirst(id)}; },
   calendar: function (id, x) {
-    const done = !x.every && x.done, day = x.day || '';
-    return {row: [x.text, (day ? dated(day) : 'any day') + (x.at ? ' ' + x.at : ''), called('names', x.who), often(x), done ? 'done' : ''], sort: (done || (day && day < today() && x.stay && !x.every) ? '4 ' + (day ? 99999999 - Number(day.replace(/-/g, '')) : 0) : x.every ? '2 ' + day : day ? '1 ' + day : '3 ') + ' ' + (x.at || '')};
+    const done = !x.every && x.done, day = x.day || '', last = !x.every && x.until > day ? x.until : day;
+    return {row: [x.text, (day ? dated(day) : 'any day') + (x.at ? ' ' + x.at : '') + (last !== day ? ' to ' + dated(last) : ''), called('names', x.who), often(x), done ? 'done' : ''], sort: (done || (day && last < today() && x.stay && !x.every) ? '4 ' + (day ? 99999999 - Number(day.replace(/-/g, '')) : 0) : x.every ? '2 ' + day : day ? '1 ' + day : '3 ') + ' ' + (x.at || '')};
   },
-  bookings: function (id, x) { return {row: [called('homes', x.home), dated(x.from) + ' to ' + dated(x.to), Math.round((new Date(x.to) - new Date(x.from)) / 864e5), x.gone ? 'canceled' : x.cleaner && x.cleanerFor === x.to ? 'booked' : x.to >= today() ? 'not booked yet' : ''], sort: soonFirst(x.to)}; },
+  bookings: function (id, x) { return {row: [called('homes', x.home), dated(x.from) + ' to ' + dated(x.to), Math.round((new Date(x.to) - new Date(x.from)) / 864e5), x.gone ? 'canceled' : x.cleaner && x.cleanerFor === x.to ? (x.cleaner > 0 ? 'booked' : 'asked') : x.to >= today() ? 'not booked yet' : ''], sort: soonFirst(x.to)}; },
   groceries: function (id, x) { return [x.name, x.done ? 'in the cart' : 'to get', x.text]; },
   notes: function (id, x) { return [x.text]; },
   board: function (id, x) { return [x.text, {note: 'note', photo: 'photo', words: 'written with chalk', heart: 'heart', ink: 'drawn with chalk'}[x.board] || x.board, called('names', x.by)]; },
@@ -1094,6 +1136,192 @@ function tellPhones(news, words, edits) {
 function translate(ask) {
   return {texts: ask.texts.map(function (text) { return text ? LanguageApp.translate(text, '', ask.to) : ''; })};
 }</script>
+<!-- Two more, for the widgets on the home screen: one for Google Calendar, one for the app Scriptable on the iPhone -->
+<script id="android-script" type="text/plain">/* ============================================================
+   WUERDINGER'S LIST ON YOUR HOME SCREEN (ANDROID)
+   This little script shows our calendar and our notes in Google
+   Calendar, in a calendar of its own. From there, the widget of
+   Google Calendar puts them on the home screen.
+   It only ever writes into the calendar it has made itself, and
+   changes nothing in your other ones. To stop it, delete that
+   calendar in Google Calendar. The script notices and goes to sleep.
+
+   How to start it: press "Run" at the top, once. Google then asks
+   whether it may use your calendar.
+   ============================================================ */
+const LINK = '%LINK%', KEY = '%KEY%', LANG = '%LANG%', ZONE = '%ZONE%', APP = '%APP%', NAME = "Wuerdinger's List";
+const memory = PropertiesService.getScriptProperties();
+
+/* The first time: make the calendar, and look for news every five minutes from now on */
+function start() {
+  if (ScriptApp.requireAllScopes) ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);      /* a box left without a tick? Then Google asks once more */
+  const id = memory.getProperty('calendar');
+  if (!id || !CalendarApp.getCalendarById(id)) memory.setProperty('calendar', CalendarApp.createCalendar(NAME, {timeZone: ZONE, color: '#2952A3'}).getId());
+  memory.deleteProperty('since'); memory.deleteProperty('done');
+  sleep(); ScriptApp.newTrigger('look').timeBased().everyMinutes(5).create();
+  look();
+}
+function sleep() { ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); }); }
+
+/* Google lets the clock work for 90 minutes a day, and the app needs its share of them for the notifications. So the script sleeps at night, too */
+const atNight = function () { const at = Utilities.formatDate(new Date(), ZONE, 'HHmm'); return at > '0020' && at < '0530'; };
+function look(clock) {
+  if (clock && clock.triggerUid && atNight()) return;
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(1000)) return;
+  try {
+    const calendar = CalendarApp.getCalendarById(memory.getProperty('calendar') || ''); if (!calendar) return sleep();
+    fetchNews();
+    const all = wanted(kept(), Utilities.formatDate(new Date(), ZONE, 'yyyy-MM-dd')), sign = hash(all.map(function (e) { return e.key; }).join(' '));
+    if (memory.getProperty('done') !== sign && put(calendar, all)) memory.setProperty('done', sign);
+  } finally { lock.releaseLock(); }
+}
+
+/* ---- What the app has written down for the next weeks. Only what is new since the last time is sent ---- */
+function fetchNews() {
+  const m = memory.getProperties(); let r = null;
+  try {
+    r = JSON.parse(UrlFetchApp.fetch(LINK, {method: 'post', contentType: 'text/plain', muteHttpExceptions: true, payload: JSON.stringify({job: 'sync', key: KEY, since: Number(m.since || 0), epoch: m.epoch || '', device: 'widget-google', edits: []})}).getContentText());
+  } catch (err) { return; }                                  /* no answer this time: the next try is in five minutes */
+  if (!r || !r.docs) return;
+  const mine = r.docs.filter(function (d) { return d[0] === 'settings/ahead'; })[0], whole = !m.since || r.epoch !== m.epoch;
+  if (mine || whole) {
+    Object.keys(m).forEach(function (k) { if (/^a\d+$/.test(k)) memory.deleteProperty(k); });
+    const text = mine && mine[1] && mine[1][LANG] ? JSON.stringify(mine[1][LANG]) : '', pieces = {};      /* a note of the script holds 9 KB, so it is cut into pieces */
+    (text.match(/[\s\S]{1,2500}/g) || []).forEach(function (p, i) { pieces['a' + i] = p; }); memory.setProperties(pieces);
+  }
+  memory.setProperties({since: String(r.count), epoch: String(r.epoch)});
+}
+function kept() { const m = memory.getProperties(); let text = ''; for (let i = 0; m['a' + i]; i++) text += m['a' + i]; try { return JSON.parse(text); } catch (err) { return null; } }
+
+/* ---- What has to be in the calendar ---- */
+const ICONS = {do: '☐ ', party: '🎂 ', in: '🔑 ', out: '🏠 ', clean: '🧹 ', off: '🧹 '}, COLORS = {party: '11', work: '1', home: '2', health: '7', kids: '5', trips: '3', fun: '4', rent: '6'};
+/*DAYS*/
+function wanted(s, today) {
+  const out = [], add = function (title, from, to, at, topic) { out.push({title: title, from: from, to: to, at: at || '', color: COLORS[topic] || '', key: hash([title, from, to, at, topic].join('|'))}); };
+  if (!s) return out;
+  s.longs.forEach(function (x) { if (x.to >= today) add(x.t, x.from, x.to, '', x.c); });
+  dayLines(s, today).forEach(function (d) {
+    d.list.forEach(function (e) { add((ICONS[e.k] || '') + e.t + (e.w ? ' (' + e.w + ')' : ''), d.day, d.day, e.at, e.c); });
+    if (d.food) add('🍽️ ' + d.food, d.day, d.day, '', '');
+  });
+  s.notes.slice(0, s.notes.length > 6 ? 5 : 6).forEach(function (n) { add('📝 ' + n, today, today, '', ''); }); if (s.notes.length > 6) add('📝 +' + (s.notes.length - 5), today, today, '', '');      /* notes have no day: they are always on today */
+  return out.sort(function (a, b) { return a.from < b.from ? -1 : a.from > b.from ? 1 : 0; });
+}
+/* Puts in what is missing and takes out what doesn't belong there any more. Each entry carries a mark at the end of its description, so nothing you have written into this calendar yourself is touched */
+function put(calendar, all) {
+  const from = Date.now(), DAY = 864e5, there = {}, until = from + 240000; let ready = true;
+  calendar.getEvents(new Date(from - 60 * DAY), new Date(from + 420 * DAY)).forEach(function (e) { const m = String(e.getDescription() || '').match(/\[([0-9a-z]+)\]\s*$/); if (m) (there[m[1]] = there[m[1]] || []).push(e); });
+  const left = all.filter(function (x) { return !(there[x.key] && there[x.key].pop()); }), old = [].concat.apply([], Object.keys(there).map(function (k) { return there[k]; }));
+  old.concat(left).forEach(function (x) {
+    if (!ready || Date.now() > until) { ready = false; return; }      /* Google only allows a few minutes at a time. The rest is done the next time */
+    try { x.key ? make(calendar, x) : x.deleteEvent(); Utilities.sleep(120); } catch (err) { ready = false; }
+  });
+  return ready;
+}
+function make(calendar, x) {
+  const more = {description: (APP ? APP + '#tasks\n\n' : '') + '[' + x.key + ']'}, noon = function (k, n) { const p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2] + n, 12); }; let e;
+  if (x.at) { const at = Utilities.parseDate(x.from + ' ' + x.at, ZONE, 'yyyy-MM-dd HH:mm'); e = calendar.createEvent(x.title, at, new Date(at.getTime() + 36e5), more); }
+  else e = x.to > x.from ? calendar.createAllDayEvent(x.title, noon(x.from, 0), noon(x.to, 1), more) : calendar.createAllDayEvent(x.title, noon(x.from, 0), more);
+  e.removeAllReminders();                                    /* the app rings already */
+  if (x.color) e.setColor(x.color);
+}
+function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + s.length.toString(36); }</script>
+<script id="iphone-script" type="text/plain">/* ============================================================
+   WUERDINGER'S LIST ON YOUR HOME SCREEN (IPHONE)
+   A widget for the free app Scriptable. It fetches what is on
+   from your own Google Sheet and shows it like the page of a
+   tear-off calendar. Without internet it shows what it knew last.
+   It comes in every size, also for the lock screen. For a widget
+   with only the notes: hold it, "Edit Widget", and write  notes
+   into the field "Parameter".
+   ============================================================ */
+const LINK = '%LINK%', KEY = '%KEY%', LANG = '%LANG%', LOCALE = '%LOCALE%', T = /*SAYS*/;
+/*DAYS*/
+
+/* ---- News from the sheet ---- */
+const files = FileManager.local(), place = files.joinPath(files.documentsDirectory(), 'wuerdingers-widget.json');
+let kept = {}; try { kept = JSON.parse(files.readString(place)); } catch (e) {}
+async function fetchNews() {
+  const r = new Request(LINK); r.method = 'POST'; r.headers = {'Content-Type': 'text/plain'}; r.timeoutInterval = 20;
+  r.body = JSON.stringify({job: 'sync', key: KEY, since: kept.since || 0, epoch: kept.epoch || '', device: 'widget-iphone', edits: []});
+  const a = JSON.parse(await r.loadString()); if (!a.docs) return;
+  const mine = a.docs.find(d => d[0] === 'settings/ahead');
+  if (mine) kept.ahead = mine[1] && mine[1][LANG] || null; else if (!kept.since || a.epoch !== kept.epoch) kept.ahead = null;
+  kept.since = a.count; kept.epoch = a.epoch; kept.at = Date.now(); files.writeString(place, JSON.stringify(kept));
+}
+try { await fetchNews(); } catch (e) {}
+
+/* ---- What to show ---- */
+const two = n => String(n).padStart(2, '0'), now = new Date(), key = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, dateOf = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = key(now), tomorrow = key(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)), clock = `${two(now.getHours())}:${two(now.getMinutes())}`;
+const write = (d, how) => { const s = d.toLocaleDateString(LOCALE, how); return s.charAt(0).toUpperCase() + s.slice(1); };
+const timeText = at => { const [h, m] = at.split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(LOCALE, m || LANG !== 'en' ? {hour: 'numeric', minute: '2-digit'} : {hour: 'numeric'}); };
+const dayText = k => k === today ? T.today : k === tomorrow ? T.tomorrow : write(dateOf(k), {weekday: 'long', day: 'numeric', month: 'short'});
+const S = kept.ahead, notes = S ? S.notes : [];
+/* Each day with its lines: what takes several days first, then the rest. What has a time and is over by more than an hour makes room */
+function plan() {
+  if (!S) return [];
+  const all = dayLines(S, today), days = new Map(all.map(d => [d.day, d])), late = e => e.at && `${two(+e.at.slice(0, 2) + 1)}${e.at.slice(2)}` < clock;
+  S.longs.forEach(x => { for (let d = dateOf(x.from), n = 1; key(d) <= x.to; d.setDate(d.getDate() + 1), n++) { const k = key(d); if (k < today) continue; if (!days.has(k)) days.set(k, {day: k, list: [], food: ''}); (days.get(k).longs = days.get(k).longs || []).push({t: x.t, c: x.c, n, of: Math.round((dateOf(x.to) - dateOf(x.from)) / 864e5) + 1}); } });
+  return [...days.values()].sort((a, b) => a.day < b.day ? -1 : 1).map(d => ({...d, list: [...(d.longs || []), ...d.list.filter(e => d.day !== today || !late(e))]}));
+}
+
+/* ---- How it looks ---- */
+const both = (light, dark) => Color.dynamic(new Color(light), new Color(dark)), PAPER = both('#ffffff', '#0a1233'), INK = both('#101b46', '#eef2ff'), DIM = both('#4a5785', '#b3c0ea'), BLUE = both('#1d41b5', '#a3bcff'), RED = both('#c52c15', '#ff9681'), STRIP = new Color('#d4361e'), NOTE = new Color('#ffe69a'), PEN = new Color('#101b46');
+const TOPICS = {party: '#d4361e', work: '#93c0fa', home: '#a7d36c', health: '#66d3c6', kids: '#ffd24f', trips: '#c6b3f8', fun: '#f8a9c3', rent: '#ffb066'}, title = n => new Font('Palatino-Bold', n);
+function say(box, text, font, color, lines = 1) { const x = box.addText(String(text)); x.font = font; x.textColor = color; x.lineLimit = lines; x.minimumScaleFactor = .85; return x; }
+const row = (box, gap = 0) => { const s = box.addStack(); s.layoutHorizontally(); s.centerAlignContent(); s.spacing = gap; return s; }, column = box => { const s = box.addStack(); s.layoutVertically(); return s; };
+function entry(box, e, size, most) {                         /* one line: its color, the time, the words. "most": how many lines the words may take */
+  const s = row(box, 6), bar = s.addStack(); bar.size = new Size(3, size + 2); bar.cornerRadius = 1.5; bar.backgroundColor = e.c ? new Color(TOPICS[e.c] || '#c3d2f3') : both('#c3d2f3', '#31438c');
+  if (e.at) say(s, timeText(e.at), Font.boldSystemFont(size), INK);
+  say(s, (e.k === 'party' ? '🎂 ' : '') + e.t + (e.of && e.n > 1 ? ` (${e.n}/${e.of})` : ''), Font.systemFont(size), INK, most); s.addSpacer(); if (e.w) say(s, e.w, Font.boldSystemFont(size - 3), DIM); box.addSpacer(size > 13 ? 4 : 3);
+}
+/* Fills so many lines, day by day. From tomorrow on, a day has a line of its own, which also says how many don't fit */
+function lines(box, days, room, size, most = 1) {
+  for (const [i, d] of days.entries()) {
+    const n = d.list.length; if (i && (!n || room < 2)) { if (!n) continue; return; }
+    if (i) { room--; say(box, dayText(d.day) + (n > room ? `  +${n - room}` : ''), Font.boldSystemFont(size - 2), DIM); box.addSpacer(3); }
+    if (!n) { say(box, T.free, Font.systemFont(size), DIM); box.addSpacer(4); room--; }
+    const show = !i && n > room ? room - 1 : room; d.list.slice(0, show).forEach(e => { entry(box, e, size, most); room--; }); if (!i && n > show) { say(box, `+${n - show}`, Font.boldSystemFont(size - 2), DIM); return; }
+  }
+}
+function page(w) {                                         /* the red strip of the calendar on the wall, and below it the paper */
+  w.backgroundColor = PAPER; w.setPadding(0, 0, 0, 0); const strip = w.addStack(); strip.backgroundColor = STRIP; strip.size = new Size(0, 11); strip.addSpacer();
+  const paper = column(w); paper.setPadding(9, 14, 10, 14); return paper;
+}
+const number = (box, size) => say(box, now.getDate(), title(size), now.getDay() ? BLUE : RED);
+function noteCard(w, room, size) {
+  w.backgroundColor = NOTE; w.setPadding(13, 15, 12, 15); say(w, T.notes, title(size + 3), PEN); w.addSpacer(6);
+  if (!notes.length) say(w, T.nonotes, Font.systemFont(size), PEN, 2);
+  notes.slice(0, notes.length > room ? room - 1 : room).forEach(n => { say(w, n, Font.systemFont(size), PEN, notes.length < 3 ? 3 : size > 13 ? 2 : 1); w.addSpacer(5); }); if (notes.length > room) say(w, `+${notes.length - room + 1}`, Font.boldSystemFont(size - 1), PEN); w.addSpacer();
+}
+const VIEWS = {
+  small(w, days) { const p = page(w), top = row(p, 8); number(top, 40); const c = column(top); say(c, write(now, {weekday: 'long'}), Font.boldSystemFont(13), INK); say(c, write(now, {month: 'long'}), Font.systemFont(12), DIM); top.addSpacer(); p.addSpacer(5); lines(p, days.slice(0, 1), 3, 13, days[0].list.length < 3 ? 2 : 1); p.addSpacer(); },
+  medium(w, days) {
+    const p = page(w), s = p.addStack(); s.layoutHorizontally(); s.topAlignContent(); const left = column(s); left.size = new Size(92, 0); say(left, write(now, {weekday: 'long'}), Font.boldSystemFont(13), INK); number(left, 46); say(left, write(now, {month: 'long'}), Font.systemFont(12), DIM); left.addSpacer();
+    if (days[0].food) say(left, `🍽️ ${days[0].food}`, Font.systemFont(12), DIM, 2); s.addSpacer(10); const right = column(s); lines(right, days, notes.length ? 5 : 6, 13); right.addSpacer(); if (notes.length) say(right, `📝 ${notes[0]}${notes.length > 1 ? ` +${notes.length - 1}` : ''}`, Font.systemFont(12), DIM); s.addSpacer();
+  },
+  large(w, days) {
+    const p = page(w), top = row(p, 10), tall = Device.screenSize().height > 780; number(top, 46); const c = column(top); say(c, write(now, {weekday: 'long'}), Font.boldSystemFont(15), INK); say(c, write(now, {month: 'long'}), Font.systemFont(13), DIM); top.addSpacer(); if (days[0].food) say(top, `🍽️ ${days[0].food}`, Font.systemFont(13), DIM, 2); p.addSpacer(8);
+    const few = notes.slice(0, 3); lines(p, days, (tall ? 12 : 10) - (few.length ? few.length + 1 : 0), 14); p.addSpacer();
+    if (few.length) { const card = column(p); card.backgroundColor = NOTE; card.cornerRadius = 8; card.setPadding(8, 11, 8, 11); few.forEach((n, i) => { if (i) card.addSpacer(4); const s = row(card); say(s, n, Font.systemFont(14), PEN); s.addSpacer(); if (i === few.length - 1 && notes.length > 3) say(s, `+${notes.length - 3}`, Font.boldSystemFont(13), PEN); }); }
+  },
+  accessoryRectangular(w, days) { const next = days.find(d => d.list.length); if (!next) return say(w, T.free, Font.systemFont(13), INK, 2); if (next.day !== today) say(w, dayText(next.day), Font.boldSystemFont(13), INK); next.list.slice(0, next.day === today ? 3 : 2).forEach(e => say(w, `${e.at ? timeText(e.at) + ' ' : ''}${e.t}`, Font.systemFont(13), INK)); },
+  accessoryInline(w, days) { const e = days[0].list[0]; say(w, e ? `${e.at ? timeText(e.at) + ' ' : ''}${e.t}` : T.free, Font.systemFont(12), INK); },
+  accessoryCircular(w, days) { w.addAccessoryWidgetBackground = true; const s = row(w); s.addSpacer(); say(s, days[0].list.length, title(22), INK); s.addSpacer(); }
+};
+VIEWS.extraLarge = VIEWS.large;
+
+const size = config.widgetFamily || 'large', w = new ListWidget(), onlyNotes = /^(?:not|zettel)/i.test(String(args.widgetParameter || '').trim());
+if (!S) { page(w); say(w, T.off, Font.systemFont(13), INK, 5); w.addSpacer(); }
+else if (onlyNotes && !/^accessory/.test(size)) noteCard(w, {small: 4, medium: 4, large: 9}[size] || 9, size === 'small' ? 13 : 15);
+else (VIEWS[size] || VIEWS.large)(w, plan());
+/* Again in a quarter of an hour, and right after midnight. The iPhone only allows so many looks a day and decides when exactly, so none are spent at night */
+const hour = now.getHours(), at = (day, h, m) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, h, m).getTime();
+w.refreshAfterDate = new Date(hour < 5 ? at(0, 5, 30) : hour > 22 ? at(1, 0, 1) : Math.min(Date.now() + 15 * 6e4, at(1, 0, 1)));
+Script.setWidget(w);
+if (!config.runsInWidget) await w.presentLarge();
+Script.complete();</script>
 <script>
 /* ============================================================
    THE WORDS
@@ -1114,12 +1342,12 @@ function plural(forms, n, l = lang) {
   if (l !== 'pl' || f.length === 2) return f[n <= 1 && n > 0 ? 0 : 1];
   return f[{one: 0, few: 1, many: 2, other: 1}[RULES.pl.select(n)]];
 }
-/* t('serves', {n: 4}) gives "Serves 4", "4 Portionen" or "4 porcje" */
+/* t('serves', {n: 4}) gives "Serves 4", "4 Portionen" or "4 porcje". What ends with a period, such as "29. Dez.", gets no second one */
 function t(key, fill = {}) {
   const row = SAY[key];
   if (!row) return key;
   const text = row[Object.keys(LANGS).indexOf(lang)] ?? row[0];
-  return plural(text, fill.n ?? 2).replace(/\{(\w+)\}/g, (_, k) => fill[k] ?? '');
+  return plural(text, fill.n ?? 2).replace(/\{(\w+)\}(\.(?!\.))?/g, (_, k, dot = '') => { const word = String(fill[k] ?? ''); return word + (/[.!?…]$/.test(word) ? '' : dot); });
 }
 
 const SAY = {
@@ -1560,6 +1788,13 @@ const SAY = {
   timeL: ['Time', 'Uhrzeit', 'Godzina'],
   otherDate: ['Another day', 'Anderer Tag', 'Inny dzień'],
   nextTime: ['Next time', 'Nächstes Mal', 'Następnym razem'],
+  longer: ['Several days', 'Mehrere Tage', 'Kilka dni'],
+  oneDay: ['Just one day', 'Nur ein Tag', 'Tylko jeden dzień'],
+  lastDay: ['Last day', 'Letzter Tag', 'Ostatni dzień'],
+  nDays: ['1 day|{n} days', '1 Tag|{n} Tage', '1 dzień|{n} dni|{n} dni'],
+  longDay: ['Day {n} of {of}, until {d}', 'Tag {n} von {of}, bis {d}', 'Dzień {n} z {of}, do {d}'],
+  longLast: ['The last day', 'Der letzte Tag', 'Ostatni dzień'],
+  longFor: ['In the calendar: {a} to {b}, {n} days.', 'Eingetragen: {a} bis {b}, {n} Tage.', 'Zapisane: od {a} do {b}, {n} dni.'],
   movesOn: ['If it isn’t done, it moves to the next day', 'Was offen bleibt, rutscht auf den nächsten Tag', 'Niezrobione przechodzi na następny dzień'],
   skipOnce: ['Skip this time', 'Diesmal auslassen', 'Tym razem pomiń'],
   skipped: ['Skipped this time.', 'Diesmal ausgelassen.', 'Tym razem pominięte.'],
@@ -1837,6 +2072,84 @@ const SAY = {
   hear: ['Read aloud', 'Vorlesen', 'Przeczytaj na głos'],
   noVoice: ['This device doesn’t have a voice for this language yet: {x}.', 'Dieses Gerät hat noch keine Stimme für diese Sprache: {x}.', 'To urządzenie nie ma jeszcze głosu dla tego języka: {x}.'],
 
+  /* on the home screen */
+  wgT: ['On the home screen', 'Auf dem Startbildschirm', 'Na ekranie głównym'],
+  wgSub: ['Calendar and notes as a widget', 'Kalender und Notizen als Widget', 'Kalendarz i notatki jako widżet'],
+  wgLead: ['Calendar and notes, always in sight. Phones don’t let a web app bring its own widget, so each phone needs a little setup, once.', 'Kalender und Notizen, immer im Blick. Handys lassen eine Web-App kein eigenes Widget mitbringen, deshalb braucht jedes Handy einmal ein paar Handgriffe.', 'Kalendarz i notatki zawsze na widoku. Telefony nie pozwalają aplikacji internetowej na własny widżet, dlatego każdy telefon trzeba raz ustawić.'],
+  wgGoogle: ['This needs your Google Sheet: the widgets get everything from there.', 'Dafür braucht es eure Google-Tabelle: Die Widgets holen sich alles von dort.', 'Do tego potrzebny jest wasz arkusz Google: widżety biorą wszystko stamtąd.'],
+  wgAndroid: ['On Android, the widget of Google Calendar does the job. A small script puts your calendar, the dinners and the notes into a Google Calendar of their own. Best done on a computer, with the Google account that is on your phone, too.', 'Auf Android übernimmt das Widget von Google Kalender. Ein kleines Skript trägt euren Kalender, das Essen und die Notizen in einen eigenen Google-Kalender ein. Am besten am Computer, mit dem Google-Konto, das auch auf deinem Handy ist.', 'Na Androidzie robi to widżet Kalendarza Google. Mały skrypt wpisuje wasz kalendarz, kolacje i notatki do osobnego kalendarza Google. Najlepiej zrobić to na komputerze, na koncie Google, które jest też w telefonie.'],
+  wgIphone: ['On the iPhone, the free app Scriptable shows a widget that looks like the page in our calendar, for the lock screen, too. Best done right on the iPhone.', 'Auf dem iPhone zeigt die kostenlose App Scriptable ein Widget, das aussieht wie das Blatt in unserem Kalender, auch für den Sperrbildschirm. Am besten direkt am iPhone.', 'Na iPhonie bezpłatna aplikacja Scriptable pokazuje widżet, który wygląda jak kartka z naszego kalendarza, także na ekranie blokady. Najlepiej zrobić to od razu na iPhonie.'],
+  wgCopy: ['Copy the script', 'Skript kopieren', 'Kopiuj skrypt'],
+  wgCopied: ['Copied. It holds the key to your Sheet, so only paste it where it belongs.', 'Kopiert. Der Schlüssel zu eurer Tabelle steckt mit drin, also nur dort einfügen, wo es hingehört.', 'Skopiowane. W środku jest klucz do waszego arkusza, więc wklej to tylko tam, gdzie trzeba.'],
+  wa1: ['Copy this script', 'Kopiere dieses Skript', 'Skopiuj ten skrypt'],
+  wa1t: ['The link to your Google Sheet is already in it.', 'Der Link zu eurer Google-Tabelle ist schon drin.', 'Link do waszego arkusza Google już w nim jest.'],
+  wa2: ['Paste it into a new project', 'Füge es in ein neues Projekt ein', 'Wklej go do nowego projektu'],
+  wa2t: ['Delete the few lines that are there, paste, and save with the little disk.', 'Lösche die paar Zeilen, die dort stehen, füge das Skript ein und speichere es mit der kleinen Diskette.', 'Usuń kilka linijek, które tam są, wklej skrypt i zapisz małą dyskietką.'],
+  wa2b: ['Open a new project', 'Neues Projekt öffnen', 'Otwórz nowy projekt'],
+  wa3: ['Press Run, once', 'Klicke einmal auf „Ausführen“', 'Kliknij raz „Uruchom”'],
+  wa3t: ['It should say “start” next to it. Google then asks for permission: “Review permissions”, your account, “Advanced”, “Go to … (unsafe)”, tick everything, “Continue” or “Allow”. It asks about all your calendars, because Google’s calendar tools for small scripts don’t work with less. The script only ever writes into the one it makes itself.', 'Daneben sollte „start“ stehen. Google fragt dann nach der Erlaubnis: „Berechtigungen überprüfen“, dein Konto, „Erweitert“, „… öffnen (unsicher)“, alles ankreuzen, „Weiter“ oder „Zulassen“. Google fragt nach allen Kalendern, weil die Kalender-Werkzeuge für kleine Skripte mit weniger nicht funktionieren. Das Skript schreibt nur in den einen, den es selbst anlegt.', 'Obok powinno być „start”. Google zapyta o zgodę: „Przejrzyj uprawnienia”, twoje konto, „Zaawansowane”, „Otwórz … (niebezpieczne)”, zaznacz wszystko, „Kontynuuj” lub „Zezwól”. Google pyta o wszystkie kalendarze, bo narzędzia kalendarza dla małych skryptów nie działają z mniejszym uprawnieniem. Skrypt zapisuje tylko w tym jednym, który sam tworzy.'],
+  wa4: ['Put the widget on your home screen', 'Hol dir das Widget auf den Startbildschirm', 'Dodaj widżet na ekran główny'],
+  wa4t: ['On your phone, hold an empty spot on the home screen: Widgets, Google Calendar, then the schedule or the month. Nothing of ours in it yet? Open Google Calendar, tap the menu, and tick “Wuerdinger’s List”. What you change in the app shows up a few minutes later.', 'Halte am Handy eine leere Stelle auf dem Startbildschirm: Widgets, Google Kalender, dann die Terminübersicht oder den Monat. Von uns ist noch nichts drin? Öffne Google Kalender, tippe aufs Menü und kreuze „Wuerdinger’s List“ an. Was ihr in der App ändert, ist ein paar Minuten später da.', 'Na telefonie przytrzymaj puste miejsce na ekranie głównym: Widżety, Kalendarz Google, potem harmonogram albo miesiąc. Nie ma tam jeszcze nic naszego? Otwórz Kalendarz Google, dotknij menu i zaznacz „Wuerdinger’s List”. To, co zmienicie w aplikacji, pojawi się po kilku minutach.'],
+  wi1: ['Get the app Scriptable', 'Hol dir die App Scriptable', 'Pobierz aplikację Scriptable'],
+  wi1t: ['It’s free, in the App Store.', 'Kostenlos im App Store.', 'Bezpłatnie w App Store.'],
+  wi1b: ['Scriptable in the App Store', 'Scriptable im App Store', 'Scriptable w App Store'],
+  wi2: ['Copy this script', 'Kopiere dieses Skript', 'Skopiuj ten skrypt'],
+  wi2t: ['The link to your Google Sheet is already in it.', 'Der Link zu eurer Google-Tabelle ist schon drin.', 'Link do waszego arkusza Google już w nim jest.'],
+  wi3: ['Paste it into Scriptable', 'Füge es in Scriptable ein', 'Wklej go do Scriptable'],
+  wi3t: ['Tap the plus there and paste. The play button at the bottom shows you how it looks. Then tap “Done”.', 'Tippe dort auf das Plus und füge es ein. Der Play-Knopf unten zeigt dir, wie es aussieht. Dann auf „Done“.', 'Dotknij tam plusa i wklej. Przycisk odtwarzania na dole pokaże, jak to wygląda. Potem „Done”.'],
+  wi3b: ['New script in Scriptable', 'Neues Skript in Scriptable', 'Nowy skrypt w Scriptable'],
+  wi4: ['Put the widget on the home screen', 'Leg das Widget auf den Startbildschirm', 'Umieść widżet na ekranie głównym'],
+  wi4t: ['Hold an empty spot on the home screen, then “Edit”, “Add Widget”, and look for Scriptable. Pick a size.', 'Halte eine leere Stelle auf dem Startbildschirm, dann „Bearbeiten“, „Widget hinzufügen“, und such nach Scriptable. Wähle eine Größe.', 'Przytrzymaj puste miejsce na ekranie głównym, potem „Edytuj”, „Dodaj widżet” i poszukaj Scriptable. Wybierz rozmiar.'],
+  wi5: ['Tell it what to show', 'Sag ihm, was es zeigen soll', 'Powiedz mu, co ma pokazywać'],
+  wi5t: ['Hold the new widget, “Edit Widget”, and choose the script. For a widget with nothing but the notes, type the word notes into “Parameter”. The iPhone decides when it fetches news, usually every 15 to 60 minutes.', 'Halte das neue Widget, „Widget bearbeiten“, und wähle das Skript aus. Für ein Widget nur mit den Notizen schreib das Wort notes bei „Parameter“ hinein. Wann es Neues holt, entscheidet das iPhone, meist alle 15 bis 60 Minuten.', 'Przytrzymaj nowy widżet, „Edytuj widżet”, i wybierz skrypt. Jeśli widżet ma pokazywać tylko notatki, wpisz słowo notes w polu „Parameter”. iPhone sam decyduje, kiedy pobiera nowości, zwykle co 15–60 minut.'],
+  wgShow: ['What the widgets show', 'Was die Widgets zeigen', 'Co pokazują widżety'],
+  wgSeen: ['The widget last fetched something: {w}', 'Das Widget hat zuletzt etwas geholt: {w}', 'Widżet ostatnio pobrał dane: {w}'],
+  wgStop: ['Stop filling the widgets', 'Widgets nicht mehr füllen', 'Nie wypełniaj już widżetów'],
+  wgStopped: ['Stopped. The widgets will be empty in a few minutes.', 'Gestoppt. In ein paar Minuten sind die Widgets leer.', 'Zatrzymano. Za kilka minut widżety będą puste.'],
+  wgFree: ['Nothing planned', 'Nichts geplant', 'Nic w planie'],
+  wgNoNotes: ['No notes right now', 'Gerade keine Notizen', 'Na razie brak notatek'],
+  wgOff: ['Nothing here yet. In our app, open “On the home screen” and copy the script once more.', 'Hier ist noch nichts. Öffne in unserer App „Auf dem Startbildschirm“ und kopiere das Skript noch einmal.', 'Jeszcze nic tu nie ma. Otwórz w naszej aplikacji „Na ekranie głównym” i skopiuj skrypt jeszcze raz.'],
+
+  /* games */
+  gmT: ['Games', 'Spiele', 'Gry'],
+  gmSub: ['The Sunday quiz, with room for more', 'Das Sonntagsquiz, mit Platz für mehr', 'Niedzielny quiz i miejsce na więcej'],
+  gmTurn: ['The Sunday quiz is waiting for you', 'Das Sonntagsquiz wartet auf dich', 'Niedzielny quiz czeka na ciebie'],
+  gmRoom: ['Room for the next game', 'Platz für das nächste Spiel', 'Miejsce na następną grę'],
+  qzT: ['Sunday quiz', 'Sonntagsquiz', 'Niedzielny quiz'],
+  qzShort: ['8 questions about this week’s words', '8 Fragen zu den Wörtern der Woche', '8 pytań o słówka tygodnia'],
+  qzLead: ['Eight questions about the words of the week. You both get the same ones, each of you in the language you’re learning. More right answers win, and a tie is decided by time.', 'Acht Fragen zu den Wörtern der Woche. Ihr bekommt beide dieselben, nur in der Sprache, die ihr gerade lernt. Mehr richtige Antworten gewinnen, und bei Gleichstand entscheidet die Zeit.', 'Osiem pytań o słówka tygodnia. Oboje dostajecie te same, tylko w języku, którego się uczycie. Wygrywa więcej dobrych odpowiedzi, a przy remisie decyduje czas.'],
+  qzPlay: ['Play', 'Spielen', 'Zagraj'],
+  qzGoOn: ['Go on', 'Weiter', 'Graj dalej'],
+  qzPractice: ['Practice', 'Üben', 'Poćwicz'],
+  qzPractised: ['Practice', 'Übungsrunde', 'Ćwiczenie'],
+  qzNextOn: ['The next round opens on {d}.', 'Die nächste Runde beginnt am {d}.', 'Następna runda: {d}.'],
+  qzOn: ['A quiz every Sunday', 'Jeden Sonntag ein Quiz', 'Quiz w każdą niedzielę'],
+  qzOnX: ['It’s on the calendar page then, for both of you.', 'Es steht dann auf der Kalenderseite, bei euch beiden.', 'Pojawia się wtedy na stronie kalendarza, u was obojga.'],
+  qz_means: ['What does this mean?', 'Was heißt das?', 'Co to znaczy?'],
+  qz_says: ['How do you say this in {x}?', 'Wie heißt das auf {x}?', 'Jak to powiedzieć {x}?'],
+  qz_gap: ['Which word is missing?', 'Welches Wort fehlt?', 'Którego słowa brakuje?'],
+  qz_saying: ['What does this saying mean?', 'Was bedeutet dieser Spruch?', 'Co znaczy to powiedzenie?'],
+  qzIn_pl: ['Polish', 'Polnisch', 'po polsku'],
+  qzIn_de: ['German', 'Deutsch', 'po niemiecku'],
+  qzIn_en: ['English', 'Englisch', 'po angielsku'],
+  qzNext: ['Next', 'Weiter', 'Dalej'],
+  qzOf: ['{n} of {of}', '{n} von {of}', '{n} z {of}'],
+  qzTime: ['in {s} seconds', 'in {s} Sekunden', 'w {s} s'],
+  qzSecs: ['({s} s)', '({s} s)', '({s} s)'],
+  qzMissed: ['Worth another look', 'Lohnt noch einen Blick', 'Do powtórki'],
+  qzWait: ['Now it’s {x}’s turn.', 'Jetzt ist {x} dran.', 'Teraz kolej: {x}.'],
+  qzYourTurn: ['{x} has played. Your turn!', '{x} hat gespielt. Du bist dran!', '{x} już po grze. Twoja kolej!'],
+  qzWin: ['You win this Sunday!', 'Du gewinnst diesen Sonntag!', 'Wygrywasz tę niedzielę!'],
+  qzLose: ['{x} wins this Sunday.', '{x} gewinnt diesen Sonntag.', 'Tę niedzielę wygrywa {x}.'],
+  qzDraw: ['A draw! You both win.', 'Unentschieden! Ihr gewinnt beide.', 'Remis! Wygrywacie oboje.'],
+  qzSoFar: ['So far', 'Bisher', 'Dotychczas'],
+  qzTold: ['{n} of {of} for me in the Sunday quiz. Your turn!', '{n} von {of} für mich im Sonntagsquiz. Du bist dran!', 'Mam {n} z {of} w niedzielnym quizie. Twoja kolej!'],
+  qzToldWin: ['{n} of {of} for me in the Sunday quiz. This one is mine!', '{n} von {of} für mich im Sonntagsquiz. Der Punkt geht an mich!', 'Mam {n} z {of} w niedzielnym quizie. Tym razem wygrywam!'],
+  qzToldLose: ['{n} of {of} for me in the Sunday quiz. This one is yours!', '{n} von {of} für mich im Sonntagsquiz. Der Punkt geht an dich!', 'Mam {n} z {of} w niedzielnym quizie. Tym razem wygrywasz!'],
+  qzToldDraw: ['{n} of {of} for me, too. A draw!', 'Auch {n} von {of} bei mir. Unentschieden!', 'U mnie też {n} z {of}. Remis!'],
+  qzToday: ['And today is quiz day!', 'Und heute ist Quiztag!', 'A dziś dzień quizu!'],
+  bellGamesX: ['When the other one has finished a round.', 'Wenn der andere eine Runde gespielt hat.', 'Gdy druga osoba skończy rundę.'],
+
   /* the houses */
   hsT: ['Airbnb', 'Airbnb', 'Airbnb'],
   hsSub: ['Check-ins, check-outs and the cleaner', 'Check-ins, Check-outs und die Reinigung', 'Zameldowania, wymeldowania i sprzątanie'],
@@ -1889,6 +2202,38 @@ const SAY = {
   hsGoneT: ['Booking canceled: {h}', 'Buchung storniert: {h}', 'Rezerwacja odwołana: {h}'],
   hsGoneX: ['{a} to {b}. No cleaner needed.', '{a} bis {b}. Keine Reinigung nötig.', 'Od {a} do {b}. Sprzątanie nie jest potrzebne.'],
   hsDate: ['{w}, {m} {d}', '{w}, {d}. {m}', '{w} {d} {m}'],
+  clText: ['Text {x}', 'Nachricht an {x}', 'Wiadomość: {x}'],
+  clText0: ['Text the cleaner', 'Nachricht an die Reinigung', 'Napisz w sprawie sprzątania'],
+  clWait: ['Waiting for the cleaner’s answer: {h}', 'Reinigung angefragt, Antwort steht aus: {h}', 'Sprzątanie, czekamy na odpowiedź: {h}'],
+  clAsked: ['Asked on {d}.', 'Angefragt am {d}.', 'Zapytano {d}.'],
+  clYes: ['It’s a yes for {d}', 'Zugesagt für {d}', 'Potwierdzone na {d}'],
+  clT: ['The cleaner', 'Die Reinigung', 'Sprzątanie'],
+  clLead: ['Fill this in once, and from then on every message writes itself.', 'Einmal ausfüllen, dann schreibt sich jede Nachricht von selbst.', 'Wystarczy raz wypełnić, a potem każda wiadomość napisze się sama.'],
+  clPhone: ['Phone number', 'Telefonnummer', 'Numer telefonu'],
+  clPick: ['From my contacts', 'Aus meinen Kontakten', 'Z moich kontaktów'],
+  clVia: ['How do you write to each other?', 'Wie schreibt ihr euch?', 'Jak do siebie piszecie?'],
+  clSms: ['Text message', 'SMS', 'SMS'],
+  clLang: ['Language of the message', 'Sprache der Nachricht', 'Język wiadomości'],
+  clTimes: ['Check-out and check-in', 'Check-out und Check-in', 'Wymeldowanie i zameldowanie'],
+  clTimesX: ['Only if you’d like these times in the message.', 'Nur, wenn diese Uhrzeiten in der Nachricht stehen sollen.', 'Tylko jeśli te godziny mają być w wiadomości.'],
+  clOut: ['Guests leave', 'Abreise bis', 'Wyjazd do'],
+  clIn: ['New guests arrive', 'Anreise ab', 'Przyjazd od'],
+  clKeep: ['Name and number are only stored in your Google Sheet.', 'Name und Nummer werden nur in eurer Google-Tabelle gespeichert.', 'Imię i numer są zapisane tylko w waszym arkuszu Google.'],
+  clBadPhone: ['That doesn’t look like a phone number yet.', 'Das sieht noch nicht nach einer Telefonnummer aus.', 'To jeszcze nie wygląda na numer telefonu.'],
+  clBadCode: ['WhatsApp needs the country code, for example +1 555 123 4567.', 'WhatsApp braucht die Ländervorwahl, zum Beispiel +1 555 123 4567.', 'WhatsApp potrzebuje numeru kierunkowego kraju, na przykład +1 555 123 4567.'],
+  clNext: ['On to the message', 'Weiter zur Nachricht', 'Dalej do wiadomości'],
+  clOwn: ['Change the words however you like. The app remembers them for next time.', 'Ändere den Text, wie du magst. Die App merkt ihn sich fürs nächste Mal.', 'Zmień tekst, jak chcesz. Aplikacja zapamięta go na następny raz.'],
+  clUsual: ['Back to the usual text', 'Zurück zum üblichen Text', 'Wróć do zwykłego tekstu'],
+  clAlso: ['Ask about these in the same message?', 'Diese gleich mit anfragen?', 'Zapytać od razu także o te?'],
+  clGoSms: ['Open in Messages', 'Als SMS öffnen', 'Otwórz jako SMS'],
+  clGoWa: ['Open in WhatsApp', 'In WhatsApp öffnen', 'Otwórz w WhatsAppie'],
+  clHint: ['You press send yourself. The calendar then says that you’ve asked.', 'Abschicken musst du selbst. Im Kalender steht dann, dass du gefragt hast.', 'Wysyłasz samodzielnie. W kalendarzu będzie widać, że pytanie poszło.'],
+  clDone: ['Noted. Tick it off once the answer is yes.', 'Notiert. Hak es ab, sobald die Zusage da ist.', 'Zanotowane. Odhacz, gdy przyjdzie potwierdzenie.'],
+  clCopy: ['Copy', 'Kopieren', 'Kopiuj'],
+  clCopied: ['Copied. Have you sent it?', 'Kopiert. Schon abgeschickt?', 'Skopiowane. Wiadomość wysłana?'],
+  clMark: ['Yes', 'Ja', 'Tak'],
+  clEdit: ['Change name or number', 'Name oder Nummer ändern', 'Zmień imię lub numer'],
+  clAdd: ['Add name and number', 'Name und Nummer eintragen', 'Dodaj imię i numer'],
   topic_rent: ['Rentals', 'Vermietung', 'Wynajem'],
   hsOffOk: ['Good, no cleaner on that day.', 'Gut, an dem Tag kommt keine Reinigung.', 'Dobrze, tego dnia nie będzie sprzątania.'],
   hsOffDay: ['Cancel the cleaner for {d}', 'Reinigung am {d} absagen', 'Odwołaj sprzątanie {d}'],
@@ -3845,6 +4190,8 @@ const wayActs = {
      remind when it rings: minutes before, or a time of its own like
             "1 20:00", eight in the evening one day before (bell.js)
      stay   true: it stays on its day and doesn't move along
+     until  the last day, if it takes more than one: a vacation, a visit.
+            Nothing to tick off then. In the month it is a bar
      done   when it was ticked off. A task that comes back keeps
             that for each day: {"2026-12-29": 1798550000000}
    ============================================================ */
@@ -3892,16 +4239,19 @@ const PARTY_NOT = new RegExp(`(?:^| )(?:${[
   'na|do|przed|po|dla|o|bez|prezent|prezenty|impreza|przyjecie|tort|ciasto|kartka|kartke|obiad|kolacja|kolacje|wycieczka|zdjecia|pomysly|lista|zaproszenia|zyczenia|kup|kupic|zadzwon|zadzwonic|zaplanuj|zaplanowac|zamow|zamowic|upiec|zrobic|zapros|zaprosic|przygotowac|pamietac|wyslac|napisac|zapakowac|zlozyc'].join('|')})(?: |$)`);      /* with one of these words, it is something to do */
 const partyText = text => { const s = flat(text).replace(/[^a-z0-9]+/g, ' ').trim(); return s.split(' ').length < 9 && PARTY_WORDS.test(s) && !PARTY_NOT.test(s); };
 const isParty = x => x.every === '12m' && !!x.day && !x.at && partyText(x.text);
+/* A vacation, a visit: there from its first day to its last */
+const isLong = x => !!x.until && !!x.day && !x.every && x.until > x.day, longDays = x => daysBetween(x.day, x.until) + 1;
 const partyName = (x, k) => x.text.replace(/\s*\((1[89]\d\d|20\d\d)\)/, (_, year) => +k.slice(0, 4) > +year ? ` (${k.slice(0, 4) - year})` : '');
 
 /* Everything to show on one day.  on: the day it was meant for,  since: it was meant for an earlier day and is still open,
    over: something with a time, and that time has passed,  party: a birthday or the like,  stay: it is about a house you rent out (houses.js),
-   fact: it just happens, like a check-in */
+   fact: it just happens, like a check-in,  long: it takes several days, and this is number n of them */
 function tasksOn(date, now = new Date(), all = taskList()) {      /* "all": whoever asks for a whole month has the list already */
   const today = dateKey(now), out = [], add = (x, on, more = {}) => out.push({x, id: x.id, on, done: 0, since: '', over: false, ...more});
   const open = (x, on) => add(x, on, {over: !!x.stay && (date < today || (date === today && !!x.at && now - new Date(`${date}T${x.at}`) > 36e5))});
   for (const x of all) {
     if (isParty(x)) { if (fallsOn(x, date) && x[date] !== -1) add({...x, text: partyName(x, date)}, date, {party: true}); continue; }
+    if (isLong(x)) { if (date >= x.day && date <= x.until) add(x, x.day, {fact: true, long: {n: daysBetween(x.day, date) + 1, of: longDays(x), date}}); continue; }
     if (x.every) {
       if (!x.day) continue;
       for (const [on, ms] of Object.entries(x)) if (ms > 0 && /^\d{4}-/.test(on) && laterOf(on, tickedOn(ms)) === date) add(x, on, {done: ms});
@@ -3914,8 +4264,8 @@ function tasksOn(date, now = new Date(), all = taskList()) {      /* "all": whoe
   }
   return inOrder([...out, ...staysOn(date, today)]);
 }
-/* First what has a time, then what is still open from before, then the rest as you wrote it down */
-const inOrder = list => { const place = e => [e.x.at || '~', e.since || '~', String(e.x.added || 0).padStart(15, '0'), e.id].join(' '); return list.sort((a, b) => place(a) < place(b) ? -1 : 1); };
+/* First what takes several days, then what has a time, then what is still open from before, then the rest as you wrote it down */
+const inOrder = list => { const place = e => [e.long ? '!' + e.x.day : e.x.at || '~', e.since || '~', String(e.x.added || 0).padStart(15, '0'), e.id].join(' '); return list.sort((a, b) => place(a) < place(b) ? -1 : 1); };
 
 /* Tasks for any day. If they come back, they do so on a Monday, or on the first of a month */
 function turnOf(x, today) {
@@ -3937,8 +4287,8 @@ function ticked(x, on, done) {
   else { next[on] = done || null; for (const k of Object.keys(next)) if (/^\d{4}-/.test(k) && daysBetween(k, todayKey()) > 60) delete next[k]; }
   return ['settings/task-' + id, next];
 }
-/* Once things are done and forty days have passed, they are thrown away */
-const oldTasks = () => taskList().filter(x => !x.every && (x.done ? Date.now() - x.done > 40 * 864e5 : x.stay && x.day && daysBetween(x.day, todayKey()) > 40)).map(x => ['settings/task-' + x.id, null]);
+/* Once things are done and forty days have passed, they are thrown away. Vacations stay for good: "when were we there?" */
+const oldTasks = () => taskList().filter(x => !x.every && !isLong(x) && (x.done ? Date.now() - x.done > 40 * 864e5 : x.stay && x.day && daysBetween(x.day, todayKey()) > 40)).map(x => ['settings/task-' + x.id, null]);
 
 /* ============================================================
    READING A LINE
@@ -4067,9 +4417,37 @@ function readTask(raw, day = todayKey(), today = todayKey(), now = new Date().to
       || (!middle && cut(`(?:in|im|w|we) (${MONTH_ALL}|${MONTH_IN.join('|')})`, where, ([m]) => { const n = monthOf(m) || MONTH_IN.indexOf(m) + 1, at = `-${pad(n)}-01`, y = +today.slice(0, 4); found = +today.slice(5, 7) === n ? today : (y + at < today ? y + 1 : y) + at; }))      /* "Do the taxes in March": from the first on */
       || (!middle && cut(out.every === '1m' ? '(?:on the |am |zum )?(\\d{1,2})(?:\\.|st|nd|rd|th)' : '(?:on the |am )(\\d{1,2})(?:\\.|st|nd|rd|th)', where, ([d], b) => { if (!then(b)) return false; let k = base; for (let n = 0; n < 62 && +k.slice(8) !== +d; n++) k = addDays(k, 1); if (+k.slice(8) !== +d) return false; found = k; }));
   };
+  /* From one day to another: "Vacation July 10 to 17", "Urlaub 10.-17.7.", "Babcia od piątku do niedzieli". Not if it comes back, like "every Monday to Friday" */
+  const TO = ' ?(?:-|–|—|to|till?|until|through|thru|bis(?: zum)?|do) ?(?:the )?', FROM = '(?:from |vom |von |od |am )?(?:the )?', NUM = '(\\d{1,2})(?:\\.|st|nd|rd|th)?', NO_TIME = '(?! ?(?:uhr|[ap]\\.?m|h)(?![a-z]))(?![:/]\\d)';
+  const spanned = (a, b, before) => {                      /* each of them: day, month, year. It may have begun already, but it can't be over */
+    if (NOT_THEN.test(before + (before && !before.endsWith(' ') ? ' ' : ''))) return false;
+    const year = y => y ? (+y < 100 ? 2000 + +y : +y) : 0, key = (y, [d, m]) => `${y}-${pad(+m)}-${pad(+d)}`, real = k => dateKey(toDate(k)) === k, now = +today.slice(0, 4), turns = +b[1] < +a[1] || (+b[1] === +a[1] && +b[0] < +a[0]) ? 1 : 0;
+    for (const y of year(a[2]) ? [year(a[2])] : year(b[2]) ? [year(b[2]) - turns] : [now - 1, now, now + 1]) {
+      const from = key(y, a), to = key(year(b[2]) || y + turns, b); if (!real(from) || !real(to) || to < today || to <= from || daysBetween(from, to) > 200) continue;
+      found = from; out.until = to; return;
+    }
+    return false;
+  };
+  const readSpan = () => {
+    const f = flat(text); if (/(?:^| )(?:every|each|jede[nrsm]?|kazd[a-z]*|co|always|immer|zawsze) /.test(f) || OFTEN.some(([, p]) => new RegExp(`(?:^|[^a-z0-9])(?:${p})(?![a-z0-9])`).test(f))) return;
+    const got = cut(`${FROM}(${MONTH_ALL})\\.? ${NUM}(?:,? (\\d{4}))?${TO}(?:(${MONTH_ALL})\\.? )?${NUM}(?:,? (\\d{4}))?${NO_TIME}`, '', ([m, d, y, m2, d2, y2], before) => spanned([d, monthOf(m), y], [d2, monthOf(m2 || m), y2], before))
+      || cut(`${FROM}${NUM}(?: ?(${MONTH_ALL})\\.?(?: (\\d{4}))?)?${TO}${NUM} ?(?:of )?(${MONTH_ALL})\\.?(?: (\\d{4}))?${NO_TIME}`, '', ([d, m, y, d2, m2, y2], before) => spanned([d, monthOf(m || m2), y], [d2, monthOf(m2), y2], before))
+      || cut(`${FROM}(\\d{1,2})\\.(?: ?(\\d{1,2})(?:\\.(\\d{4}|\\d\\d)?)?)?${TO}(\\d{1,2})\\. ?(\\d{1,2})(?:\\.(\\d{4}|\\d\\d)?)?${NO_TIME}`, '', ([d, m, y, d2, m2, y2], before, typed) => /\.\s?\d{1,2}\./.test(typed) || (m2.length > 1 && m2 !== '10') ? spanned([d, m || m2, y], [d2, m2, y2], before) : false)      /* "8.10-9.10" is a time, and "1.5-2.5" could be anything */
+      || ['start', 'end'].some(where => cut(`${FROM}(\\d{1,2})/(\\d{1,2})(?:/(\\d{4}|\\d\\d))?${TO}(\\d{1,2})/(\\d{1,2})(?:/(\\d{4}|\\d\\d))?(?! ?(?:"|cups?|tsp|tbsp|tea|table|pounds?|lbs?|oz|inch|in|miles?|kg|km|tassen?|szklank))`, where, ([a, b, y, a2, b2, y2], before) => lang === 'en' && +a < 13 && +a2 < 13 || +b > 12 || +b2 > 12 ? spanned([b, a, y], [b2, a2, y2], before) : spanned([a, b, y], [a2, b2, y2], before)))
+      || cut(`(?:from |von |vom |od )?(${DAY_ALL}|today|heute|dzis(?:iaj)?|tomorrow|morgen|jutro)\\.?${TO}(${DAY_ALL})\\.?`, '', ([a, b], before, typed) => {
+        const near = /^(?:to|he|dz|mor|ju)/.test(a) ? (/^(?:today|heute|dzis)/.test(a) ? 0 : 1) : -1, many = new RegExp(`^(?:${DAY_MANY})$`), long = new RegExp(`^(?:${DAY_LONG})$`), full = x => long.test(x) || (x === a && near >= 0);
+        if (many.test(a) && /s$/.test(a) || many.test(b) && /s$/.test(b) || NOT_THEN.test(before) || /\d ?(?:uhr|[ap]\.?m(?![a-z]))|\d[:.]\d\d|(?:^| )(?:at|um|o|ab|gegen) \d|\d ?(?:-|–|to|bis|do) ?\d/.test(f)) return false;      /* "Mondays to Fridays", or with a time: that is a habit */
+        if (dayFrom(a) === 1 && dayFrom(b) === 5) return false;                                    /* "Monday to Friday pack lunch": something for each of them, not one long thing */
+        if (!(full(a) && full(b)) && !/\p{Lu}/u.test(typed) && !/[-–—]/.test(typed)) return false;
+        found = near >= 0 ? addDays(today, near) : nextWeekday(base, [dayFrom(a)]); out.until = nextWeekday(addDays(found, 1), [dayFrom(b)]);
+      });
+    if (got) { text = text.replace(/\(\s*\)/g, ' '); tidyUp(); }
+  };
+  readSpan();
   for (let n = 0; n < 3; n++) { const some = [readTime(), readOften(), !found && !range() && (readDay('end') || readDay('start') || readDay(''))]; if (!some.some(Boolean)) break; }
 
-  const party = !out.at && ['', '12m'].includes(out.every) && partyText(text);
+  if (out.every) delete out.until;
+  const party = !out.at && !out.until && ['', '12m'].includes(out.every) && partyText(text);
   if (party) text = text.replace(/^(?:is|ist|jest|są|has|hat|ma) | (?:is|ist|jest|są)$/i, '') + (born ? ` (${born})` : '');
   if (asked) text = text.replace({r: /^(?:to|about|that|of) /i, e: /^(?:an|dass) /i, p: /^(?:żeby|zeby|że|ze|aby|by) /i}[asked], '') || (out.at ? t('remindQ') : '');
   if (!text) return {text: cap(whole), day};                /* nothing left to do? Then it was meant as it stands */
@@ -4079,7 +4457,7 @@ function readTask(raw, day = todayKey(), today = todayKey(), now = new Date().to
   if (out.every === 'w') { if (!out.days && out.day) out.days = [weekday(out.day)]; if (out.days) out.day = nextWeekday(out.day || base, out.days); }
   if (asked && out.at && !out.every) { out.day ||= today; if (!found && out.day === today && out.at <= now) out.day = addDays(today, 1); }      /* "at 8 am", and it's nine already? Then tomorrow */
   if (asked && out.day) { if (out.at) out.remind = [0]; else if (out.every || out.day > today) out.remind = ['0 09:00']; else out.ask = true; }      /* no time, and it's for today? Then the app asks for one */
-  return Object.fromEntries(Object.entries({...out, text: cap(text), stay: !!out.at || !!(party && out.day), from: out.every && !out.day ? today : ''}).filter(([k, v]) => k === 'day' || (Array.isArray(v) ? v.length : v)));
+  return Object.fromEntries(Object.entries({...out, text: cap(text), stay: !!out.at || !!out.until || !!(party && out.day), from: out.every && !out.day ? today : ''}).filter(([k, v]) => k === 'day' || (Array.isArray(v) ? v.length : v)));
 }
 
 /* ====== SCREEN 4: THE CALENDAR ======
@@ -4116,9 +4494,15 @@ function oftenText(x) {
 function taskRow(e) {
   if (e.stay) return stayRow(e);
   const topic = topicOf(e.x), tint = topic && e.on ? topicStyle(topic) : '';
+  if (e.long) return longRow(e, topic, tint);
   if (e.party) return `<li class="task party" ${tint}><i class="cake">${icon('cake')}</i><button data-a="task" data-id="${e.id}" data-on="${e.on}" id="tb-${e.id}-${e.on}"><span>${esc(e.x.text)}</span>${likeBadge(`task:${e.id}:${e.on}`)}</button></li>`;
   const {x, id, on} = e, p = crew().find(p => p.id === x.who), at = `data-id="${id}" data-on="${on}"`, target = `task:${id}:${on}`, thanks = e.done > 0 && x.who !== whoAmI() && tickedOn(e.done) === todayKey() && !recall('ticked', []).includes(`${id}:${on}`);      /* the other one has done it today: time for a heart */
   return `<li class="task ${e.done ? 'did' : ''} ${e.over ? 'over' : ''}" ${tint}><label><input type="checkbox" id="tk-${id}-${on}" data-task="${id}" data-on="${on}" ${e.done ? 'checked' : ''} aria-label="${esc(x.text)}"></label><button data-a="task" ${at} id="tb-${id}-${on}"><span>${x.at ? `<b>${clockText(x.at)}</b> ` : ''}${esc(x.text)}${e.since ? `<small>${t('openSince', {d: sinceDay(e.since)})}</small>` : ''}</span>${x.every ? `<svg class="i" role="img" aria-label="${esc(oftenText(x))}"><use href="#i-again"/></svg>` : ''}${thanks ? '' : likeBadge(target)}${p ? `<i class="who" style="--k:${whoColor(p)}" title="${esc(p.name)}">${esc(initials(p))}</i>` : ''}</button>${thanks ? likeButton(target) : ''}</li>`;
+}
+/* A vacation or a visit is there on each of its days. "Day 3 of 8, until Sat, Jul 17" */
+function longRow({x, id, on, long: {n, of, date}}, topic, tint) {
+  const p = crew().find(p => p.id === x.who);
+  return `<li class="task long" ${tint}><i class="cake">${icon(topic === 'trips' ? 'case' : 'week')}</i><button data-a="task" data-id="${id}" data-on="${on}" id="tb-${id}-${date}"><span>${x.at && n === 1 ? `<b>${clockText(x.at)}</b> ` : ''}${esc(x.text)}<small>${n < of ? t('longDay', {n, of, d: dayTag(x.until)}) : t('longLast')}</small></span>${likeBadge(`task:${id}:${on}`)}${p ? `<i class="who" style="--k:${whoColor(p)}" title="${esc(p.name)}">${esc(initials(p))}</i>` : ''}</button></li>`;
 }
 const taskRows = list => list.map(e => [`${e.id}/${e.on}`, taskRow(e)]);
 /* An empty line to write on. On the days below, it appears when you tap the plus */
@@ -4152,7 +4536,7 @@ function paintTasks() {
     rows($('#td-any'), [...taskRows(short), ...(note.length > short.length ? [['more', `<li><button class="btn text" data-a="allany">${t('moreHits', {n: note.length - short.length})}</button></li>`]] : [])]);
     fill($('#anyline'), lineHtml('', t('anyDay'))); lineHint('ln-any', t(note.length ? 'linePh' : 'anyDayT'));
     fill($('#leafpost'), hint || (gone ? '' : mail(page, now && write ? `<button class="btn text" data-a="voice" data-id="${write.id}" id="po-voice">${t('voiceSet')}</button>` : '')));
-    fill($('#leafword'), !now || (hint && learnHere() === null) ? '' : wordStrip()); fill($('#teaser'), voucherTeaser()); fill($('#boardgift'), parcelTeaser());
+    fill($('#leafword'), !now || (hint && learnHere() === null) ? '' : wordStrip()); fill($('#leafquiz'), now ? quizStrip() : ''); fill($('#teaser'), voucherTeaser()); fill($('#boardgift'), parcelTeaser());
     if (!month) tearOff(today);
   }
   if (month) return rows($('#taskdays'), []);
@@ -4178,8 +4562,8 @@ function tearOff(today) {
 function writeLine(f, text = f.querySelector('input').value) {
   const el = f.querySelector('input'), lines = textLines(text); el.value = '';
   if (!lines.length) return;
-  const day = f.dataset.line === 'today' ? pageDay() : f.dataset.line, got = lines.map((l, i) => ({...readTask(l, day), added: Date.now() + i, id: newId()})), x = got.find(x => x.remind) || got.find(x => x.every || x.day !== day), ask = got.find(x => x.ask);
-  change(got.map(({id, ask, ...x}) => ['settings/task-' + id, x]), !x || ask ? '' : x.remind || x.every ? savedText(x) : x.day ? t('taskFor', {d: forDay(x.day)}) : t('taskAny'));
+  const day = f.dataset.line === 'today' ? pageDay() : f.dataset.line, got = lines.map((l, i) => ({...readTask(l, day), added: Date.now() + i, id: newId()})), x = got.find(x => x.remind) || got.find(x => x.every || x.until || x.day !== day), ask = got.find(x => x.ask);
+  change(got.map(({id, ask, ...x}) => ['settings/task-' + id, x]), !x || ask ? '' : x.remind || x.every || x.until ? savedText(x) : x.day ? t('taskFor', {d: forDay(x.day)}) : t('taskAny'));
   if (ask && somebodyRings()) toast(t('remindWhen'), () => popTask(ask.id), t('remindPick'));
   requestAnimationFrame(() => requestAnimationFrame(keepInSight));      /* the line moved down by one: is it still above the keyboard? */
 }
@@ -4210,12 +4594,19 @@ function popNewTask(pick = '') {
 /* What to say once it is written down. "Reminder set for tomorrow at 3 PM", but only if a phone is really going to ring */
 function savedText(x) {
   if (x.every) return t('taskOften', {e: oftenText(x)}); if (!x.day) return t('taskAny');
+  if (isLong(x) && (!canRemind() || !x.remind?.length)) return t('longFor', {a: dayTag(x.day), b: dayTag(x.until), n: longDays(x)});
   if (!canRemind() || !ringsOf(x).length) return t('taskFor', {d: forDay(x.day)});
   if (!somebodyRings()) return t('ringsNone'); if (!whoRings(x).length || ringsOver(x)) return ringsText(x);
   const own = !x.at && ringsOf(x)[0];
   return t('remindSet', {w: t('bellAt', {d: forDay(own ? addDays(x.day, -parseInt(own)) : x.day), t: clockText(x.at || own.split(' ')[1])})});
 }
 function keepDraft() { const d = draft; draft = null; if (d?.x.text) change([['settings/task-' + d.id, d.x], ...(d.x.topic ? topicLesson(d.x) : [])], savedText(d.x)); }
+
+/* In an entry: does it take several days? Then it has a last one */
+const longField = (x, id) => !x.day || x.every || isParty(x) ? '' : isLong(x) || ui.longer === id ? `<div class="lastday"><label><span class="dim">${t('lastDay')}</span><input class="field" type="date" id="tf-until" min="${addDays(x.day, 1)}" value="${isLong(x) ? x.until : ''}"></label><button type="button" class="icon" data-a="oneday" id="tp-oneday" aria-label="${t('oneDay')}" title="${t('oneDay')}">${icon('x')}</button><span class="dim" id="tf-days">${isLong(x) ? t('nDays', {n: longDays(x)}) : ''}</span></div>` : `<button type="button" class="pill dash" data-a="longer" id="tp-longer">${t('longer')}</button>`;
+const movesOn = x => !!x.day && !isParty(x) && !isLong(x);
+/* Another day: what takes several days keeps its length */
+const toDay = (x, day) => { if (isLong(x) && day) x.until = addDays(day, daysBetween(x.day, x.until)); else delete x.until; x.day = day; };
 
 /* ---- One task: everything about it. Every tap in here is saved right away ---- */
 function popTask(id, on = '', addName = false) {
@@ -4227,15 +4618,15 @@ function popTask(id, on = '', addName = false) {
     <fieldset><legend>${t('taskWhen')}</legend>${every === 'w'
       ? `<div class="week7">${short.map((d, i) => { const n = (i + 1) % 7; return `<button type="button" data-a="settask" data-k="wd" data-v="${n}" id="tp-wd-${n}" aria-pressed="${!!x.days?.includes(n)}" aria-label="${dayName(addDays('2026-12-20', n), {weekday: 'long'})}">${d}</button>`; }).join('')}</div><div class="picks" style="margin-top:8px">${pill('day', '', !x.day, t('anyDay'))}</div>`
       : `<div class="picks">${far && !near.includes(far) ? pill('day', far, day === far, dayTag(far)) : ''}${isNew ? '' : pill('day', '', !x.day, t('anyDay'))}${near.map((d, i) => pill('day', d, day === d, i === 0 ? cap(t('today')) : i === 1 ? t('tomorrowCap') : `${short[(weekday(d) + 6) % 7]} ${toDate(d).getDate()}`)).join('')}</div>`}
-      <div class="pair">${every === 'w' ? '' : `<label><span class="dim">${t(every ? 'nextTime' : 'otherDate')}</span><input class="field" type="date" id="tf-day" min="${today}" value="${day && (every || !near.includes(day)) ? day : ''}"></label>`}<label><span class="dim">${t('timeL')}</span><input class="field" type="time" id="tf-at" value="${x.at || ''}"></label></div></fieldset>
+      <div class="pair">${every === 'w' ? '' : `<label><span class="dim">${t(every ? 'nextTime' : 'otherDate')}</span><input class="field" type="date" id="tf-day" min="${today}" value="${day && (every || !near.includes(day)) ? day : ''}"></label>`}<label><span class="dim">${t('timeL')}</span><input class="field" type="time" id="tf-at" value="${x.at || ''}"></label></div><div id="tf-long">${longField(x, id)}</div></fieldset>
     <fieldset><legend>${t('whoQ')}</legend><div class="picks">${pill('who', '', !crew().some(p => p.id === x.who), t('anyone'))}${crew().map(p => pill('who', p.id, x.who === p.id, `<i class="who" style="--k:${whoColor(p)}">${esc(initials(p))}</i>${esc(p.name)}`)).join('')}${addName || (isNew && crew().length > 1) ? '' : `<button type="button" class="pill dash" data-a="newname">${t('addName2')}</button>`}</div>
       ${addName ? `<div class="quick"><input class="field" id="tf-name" maxlength="30" placeholder="${t('firstName')}" aria-label="${t('firstName')}" autocapitalize="words" enterkeyhint="done"><button type="button" class="btn go" data-a="savename">${t('addShort')}</button></div>` : crew().length && !isNew ? `<button type="button" class="link" data-a="names" style="min-height:44px;margin:4px 0 -8px -4px">${t('names')}</button>` : ''}</fieldset>
     <fieldset id="tf-remind">${remindRow(x, id)}</fieldset>
-    <fieldset><legend>${t('oftenQ')}</legend><div class="picks">${[...usual, ...(usual.includes(every) ? [] : [every])].map(v => pill('every', v, every === v, label(v))).join('')}</div></fieldset>
-    <label class="tick" id="tf-moves" style="margin:-4px 0" ${x.day && !isParty(x) ? '' : 'hidden'}><input type="checkbox" id="tf-move" ${x.stay ? '' : 'checked'}><span>${t('movesOn')}</span></label>
+    <fieldset id="tf-often" ${isLong(x) ? 'hidden' : ''}><legend>${t('oftenQ')}</legend><div class="picks">${[...usual, ...(usual.includes(every) ? [] : [every])].map(v => pill('every', v, every === v, label(v))).join('')}</div></fieldset>
+    <label class="tick" id="tf-moves" style="margin:-4px 0" ${movesOn(x) ? '' : 'hidden'}><input type="checkbox" id="tf-move" ${x.stay ? '' : 'checked'}><span>${t('movesOn')}</span></label>
     <div class="row stick"><button class="btn go">${t(isNew ? 'save' : 'done')}</button>${isNew ? '' : `${every ? `<button type="button" class="btn" data-a="skiptask">${t('skipOnce')}</button>` : ''}<button type="button" class="btn" data-a="droptask" aria-label="${t('delete')}" title="${t('delete')}">${icon('bin')}</button>${likeButton(`task:${id}:${on}`, 'btn')}`}</div></form>`);
 }
-const slim = x => Object.fromEntries(Object.entries(x).filter(([k, v]) => !['every', 'days', 'at', 'who', 'stay', 'from', 'remind', 'topic'].includes(k) || (k === 'remind' && v != null) || (Array.isArray(v) ? v.length : v)));
+const slim = x => Object.fromEntries(Object.entries(x).filter(([k, v]) => !['every', 'days', 'at', 'who', 'stay', 'from', 'remind', 'topic', 'until'].includes(k) || (k === 'remind' && v != null) || (Array.isArray(v) ? v.length : v)));
 /* Saves a change and shows the pop-up again, just as it was */
 function saveTask(edit, open = true, more = () => []) {      /* "more": what else has to be saved with it */
   const {id, on} = $('#taskform').dataset, old = taskOf(id); if (!old) return shut();
@@ -4249,17 +4640,21 @@ function saveTask(edit, open = true, more = () => []) {      /* "more": what els
 function taskField(el) {
   if (el.id === 'tf-text') { saveTask(null, false); if (draft?.x.day && !draft.x.every && !draft.asked && partyText(draft.x.text)) partyDraft(); }
   if (el.id === 'tf-day' && (!el.value || el.validity.valid)) {
-    saveTask(x => { x.day = el.value; x.from = x.every && !el.value ? todayKey() : ''; }, false);
-    document.querySelectorAll('#taskform [data-k=day]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === el.value)); $('#tf-moves').hidden = !el.value || isParty(taskOf($('#taskform').dataset.id));
+    saveTask(x => { toDay(x, el.value); x.from = x.every && !el.value ? todayKey() : ''; }, false);
+    document.querySelectorAll('#taskform [data-k=day]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === el.value));
   }
+  if (el.id === 'tf-until' && (!el.value || el.validity.valid)) saveTask(x => { x.until = el.value; if (el.value) x.stay = true; }, false);
   if (el.id === 'tf-at') { saveTask(x => { x.at = el.value; x.stay = !!el.value; }, false); $('#tf-move').checked = !el.value; }      /* something with a time belongs to its day, unless you say otherwise */
   if (el.id === 'tf-move') saveTask(x => { x.stay = !el.checked; }, false);
-  if (el.id === 'tf-day' || el.id === 'tf-at') { const {id} = $('#taskform').dataset; $('#tf-remind').innerHTML = remindRow(taskOf(id), id); }
+  if (['tf-day', 'tf-at', 'tf-until'].includes(el.id)) {
+    const {id} = $('#taskform').dataset, x = taskOf(id); $('#tf-remind').innerHTML = remindRow(x, id); $('#tf-moves').hidden = !movesOn(x); $('#tf-often').hidden = isLong(x);
+    if (el.id === 'tf-day') $('#tf-long').innerHTML = longField(x, id); else if ($('#tf-days')) $('#tf-days').textContent = isLong(x) ? t('nDays', {n: longDays(x)}) : '';
+  }
 }
 /* A new entry turns out to be a birthday: then it comes back every year, and has no time. In place, because the next tap may already be on its way */
 function partyDraft() {
   draft.asked = true; saveTask(x => { Object.assign(x, {every: '12m', at: '', stay: true, remind: ['0 08:00']}); }, false);
-  document.querySelectorAll('#taskform [data-k=every]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === '12m')); $('#tf-at').value = ''; $('#tf-moves').hidden = true; $('#tf-remind').innerHTML = remindRow(draft.x, draft.id);
+  document.querySelectorAll('#taskform [data-k=every]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === '12m')); $('#tf-at').value = ''; $('#tf-moves').hidden = true; $('#tf-long').innerHTML = ''; $('#tf-remind').innerHTML = remindRow(draft.x, draft.id);
 }
 const nextTurn = x => { for (let k = todayKey(), n = 0; n < 1500; n++, k = addDays(k, 1)) if (fallsOn(x, k) && !x[k]) return k; return todayKey(); };
 /* Which time is meant: the one that was tapped, unless the task has moved to other days since then */
@@ -4267,7 +4662,7 @@ const turnMeant = (x, on) => !x.day ? turnOf(x, todayKey()) : on && fallsOn(x, o
 /* From once to every week and back, without losing the day */
 function setOften(x, v, on) {
   if (v === (x.every || '')) return;
-  const turn = x.every && turnMeant(x, on), day = !x.day ? '' : turn || x.day, tick = turn ? x[turn] : x.done;
+  delete x.until; const turn = x.every && turnMeant(x, on), day = !x.day ? '' : turn || x.day, tick = turn ? x[turn] : x.done;
   Object.assign(x, {every: v, day, days: v === 'w' && day ? [weekday(day)] : null, from: v && !day ? todayKey() : '', done: null});
   if (tick > 0) { if (!v) x.done = tick; else x[day || turnOf(x, todayKey())] = tick; }
 }
@@ -4291,13 +4686,15 @@ const taskActs = {
   turntasks({by}) { ui.tweek += +by; draw(); $('#main').scrollTop = 0; },
   addtask({date}) { const f = document.querySelector(`.line[data-line="${date}"]`); f.hidden = false; f.querySelector('input').focus(); },
   allany() { ui.allAny = true; draw(); },
-  task({id, on}) { ui.ownRing = ui.topics = ''; popTask(id, on); }, newtask({date} = {}) { ui.ownRing = ui.topics = ''; popNewTask(date || pickedDay()); },
+  task({id, on}) { ui.ownRing = ui.topics = ui.longer = ''; popTask(id, on); }, newtask({date} = {}) { ui.ownRing = ui.topics = ui.longer = ''; popNewTask(date || pickedDay()); },
+  longer() { ui.longer = $('#taskform').dataset.id; saveTask(); const el = $('#tf-until'); el.focus(); try { el.showPicker(); } catch {} },
+  oneday() { ui.longer = ''; saveTask(x => { delete x.until; }); $('#tp-longer')?.focus({preventScroll: true}); },
   topics() { ui.topics = $('#taskform').dataset.id; topicTyped(); $('#tf-topic [aria-pressed=true]')?.focus({preventScroll: true}); },
   settask({k, v}) {
     saveTask((x, on) => {
       if (k === 'every') setOften(x, v, on);
       if (k === 'wd') setWeekday(x, +v);
-      if (k === 'day') { x.day = v; x.days = v && x.every === 'w' ? [weekday(v)] : null; x.from = x.every && !v ? todayKey() : ''; }
+      if (k === 'day') { toDay(x, v); x.days = v && x.every === 'w' ? [weekday(v)] : null; x.from = x.every && !v ? todayKey() : ''; }
       if (k === 'who') x.who = v;
       if (k === 'topic') x.topic = v === plainTopic(x) ? '' : v;
       if (k === 'remind') { const r = /^\d+$/.test(v) ? +v : v, now = ringsOf(x); x.remind = !v ? [] : now.includes(r) ? now.filter(q => q !== r) : [...now, r]; }
@@ -4430,6 +4827,12 @@ function inBox(k, now = new Date(), all = taskList()) {
   const place = e => e.party ? 0 : !e.x.every || /m$/.test(e.x.every) ? 1 : 2;
   return tasksOn(k, now, all).filter(e => !isRoutine(e.x) && !e.fact && !e.ahead).sort((a, b) => place(a) - place(b));
 }
+/* What takes several days becomes a bar. It keeps its row from its first day to its last, so it is in one piece, and there is room for two at a time. A third one begins as soon as one of the rows is free */
+function barsOf(days, all = taskList()) {
+  const ends = ['', ''], row = new Map(), list = all.filter(x => isLong(x) && x.day <= days.at(-1) && x.until >= days[0]).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.until > b.until ? -1 : a.until < b.until ? 1 : a.id < b.id ? -1 : 1);
+  for (const x of list) { let i = ends.findIndex(end => end < x.day), from = x.day; if (i < 0) { i = ends[0] <= ends[1] ? 0 : 1; from = addDays(ends[i], 1); } if (from <= x.until) { ends[i] = x.until; row.set(x.id, {i, from}); } }
+  return k => { const here = list.filter(x => x.day <= k && x.until >= k), seen = x => row.get(x.id)?.from <= k, bars = []; for (const x of here) if (seen(x)) bars[row.get(x.id).i] = {x, from: row.get(x.id).from}; return {here, bars: Array.from(bars, b => b || null), over: here.filter(x => !seen(x)).length}; };      /* "over": no room for these */
+}
 /* The box on a phone only has room for the name: "Grandma’s birthday (75)" becomes "Grandma (75)" */
 function partyShort(text) {
   const words = text.split(/\s+/), at = words.findIndex(w => /^(?:birthday|b-?day|geburtstag|urodziny)$/.test(flat(w).replace(/[^a-z-]/g, ''))); if (at < 0) return text;
@@ -4447,22 +4850,30 @@ function monthDays(first) {
 /* ====== ON SCREEN ====== */
 function entryBit(e, i, n) {                               /* a phone has room for two of them, a wide screen for three. If there are more, the last line says how many */
   const topic = topicOf(e.x), text = e.stay ? t('hsChip') : e.x.text, small = i < (n > 2 ? 1 : 2), wide = i < (n > 3 ? 2 : 3);
-  return `<i class="ebit ${e.stay ? 'clean' : e.party || topic === 'party' ? 'feast' : e.x.every && !/m$/.test(e.x.every) ? 'again' : ''} ${e.done && !e.stay ? 'did' : ''} ${small ? '' : 's0'} ${wide ? '' : 'w0'} ${e.stay ? e.done ? 'set' : e.what : ''}" ${e.stay ? homeStyle(homeOf(e.stay.home)) : topicStyle(topic)}>${e.x.at ? `<b>${clockText(e.x.at)}</b> ` : ''}${e.party && partyShort(e.x.text) !== e.x.text ? `<span class="s0">${esc(e.x.text)}</span><span class="w0">${esc(partyShort(e.x.text))}</span>` : e.stay && e.done ? `<span class="s0">✓ </span>${esc(t('hsChip'))}` : esc(text)}</i>`;
+  return `<i class="ebit ${e.stay ? 'clean' : e.party || topic === 'party' ? 'feast' : e.x.every && !/m$/.test(e.x.every) ? 'again' : ''} ${e.done && !e.stay ? 'did' : ''} ${small ? '' : 's0'} ${wide ? '' : 'w0'} ${e.stay ? e.done ? 'set' : cleanerAsked(e.stay) && e.what === 'clean' ? 'ask' : e.what : ''}" ${e.stay ? homeStyle(homeOf(e.stay.home)) : topicStyle(topic)}>${e.x.at ? `<b>${clockText(e.x.at)}</b> ` : ''}${e.party && partyShort(e.x.text) !== e.x.text ? `<span class="s0">${esc(e.x.text)}</span><span class="w0">${esc(partyShort(e.x.text))}</span>` : e.stay && e.done ? `<span class="s0">✓ </span>${esc(t('hsChip'))}` : e.stay && cleanerAsked(e.stay) ? `${esc(t('hsChip'))}?` : esc(text)}</i>`;
 }
-function monthBox(k, first, on, today, now, all) {
-  const list = inBox(k, now, all), n = list.length, d = dishes(k)[0], says = [cap(dayName(k, {weekday: 'long', month: 'long', day: 'numeric'})), ...list.map(e => e.x.text), ...staysOn(k, today).filter(e => e.fact).map(e => e.x.text), d && labelOf(d)].filter(Boolean).join(', '), add = k === on && k >= today;      /* a tap on the day that is chosen already: write something down there */
-  return `<button data-a="mday" data-date="${k}" id="mc-${k}" class="mbox ${firstOf(k) === first ? '' : 'far'} ${k === today ? 'now' : ''} ${n === 1 ? 'solo' : ''}" aria-pressed="${k === on}" aria-label="${esc(add ? `${says}. ${t('tapAgain')}` : says)}"><span class="mtop"><b class="${isRed(k) ? 'red' : ''}">${toDate(k).getDate()}</b>${d ? data.recipes.has(d.recipe) ? picture(view(recipe(d.recipe)), 'plate') : `<span class="plate drawn">${sayPlate(d)}</span>` : ''}</span>${list.slice(0, 3).map((e, i) => entryBit(e, i, n)).join('')}${n > 2 ? `<em class="w0">+${n - 1}</em>` : ''}${n > 3 ? `<em class="s0">+${n - 2}</em>` : ''}${stayBars(k)}${add ? `<span class="addhere">${icon('plus')}</span>` : ''}</button>`;
+/* A piece of a bar. All boxes are equally wide, so each piece shows its part of the words, and together they are readable. They begin anew on every Monday */
+function barBit(bar, k) {
+  if (!bar) return '<i class="lbar gap"></i>';
+  const {x, from} = bar, at = Math.min(daysBetween(from, k), (weekday(k) + 6) % 7);
+  return `<i class="lbar ${x.day === k ? 'in' : ''} ${x.until === k ? 'out' : ''}" ${topicStyle(topicOf(x))}><b style="--at:${at}">${esc(x.text)}</b></i>`;
+}
+function monthBox(k, first, on, today, now, all, longs) {
+  const list = inBox(k, now, all), {here, bars, over} = longs(k), n = bars.length + list.length + over, left = rows => over + list.filter((_, i) => bars.length + i >= (n > rows ? rows - 1 : rows)).length, few = left(2), many = left(3);      /* what there is no room for, on a phone and on a wide screen */
+  const d = dishes(k)[0], says = [cap(dayName(k, {weekday: 'long', month: 'long', day: 'numeric'})), ...here.map(x => x.text), ...list.map(e => e.x.text), ...staysOn(k, today).filter(e => e.fact).map(e => e.x.text), d && labelOf(d)].filter(Boolean).join(', '), add = k === on && k >= today;      /* a tap on the day that is chosen already: write something down there */
+  return `<button data-a="mday" data-date="${k}" id="mc-${k}" class="mbox ${firstOf(k) === first ? '' : 'far'} ${k === today ? 'now' : ''} ${n === 1 && !here.length ? 'solo' : ''}" aria-pressed="${k === on}" aria-label="${esc(add ? `${says}. ${t('tapAgain')}` : says)}"><span class="mtop"><b class="${isRed(k) ? 'red' : ''}">${toDate(k).getDate()}</b>${few && bars.length > 1 ? `<em class="w0">+${few}</em>` : ''}${d ? data.recipes.has(d.recipe) ? picture(view(recipe(d.recipe)), 'plate') : `<span class="plate drawn">${sayPlate(d)}</span>` : ''}</span>${bars.map(b => barBit(b, k)).join('')}${list.slice(0, 3 - bars.length).map((e, i) => entryBit(e, bars.length + i, n)).join('')}${few && bars.length < 2 ? `<em class="w0">+${few}</em>` : ''}${many ? `<em class="s0">+${many}</em>` : ''}${stayBars(k)}${add ? `<span class="addhere">${icon('plus')}</span>` : ''}</button>`;
 }
 /* The switch at the top. It is there in both views, and with it the way back, if today is out of sight */
 const farOff = () => inMonths() ? firstOf(pageDay()) !== firstOf(todayKey()) : ui.tweek !== 0;
 const calSwitch = () => `<div class="seg" role="group" aria-label="${esc(t('calView'))}">${['week', 'month'].map(v => `<button data-a="calview" data-v="${v}" id="cv-${v}" aria-pressed="${(inMonths() ? 'month' : 'week') === v}">${t(v === 'week' ? 'calWeek' : 'calMonth')}</button>`).join('')}</div>${farOff() ? `<button class="btn clear" data-a="totoday" id="cv-now">${cap(t('today'))}</button>` : ''}${inMonths() && (canRemind() || pickedDay()) ? `<button class="btn go" data-a="newtask" id="cv-new">${icon('plus')}${newLabel()}</button>` : ''}`;
 function paintMonth() {
   $('#month').hidden = !inMonths(); if (!inMonths()) return;
-  const on = pageDay(), first = firstOf(on), days = monthDays(first), grid = $('#monthgrid'), now = new Date(), all = taskList();
+  const on = pageDay(), first = firstOf(on), days = monthDays(first), grid = $('#monthgrid'), now = new Date(), all = taskList(), longs = barsOf(days, all);
   fill($('#monthbar'), `<button class="icon" data-a="turnmonth" data-by="-1" id="mn-back" aria-label="${t('monthBack')}">${icon('back')}</button><h2><button data-a="months" data-y="${first.slice(0, 4)}" id="mn-pick" aria-label="${esc(t('monthPick'))}: ${cap(dayName(first, {month: 'long', year: 'numeric'}))}">${cap(dayName(first, {month: 'long'}))} <span>${first.slice(0, 4)}</span>${icon('below')}</button></h2><button class="icon" data-a="turnmonth" data-by="1" id="mn-next" aria-label="${t('monthNext')}">${icon('next')}</button>`);
   fill($('#monthweek'), t('days7').split(',').map((d, i) => `<span class="${i > 5 ? 'red' : ''}">${d}</span>`).join(''));
-  grid.style.setProperty('--weeks', days.length / 7); rows(grid, days.map(k => [k, monthBox(k, first, on, todayKey(), now, all)]));
-  fill($('#monthkey'), topicLegend(days.flatMap(k => inBox(k, now, all)).filter(e => !e.stay).map(e => topicOf(e.x))) + stayKey(days));
+  const guests = stayList().some(s => !s.gone && s.from <= days.at(-1) && s.to >= days[0]) ? homes().length : 0;      /* the bars of the houses need some room at the bottom */
+  grid.style.setProperty('--weeks', days.length / 7); grid.style.setProperty('--least', `${58 + (guests && 2 + 6 * guests)}px`); grid.style.setProperty('--least2', `${guests ? 102 + 6 * guests : 84}px`); rows(grid, days.map(k => [k, monthBox(k, first, on, todayKey(), now, all, longs)]));
+  fill($('#monthkey'), topicLegend(days.flatMap(k => [...inBox(k, now, all).filter(e => !e.stay).map(e => e.x), ...longs(k).here]).map(topicOf)) + stayKey(days));
   if (ui.flip && !calm()) grid.animate([{transform: `translateX(${ui.flip * 26}px)`, opacity: .2}, {transform: 'none', opacity: 1}], {duration: 170, easing: 'ease-out'});
   ui.flip = 0;
 }
@@ -4510,12 +4921,15 @@ const monthActs = {
      from, to    the day of the check-in and of the check-out
      cleaner     when somebody has ticked that the cleaner is booked,
      cleanerFor  and for which day. If the guests change their
-                 dates, it has to be done again
+                 dates, it has to be done again.
+                 With a minus in front, the cleaner has only been
+                 asked so far (see cleaner.js)
      gone        canceled, but the cleaner is still booked
    Here they become part of the calendar: check-in, check-out, and
    on the day of the check-out the cleaner, to tick off.
    In "settings/homes":
-     list        the houses: {id, name, link, c: its color}
+     list        the houses: {id, name, link, c: its color,
+                 out, in: when guests leave and may come}
      ahead       so many days before the check-out, the phones
                  remind you if nobody has booked the cleaner
      words       what the script says to the phones, in all three
@@ -4532,10 +4946,10 @@ function stayList() {
   const all = [...data.settings].filter(([k, x]) => k.startsWith('stay-') && x?.from && x.to), key = JSON.stringify([homes().map(h => [h.id, h.name]), all]); if (key === staysFrom) return staysNow;
   staysFrom = key; return staysNow = all.filter(([, x]) => homeOf(x.home)).map(([k, x]) => ({...x, id: k})).sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : a.id < b.id ? -1 : 1);
 }
-const cleanerSet = s => !!s.cleaner && s.cleanerFor === s.to;
+const cleanerSet = s => s.cleaner > 0 && s.cleanerFor === s.to, cleanerAsked = s => s.cleaner < 0 && s.cleanerFor === s.to;
 /* The guests after these ones */
 const nextStay = s => stayList().find(x => x.home === s.home && !x.gone && x.id !== s.id && x.from >= s.to);
-const stayText = (s, what) => t({in: 'hsIn', out: 'hsOut', off: 'hsOff'}[what] || (cleanerSet(s) ? 'hsBooked' : 'hsBook'), {h: homeOf(s.home).name});
+const stayText = (s, what) => t({in: 'hsIn', out: 'hsOut', off: 'hsOff'}[what] || (cleanerSet(s) ? 'hsBooked' : cleanerAsked(s) ? 'clWait' : 'hsBook'), {h: homeOf(s.home).name});
 /* What a day has to do with the houses, as entries of the calendar. "what":
      out, in   somebody leaves or arrives. A fact, nothing to tick off
      clean     the cleaner, on the day of the check-out. A few days ahead it is also on today's page, as long as nobody has booked one
@@ -4575,9 +4989,9 @@ const nightsOf = s => t('hsNights', {n: daysBetween(s.from, s.to)});
 /* One line on the page of a day */
 function stayRow(e) {
   const {stay: s, what} = e, h = homeOf(s.home), next = nextStay(s), key = `${s.id}-${what}${e.ahead ? '-a' : ''}`;
-  const small = what === 'in' ? `${t('hsUntil', {d: dayTag(s.to)})}, ${nightsOf(s)}` : what === 'off' ? t(s.gone ? 'hsGone' : 'hsMoved', {d: dayTag(s.to)}) : what === 'out' ? '' : [e.ahead && t('hsFor', {d: dayTag(s.to)}), next && t(next.from === s.to ? 'hsSame' : 'hsNext', {d: dayTag(next.from)})].filter(Boolean).join(' ');
+  const small = what === 'in' ? `${t('hsUntil', {d: dayTag(s.to)})}, ${nightsOf(s)}` : what === 'off' ? t(s.gone ? 'hsGone' : 'hsMoved', {d: dayTag(s.to)}) : what === 'out' ? '' : [e.ahead && t('hsFor', {d: dayTag(s.to)}), next && t(next.from === s.to ? 'hsSame' : 'hsNext', {d: dayTag(next.from)}), cleanerAsked(s) && t('clAsked', {d: dayTag(tickedOn(-s.cleaner))})].filter(Boolean).join(' ');
   const start = e.fact ? `<i class="cake">${icon(what === 'in' ? 'key' : 'door')}</i>` : `<label><input type="checkbox" id="hc-${key}" data-clean="${s.id}" data-what="${what}" ${e.done ? 'checked' : ''} aria-label="${esc(e.x.text)}"></label>`;
-  return `<li class="task house ${e.over && !e.done ? 'over' : ''} ${what === 'off' ? 'alert' : ''}" ${homeStyle(h)}>${start}<button data-a="tohouses" id="hb-${key}"><span>${esc(e.x.text)}${small ? `<small>${small}</small>` : ''}</span></button></li>`;
+  return `<li class="task house ${e.over && !e.done ? 'over' : ''} ${what === 'off' ? 'alert' : ''}" ${homeStyle(h)}>${start}<button data-a="tohouses" id="hb-${key}"><span>${esc(e.x.text)}${small ? `<small>${small}</small>` : ''}</span></button>${e.fact || e.done || e.over ? '' : cleanButton(s, `ht-${key}`)}</li>`;
 }
 /* In the month: a bar for every house, from the check-in to the check-out */
 function stayBars(k) {
@@ -4603,13 +5017,13 @@ function paintHouses() {
       ${ahead.length ? `<ul>${ahead.map(s => {
         const next = nextStay(s), what = s.gone || (s.cleaner && s.cleanerFor !== s.to) ? 'off' : 'clean';
         return `<li class="${s.gone ? 'gone' : s.from <= today ? 'here' : ''}"><div><b>${dayTag(s.from)} – ${dayTag(s.to)}</b><small>${s.gone ? t('hsGone') : [s.from <= today ? t('hsHere') : nightsOf(s), next?.from === s.to && t('hsSame')].filter(Boolean).join('. ')}</small></div>
-          <label class="tick"><input type="checkbox" data-clean="${s.id}" data-what="${what}" id="hp-${s.id}" ${what === 'clean' && cleanerSet(s) ? 'checked' : ''}><span>${what === 'off' ? t('hsOffDay', {d: dayTag(s.cleanerFor)}) : t(cleanerSet(s) ? 'hsCleanOk' : 'hsClean', {d: dayTag(s.to)})}</span></label></li>`;
+          <div class="who4"><label class="tick"><input type="checkbox" data-clean="${s.id}" data-what="${what}" id="hp-${s.id}" ${what === 'clean' && cleanerSet(s) ? 'checked' : ''}><span>${what === 'off' ? t('hsOffDay', {d: dayTag(s.cleanerFor)}) : t(cleanerSet(s) ? 'hsCleanOk' : cleanerAsked(s) ? 'clYes' : 'hsClean', {d: dayTag(s.to)})}${cleanerAsked(s) ? `<small>${t('clAsked', {d: dayTag(tickedOn(-s.cleaner))})}</small>` : ''}</span></label>${what === 'clean' && cleanerSet(s) ? '' : cleanButton(s, `ht-${s.id}`, true)}</div></li>`;
       }).join('')}</ul>` : `<p class="dim">${ui.houses?.busy ? '' : t('hsNone')}</p>`}
       <p class="dim state">${homeState(h)}</p></section>`];
   }));
   $('#hs-first').hidden = !!homes().length; $('#hs-look').hidden = !homes().length || !ready; $('#hs-look').disabled = !!ui.houses?.busy; $('#hs-look span').textContent = t(ui.houses?.busy ? 'hsLooking' : 'hsLook');
   const me = myBell();
-  fill($('#hs-set'), !homes().length ? '' : `<fieldset><legend>${t('hsAhead')}</legend><div class="picks">${[1, 2, 3, 7, 0].map(n => `<button type="button" class="pill" data-a="homesahead" data-v="${n}" id="hs-ahead-${n}" aria-pressed="${cleanerAhead() === n}">${n ? t('hsDays', {n}) : t('remindNone')}</button>`).join('')}</div></fieldset>
+  fill($('#hs-set'), !homes().length ? '' : `${cleanerRow()}<fieldset><legend>${t('hsAhead')}</legend><div class="picks">${[1, 2, 3, 7, 0].map(n => `<button type="button" class="pill" data-a="homesahead" data-v="${n}" id="hs-ahead-${n}" aria-pressed="${cleanerAhead() === n}">${n ? t('hsDays', {n}) : t('remindNone')}</button>`).join('')}</div></fieldset>
     ${bellHere() ? `<label class="tick"><input type="checkbox" id="hs-ring" ${me.houses === false ? '' : 'checked'}><span>${t('hsRing')}</span></label>` : ''}`);
   if (store.ready && store.google && ui.houses?.asked !== here + route) { ui.houses = {...ui.houses, asked: here + route}; askHouses(); }
 }
@@ -4629,6 +5043,7 @@ function popHome(id = '') {
     <label><b>${t('hsName')}</b><input class="field" id="hf-name" maxlength="40" value="${esc(h?.name || '')}" enterkeyhint="next"></label>
     <label><b>${t('hsLink')}</b><input class="field" id="hf-link" value="${esc(h?.link || '')}" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https:…ics"></label><p class="bad" id="hf-bad" role="alert" hidden></p>
     <p class="dim">${t('hsLinkX')}</p><p class="dim">${t('hsKeep')}</p>
+    <fieldset class="hours"><legend>${t('clTimes')}</legend>${hoursFields(h, 'hf')}<p class="dim">${t('clTimesX')}</p></fieldset>
     <fieldset><legend>${t('hsColor')}</legend><div class="dots homes">${HOME_COLORS.map((k, i) => `<button type="button" data-a="homecolor" data-v="${i}" style="--c:${k}" aria-pressed="${c === i}" aria-label="${t('hsColor')} ${i + 1}"></button>`).join('')}</div></fieldset>
     <div class="row stick"><button class="btn go">${t('save')}</button>${id ? `<button type="button" class="btn" data-a="drophome" data-id="${id}">${icon('bin')}${t('hsDrop')}</button>` : ''}</div></form>`);
   ui.homeColor = h?.c;
@@ -4640,7 +5055,7 @@ const linkIn = text => { const m = String(text).trim().replace(/^webcal:/i, 'htt
 function saveHome(f) {
   const id = f.dataset.id, name = $('#hf-name').value.trim(), link = linkIn($('#hf-link').value), bad = $('#hf-bad'); if (!name) return $('#hf-name').focus();
   bad.hidden = !!link; bad.textContent = t('hsBadLink'); if (!link) return $('#hf-link').focus();
-  const old = homeOf(id), home = {id: id || newId().slice(0, 6), name, link, c: ui.homeColor ?? old?.c ?? freeColor(name, id)};
+  const old = homeOf(id), home = {...old, id: id || newId().slice(0, 6), name, link, c: ui.homeColor ?? old?.c ?? freeColor(name, id), ...hoursIn(id)};
   shut(); saveHomes({list: id ? homes().map(h => h.id === id ? home : h) : [...homes(), home]}); if (!old || old.link !== link) askHouses(true);
 }
 const houseActs = {
@@ -4650,6 +5065,162 @@ const houseActs = {
   drophome({id}) { const h = homeOf(id); shut(); change([['settings/homes', {...homesDoc(), list: homes().filter(x => x.id !== id)}], ...stayList().filter(s => s.home === id).map(s => ['settings/' + s.id, null])], t('hsDropped', {h: h.name})); }
 };
 
+/* ============================================================
+   TEXT TO THE CLEANER
+   The day of a check-out, the house, and whether new guests arrive
+   on the same day: all of that is known already, so the message
+   can write itself. You read it, change it if you like, and press
+   send in your own messaging app. Then the calendar says that you
+   have asked, on both phones, until somebody ticks off the yes.
+   In "settings/cleaner", asked for once:
+     name, phone   who it is
+     way           sms, or wa for WhatsApp
+     lang          the language of the message: en, es, de or pl
+     texts         your own words, {en: {ask: "Hi {name}! {dates} ..."}}.
+                   {dates} is the part the app fills in
+   A booking somebody has asked about has a minus in front of the
+   moment in "cleaner" (see houses.js). Name and number are only in
+   your sheet, never in this file, and they are left out of a backup.
+   ============================================================ */
+const cleanerOf = () => data.settings.get('cleaner') || {};
+const CLEAN_LANGS = {en: ['English', 'en-US'], es: ['Español', 'es-US'], de: ['Deutsch', 'de-DE'], pl: ['Polski', 'pl-PL']};
+/* "ask" and "off" are the whole message. The rest is what {dates} is made of:
+     {h} the house, {d} the day, {on} the day with its little word ("on Friday"), {w} and {won} the same for the day it was before, {a} when the guests leave, {b} when the next ones come */
+const CLEAN_WORDS = {
+  en: {ask: 'Hi {name}! {dates} Please let me know if that works. Thank you!', off: 'Hi {name}! {dates} Sorry for the change, and thank you!',
+    one: 'Could you clean {h} {on}?', many: 'Could you clean on these days?', moved: 'The guests at {h} have changed their dates. Could you come {on} instead of {w}?', gone: 'The booking at {h} was canceled, so I don\'t need you {on} after all.',
+    out: 'The guests leave at {a}.', same: 'New guests arrive the same day.', sameAt: 'New guests arrive the same day at {b}.', outSame: 'The guests leave at {a}, and new ones arrive the same day.', outSameAt: 'The guests leave at {a}, and new ones arrive the same day at {b}.', next: 'The next guests arrive {on}.',
+    inOut: 'free from {a}', inSame: 'new guests the same day', inSameAt: 'new guests the same day at {b}', inOutSame: 'free from {a}, new guests the same day', inOutSameAt: 'free from {a}, new guests the same day at {b}'},
+  es: {ask: '¡Hola, {name}! {dates} ¿Me confirma si puede? ¡Muchas gracias!', off: '¡Hola, {name}! {dates} Disculpe el cambio y muchas gracias.',
+    one: '¿Podría limpiar {h} {on}?', many: '¿Podría limpiar estos días?', moved: 'Los huéspedes de {h} cambiaron sus fechas. ¿Podría venir {on} en lugar del {w}?', gone: 'Cancelaron la reserva de {h}, así que la limpieza del {w} ya no hace falta.',
+    out: 'Los huéspedes salen a {a}.', same: 'Ese mismo día llegan otros huéspedes.', sameAt: 'Ese mismo día llegan otros huéspedes a {b}.', outSame: 'Los huéspedes salen a {a} y ese mismo día llegan otros.', outSameAt: 'Los huéspedes salen a {a} y ese mismo día llegan otros a {b}.', next: 'Los siguientes huéspedes llegan {on}.',
+    inOut: 'libre desde {a}', inSame: 'ese mismo día llegan otros huéspedes', inSameAt: 'ese mismo día llegan otros huéspedes a {b}', inOutSame: 'libre desde {a}, ese mismo día llegan otros huéspedes', inOutSameAt: 'libre desde {a}, ese mismo día llegan otros huéspedes a {b}'},
+  de: {ask: 'Hallo {name}! {dates} Ich freue mich über eine kurze Antwort. Vielen Dank!', off: 'Hallo {name}! {dates} Entschuldigung für die Änderung und vielen Dank!',
+    one: 'Passt es {on} mit der Reinigung? Es geht um {h}.', many: 'Passt es an diesen Tagen mit der Reinigung?', moved: 'Die Gäste haben ihre Daten geändert, es geht um {h}. Passt die Reinigung auch {on} statt {won}?', gone: 'Die Buchung für {h} wurde storniert. Die Reinigung {on} fällt deshalb aus.',
+    out: 'Die Gäste reisen um {a} ab.', same: 'Am selben Tag kommen neue Gäste.', sameAt: 'Am selben Tag kommen um {b} neue Gäste.', outSame: 'Die Gäste reisen um {a} ab, und am selben Tag kommen neue.', outSameAt: 'Die Gäste reisen um {a} ab, und am selben Tag kommen um {b} neue.', next: 'Die nächsten Gäste kommen {on}.',
+    inOut: 'frei ab {a}', inSame: 'am selben Tag kommen neue Gäste', inSameAt: 'am selben Tag kommen um {b} neue Gäste', inOutSame: 'frei ab {a}, am selben Tag kommen neue Gäste', inOutSameAt: 'frei ab {a}, am selben Tag kommen um {b} neue Gäste'},
+  pl: {ask: 'Dzień dobry, {name}! {dates} Proszę o krótką odpowiedź. Dziękuję!', off: 'Dzień dobry, {name}! {dates} Przepraszam za zmianę i dziękuję!',
+    one: 'Czy pasuje sprzątanie {on}? Chodzi o {h}.', many: 'Czy pasuje sprzątanie w tych dniach?', moved: 'Goście zmienili termin, chodzi o {h}. Czy sprzątanie może być {on} zamiast {won}?', gone: 'Rezerwacja została odwołana, chodzi o {h}. Sprzątanie {on} nie będzie więc potrzebne.',
+    out: 'Goście wyjeżdżają o {a}.', same: 'Tego samego dnia przyjeżdżają nowi goście.', sameAt: 'Tego samego dnia o {b} przyjeżdżają nowi goście.', outSame: 'Goście wyjeżdżają o {a}, a nowi przyjeżdżają tego samego dnia.', outSameAt: 'Goście wyjeżdżają o {a}, a nowi przyjeżdżają tego samego dnia o {b}.', next: 'Następni goście przyjeżdżają {on}.',
+    inOut: 'wolne od {a}', inSame: 'tego samego dnia nowi goście', inSameAt: 'tego samego dnia o {b} nowi goście', inOutSame: 'wolne od {a}, tego samego dnia nowi goście', inOutSameAt: 'wolne od {a}, tego samego dnia o {b} nowi goście'}
+};
+const cleanDay = (l, k) => new Intl.DateTimeFormat(CLEAN_LANGS[l][1], {weekday: 'long', month: 'long', day: 'numeric'}).format(toDate(k));
+/* "on Friday, January 8", and in Polish the day bends: "w sobotę", "we wtorek" */
+const cleanOn = (l, k) => { const d = cleanDay(l, k); return l === 'en' ? 'on ' + d : l === 'es' ? 'el ' + d : l === 'de' ? 'am ' + d : `${/^wtorek/.test(d) ? 'we' : 'w'} ${d.replace(/^([^ ,]*)a,/, '$1ę,')}`; };
+function cleanTime(l, at) {
+  const [h, m] = at.split(':').map(Number), text = new Intl.DateTimeFormat(CLEAN_LANGS[l][1], {hour: 'numeric', ...((m || !['en', 'de'].includes(l)) && {minute: '2-digit'})}).format(new Date(2000, 0, 1, h, m)).replace(/[\u00a0\u202f]/g, ' ');
+  return l === 'es' ? `${h % 12 === 1 ? 'la' : 'las'} ${text}` : l === 'de' && !/Uhr/.test(text) ? text + ' Uhr' : text;
+}
+const fillGaps = (text, gaps) => text.replace(/\{(\w+)\}/g, (all, k) => gaps[k] ?? all);
+
+/* What there is to say about a booking: ask, off (it was canceled, but the cleaner is booked or asked), or move (the guests come and go on other days now) */
+const cleanKind = (s, today = todayKey()) => s.gone ? 'off' : s.cleaner && s.cleanerFor !== s.to && s.cleanerFor >= today ? 'move' : 'ask';
+/* When the guests leave, and when the next ones come. Only what is known, and the next ones only if it is soon */
+function cleanFacts(s, l, short) {
+  const w = CLEAN_WORDS[l], h = homeOf(s.home), next = nextStay(s), same = next?.from === s.to, a = h.out && cleanTime(l, h.out), b = same && h.in && cleanTime(l, h.in), key = [a && 'out', same && (a ? 'Same' : 'same'), b && 'At'].filter(Boolean).join('');
+  if (short) return key ? fillGaps(w['in' + key[0].toUpperCase() + key.slice(1)], {a, b}) : '';
+  return [key && fillGaps(w[key], {a, b}).replace(/\.\.$/, '.'), next && !same && daysBetween(s.to, next.from) < 4 && fillGaps(w.next, {on: cleanOn(l, next.from)})].filter(Boolean).join(' ');
+}
+/* The part the app fills in. One booking: a sentence. Several: a list */
+function cleanDates(kind, list, l) {
+  const w = CLEAN_WORDS[l], s = list[0], h = homeOf(s.home).name;
+  if (kind === 'off') return fillGaps(w.gone, {h, on: cleanOn(l, s.cleanerFor), w: cleanDay(l, s.cleanerFor)});
+  if (list.length > 1) return `${w.many}\n${[...list].sort((x, y) => x.to < y.to ? -1 : 1).map(x => { const more = cleanFacts(x, l, true); return `- ${homeOf(x.home).name}: ${cleanDay(l, x.to)}${more ? ` (${more})` : ''}`; }).join('\n')}`;
+  return [kind === 'move' ? fillGaps(w.moved, {h, on: cleanOn(l, s.to), w: cleanDay(l, s.cleanerFor), won: cleanOn(l, s.cleanerFor)}) : fillGaps(w.one, {h, on: cleanOn(l, s.to)}), cleanFacts(s, l)].filter(Boolean).join(' ');
+}
+const cleanLang = () => CLEAN_WORDS[cleanerOf().lang] ? cleanerOf().lang : 'en', cleanUsual = (kind, l) => CLEAN_WORDS[l][kind === 'off' ? 'off' : 'ask'], cleanOwn = (kind, l = cleanLang()) => cleanerOf().texts?.[l]?.[kind === 'off' ? 'off' : 'ask'];
+/* After a list, the text goes on in a new line */
+const afterList = (text, many) => many ? text.replace('{dates} ', '{dates}\n') : text;
+function cleanText(kind, list, l = cleanLang()) {
+  const dates = cleanDates(kind, list, l); return {text: fillGaps(afterList(cleanOwn(kind, l) || cleanUsual(kind, l), list.length > 1), {name: cleanerOf().name, dates}).trim(), dates};
+}
+/* You have changed the words? Then they are yours from now on, with the same two gaps. Only if the dates are still in there as they were: otherwise the change was about this one time. Gives back what to save, or null */
+function cleanLesson(kind, text, dates, many = false, l = cleanLang()) {
+  const c = cleanerOf(), k = kind === 'off' ? 'off' : 'ask', at = text.indexOf(dates); if (at < 0) return null;
+  let own = `${text.slice(0, at)}{dates}${text.slice(at + dates.length)}`.trim(); const n = own.indexOf(c.name); if (c.name && n >= 0) own = `${own.slice(0, n)}{name}${own.slice(n + c.name.length)}`;
+  if (own === afterList(cleanOwn(kind, l) || cleanUsual(kind, l), many)) return null;
+  if (many) own = own.replace(/\{dates\}\n(?!\n)/, '{dates} ');
+  const mine = {...c.texts?.[l], [k]: own}; if (own === cleanUsual(kind, l)) delete mine[k];
+  return {...c, texts: {...c.texts, [l]: mine}};
+}
+/* The number the way a phone can dial it. In America people leave out the +1. Nothing if it isn't a number */
+function dialable(raw, zone = zoneHere()) {
+  const s = String(raw || '').trim(), n = s.replace(/^(?:\+|00)/, '').replace(/\(0\)/, '').replace(/\D/g, ''); if (/[a-z]/i.test(s)) return '';
+  if (/^(?:\+|00)/.test(s)) return n.length > 6 && n.length < 16 ? '+' + n : '';
+  if (/^America\//.test(zone)) { if (n.length === 10) return '+1' + n; if (n.length === 11 && n[0] === '1') return '+' + n; }
+  return n.length > 5 && n.length < 16 ? n : '';
+}
+const niceNumber = raw => { const m = dialable(raw).match(/^\+1(\d{3})(\d{3})(\d{4})$/); return m ? `(${m[1]}) ${m[2]}-${m[3]}` : raw; };
+/* Opens the messaging app with everything in it. iPhones and Androids differ by one character */
+const cleanLink = (c, text, apple = isApple) => c.way === 'wa' ? 'https://wa.me/' + `${dialable(c.phone).slice(1)}?text=${encodeURIComponent(text)}` : `sms:${dialable(c.phone)}?${apple ? '&' : ''}body=${encodeURIComponent(text)}`;
+/* Asked, or told that nobody is needed: what changes in the sheet */
+function cleanEdits(kind, list, now = Date.now()) {
+  return list.map(s => { const {cleaner, cleanerFor, by, ...rest} = data.settings.get(s.id); return ['settings/' + s.id, kind === 'off' ? null : {...rest, cleaner: -now, cleanerFor: s.to, by: whoAmI()}]; });
+}
+/* Check-outs nobody has asked about yet, in the next two months */
+const cleanOpen = (but, today = todayKey()) => stayList().filter(s => s.id !== but && !s.gone && !s.cleaner && s.to >= today && daysBetween(today, s.to) < 61).sort((a, b) => a.to < b.to ? -1 : 1).slice(0, 8);
+
+/* ====== ON SCREEN ====== */
+const cleanName = () => cleanerOf().phone ? t('clText', {x: cleanerOf().name}) : t('clText0');
+const cleanButton = (s, key, words) => `<button type="button" class="${words ? 'pill texther' : 'icon texther'}" data-a="textclean" data-id="${s.id}" id="${key}" ${words ? '' : `aria-label="${esc(cleanName())}" title="${esc(cleanName())}"`}>${icon('talk')}${words ? esc(cleanName()) : ''}</button>`;
+/* ---- The message ---- */
+function popClean(id) {
+  const s = stayList().find(s => s.id === id); if (!s) return; if (!dialable(cleanerOf().phone)) return popCleaner(id);
+  const kind = cleanKind(s); ui.clean = {id, kind, also: [], ...cleanText(kind, [s])}; drawClean();
+}
+const cleanList = () => { const u = ui.clean, s = stayList().find(s => s.id === u.id); return s ? [s, ...cleanOpen(u.id).filter(x => u.also.includes(x.id))] : []; };
+function drawClean() {
+  const c = cleanerOf(), u = ui.clean, more = u.kind === 'ask' ? cleanOpen(u.id) : [];
+  pop(`<div class="sheet" id="cleanmsg">${sheetHead(t('clText', {x: c.name}), niceNumber(c.phone))}
+    <div><textarea class="field" id="cl-text" rows="6" maxlength="1500" lang="${cleanLang()}" aria-label="${esc(t('clText', {x: c.name}))}">${esc(u.text)}</textarea><div class="under">${cleanOwn(u.kind) ? `<button type="button" class="link" data-a="cleanusual">${t('clUsual')}</button>` : ''}<p class="dim">${t('clOwn')}</p></div></div>
+    ${more.length ? `<fieldset><legend>${t('clAlso')}</legend>${more.map(x => `<label class="tick"><input type="checkbox" data-also="${x.id}" id="ca-${x.id}" ${u.also.includes(x.id) ? 'checked' : ''}><span>${esc(homeOf(x.home).name)}<small>${[dayTag(x.to), nextStay(x)?.from === x.to && t('hsSame')].filter(Boolean).join('. ').replace('..', '.')}</small></span></label>`).join('')}</fieldset>` : ''}
+    <div class="row stick"><a class="btn go" id="cl-go" data-a="cleansent" ${c.way === 'wa' ? 'target="_blank" rel="noopener"' : ''} href="${esc(cleanLink(c, u.text))}">${icon('send')}${t(c.way === 'wa' ? 'clGoWa' : 'clGoSms')}</a><button type="button" class="btn" data-a="cleancopy">${icon('copy')}${t('clCopy')}</button></div>
+    <p class="dim">${t('clHint')}</p><button type="button" class="link" data-a="cleaner" data-id="${u.id}" id="cl-who">${t('clEdit')}</button></div>`);
+  growWords($('#cl-text'));
+}
+const cleanTyped = el => { ui.clean.text = el.value; $('#cl-go').href = cleanLink(cleanerOf(), el.value); growWords(el); };
+/* Another date for the same message: the part with the dates changes, and the rest stays as you wrote it */
+function cleanAlso(el) {
+  const u = ui.clean, id = el.dataset.also, old = u.dates; u.also = el.checked ? [...u.also, id] : u.also.filter(x => x !== id);
+  const next = cleanText(u.kind, cleanList()), at = u.text.indexOf(old), rest = at < 0 ? '' : u.text.slice(at + old.length).replace(/^(?: |\n(?!\n))/, u.also.length ? '\n' : ' ');
+  u.text = at < 0 ? next.text : u.text.slice(0, at) + next.dates + rest; u.dates = next.dates; const box = $('#cl-text'); box.value = u.text; cleanTyped(box);
+}
+function cleanSent() {
+  const u = ui.clean, list = cleanList(); if (!list.length) return shut();
+  const lesson = cleanLesson(u.kind, u.text, u.dates, list.length > 1); shut(); change([...cleanEdits(u.kind, list), ...(lesson ? [['settings/cleaner', lesson]] : [])], t(u.kind === 'off' ? 'hsOffOk' : 'clDone'));
+}
+/* ---- Who cleans? Asked once, before the first message. "next": the booking it was about ---- */
+const canPickContact = () => 'contacts' in navigator && 'ContactsManager' in window;
+function popCleaner(next = '') {
+  const c = cleanerOf(), pills = (k, now, list) => `<div class="picks">${list.map(([v, name]) => `<button type="button" class="pill" data-a="cleanopt" data-k="${k}" data-v="${v}" id="co-${k}-${v}" aria-pressed="${v === now}">${name}</button>`).join('')}</div>`; ui.cleanSet = {way: c.way || 'sms', lang: cleanLang()};
+  pop(`<form class="sheet" id="cleanerform" data-next="${next}" autocomplete="off">${sheetHead(t('clT'), t('clLead'))}
+    <label><b>${t('firstName')}</b><input class="field" id="cl-name" maxlength="40" value="${esc(c.name || '')}" autocapitalize="words" enterkeyhint="next"></label>
+    <label><b>${t('clPhone')}</b><input class="field" id="cl-phone" type="tel" maxlength="30" value="${esc(c.phone || '')}" enterkeyhint="done"></label><p class="bad" id="cl-bad" role="alert" hidden></p>
+    ${canPickContact() ? `<button type="button" class="btn" data-a="pickcontact" id="cl-pick">${icon('phone')}${t('clPick')}</button>` : ''}
+    <fieldset><legend>${t('clVia')}</legend>${pills('way', ui.cleanSet.way, [['sms', t('clSms')], ['wa', 'WhatsApp']])}</fieldset>
+    <fieldset><legend>${t('clLang')}</legend>${pills('lang', ui.cleanSet.lang, Object.entries(CLEAN_LANGS).map(([l, [name]]) => [l, name]))}</fieldset>
+    ${homes().length ? `<fieldset class="hours"><legend>${t('clTimes')}</legend>${homes().map(h => `<div><b>${esc(h.name)}</b>${hoursFields(h, 'co')}</div>`).join('')}<p class="dim">${t('clTimesX')}</p></fieldset>` : ''}
+    <p class="dim">${t('clKeep')}</p>
+    <div class="row stick"><button class="btn go">${t(next ? 'clNext' : 'save')}</button>${c.phone ? `<button type="button" class="btn" data-a="dropcleaner" aria-label="${t('delete')}" title="${t('delete')}">${icon('bin')}</button>` : ''}</div></form>`);
+}
+/* When guests have to leave a house, and when they may come. In the form for the cleaner and in the one for the house */
+const hoursFields = (h, pre) => `<div class="pair"><label><span class="dim">${t('clOut')}</span><input class="field" type="time" data-out="${h?.id || ''}" id="${pre}-out-${h?.id || 'new'}" value="${h?.out || ''}"></label><label><span class="dim">${t('clIn')}</span><input class="field" type="time" data-in="${h?.id || ''}" id="${pre}-in-${h?.id || 'new'}" value="${h?.in || ''}"></label></div>`;
+const hoursIn = id => { const at = k => sheet.querySelector(`[data-${k}="${id}"]`)?.value || undefined; return {out: at('out'), in: at('in')}; };
+function saveCleaner(f) {
+  const name = $('#cl-name').value.trim(), phone = $('#cl-phone').value.trim(), bad = $('#cl-bad'), number = dialable(phone), {way, lang: l} = ui.cleanSet, next = f.dataset.next, wrong = !number ? 'clBadPhone' : way === 'wa' && number[0] !== '+' ? 'clBadCode' : '';
+  if (!name) return $('#cl-name').focus(); bad.hidden = !wrong; if (wrong) { bad.textContent = t(wrong); return $('#cl-phone').focus(); }
+  const list = homes().map(h => ({...h, ...hoursIn(h.id)})); shut();
+  change([['settings/cleaner', {...cleanerOf(), name, phone, way, lang: l}], ...(same(list, homes()) ? [] : [['settings/homes', {...homesDoc(), list}]])]); if (next) popClean(next);
+}
+const cleanerRow = () => { const c = cleanerOf(); return `<fieldset><legend>${t('clT')}</legend>${c.phone ? `<p>${esc(c.name)}, ${esc(niceNumber(c.phone))}</p>` : ''}<button type="button" class="btn" data-a="cleaner" id="hs-cleaner">${icon(c.phone ? 'edit' : 'plus')}${t(c.phone ? 'clEdit' : 'clAdd')}</button></fieldset>`; };
+const cleanActs = {
+  textclean({id}) { popClean(id); }, cleaner({id = ''}) { popCleaner(id); }, cleansent() { cleanSent(); },
+  cleanopt({k, v}, b) { ui.cleanSet[k] = v; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); },
+  cleancopy() { shut(); copyText(ui.clean.text, t('clCopied'), [() => cleanSent(), t('clMark')]); },
+  cleanusual() { const c = cleanerOf(), l = cleanLang(), {[ui.clean.kind === 'off' ? 'off' : 'ask']: old, ...rest} = c.texts?.[l] || {}; change([['settings/cleaner', {...c, texts: {...c.texts, [l]: rest}}]]); Object.assign(ui.clean, cleanText(ui.clean.kind, cleanList())); drawClean(); },
+  dropcleaner() { shut(); change([['settings/cleaner', null]], t('deleted', {t: cleanerOf().name})); },
+  async pickcontact() { try { const [p] = await navigator.contacts.select(['name', 'tel']); if (!p) return; $('#cl-name').value = (p.name?.[0] || '').split(' ')[0]; $('#cl-phone').value = p.tel?.[0] || ''; } catch {} }
+};
 </script>
 <script type="text/plain" id="daily">
 # words
@@ -5215,6 +5786,149 @@ const wordActs = {
   learn({l, again}) { remember('learn', l); const d = myBell(); if (d?.word) saveBell(recall('device', ''), {word: l}); draw(); if (again) againWord(); else if (l) popWord(); }
 };
 const wordRing = on => { saveBell(recall('device', ''), {word: on ? learnHere() : ''}); againWord(); };
+</script>
+<script>
+/* ============================================================
+   GAMES
+   A table with beer mats, one for each game. So far there is the
+   Sunday quiz, and an empty mat for the next one.
+
+   THE SUNDAY QUIZ
+   Eight questions: the six words of the week, one from before, and
+   the saying of the day. The date alone decides which ones, so
+   both phones ask the same, in the same order, each about the
+   language that is learned there. More right answers win, and if
+   it is a tie, the time does. A round stays open until the next
+   Sunday, so nobody has to be quick about playing it.
+   In "settings/quiz":
+     off                    true: no quiz at the moment
+     "2026-12-27 <who>"     how somebody did on that Sunday:
+                            {p: right answers, of: how many there were,
+                            t: tenths of a second, a: "11011111", at: when}
+   ============================================================ */
+const quizDoc = () => data.settings.get('quiz') || {}, quizOn = () => !quizDoc().off;
+const QUIZ_FROM = '2026-12-13';                               /* the first Sunday with two weeks of words before it */
+/* The Sunday whose round is open now. weekday: 0 is Sunday */
+const quizSunday = (today = todayKey()) => addDays(today, -weekday(today));
+
+/* ---- The questions ---- */
+const wordKind = w => !w.say ? 'saying' : /^(?:der|die|das) /.test(w.de) || Object.values(daily().days).includes(w) ? 'thing' : /^to /.test(w.en) ? 'doing' : /^[^ ,]+[yi](?:, [^ ]+a)?$/.test(w.pl) && w.pl !== 'czasami' ? 'how' : 'other';      /* in Polish, words like "hungry" and "lazy" end in y or i. Only "sometimes" does, too */
+/* Two words that share a meaning would make two answers right */
+const wordParts = text => plain(text).split(/\s*[,;/]\s*/).map(x => x.replace(/^(?:der|die|das|to|the|a) /, '').trim()), wordClash = (a, b) => a === b || TONGUES.some(l => { const all = wordParts(a[l]); return wordParts(b[l]).some(x => all.includes(x)); });
+/* Wrong answers: the same kind of word, so nothing gives them away. One of them is from this week as well */
+function quizOthers(w, n, seed, week) {
+  const kind = wordKind(w), fits = x => x !== w && wordKind(x) === kind, out = [];
+  for (const x of [...inBag(week.filter(fits), seed).slice(0, 1), ...inBag((kind === 'saying' ? daily().sayings : daily().words).filter(fits), seed)]) if (out.length < n && !wordClash(x, w) && !out.some(y => wordClash(x, y))) out.push(x);
+  return out;
+}
+const bareWord = (w, l) => w[l].replace(/^(?:der|die|das) /, '');
+/* The sentence with a gap: what is before it, the word, and what comes after. Nothing if the word is bent in there, as it often is in Polish */
+function quizGap(w, l) {
+  const word = bareWord(w, l), m = w.say && !/[,/]/.test(word) && w.say[l].match(new RegExp(`(^|[^\\p{L}])(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[^\\p{L}]|$)`, 'iu')); if (!m) return null;
+  const at = m.index + m[1].length; return [w.say[l].slice(0, at), m[2], w.say[l].slice(at + m[2].length)];
+}
+/* means: what does it mean,  says: how do you say it,  gap: which word is missing */
+const quizAsk = (w, i, seed, week) => { const type = wordKind(w) === 'saying' ? 'saying' : i % 3 === 2 && quizGap(w, 'pl') && quizGap(w, 'de') ? 'gap' : i % 2 ? 'says' : 'means'; return {w, type, opts: inBag([w, ...quizOthers(w, type === 'saying' ? 2 : 3, `${seed} ${i}`, week)], `${seed} ${i} order`)}; };
+const wordsUntil = day => [...new Set(Array.from({length: Math.max(0, daysBetween(WORDS_FROM, day) + 1)}, (_, i) => wordOn(addDays(WORDS_FROM, i))))].filter(w => w.say);
+function quizFor(sunday) {
+  const seed = `quiz ${sunday}`, week = [...new Set([1, 2, 3, 4, 5, 6].map(n => wordOn(addDays(sunday, n - 7))))], before = wordsUntil(addDays(sunday, -7)).filter(w => !week.includes(w)), old = before.length ? inBag(before, seed)[0] : null, list = inBag(week, seed);
+  if (old) list.splice(2 + hash(seed) % 4, 0, old);
+  return [...list, wordOn(sunday)].map((w, i) => quizAsk(w, i, seed, week));
+}
+/* Just for practice: any eight of all the words so far, different ones every time */
+function quizPractice(today = todayKey(), seed = `practice ${Date.now()}`) { const all = wordsUntil(today), list = inBag(all, seed).slice(0, 8); return list.map((w, i) => quizAsk(w, i, seed, list)); }
+/* What is written on the screen. "l": the language that is learned, "o": the one it is explained in */
+const quizText = (x, w, l, o) => x.type === 'says' ? w[l] : x.type === 'gap' ? bareWord(w, l) : w[o];
+
+/* ---- The score ---- */
+const quizKey = (sunday, who) => `${sunday} ${who}`;
+/* All rounds, the latest first: [Sunday, [[who, result], ...]], the best one first */
+function quizRounds() {
+  const all = new Map(); for (const [k, r] of Object.entries(quizDoc())) { const [day, who] = k.split(' '); if (/^\d{4}-/.test(day) && r?.of && personOf(who)) { if (!all.has(day)) all.set(day, []); all.get(day).push([who, r]); } }
+  return [...all].sort((a, b) => a[0] < b[0] ? 1 : -1).map(([day, list]) => [day, list.sort((a, b) => b[1].p - a[1].p || a[1].t - b[1].t)]);
+}
+/* Who has won a round? '' as long as only one has played, "both" for a draw */
+const quizWinner = list => !list || list.length < 2 ? '' : list[0][1].p === list[1][1].p && list[0][1].t === list[1][1].t ? 'both' : list[0][0];
+const quizWins = who => quizRounds().filter(([, list]) => ['both', who].includes(quizWinner(list))).length;
+/* Who plays: everybody who has played, or has a phone that is theirs */
+const quizCrew = () => { const seen = new Set(quizRounds().flatMap(([, list]) => list.map(([who]) => who))), list = crew().filter(p => seen.has(p.id) || p.id === whoAmI() || bells().some(d => d.sub && d.who === p.id)); return list.length > 1 ? list : crew().slice(0, 2); };
+const quizMine = sunday => quizDoc()[quizKey(sunday, whoAmI())] || null, quizOthersDid = sunday => (quizRounds().find(([day]) => day === sunday)?.[1] || []).filter(([who]) => who !== whoAmI());
+/* Results older than three years are forgotten */
+const quizSaved = (sunday, who, r) => ['settings/quiz', {...Object.fromEntries(Object.entries(quizDoc()).filter(([k]) => !/^\d{4}-/.test(k) || daysBetween(k.slice(0, 10), sunday) < 1100)), [quizKey(sunday, who)]: r}];
+
+/* ====== ON SCREEN ====== */
+const secs = t => (t / 10).toLocaleString(LOCALE[lang], {maximumFractionDigits: 1}), quizLearn = () => learnHere() || otherTongue(lang);
+/* One round against each other, or just for practice. Put away in the middle? Then it goes on where it was */
+function playQuiz(practice) {
+  const sunday = quizSunday(), l = quizLearn(), o = meansIn(l)[0], kept = practice ? null : recall('quizrun', null); if (!practice && !whoAmI()) return popWho('quiz'); if (!practice && quizMine(sunday)) return go('games');
+  ui.quiz = {practice, sunday, l, o, list: practice ? quizPractice() : quizFor(sunday), i: 0, p: 0, t: 0, a: '', ...(kept?.sunday === sunday && {i: kept.i, p: kept.p, t: kept.t, a: kept.a})}; ui.quiz.i < ui.quiz.list.length ? drawQuiz() : quizOver();
+}
+function drawQuiz() {
+  const q = ui.quiz, x = q.list[q.i], {l, o} = q, {w} = x, gap = x.type === 'gap' && quizGap(w, l), big = x.type === 'says' ? w[o] : gap ? gap.join('') : w[l]; q.shown = false;
+  pop(`<div class="quizpage"><div class="kidbar"><button class="icon" data-a="shut" aria-label="${t('close')}">${icon('x')}</button><span class="steps" role="img" aria-label="${t('qzOf', {n: q.i + 1, of: q.list.length})}">${q.list.map((_, i) => `<i class="${i < q.i ? q.a[i] === '1' ? 'yes' : 'no' : i === q.i ? 'now' : ''}"></i>`).join('')}</span></div>
+    <div class="quizask"><p>${t('qz_' + x.type, {x: t('qzIn_' + l)})}</p><h2 lang="${x.type === 'says' ? o : l}" class="${big.length > 60 ? 'longer' : big.length > 22 ? 'long' : ''}">${gap ? `${esc(gap[0])}<i class="blank"><b>${esc(gap[1])}</b></i>${esc(gap[2])}` : esc(big)}</h2>${gap ? `<p class="lit" lang="${o}">${esc(w.say[o])}</p>` : x.type === 'says' ? '' : hear(w[l], l)}</div>
+    <div class="answers ${x.type === 'saying' ? 'wide' : ''}">${x.opts.map((y, i) => `<button type="button" data-a="answer" data-n="${i}" id="qa-${i}" lang="${['says', 'gap'].includes(x.type) ? l : o}">${esc(quizText(x, y, l, o))}</button>`).join('')}</div><div class="quizafter" id="qz-after" role="status"></div></div>`, 'kid quiz');
+  q.from = performance.now();
+}
+function answerQuiz(n) {
+  const q = ui.quiz, x = q?.list[q.i]; if (!x || q.shown) return; const right = x.opts[n] === x.w; q.shown = true;
+  q.t += Math.min(performance.now() - q.from, 60000); q.p += right; q.a += right ? '1' : '0'; if (!q.practice) remember('quizrun', {sunday: q.sunday, i: q.i + 1, p: q.p, t: q.t, a: q.a});
+  sheet.querySelectorAll('.answers button').forEach((b, i) => { b.disabled = true; b.className = x.opts[i] === x.w ? 'yes' : i === n ? 'no' : 'off'; if (b.className !== 'off') b.innerHTML += icon(b.className === 'yes' ? 'check' : 'x'); }); sheet.querySelector('.blank')?.classList.add('full'); sheet.querySelector('.steps .now').className = right ? 'yes' : 'no';
+  if (right) return setTimeout(() => { if (ui.quiz === q && sheet.open && $('.quizpage')) nextQuiz(); }, 800);
+  $('#qz-after').innerHTML = `<button class="btn white" data-a="quiznext" id="qz-next">${t('qzNext')}</button>`; $('#qz-next').focus({preventScroll: true}); $('#qz-after').scrollIntoView({block: 'nearest'});
+}
+function nextQuiz() { const q = ui.quiz; q.i++; q.i < q.list.length ? drawQuiz() : quizOver(); }
+/* The end of a round: note it down, and tell the other one */
+function quizOver() {
+  const q = ui.quiz, of = q.list.length, me = whoAmI();
+  if (!q.practice && me && !quizMine(q.sunday)) {
+    const others = quizOthersDid(q.sunday); change([quizSaved(q.sunday, me, {p: q.p, of, t: Math.round(q.t / 100), a: q.a, at: Date.now()})]); remember('quizrun', null);
+    const list = quizRounds().find(([day]) => day === q.sunday)?.[1], won = quizWinner(list), key = !others.length ? 'qzTold' : won === 'both' ? 'qzToldDraw' : won === me ? 'qzToldWin' : 'qzToldLose', phones = store.google ? othersPhones().filter(d => d.games !== false) : [];
+    if (phones.length) tellPhones(phones, () => t(key, {n: q.p, of}), 'games');
+  }
+  const missed = q.list.filter((_, i) => q.a[i] === '0').map(x => x.w), won = q.practice ? '' : quizWinner(quizRounds().find(([day]) => day === q.sunday)?.[1]), cheers = won === me || won === 'both' || q.p === of;
+  pop(`<div class="quizpage ended">${cheers ? rain() : ''}<div class="kidbar"><button class="icon" data-a="shut" aria-label="${t('close')}">${icon('x')}</button><span>${q.practice ? t('qzPractised') : t('qzT')}</span></div>
+    <h2>${t('qzOf', {n: q.p, of})}</h2><p>${t('qzTime', {s: secs(Math.round(q.t / 100))})}</p>${q.practice ? '' : `<p class="fate">${esc(quizFate(q.sunday))}</p>`}
+    ${missed.length ? `<div class="missed"><h3>${t('qzMissed')}</h3>${missed.map(w => `<div><span><b lang="${q.l}">${esc(w[q.l])}</b><small>${esc(w[q.o])}</small></span>${hear(w[q.l], q.l)}</div>`).join('')}</div>` : ''}
+    <div class="row"><button class="btn white" data-a="shut">${t('done')}</button>${q.practice ? `<button class="btn clear" data-a="practice">${t('another')}</button>` : `<a class="btn clear" href="#games" data-a="shut">${t('gmT')}</a>`}</div></div>`, 'kid quiz'); draw();
+}
+/* How a round stands, in one sentence */
+function quizFate(sunday) {
+  const list = quizRounds().find(([day]) => day === sunday)?.[1] || [], me = whoAmI(), won = quizWinner(list), mine = list.some(([who]) => who === me), names = ids => new Intl.ListFormat(LOCALE[lang]).format(ids.map(personName)), others = quizCrew().map(p => p.id).filter(id => id !== me);
+  if (won) return won === 'both' ? t('qzDraw') : won === me ? t('qzWin') : t('qzLose', {x: personName(won)});
+  return mine ? others.length ? t('qzWait', {x: names(others)}) : '' : list.length ? t('qzYourTurn', {x: names(list.map(([who]) => who))}) : '';
+}
+/* On Sunday, at the bottom of today's calendar page. On Monday, too, if one of you has played */
+function quizStrip() {
+  const day = weekday(todayKey()), sunday = quizSunday(); if (!store.ready || !quizOn() || !learnHere() || sunday < QUIZ_FROM || day > 1) return '';
+  const mine = quizMine(sunday), others = quizOthersDid(sunday); if (day && !mine && !others.length) return '';
+  const score = mine && others.length ? quizRounds().find(([d]) => d === sunday)[1].map(([who, r]) => `${personName(who)} ${r.p}`).join(', ') : mine ? t('qzOf', {n: mine.p, of: mine.of}) : '';
+  return `<div class="quizstrip"><button data-a="${mine ? 'togames' : 'quiz'}" id="qz-strip"><i class="matlet"></i><span><b>${t('qzT')}${score ? `: ${esc(score)}` : ''}</b><small>${esc(quizFate(sunday) || t('qzShort'))}</small></span></button>${mine ? '' : `<button class="btn go" data-a="quiz" id="qz-play">${t(recall('quizrun', null)?.sunday === sunday ? 'qzGoOn' : 'qzPlay')}</button>`}</div>`;
+}
+/* ---- The page: the mats, and what belongs to the game ---- */
+/* Tally marks, the way a waiter keeps count. Every fifth goes across */
+const LEAN = [1.4, -.9, .7, -1.3];
+const tally = n => n > 50 ? `<b class="lots">${n}</b>` : n ? Array.from({length: Math.ceil(n / 5)}, (_, g) => { const k = Math.min(5, n - g * 5); return `<svg viewBox="0 0 42 34" aria-hidden="true"><path d="${LEAN.slice(0, k).map((a, i) => `M${8 + i * 8 + a} 4L${8 + i * 8 - a} ${30 - Math.abs(a)}`).join('')}${k === 5 ? 'M2 25L40 8' : ''}"/></svg>`; }).join('') : '<svg viewBox="0 0 42 34" aria-hidden="true"><path d="M9 18L24 17"/></svg>';
+const quizMat = () => `<div class="mat"><h2>${t('qzT')}</h2><div class="scores">${quizCrew().map(p => { const n = quizWins(p.id); return `<div><b>${esc(p.name)}</b><span role="img" aria-label="${n}" class="${n > 20 ? 'many' : ''}">${tally(n)}</span></div>`; }).join('')}</div></div>`;
+/* A new game gets a mat here, and its part of the page below */
+const GAMES = [{id: 'quiz', mat: quizMat, page: quizPage}];
+function quizPage() {
+  const sunday = quizSunday(), open = quizOn() && sunday >= QUIZ_FROM, mine = quizMine(sunday), rounds = quizRounds(), fate = quizFate(sunday), going = recall('quizrun', null)?.sunday === sunday, next = addDays(sunday, 7);
+  return `<section class="game"><h2>${t('qzT')}</h2><p>${t('qzLead')}</p>${open && fate ? `<p class="fate">${esc(fate)}</p>` : ''}
+    <div class="row">${open && !mine ? `<button class="btn go" data-a="quiz" id="qz-go">${t(going ? 'qzGoOn' : 'qzPlay')}</button>` : ''}<button class="btn" data-a="practice" id="qz-practice">${t('qzPractice')}</button></div>
+    ${quizOn() && mine ? `<p class="dim">${t('qzNextOn', {d: dayName(next, {weekday: 'long', month: 'long', day: 'numeric'})})}</p>` : ''}
+    <label class="tick"><input type="checkbox" id="qz-on" ${quizOn() ? 'checked' : ''}><span>${t('qzOn')}<small>${t('qzOnX')}</small></span></label>
+    ${rounds.length ? `<div class="rounds"><h3>${t('qzSoFar')}</h3><ul>${rounds.slice(0, 26).map(([day, list]) => { const won = quizWinner(list), close = list.length > 1 && list[0][1].p === list[1][1].p; return `<li><time datetime="${day}">${dayName(day, {month: 'short', day: 'numeric'})}</time><span>${list.map(([who, r]) => `<span class="${[who, 'both'].includes(won) ? 'won' : ''}">${esc(personName(who))} <b>${r.p}</b>${close ? ` <small>${t('qzSecs', {s: secs(r.t)})}</small>` : ''}</span>`).join('')}</span></li>`; }).join('')}</ul></div>` : ''}</section>`;
+}
+function paintGames() {
+  fill($('#gm-mats'), `${GAMES.map(g => g.mat()).join('')}<div class="mat blank"><p>${t('gmRoom')}</p></div>`);
+  fill($('#gm-page'), GAMES.map(g => g.page()).join(''));
+}
+const gamesSub = () => quizOn() && !weekday(todayKey()) && !quizMine(quizSunday()) ? t('gmTurn') : t('gmSub');
+const gameActs = {
+  quiz() { playQuiz(false); }, practice() { playQuiz(true); }, answer({n}) { answerQuiz(+n); }, quiznext() { nextQuiz(); }, togames() { go('games'); }
+};
+const quizSwitch = on => { const {off, ...rest} = quizDoc(); change([['settings/quiz', on ? rest : {...rest, off: true}]]); };
 </script>
 <script>
 /* ============================================================
@@ -6852,7 +7566,7 @@ const voiceActs = {
    3. The knock wakes up the helper on the phone (sw.js). It asks the sheet what this is about, and shows it.
    So the words stay between your sheet and your phones.
    ============================================================ */
-const BELL_PLAN = 5;                                         /* the way the plan is made. Change it? Raise this number, so an older app leaves the new plan alone */
+const BELL_PLAN = 6;                                         /* the way the plan is made. Change it? Raise this number, so an older app leaves the new plan alone */
 const bells = () => [...data.settings].filter(([k, x]) => k.startsWith('bell-') && x).map(([k, x]) => ({...x, id: k.slice(5)}));
 const DAYS_AHEAD = 28, LEAD = 60;                            /* something with a time rings an hour before, unless it says otherwise */
 
@@ -6917,20 +7631,20 @@ function notesFor(d, now = new Date()) {
   const add = (key, what, moment, to, title, fact, words, more) => out.push({key, what, moment, moment0: moment, to, title: me && what !== 'gift' ? signOf(d, me) : title, fact, words, words0: words, ...more});
   for (let n = 0; n < DAYS_AHEAD; n++) {
     const day = addDays(first, n), list = tasksOn(day, new Date(`${day}T00:00:00`)).filter(e => !e.done && forThem(d, e.x));
-    if (d.remind) for (const e of list) if (!e.since || !n) for (const r of ringsOf(e.x)) {
+    if (d.remind) for (const e of list) if ((!e.since || !n) && !(e.long?.n > 1)) for (const r of ringsOf(e.x)) {
       const moment = ringMoment(d.zone, e.x, day, r), from = dayThere(d.zone, moment), start = e.x.at ? at(day, e.x.at) : moment, when = me && e.x.at && moment === start ? clockText(e.x.at) : ringText(from, day, e.x.at, !!me), key = `t:${e.id}:${day}:${r}`;
       if (out.some(o => o.id === e.id && o.moment === moment)) continue;      /* two that mean the same moment: once is enough */
       if (!said.has(from)) said.set(from, new Set());
       add(key, 'time', moment, 'tasks', e.x.text, me ? factOf(e.x.text, when) : when, me ? remindWords(d, e.x, e.id, r, {from, day, moment, start}, said.get(from)) : '', {id: e.id, on: e.on, start, about: e.x.text});
     }
-    if (d.morning && list.length) {
-      const time = d.morningAt || '07:30', before = time >= '15:00', meal = dishes(day).map(labelOf).join(', '), todo = list.filter(e => !e.party && !e.fact), feasts = [...list.filter(e => e.party).map(e => `🎂 ${e.x.text}`), ...list.filter(e => e.fact).map(e => `🏠 ${e.x.text}`)], x = todo.length ? t('nToDo', {n: todo.length}) : feasts.join(', '), head = t(before ? 'bellTomorrow' : 'bellToday', {x}), lines = todo.slice(0, 6).map(e => `${e.x.at ? clockText(e.x.at) + ' ' : ''}${e.x.text}`);
+    if (d.morning && list.some(e => !(e.long?.n > 1))) {      /* in the middle of a vacation, the vacation alone is no news */
+      const time = d.morningAt || '07:30', before = time >= '15:00', meal = dishes(day).map(labelOf).join(', '), todo = list.filter(e => !e.party && !e.fact), feasts = [...list.filter(e => e.party).map(e => `🎂 ${e.x.text}`), ...list.filter(e => e.fact && !(e.long?.n > 1)).map(e => `${e.stay ? '🏠' : topicOf(e.x) === 'trips' ? '🧳' : '📅'} ${e.x.text}`)], x = todo.length ? t('nToDo', {n: todo.length}) : feasts.join(', '), head = t(before ? 'bellTomorrow' : 'bellToday', {x}), lines = todo.slice(0, 6).map(e => `${e.x.at ? clockText(e.x.at) + ' ' : ''}${e.x.text}`);
       if (todo.length) lines.unshift(...feasts); if (todo.length > 6) lines.push(`+${todo.length - 6}`);
       if (meal) lines.push(t('bellMeal', {x: meal}));
       add('d:' + day, 'day', at(before ? addDays(day, -1) : day, time), 'tasks', !before && time < '11:00' && name ? t('bellHi', {name, x}) : head, [...(me ? [head] : []), ...lines].join('\n'), me ? dayWords(d, day, time, before) : '', {first: true});
     }
     if (d.word) {
-      const w = wordOn(day), [title, text] = w[d.word] ? speaking(d.lang, () => wordBell(w, d.word)) : [];      /* explained in the reader's own language, whatever the writer writes in */
+      const w = wordOn(day), [title, text] = w[d.word] ? speaking(d.lang, () => { const [title, text] = wordBell(w, d.word); return [title, !weekday(day) && quizOn() ? `${text}\n${t('qzToday')}`.trim() : text]; }) : [];      /* explained in the reader's own language, whatever the writer writes in */
       if (title) add('w:' + day, 'word', at(day, d.wordAt || '08:00'), 'word', title, me ? `${title}${w.say ? ': ' : '\n'}${text}` : text, me ? lineIn(bagWords(w.say ? MINE.word : MINE.saying, d.id + ' word', day), name) : '');
     }
     if (d.kind) { const time = kindTime(d, day), words = kindWord(d, day, time, me ? name : ''); if (words) add('k:' + day, 'kind', at(day, time), '', `${cheers()?.name || ''} 💙`.trim(), '', words); }
@@ -6969,7 +7683,7 @@ const steady = x => Array.isArray(x) ? `[${x.map(steady)}]` : x && typeof x === 
 function bellSign(d, now = new Date()) {
   const first = dayThere(d.zone, now), last = addDays(first, DAYS_AHEAD + 1), {id, who, lang: l, zone, remind, morning, morningAt, kind, kindAt, word, wordAt, signed, pet, tongue, edits} = d;
   const meals = [...data.plan].filter(([k]) => k >= first && k <= last).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, p]) => [k, (p.dishes || []).map(x => [x.recipe, x.say, x.title, x.left, data.recipes.get(x.recipe)?.title, data.recipes.get(x.recipe)?.tr?.[l]?.title])]);
-  return hash(steady([BELL_PLAN, first, {id, who, l, zone, remind, morning, morningAt, kind, kindAt, word, wordAt, signed, pet, tongue, edits}, voiceOf(d)?.id, parcelsFor(d).map(g => [g.id, g.opens, g.note, personName(g.from)]), taskList().sort((a, b) => a.id < b.id ? -1 : 1), ...(homes().length ? [homes().map(h => [h.id, h.name]), cleanerAhead(), stayList().map(s => [s.id, s.home, s.from, s.to, s.cleaner, s.cleanerFor, s.gone])] : []), crew().map(p => [p.id, p.name]), cheers()?.name, meals, kind && [cheers()?.v, cheers()?.mine, cheerOwn().own, cheerOwn().crossed, cheerOwn().edits]]));
+  return hash(steady([BELL_PLAN, first, {id, who, l, zone, remind, morning, morningAt, kind, kindAt, word, wordAt, signed, pet, tongue, edits}, voiceOf(d)?.id, parcelsFor(d).map(g => [g.id, g.opens, g.note, personName(g.from)]), taskList().sort((a, b) => a.id < b.id ? -1 : 1), ...(homes().length ? [homes().map(h => [h.id, h.name]), cleanerAhead(), stayList().map(s => [s.id, s.home, s.from, s.to, s.cleaner, s.cleanerFor, s.gone])] : []), crew().map(p => [p.id, p.name]), cheers()?.name, meals, word && quizOn(), kind && [cheers()?.v, cheers()?.mine, cheerOwn().own, cheerOwn().crossed, cheerOwn().edits]]));
 }
 
 /* ====== SCREEN: SETTING IT UP ======
@@ -7012,9 +7726,9 @@ async function bellPasses() {
 
 /* ---- Planning again whenever something changed ---- */
 let bellTimer, bellNoted = '';
-const bellSoon = () => { clearTimeout(bellTimer); bellTimer = setTimeout(planBells, 250); };      /* quicker than the app sends things to the sheet, so both go together */
+const bellSoon = () => { clearTimeout(bellTimer); bellTimer = setTimeout(planAll, 250); }, planAll = () => { planBells(); planAhead(); };      /* quicker than the app sends things to the sheet, so both go together */
 /* Leaving the app right after writing something down: first plan it, then send it */
-document.addEventListener('visibilitychange', () => { if (document.hidden && store.ready && store.google) { clearTimeout(bellTimer); planBells(); } });      /* store.js then sends what isn't sent yet */
+document.addEventListener('visibilitychange', () => { if (document.hidden && store.ready && store.google) { clearTimeout(bellTimer); planAll(); } });      /* store.js then sends what isn't sent yet */
 function planBells() {
   if (!store.ready || !store.google) return;
   whoKeep(); let news = false;
@@ -7132,13 +7846,13 @@ const bellNote = at => ui.bell?.note?.at === at ? `<p class="${ui.bell.note.bad 
 /* What this phone rings for, and when. "pre": the same switches can be on two pages at once, so their names begin differently */
 function bellTicks(d, pre = 'bl') {
   const {id} = d, at = `data-id="${id}"`, two = crew().length > 1 || bells().length > 1;
-  const tick = (what, text, more = '') => `<label class="tick"><input type="checkbox" data-bell="${what}" ${at} id="${pre}-${what}-${id}" ${d[what] ?? ['board', 'hearts'].includes(what) ? 'checked' : ''}><span>${text}${more ? `<small>${more}</small>` : ''}</span></label>`;
+  const tick = (what, text, more = '') => `<label class="tick"><input type="checkbox" data-bell="${what}" ${at} id="${pre}-${what}-${id}" ${d[what] ?? ['board', 'hearts', 'games'].includes(what) ? 'checked' : ''}><span>${text}${more ? `<small>${more}</small>` : ''}</span></label>`;
   const time = (what, value, name = 'timeL') => `<input class="field" type="time" data-bell="${what}" ${at} id="${pre}-${what}-${id}" value="${value || ''}" aria-label="${t(name)}">`;
   return `${tick('remind', t('bellRemind'), t('bellRemindX'))}
     <div class="withtime">${tick('morning', t('bellDay'), t('bellDayX'))}${d.morning ? time('morningAt', d.morningAt || '07:30') : ''}</div>
     <div class="withtime">${tick('word', t('wordT'), d.word ? '' : t('wordTX'))}${d.word ? time('wordAt', d.wordAt || '08:00') : ''}</div>${d.word ? `<div class="picks tongues">${TONGUES.map(l => `<button type="button" class="pill" data-a="bellword" ${at} data-v="${l}" id="${pre}-word-${l}-${id}" aria-pressed="${d.word === l}">${tongue(l)}</button>`).join('')}</div>` : ''}
     ${cheers() ? `<div class="withtime">${tick('kind', t('bellKind'), d.kind ? t('bellKindX') : '')}${d.kind ? time('kindAt', d.kindAt) : ''}</div>` : ''}
-    ${two ? tick('hearts', t('bellHearts'), d.hearts === false ? '' : t('bellHeartsX')) + tick('board', t('bellBoard'), d.board === false ? '' : t('bellBoardX')) + `<div class="withtime">${tick('quiet', t('bellQuiet'), t('bellQuietX'))}${d.quiet ? `<span class="fromto">${time('quietFrom', quietFrom(d), 'quietFrom')}<i>–</i>${time('quietTo', quietTo(d), 'quietTo')}</span>` : ''}</div>` : ''}`;
+    ${two ? tick('hearts', t('bellHearts'), d.hearts === false ? '' : t('bellHeartsX')) + tick('board', t('bellBoard'), d.board === false ? '' : t('bellBoardX')) + (quizOn() ? tick('games', t('gmT'), d.games === false ? '' : t('bellGamesX')) : '') + `<div class="withtime">${tick('quiet', t('bellQuiet'), t('bellQuietX'))}${d.quiet ? `<span class="fromto">${time('quietFrom', quietFrom(d), 'quietFrom')}<i>–</i>${time('quietTo', quietTo(d), 'quietTo')}</span>` : ''}</div>` : ''}`;
 }
 function bellBox(d, mine) {
   const {id} = d, said = ui.bell?.said?.[id] || '', at = `data-id="${id}"`;
@@ -7267,12 +7981,100 @@ function saveBellName(f) {
 </script>
 <script>
 /* ============================================================
+   ON THE HOME SCREEN
+   Phones don't let a web app bring a widget of its own. So each
+   phone gets there in its own way:
+     Android   a small second script puts the calendar and the
+               notes into a Google Calendar of its own, and the
+               widget of Google Calendar shows it (mirror.gs)
+     iPhone    the free app Scriptable shows a widget that is
+               written for this app (widget-iphone.js)
+   Neither of them can look into this app, and they don't have to
+   know how it thinks. So the app writes down what is on during
+   the next four weeks, ready to be shown, and they fetch that
+   from your sheet:
+     settings/widget   {on, zone, langs: ["en", "pl"], food, notes}:
+                       which languages are needed, and whether
+                       dinner and the notes are shown, too
+     settings/ahead    {v, first: the first day, en: {days, longs,
+                       notes}, pl: {...}}
+       days    [["2026-12-27", [entries], "what's for dinner"], ...]
+               An entry: t its text, k what it is, at a time, c the
+               category, w who, m if it moves on when it isn't done
+       longs   what takes several days: {t, from, to, c}
+   ============================================================ */
+const AHEAD_PLAN = 1, AHEAD_DAYS = 28;                         /* changed what is written down? Raise the first number, so an older app leaves it alone */
+const widgetSet = () => data.settings.get('widget') || {};
+const cutText = (text, n) => { const s = String(text).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; };
+const aheadBit = e => { const p = crew().find(p => p.id === e.x.who); return {k: e.party ? 'party' : e.stay ? e.what : e.x.at ? 'at' : 'do', t: cutText(e.x.text, 90), ...(e.x.at && {at: e.x.at}), ...(topicOf(e.x) && {c: topicOf(e.x)}), ...(p && {w: initials(p)}), ...(!e.x.stay && !e.party && !e.fact && {m: 1})}; };
+/* Nothing in here may depend on the phone that writes it down, such as its clock or how it writes a date. Otherwise two phones would correct each other forever */
+function aheadFor(l, first) {
+  const set = widgetSet(), all = taskList(), days = [], last = addDays(first, AHEAD_DAYS - 1);
+  return speaking(l, () => {
+    for (let n = 0; n < AHEAD_DAYS; n++) {
+      const day = addDays(first, n), list = tasksOn(day, new Date(`${day}T00:00:00`), all).filter(e => !e.done && !e.long && (!n || (!e.since && !e.ahead)) && (n < 2 || !isRoutine(e.x))), food = set.food === false ? '' : dishes(day).map(labelOf).join(', ');      /* what is there every day only counts for today and tomorrow */
+      if (list.length || food) days.push([day, list.map(aheadBit), ...(food ? [cutText(food, 60)] : [])]);
+    }
+    const longs = all.filter(x => isLong(x) && x.day <= last && x.until >= first).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.id < b.id ? -1 : 1).map(x => ({t: cutText(x.text, 90), from: x.day, to: x.until, ...(topicOf(x) && {c: topicOf(x)})}));
+    const notes = set.notes === false ? [] : [...data.notes].sort(([a, x], [b, y]) => (y.added || 0) - (x.added || 0) || (a < b ? -1 : 1)).slice(0, 12).map(([, x]) => cutText(x.text, 140));
+    while (days.length > 7 && JSON.stringify([days, longs, notes]).length > 21000) days.pop();      /* two languages have to fit into one cell */
+    return {days, longs, notes};
+  });
+}
+/* Written down again whenever something has changed. Only once the latest news are here, so an old state never gets out */
+function planAhead() {
+  const set = widgetSet(); if (!set.on || !store.ready || !store.google || !store.heard || store.state === 'off') return;
+  const old = data.settings.get('ahead'), first = dayThere(set.zone, new Date()), next = {v: AHEAD_PLAN, first, ...Object.fromEntries((set.langs || []).filter(l => LANGS[l]).slice(0, 2).map(l => [l, aheadFor(l, first)]))};
+  if (!(old?.v > AHEAD_PLAN) && steady(next) !== steady(old || {})) store.save('settings/ahead', next);
+}
+/* From today on, day by day. What was left open on the days before comes along. Both widgets use this, too: it is copied into them as it stands here */
+function dayLines(s, today) {
+  const open = [], out = [], has = function (list, e) { return list.some(function (x) { return x.t === e.t; }); };
+  s.days.forEach(function (d) { if (d[0] >= today) out.push({day: d[0], list: d[1].slice(), food: d[2] || ''}); else d[1].forEach(function (e) { if (e.m && !has(open, e)) open.push(e); }); });
+  if (!out.length || out[0].day !== today) out.unshift({day: today, list: [], food: ''});
+  open.forEach(function (e) { if (!has(out[0].list, e)) out[0].list.push(e); });
+  return out;
+}
+/* The two scripts, with your connection in them. "words": what they say themselves */
+const widgetWords = l => speaking(l, () => ({today: cap(t('today')), tomorrow: t('tomorrowCap'), notes: t('notes'), free: t('wgFree'), nonotes: t('wgNoNotes'), off: t('wgOff')}));
+const inQuotes = s => String(s).replace(/[\\']/g, '\\$&');
+function widgetScript(kind, l = lang) {
+  const gaps = {LINK: store.google.link, KEY: store.google.key, LANG: l, LOCALE: LOCALE[l], ZONE: widgetSet().zone || zoneHere(), APP: address()};
+  return $(`#${kind}-script`).textContent.trim().replace(/%([A-Z]+)%/g, (all, k) => k in gaps ? inQuotes(gaps[k]) : all).replace('/*SAYS*/', () => JSON.stringify(widgetWords(l))).replace('/*DAYS*/', () => dayLines.toString());
+}
+
+/* ====== ON SCREEN ====== */
+const widgetOn = l => { const set = widgetSet(), langs = [l, ...(set.langs || []).filter(x => x !== l)].slice(0, 2); if (!set.on || !same(langs, set.langs) || !set.zone) change([['settings/widget', {...set, on: true, langs: set.langs?.includes(l) ? set.langs : langs, zone: set.zone || zoneHere()}]]); planAhead(); };
+const widgetPhone = () => ui.wphone || (isApple ? 'iphone' : 'android');
+/* When did it last fetch something? The script in the sheet keeps track of that */
+const widgetSeen = kind => { const at = store.seen?.[kind === 'iphone' ? 'widget-iphone' : 'widget-google']; return at ? `<p class="good">${t('wgSeen', {w: Date.now() - at < 100000 ? t('gJustNow') : momentText(at)})}</p>` : ''; };
+function paintWidget() {
+  const kind = widgetPhone(), set = widgetSet(), ready = !!store.google, step = (n, title, text, more = '') => `<li><div><h2>${title}</h2><p>${text}</p>${more}</div></li>`, copy = `<button class="btn" data-a="copywidget" data-v="${kind}" id="wg-copy">${icon('copy')}${t('wgCopy')}</button>`, link = (to, text) => `<a class="btn" href="${to}" ${/^https/.test(to) ? 'target="_blank" rel="noopener"' : ''}>${text}</a>`;
+  fill($('#wg-ask'), ready ? '' : `<div class="ask"><p>${t('wgGoogle')}</p><a class="btn go" href="#google">${t('google')}</a></div>`);
+  fill($('#wg-body'), !ready ? '' : `<div class="picks" role="group">${['android', 'iphone'].map(k => `<button type="button" class="pill" data-a="wphone" data-v="${k}" id="wg-${k}" aria-pressed="${k === kind}">${k === 'android' ? 'Android' : 'iPhone'}</button>`).join('')}</div>
+    <p>${t(kind === 'android' ? 'wgAndroid' : 'wgIphone')}</p>${widgetSeen(kind)}
+    <ol class="how">${kind === 'android'
+      ? step(1, t('wa1'), t('wa1t'), copy) + step(2, t('wa2'), t('wa2t'), link('https://script.google.com/create', t('wa2b'))) + step(3, t('wa3'), t('wa3t')) + step(4, t('wa4'), t('wa4t'))
+      : step(1, t('wi1'), t('wi1t'), link('https://apps.apple.com/app/scriptable/id1405459188', t('wi1b'))) + step(2, t('wi2'), t('wi2t'), copy) + step(3, t('wi3'), t('wi3t'), isApple ? link('scriptable:///add', t('wi3b')) : '') + step(4, t('wi4'), t('wi4t')) + step(5, t('wi5'), t('wi5t'))}</ol>
+    <fieldset><legend>${t('wgShow')}</legend><label class="tick"><input type="checkbox" checked disabled><span>${t('tasks')}</span></label>${[['food', 'dinners'], ['notes', 'notes']].map(([k, name]) => `<label class="tick"><input type="checkbox" data-widget="${k}" id="wg-t-${k}" ${set[k] === false ? '' : 'checked'}><span>${t(name)}</span></label>`).join('')}</fieldset>
+    ${set.on ? `<div class="row"><button class="btn" data-a="widgetoff" id="wg-off">${t('wgStop')}</button></div>` : ''}`);
+  if (ready && store.script > 1 && ui.wgAsked !== here + route) { ui.wgAsked = here + route; call('hello').then(h => { store.seen = h.seen; if (route === 'widget') draw(); }).catch(() => {}); }
+}
+const widgetTick = el => change([['settings/widget', {...widgetSet(), [el.dataset.widget]: el.checked}]]);
+const widgetActs = {
+  wphone({v}) { ui.wphone = v; draw(); },
+  copywidget({v}) { widgetOn(lang); copyText(widgetScript(v), t('wgCopied')); store.sync(); },
+  widgetoff() { change([['settings/widget', {...widgetSet(), on: false}], ['settings/ahead', null]], t('wgStopped')); }
+};
+</script>
+<script>
+/* ============================================================
    STORAGE
    Everything is saved in this browser first, so the app is quick
    and works without internet. If it is connected to Google Drive,
    changes are then sent there and news is fetched, in the background.
    ============================================================ */
-const VERSION = '2026-12-27.3';      /* changed something in this file yourself? Raise this number, and the phones get it too */
+const VERSION = '2026-12-27.4';      /* changed something in this file yourself? Raise this number, and the phones get it too */
 const SCRIPT = 2;                    /* the script in the Google Sheet that this version would like to have. The older one works, too, but it can't read the houses */
 const BOXES = ['recipes', 'plan', 'groceries', 'notes', 'settings'];
 const data = Object.fromEntries(BOXES.map(b => [b, new Map()]));
@@ -8753,9 +9555,9 @@ async function connectGoogle(k = 'g') {                    /* "g" is the form in
   button.disabled = false; button.textContent = t('g5b');
   draw();
 }
-const copyText = (text, yes) => {
-  const old = () => { const a = document.createElement('textarea'); a.value = text; (sheet.open ? sheet : document.body).append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? yes : t('copyBad')); };
-  navigator.clipboard?.writeText ? navigator.clipboard.writeText(text).then(() => toast(yes), old) : old();
+const copyText = (text, yes, more = []) => {                 /* "more": a button in the message, what it does and what it says */
+  const old = () => { const a = document.createElement('textarea'); a.value = text; (sheet.open ? sheet : document.body).append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); ok ? toast(yes, ...more) : toast(t('copyBad')); };
+  navigator.clipboard?.writeText ? navigator.clipboard.writeText(text).then(() => toast(yes, ...more), old) : old();
 };
 
 /* ============================================================
@@ -8837,6 +9639,8 @@ function popMore() {
       <a href="#vouchers" data-a="shut">${icon('gift')}<span>${t('vouchers')}<small>${openFor(surelyMe()).length ? t('vouchN', {n: openFor(surelyMe()).length}) : t('vouchSub')}</small></span></a>
       <a href="#houses" data-a="shut" id="mo-houses">${icon('house')}<span>${t('hsT')}<small>${homes().length ? homes().map(h => esc(h.name)).join(', ') : t('hsSub')}</small></span></a>
       <a href="#words" data-a="shut" id="mo-words">${icon('talk')}<span>${t('wordsT')}<small>${learnHere() ? t('wordsSub', {n: wordDays().length}) : t('wordOff')}</small></span></a>
+      <a href="#games" data-a="shut" id="mo-games">${icon('dice')}<span>${t('gmT')}<small>${gamesSub()}</small></span></a>
+      ${store.google ? `<a href="#widget" data-a="shut" id="mo-widget">${icon('widget')}<span>${t('wgT')}<small>${t('wgSub')}</small></span></a>` : ''}
       <button data-a="langs">${icon('words')}<span>${t('language')}<small>${LANGS[lang]}</small></span></button>
       <button data-a="backup">${icon('down')}<span>${t('backup')}<small>${t('backupSub')}</small></span></button>
       <label>${icon('up')}<span>${t('restore')}<small>${t('restoreSub')}</small></span><input type="file" id="restore" accept=".json,application/json" hidden></label></div>${writerHere() ? `<p class="madeby">${esc(speaking(tongueHere(), () => t('madeBy', {x: writerHere().name})))}</p>` : ''}</div>`);
@@ -8848,6 +9652,7 @@ async function popPhoto(id) {
 /* ============================================================
    BACKUP AND RESTORE
    ============================================================ */
+const NOT_IN_BACKUP = /^(?:bell(?:-|$)|(?:homes|cleaner)$)/;      /* which phones ring is nothing for a backup, the links to the houses are like keys, and the number of the cleaner is hers */
 async function backup() {
   const photos = {};
   for (const id of [...recipes().flatMap(r => r.photos || []), ...boardRows().map(([, x]) => x.photo).filter(Boolean)].flatMap(p => [p.id, p.small]).filter(Boolean)) {
@@ -8855,7 +9660,7 @@ async function backup() {
     const p = await disk.get('photos', id);
     if (p) photos[id] = toBase64(p.buf);
   }
-  const file = {app: "Wuerdinger's List", version: 2, saved: new Date().toISOString(), ...Object.fromEntries(BOXES.map(k => [k, Object.fromEntries([...data[k]].filter(([id]) => k !== 'settings' || !/^(?:bell(?:-|$)|homes$)/.test(id)))])), photos};      /* which phones ring is nothing for a backup, and the links to the houses are like keys */
+  const file = {app: "Wuerdinger's List", version: 2, saved: new Date().toISOString(), ...Object.fromEntries(BOXES.map(k => [k, Object.fromEntries([...data[k]].filter(([id]) => k !== 'settings' || !NOT_IN_BACKUP.test(id)))])), photos};
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(file)], {type: 'application/json'}));
   a.download = `Wuerdingers List ${todayKey()}.json`;
@@ -8867,7 +9672,7 @@ async function restore(file) {
   let b; try { b = JSON.parse(await file.text()); } catch {}
   shut();
   if (!b?.recipes || typeof b.recipes !== 'object') return toast(t('notBackup'));
-  const edits = BOXES.flatMap(box => Object.entries(b[box] || {}).filter(([id, v]) => /^[\w-]+$/.test(id) && !(box === 'settings' && /^(?:bell(?:-|$)|homes$)/.test(id)) && v && typeof v === 'object' && !data[box].has(id)).map(([id, v]) => [`${box}/${id}`, v]));
+  const edits = BOXES.flatMap(box => Object.entries(b[box] || {}).filter(([id, v]) => /^[\w-]+$/.test(id) && !(box === 'settings' && NOT_IN_BACKUP.test(id)) && v && typeof v === 'object' && !data[box].has(id)).map(([id, v]) => [`${box}/${id}`, v]));
   for (const [id, bytes] of Object.entries(b.photos || {})) if (/^\w+$/.test(id) && !await disk.get('photos', id)) try { await disk.put('photos', id, {...fromBase64(bytes), sent: false}); } catch {}
   if (!edits.length) return toast(t('nothingMissing'));
   await change(edits).catch(() => {});
@@ -8932,7 +9737,7 @@ const act = {
     change([trimmed(r, i => !(shown.guess?.includes(shown.ingredients[i]) && toBuy(shown.ingredients[i]).some(x => x.key === g.key))), ['groceries/' + id, parts.length ? {...g, parts} : null]], t('tookOff', {t: shownName(g)}));
   },
   clearguess() { $('#f-ingredients').value = ''; paintPreview(); paintFormGuess(); saveDraft(); $('#f-ingredients').focus(); },
-  ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...adminActs, ...leftActs, ...wayActs, ...taskActs, ...monthActs, ...houseActs, ...bellActs, ...wordActs, ...voucherActs, ...whoActs, ...kidsActs, ...restActs, ...voiceActs, ...likeActs, ...slateActs,
+  ...homeActs, ...fridgeActs, ...shuffleActs, ...cheerActs, ...adminActs, ...leftActs, ...wayActs, ...taskActs, ...monthActs, ...houseActs, ...cleanActs, ...widgetActs, ...bellActs, ...wordActs, ...gameActs, ...voucherActs, ...whoActs, ...kidsActs, ...restActs, ...voiceActs, ...likeActs, ...slateActs,
   need({date, id}) { popNeed(date, id); },
   neednone({date, id}) { shut(); change([editDish(date, id, d => { d.listed = true; d.keep = true; })]); },
   item({id}) { popItem(id); },
@@ -9001,6 +9806,9 @@ document.addEventListener('change', e => {
   else if (el.dataset.tune) saveTune(el);
   else if (el.dataset.cheer) tickCheer(el);
   else if (el.dataset.clean) tickCleaner(el.dataset.clean, el.dataset.what, el.checked);
+  else if (el.dataset.also) cleanAlso(el);
+  else if (el.dataset.widget) widgetTick(el);
+  else if (el.id === 'qz-on') quizSwitch(el.checked);
   else if (el.id === 'hs-ring') saveBell(recall('device', ''), {houses: el.checked});
 });
 document.addEventListener('input', e => {
@@ -9014,6 +9822,7 @@ document.addEventListener('input', e => {
   else if (el.id === 'wo-find') { ui.wfind = el.value; draw(); }
   else if (el.id === 'tf-text') topicTyped();
   else if (el.id === 'hf-name') homeTyped();
+  else if (el.id === 'cl-text') cleanTyped(el);
   else if (el.closest('#voiceform')) voiceTyped();
   else if (el.closest('#form')) { if (el.id === 'f-ingredients') { paintPreview(); paintFormGuess(); } if (el.id === 'f-tags') paintTagPicks(); if (el.id === 'f-title') $('#f-title-bad').hidden = true; saveDraft(); }
 });
@@ -9050,6 +9859,7 @@ document.addEventListener('submit', e => {
   if (f.id === 'redeemform') redeem(f);
   if (f.id === 'whoform') saveWho(f);
   if (f.id === 'homeform') saveHome(f);
+  if (f.id === 'cleanerform') saveCleaner(f);
   if (f.id === 'mineform') saveMine(f);
   if (f.id === 'kidform') saveKid(f);
   if (f.id === 'restform') callItADay();
@@ -9110,7 +9920,7 @@ if (trail) trail.setChangeHandler(e => { route = e?.state?.to || 'recipes'; pain
 else if (!fromLink) addEventListener('hashchange', () => { const h = routeOf(location.hash); if (h !== route) { route = h; paint(); } });
 function where() {
   const m = route.match(/^(r|edit)-(\w+)$/);
-  return m ? {screen: {r: 'recipe', edit: 'form'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: route === 'word' ? 'tasks' : ['week', 'groceries', 'tasks', 'board', 'import', 'google', 'fridge', 'vouchers', 'admin', 'words', 'houses'].includes(route) ? route : 'recipes'};
+  return m ? {screen: {r: 'recipe', edit: 'form'}[m[1]], id: m[2]} : route === 'new' ? {screen: 'form'} : {screen: route === 'word' ? 'tasks' : ['week', 'groceries', 'tasks', 'board', 'import', 'google', 'fridge', 'vouchers', 'admin', 'words', 'houses', 'games', 'widget'].includes(route) ? route : 'recipes'};
 }
 /* Puts every fixed word on the page into the chosen language */
 function speak(l) {
@@ -9138,7 +9948,7 @@ function paint() {
   }
   if (at.screen === 'form' && (!form || key !== here) && !openForm(at.id) && store.ready) return go('recipes', true);
   document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'v-' + at.screen || (at.screen === 'form' && !form));
-  const tab = ['vouchers', 'admin', 'words', 'houses'].includes(at.screen) ? 'tasks' : ['week', 'groceries', 'tasks', 'board'].includes(at.screen) ? at.screen : 'recipes';
+  const tab = ['vouchers', 'admin', 'words', 'houses', 'games', 'widget'].includes(at.screen) ? 'tasks' : ['week', 'groceries', 'tasks', 'board'].includes(at.screen) ? at.screen : 'recipes';
   document.querySelectorAll('#tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.documentElement.classList.toggle('slateon', at.screen === 'board');
   for (const [id, n] of [['#count', toGet()], ['#todo', openToday()], ['#fresh', at.screen === 'board' ? 0 : boardFresh().length]]) { $(id).textContent = n; $(id).hidden = !n; }
@@ -9146,7 +9956,7 @@ function paint() {
   $('#fab').hidden = at.screen !== 'recipes' || !data.recipes.size; if (at.screen !== 'tasks') $('#fabtask').hidden = true; if (at.screen !== 'fridge') $('#to-hits').hidden = true;
   const late = store.late();
   $('#notice').hidden = !store.broken && !inPreview && !late && !(store.stuck && (store.ready || at.screen !== 'recipes')); $('#notice').textContent = inPreview ? t('gPreview') : store.stuck ? t('stuckText') : store.broken ? t('notSaved') : late ? t('sLate', {n: store.waiting()}) : '';
-  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, board: paintSlate, vouchers: paintVouchers, admin: paintAdmin, words: paintWords, houses: paintHouses, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
+  ({recipes: paintRecipes, recipe: () => paintRecipe(at.id), week: paintWeek, groceries: paintGroceries, tasks: paintTasks, board: paintSlate, vouchers: paintVouchers, admin: paintAdmin, words: paintWords, houses: paintHouses, games: paintGames, widget: paintWidget, import: paintImport, google: paintGoogle, fridge: paintFridge, form() {}})[at.screen]();
   if (key !== here) { here = key; main.scrollTop = ui.scroll[key] && at.screen !== 'form' ? ui.scroll[key] : 0; if (['recipes', 'week', 'groceries', 'tasks', 'board'].includes(at.screen)) remember('tab', at.screen); }
   whoSoon(); letterSoon(); cheerSoon(); bellSoon();
 }
