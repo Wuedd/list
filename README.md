@@ -7,7 +7,7 @@ The recipes, photos and lists are not here. They stay in the family's own Google
 
 1. Go to github.com and create a free account, or sign in. Use a private email address.
 2. Click **+** at the top right, then **New repository**. Name it `list`, leave it on **Public**, click **Create repository**.
-3. Click **uploading an existing file**. Open this folder, select all the files in it and drag them in (the files, not the folder). Then click **Commit changes**.
+3. Click **uploading an existing file**. Open this folder, select everything in it, including the folder `valley`, and drag it in. Then click **Commit changes**.
 4. Click **Settings**, then **Pages** on the left. Under **Branch** choose **main**, then click **Save**.
 5. Wait a minute or two. Your app is now at `https://YOUR-NAME.github.io/list/`.
 
@@ -19,7 +19,7 @@ The recipes, photos and lists are not here. They stay in the family's own Google
 
 ## A new version later
 
-Open your `list` page on GitHub, click **Add file**, then **Upload files**, drag in the new files and click **Commit changes**.
+Open your `list` page on GitHub, click **Add file**, then **Upload files**, drag in everything from the new folder, including `valley`, and click **Commit changes**.
 The phones notice by themselves and offer to restart.
 
 ## What the files are
@@ -27,7 +27,8 @@ The phones notice by themselves and offer to restart.
 | File | What it does |
 | --- | --- |
 | `index.html` | The whole app |
-| `sw.js` | Keeps a copy on the phone, so it opens without internet |
+| `sw.js` | Keeps a copy on the phone, so it opens without internet, and shows the notifications |
+| `valley/` | The pictures for the village game. Each phone loads only the ones it needs, and keeps them |
 | `app.webmanifest` | Tells the phone the name, the icon and the colors |
 | `icon-w-….png` | The icon in the sizes that phones ask for. For a new picture, use new file names here, in `app.webmanifest`, `sw.js` and `index.html`, because phones only look at an icon again when its name changes |
 | `icon-….png`, `apple-touch-icon.png` | The same icon under its earlier names, for phones that still have an older version open |

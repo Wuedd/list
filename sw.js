@@ -59,6 +59,7 @@ self.addEventListener('fetch', e => {
   const page = ask.mode === 'navigate', name = page ? './' : ask;
   e.respondWith((async () => {
     const shelf = await caches.open(SHELF), here = await shelf.match(name, {ignoreSearch: true}), before = page && here ? here.clone() : null;
+    if (here && ask.url.includes('/valley/')) return here;      /* a picture never changes: a new one has a new name */
     const fresh = fetch(page ? new Request('./', {cache: 'no-cache'}) : ask).then(async answer => {
       if (!answer.ok) return answer;
       const text = page ? await answer.clone().text() : '';
