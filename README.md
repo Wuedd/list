@@ -28,7 +28,7 @@ The phones notice by themselves and offer to restart.
 | --- | --- |
 | `index.html` | The whole app |
 | `sw.js` | Keeps a copy on the phone, so it opens without internet, and shows the notifications |
-| `valley/` | The pictures for the village game. Each phone loads only the ones it needs, and keeps them |
+| `valley/` | The pictures and sounds for the village game. Each phone loads only the ones it needs, and keeps them. `credits.txt` says who made the recordings |
 | `app.webmanifest` | Tells the phone the name, the icon and the colors |
 | `icon-w-….png` | The icon in the sizes that phones ask for. For a new picture, use new file names here, in `app.webmanifest`, `sw.js` and `index.html`, because phones only look at an icon again when its name changes |
 | `icon-….png`, `apple-touch-icon.png` | The same icon under its earlier names, for phones that still have an older version open |
