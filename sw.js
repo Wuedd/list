@@ -53,8 +53,19 @@ self.addEventListener('notificationclick', e => {
 /* The little white W in the status bar of an Android phone */
 const BADGE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEUAAAD///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAw2ciRAAAAIHRSTlMA/gTQLbCOcU4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABiNhWIAAAOhSURBVHja7VndmusqCI0I4vs/8U6aJgZcqD3nm7twM9NWXbD4EXXbXnnllVeQ0Ef+cH3z5y/WJ5Vc6EeEh8ljAog4p0PYIMxII286xQDn+ik9lySnJDCbrlEblZxrhEBb/a6ftI3ZJ3GlWC3aNKdj0YPYk4EIgTa5ADI3o+sxqUQ0XVrpgfBVMOOxO35qwpfR30ky06psm16TcZTQVh4A+VS5uSWwu5kt5TEX+yo95bPgw6oSAWjywoEBdmRxAAFHu6GytP7+ZTbD9Aw+Gtv9GWIQcrg+Wz10swApym8yzsvhMOPi01ILwGH+POfG65N3VTl/yWkcRh8ESSBFoyxuXrUAulABXJXBWRwBhKnWciXWo3MxoCgvGg+9gNPFAkT+swYEvvKDTlsdQF0zHlGJGNopcemnkxKmsaV9EjQASWMv38YLhZaCJEAAecxQvYYqAKgAQLvwJcjuNZepRHUXJMFV3Ax5DAEa9RpQiRlK1MWvQoByj69BwhApAuAOoAwtYIotEARQO/fI0IJ6RbTXI2DooojHtb5ZUChgEpWJWw+LDgFuEyWIBb9Xmq7CFpGKALibuVAm2jDjIBBG1JWxssbQRYdJhLGXI4YojwF05gQGCTpl6FbWlhGYy1bDPoYKBGAioIDOOaI1hmrrrvmnzUS2NYYqEUxDXFAFTJww1CLepkmFTqg/M/Twpq1UuN5Rl5+rMQSODSjXONQgYOiph0tEnu3o/oQ6jqF+PwX7IZHdyumHGOrH9McEX2vUaFcmLu63i77U+O3kyS9myGrpyvm8WJZHBPLUgN5M8vcMYZmJKjX7SIs5xizfQY4ZypNqYgjEJHxNCPeySVNgYyyH+3nEkM7aGpPmFe9W37ZQJlkcuKo5kXDHc53i0a9CoHWNjhjGw0VcoGDzcIObF5zI1fGA0ziDY2jH0WmC61jspxLyB5sr6gPhUMTuFFaN/TPH/pkeII7O2F6CHJdqzkzccOnwGNP04Jo7ai3nkhcK0WRndZxzmosE12F1Mu+MyzIHWL/LAJkV5d3sHsBv7GF5ixrpcQiNm3ATGTTzVR7cUo8IFro7WZp6anDFLnO9xtFQh9f6FNlgmrERlTp5NiA82dXfGKFMnyV2BBZwnF47k+m28Hazj6gGotBGS3crmdeeVY7VWE+MLMG7Qm9o1vVnmzOjmL+pFeS9gZDRAwe+x3T/QC2oFhEpWmn8RPMfn9tM8/Q3L3N0y/v++corr/wf+QfnihhISwVesQAAAABJRU5ErkJggg==';
 
+/* ---- Photos of the world kitchen ----
+   They come from Wikimedia Commons. Once seen, a photo stays on the phone, so it's there without internet, too. */
+const PHOTOS = 'wuerdingers-photos';
+async function photo(ask) {
+  const box = await caches.open(PHOTOS), here = await box.match(ask.url); if (here) return here;
+  const answer = await fetch(ask);
+  if (answer.ok && answer.type === 'cors') { const copy = answer.clone(); box.put(ask.url, copy).then(async () => { const all = await box.keys(); if (all.length > 350) await Promise.all(all.slice(0, 80).map(x => box.delete(x))); }).catch(() => {}); }
+  return answer;
+}
+
 self.addEventListener('fetch', e => {
   const ask = e.request;
+  if (ask.method === 'GET' && ask.mode === 'cors' && ask.url.startsWith('https://upload.wikimedia.org/')) return e.respondWith(photo(ask));
   if (ask.method !== 'GET' || new URL(ask.url).origin !== location.origin) return;
   const page = ask.mode === 'navigate', name = page ? './' : ask;
   e.respondWith((async () => {

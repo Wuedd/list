@@ -1,7 +1,9 @@
 # Wuerdinger's List
 
-A recipe box, week plan and shared grocery list for two. These files are only the app.
-The recipes, photos and lists are not here. They stay in the family's own Google Sheet.
+A recipe box, a world kitchen with 100 classics, a dinner plan, a shared grocery list, a calendar and a few games for two. These files are only the app.
+The family's own recipes, photos and lists are not here. They stay in their own Google Sheet.
+
+The photos of the 100 classics come straight from Wikimedia Commons to the phone. Who took them, and under which license, stands below each photo.
 
 ## Putting it online (once, about ten minutes, on a computer)
 
@@ -26,8 +28,8 @@ The phones notice by themselves and offer to restart.
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The whole app |
-| `sw.js` | Keeps a copy on the phone, so it opens without internet, and shows the notifications |
+| `index.html` | The whole app, with the recipes of the world kitchen in three languages |
+| `sw.js` | Keeps a copy on the phone, so it opens without internet, also of the food photos you have seen, and shows the notifications |
 | `valley/` | The pictures and sounds for the village game. Each phone loads only the ones it needs, and keeps them. `credits.txt` says who made the recordings |
 | `app.webmanifest` | Tells the phone the name, the icon and the colors |
 | `icon-w-….png` | The icon in the sizes that phones ask for. For a new picture, use new file names here, in `app.webmanifest`, `sw.js` and `index.html`, because phones only look at an icon again when its name changes |
